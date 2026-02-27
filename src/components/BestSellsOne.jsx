@@ -46,7 +46,7 @@ const BestSellsOne = ({ section, data = [] }) => {
 
   return (
     <section className='best sells pb-80'>
-      <div className='container container-lg'>
+      <div className='container container-lg' data-aos="fade-up">
         <div className='section-heading'>
           <div className='flex-between flex-wrap gap-8'>
             <h5 className='mb-0'>Daily Best Sells</h5>
@@ -92,7 +92,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                             {badgeText}
                           </span>
                           <Link
-                            href={`/product-details/${product.id}`}
+                            href={`/shop/${product.id}`}
                             className='product-card__thumb flex-center'
                           >
                             <img src={imageUrl} alt={product.name} />
@@ -117,10 +117,10 @@ const BestSellsOne = ({ section, data = [] }) => {
                         <div className='product-card__content'>
                           <div className='product-card__price mb-16'>
                             <span className='text-gray-400 text-md fw-semibold text-decoration-line-through'>
-                              ${originalPrice}
+                              ৳{originalPrice}
                             </span>
                             <span className='text-heading text-md fw-semibold '>
-                              ${price}{" "}
+                              ৳{price}{" "}
                               <span className='text-gray-500 fw-normal'>/Qty</span>{" "}
                             </span>
                           </div>

@@ -6,13 +6,34 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+
+/* ─── Reusable Field ─── */
+const Field = ({ label, required, children, hint }) => (
+  <div className="mb-20">
+    <label
+      className="d-block fw-medium text-neutral-900 mb-8"
+      style={{ fontSize: "14px" }}
+    >
+      {label}
+      {required && <span className="text-danger ms-4">*</span>}
+    </label>
+    {children}
+    {hint && (
+      <span className="d-block mt-4 text-gray-400" style={{ fontSize: "12px" }}>
+        {hint}
+      </span>
+    )}
+  </div>
+);
+
 const Checkout = () => {
   const router = useRouter();
   const { cartItems, cartId, checkout, loading } = useCart();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userData, setUserData] = useState(null);
 
-  // Simplified form state
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -25,12 +46,10 @@ const Checkout = () => {
   const [selectedArea, setSelectedArea] = useState("IN");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Check authentication status
   useEffect(() => {
     const token = localStorage.getItem("access_token");
     if (token) {
       setIsAuthenticated(true);
-      // Fetch user data if needed
       fetchUserData();
     }
   }, []);
@@ -38,19 +57,12 @@ const Checkout = () => {
   const fetchUserData = async () => {
     try {
       const token = localStorage.getItem("access_token");
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"}/api/v1.0/users/me/`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+      const response = await fetch(`${API_BASE_URL}/auth/users/me/`, {
+        headers: { Authorization: `JWT ${token}` },
+      });
       if (response.ok) {
         const data = await response.json();
         setUserData(data);
-        // Pre-fill form if user has data
         if (data.customer) {
           setFormData({
             name: data.customer.name || "",
@@ -66,44 +78,31 @@ const Checkout = () => {
     }
   };
 
-  // Calculate totals
-  const subtotal = cartItems.reduce((sum, item) => {
-    return sum + (item.discounted_price || 0);
-  }, 0);
-
+  /* ─── Calculations ─── */
+  const subtotal = cartItems.reduce(
+    (sum, item) => sum + (item.discounted_price || 0),
+    0
+  );
   const totalDiscount = cartItems.reduce((sum, item) => {
     const originalPrice = (item.variant?.price || 0) * item.quantity;
-    const discountedPrice = item.discounted_price || 0;
-    return sum + (originalPrice - discountedPrice);
+    return sum + (originalPrice - (item.discounted_price || 0));
   }, 0);
-
   const shippingCharge = selectedArea === "IN" ? 60 : 120;
   const total = subtotal + shippingCharge;
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handlePaymentChange = (event) => {
-    setSelectedPayment(event.target.id);
-  };
-
-  const handleAreaChange = (e) => {
-    setSelectedArea(e.target.value);
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const validateForm = () => {
-    const required = ["name", "phone", "address"];
-
-    // Email only required for guest checkout
-    if (!isAuthenticated) {
-      required.push("email");
+    if (isAuthenticated) {
+      if (!formData.address?.trim()) {
+        toast.error("Please provide a shipping address");
+        return false;
+      }
+      return true;
     }
-
+    const required = ["name", "email", "phone", "address"];
     for (const field of required) {
       if (!formData[field]) {
         toast.error(
@@ -112,67 +111,54 @@ const Checkout = () => {
         return false;
       }
     }
-
-    // Email validation
-    if (formData.email) {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(formData.email)) {
-        toast.error("Please enter a valid email address");
-        return false;
-      }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      toast.error("Please enter a valid email address");
+      return false;
     }
-
-    // Phone validation (Bangladesh format)
-    const phoneRegex = /^01[3-9]\d{8}$/;
-    if (!phoneRegex.test(formData.phone)) {
+    if (!/^01[3-9]\d{8}$/.test(formData.phone)) {
       toast.error("Please enter a valid Bangladesh phone number");
       return false;
     }
-
     return true;
   };
 
   const handleCheckout = async (e) => {
     e.preventDefault();
-
     if (!cartId || cartItems.length === 0) {
       toast.error("Your cart is empty");
       return;
     }
-
-    if (!validateForm()) {
-      return;
-    }
-
+    if (!validateForm()) return;
     setIsSubmitting(true);
-
     try {
-      const paymentMethodMap = {
-        COD: "COD",
-        payment2: "OP",
-        payment3: "OP",
-      };
-
+      const paymentMethodMap = { COD: "COD", payment2: "OP", payment3: "OP" };
       const paymentMethod = paymentMethodMap[selectedPayment] || "COD";
-
+      let customerData = null;
+      if (!isAuthenticated) {
+        customerData = {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+        };
+      }
       const result = await checkout(
         cartId,
         paymentMethod,
         selectedArea,
         formData.address,
-        isAuthenticated ? null : formData // Pass guest data if not authenticated
+        customerData
       );
-
       if (result.success) {
-        if (result.paymentGatewayUrl) {
+        if (result?.order?.data?.GatewayPageURL) {
           toast.success("Redirecting to payment gateway...");
-          window.location.href = result.paymentGatewayUrl;
+          window.location.href = result.order.data.GatewayPageURL;
         } else {
           toast.success("Order placed successfully!");
           router.push("/order-success");
         }
       } else {
         toast.error(result.error || "Checkout failed. Please try again.");
+        setTimeout(() => router.push("/order-failed"), 1500);
       }
     } catch (error) {
       console.error("Checkout error:", error);
@@ -182,21 +168,38 @@ const Checkout = () => {
     }
   };
 
-  useEffect(() => {
-    if (!loading && cartItems.length === 0) {
-      toast.error("Your cart is empty");
-      router.push("/cart");
-    }
-  }, [cartItems, loading, router]);
+  const inputClass = "common-input rounded-8";
 
+  /* ─── Empty / Loading State ─── */
   if (loading || cartItems.length === 0) {
     return (
-      <section className="checkout py-80">
-        <div className="container container-lg">
+      <section style={{ background: "#f5f7f6", minHeight: "60vh" }}>
+        <div className="container container-lg py-80">
           <div className="text-center">
-            <div className="spinner-border text-main-600" role="status">
-              <span className="visually-hidden">Loading...</span>
-            </div>
+            {loading ? (
+              <div
+                className="spinner-border"
+                role="status"
+                style={{ color: "var(--main-600)" }}
+              >
+                <span className="visually-hidden">Loading...</span>
+              </div>
+            ) : (
+              <div>
+                <i
+                  className="ph ph-shopping-cart-simple"
+                  style={{ fontSize: "64px", color: "#ccc" }}
+                />
+                <h5 className="mt-16 text-gray-500">Your cart is empty</h5>
+                <Link
+                  href="/shop"
+                  className="btn rounded-pill px-32 py-12 fw-semibold mt-16"
+                  style={{ background: "var(--main-600)", color: "#fff" }}
+                >
+                  Continue Shopping
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -204,282 +207,571 @@ const Checkout = () => {
   }
 
   return (
-    <section className="checkout py-80">
-      <div className="container container-lg">
-        {/* Auth Status Banner */}
+    <section style={{ background: "#f5f7f6", minHeight: "80vh" }}>
+      <div className="container container-lg py-40">
+        {/* Page Header */}
+        <div className="d-flex align-items-center gap-12 mb-32">
+          <Link
+            href="/cart"
+            className="d-flex align-items-center gap-6 text-gray-500"
+            style={{ fontSize: "14px", textDecoration: "none" }}
+          >
+            <i className="ph ph-shopping-cart" style={{ fontSize: "18px" }} />
+            Cart
+          </Link>
+          <i
+            className="ph ph-caret-right text-gray-300"
+            style={{ fontSize: "14px" }}
+          />
+          <span className="fw-semibold" style={{ color: "var(--main-600)", fontSize: "14px" }}>
+            Checkout
+          </span>
+        </div>
+
+        {/* Guest Banner */}
         {!isAuthenticated && (
-          <div className="alert alert-info mb-32">
-            <i className="ph ph-info me-2"></i>
-            You are checking out as a guest.
-            <Link
-              href="/login"
-              className="fw-semibold ms-2 text-decoration-underline"
-            >
-              Login
-            </Link>
-            to save your details for faster checkout next time.
+          <div
+            className="d-flex align-items-center gap-12 p-16 rounded-12 mb-24"
+            style={{
+              background: "rgba(41,158,96,0.06)",
+              border: "1px solid rgba(41,158,96,0.15)",
+            }}
+          >
+            <i
+              className="ph ph-info"
+              style={{ fontSize: "20px", color: "var(--main-600)" }}
+            />
+            <span style={{ fontSize: "14px", color: "#3d5248" }}>
+              Checking out as guest.{" "}
+              <Link
+                href="/login"
+                className="fw-semibold"
+                style={{ color: "var(--main-600)" }}
+              >
+                Login
+              </Link>{" "}
+              for faster checkout next time.
+            </span>
           </div>
         )}
 
         <form onSubmit={handleCheckout}>
-          <div className="row">
-            {/* Left Side - Billing Details */}
-            <div className="col-xl-9 col-lg-8">
-              <div className="pe-xl-5">
-                <h5 className="mb-32">
-                  {isAuthenticated ? "Confirm Your Details" : "Your Details"}
-                </h5>
-                <div className="row gy-3">
-                  <div className="col-12">
-                    <label className="text-gray-900 fw-medium mb-8">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      className="common-input border-gray-100"
-                      placeholder="Enter your full name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
+          <div className="row g-4">
+            {/* ══════════ LEFT COLUMN ══════════ */}
+            <div className="col-lg-7" data-aos="fade-right" data-aos-duration="500">
+              {/* ── Order Items Card ── */}
+              <div
+                className="bg-white rounded-16 p-24 mb-24"
+                style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
+              >
+                <div className="d-flex align-items-center gap-12 mb-20">
+                  <div
+                    className="d-flex align-items-center justify-content-center rounded-10"
+                    style={{
+                      width: "36px",
+                      height: "36px",
+                      background: "rgba(41,158,96,0.1)",
+                    }}
+                  >
+                    <i
+                      className="ph ph-package"
+                      style={{ fontSize: "18px", color: "var(--main-600)" }}
                     />
                   </div>
+                  <h6 className="fw-semibold mb-0">
+                    Order Items ({cartItems.length})
+                  </h6>
+                  <Link
+                    href="/cart"
+                    className="ms-auto fw-medium"
+                    style={{ fontSize: "13px", color: "var(--main-600)" }}
+                  >
+                    Edit Cart
+                  </Link>
+                </div>
 
-                  {!isAuthenticated && (
-                    <div className="col-12">
-                      <label className="text-gray-900 fw-medium mb-8">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        className="common-input border-gray-100"
-                        placeholder="your.email@example.com"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        required
-                      />
+                <div className="d-flex flex-column gap-12">
+                  {cartItems.map((item) => {
+                    const originalPrice =
+                      (item.variant?.price || 0) * item.quantity;
+                    const hasDiscount =
+                      originalPrice > (item.discounted_price || 0);
+
+                    return (
+                      <div
+                        key={item.id}
+                        className="d-flex align-items-center gap-16 p-12 rounded-12"
+                        style={{ background: "#fafbfc", border: "1px solid #f0f0f0" }}
+                      >
+                        {/* Product Image */}
+                        <div
+                          className="flex-shrink-0 rounded-10 overflow-hidden"
+                          style={{
+                            width: "72px",
+                            height: "72px",
+                            background: "#fff",
+                            border: "1px solid #eee",
+                          }}
+                        >
+                          <img
+                            src={
+                              item.variant?.image
+                                ? `${API_BASE_URL}${item.variant.image}`
+                                : "/assets/images/thumbs/placeholder.png"
+                            }
+                            alt={item.product?.name || item.variant?.name}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              objectFit: "cover",
+                            }}
+                            onError={(e) => {
+                              e.target.src =
+                                "/assets/images/thumbs/placeholder.png";
+                            }}
+                          />
+                        </div>
+
+                        {/* Product Info */}
+                        <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                          <h6
+                            className="fw-semibold mb-2 text-truncate"
+                            style={{ fontSize: "14px" }}
+                          >
+                            {item.product?.name || "Product"}
+                          </h6>
+                          <span
+                            className="d-block text-gray-500"
+                            style={{ fontSize: "12px" }}
+                          >
+                            {item.variant?.name || "Variant"} &times;{" "}
+                            {item.quantity}
+                          </span>
+                        </div>
+
+                        {/* Price */}
+                        <div className="text-end flex-shrink-0">
+                          <span
+                            className="d-block fw-bold"
+                            style={{ fontSize: "15px", color: "#1a1a2e" }}
+                          >
+                            ৳{item.discounted_price?.toFixed(2)}
+                          </span>
+                          {hasDiscount && (
+                            <span
+                              className="text-decoration-line-through text-gray-400"
+                              style={{ fontSize: "12px" }}
+                            >
+                              ৳{originalPrice.toFixed(2)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* ── Shipping Details Card ── */}
+              <div
+                className="bg-white rounded-16 p-24"
+                style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}
+              >
+                <div className="d-flex align-items-center gap-12 mb-20">
+                  <div
+                    className="d-flex align-items-center justify-content-center rounded-10"
+                    style={{
+                      width: "36px",
+                      height: "36px",
+                      background: "rgba(41,158,96,0.1)",
+                    }}
+                  >
+                    <i
+                      className="ph ph-map-pin"
+                      style={{ fontSize: "18px", color: "var(--main-600)" }}
+                    />
+                  </div>
+                  <h6 className="fw-semibold mb-0">
+                    {isAuthenticated
+                      ? "Shipping Information"
+                      : "Your Details"}
+                  </h6>
+                </div>
+
+                {/* Authenticated user info */}
+                {isAuthenticated && userData?.customer && (
+                  <div
+                    className="d-flex align-items-center gap-12 p-14 rounded-10 mb-20"
+                    style={{
+                      background: "rgba(41,158,96,0.05)",
+                      border: "1px solid rgba(41,158,96,0.12)",
+                    }}
+                  >
+                    <i
+                      className="ph-fill ph-check-circle"
+                      style={{ fontSize: "20px", color: "var(--main-600)" }}
+                    />
+                    <div style={{ fontSize: "13px" }}>
+                      <span className="fw-semibold d-block" style={{ color: "#2d4a3e" }}>
+                        Ordering as {userData.customer.name}
+                      </span>
+                      <span className="text-gray-500">
+                        {userData.customer.phone}
+                        {userData.customer.email &&
+                          ` | ${userData.customer.email}`}
+                      </span>
                     </div>
-                  )}
-
-                  <div className="col-12">
-                    <label className="text-gray-900 fw-medium mb-8">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      className="common-input border-gray-100"
-                      placeholder="01XXXXXXXXX"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      required
-                    />
-                    <small className="text-gray-500">
-                      Format: 01XXXXXXXXX
-                    </small>
                   </div>
+                )}
 
-                  <div className="col-12">
-                    <label className="text-gray-900 fw-medium mb-8">
-                      Shipping Address *
-                    </label>
-                    <textarea
-                      name="address"
-                      className="common-input border-gray-100"
-                      placeholder="House/Flat no, Street, Area, City, Post Code"
-                      rows={3}
-                      value={formData.address}
-                      onChange={handleInputChange}
-                      required
-                    ></textarea>
+                {/* Guest fields */}
+                {!isAuthenticated && (
+                  <div className="row g-3 mb-8">
+                    <div className="col-md-12">
+                      <Field label="Full Name" required>
+                        <input
+                          type="text"
+                          name="name"
+                          className={inputClass}
+                          placeholder="Enter your full name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </Field>
+                    </div>
+                    <div className="col-md-6">
+                      <Field label="Email Address" required>
+                        <input
+                          type="email"
+                          name="email"
+                          className={inputClass}
+                          placeholder="your@email.com"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </Field>
+                    </div>
+                    <div className="col-md-6">
+                      <Field label="Phone Number" required hint="Format: 01XXXXXXXXX">
+                        <input
+                          type="tel"
+                          name="phone"
+                          className={inputClass}
+                          placeholder="01XXXXXXXXX"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          required
+                        />
+                      </Field>
+                    </div>
                   </div>
+                )}
 
-                  <div className="col-12">
-                    <label className="text-gray-900 fw-semibold mb-8">
-                      Delivery Area *
-                    </label>
-                    <select
-                      value={selectedArea}
-                      onChange={handleAreaChange}
-                      className="common-input border-gray-100"
-                      required
-                    >
-                      <option value="IN">Inside Dhaka (৳60)</option>
-                      <option value="OUT">Outside Dhaka (৳120)</option>
-                    </select>
+                <Field label="Shipping Address" required>
+                  <textarea
+                    name="address"
+                    className={inputClass}
+                    placeholder="House/Flat no, Street, Area, City, Post Code"
+                    rows={3}
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </Field>
+
+                <div className="row g-3">
+                  <div className="col-md-6">
+                    <Field label="Delivery Area" required>
+                      <select
+                        value={selectedArea}
+                        onChange={(e) => setSelectedArea(e.target.value)}
+                        className={inputClass}
+                        required
+                      >
+                        <option value="IN">Inside Dhaka (৳60)</option>
+                        <option value="OUT">Outside Dhaka (৳120)</option>
+                      </select>
+                    </Field>
                   </div>
-
-                  <div className="col-12">
-                    <label className="text-gray-900 fw-medium mb-8">
-                      Order Notes (Optional)
-                    </label>
-                    <textarea
-                      name="notes"
-                      className="common-input border-gray-100"
-                      placeholder="Special instructions for delivery..."
-                      rows={2}
-                      value={formData.notes}
-                      onChange={handleInputChange}
-                    ></textarea>
+                  <div className="col-md-6">
+                    <Field label="Order Notes">
+                      <input
+                        type="text"
+                        name="notes"
+                        className={inputClass}
+                        placeholder="Special instructions..."
+                        value={formData.notes}
+                        onChange={handleInputChange}
+                      />
+                    </Field>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right Side - Order Summary */}
-            <div className="col-xl-3 col-lg-4">
-              <div className="checkout-sidebar">
-                <div className="bg-color-three rounded-8 p-24 text-center">
-                  <span className="text-gray-900 text-xl fw-semibold">
-                    Your Order
-                  </span>
-                </div>
+            {/* ══════════ RIGHT COLUMN — ORDER SUMMARY ══════════ */}
+            <div className="col-lg-5" data-aos="fade-left" data-aos-duration="500">
+              <div
+                className="bg-white rounded-16 p-24 position-sticky"
+                style={{
+                  top: "100px",
+                  boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
+                }}
+              >
+                <h6 className="fw-semibold mb-20">Order Summary</h6>
 
-                <div className="border border-gray-100 rounded-8 px-24 py-40 mt-24">
-                  <div className="mb-32 pb-32 border-bottom border-gray-100 flex-between gap-8">
-                    <span className="text-gray-900 fw-medium text-xl font-heading-two">
-                      Product
+                {/* Price Breakdown */}
+                <div
+                  className="p-16 rounded-12 mb-20"
+                  style={{ background: "#fafbfc", border: "1px solid #f0f0f0" }}
+                >
+                  <div className="d-flex justify-content-between mb-12">
+                    <span className="text-gray-500" style={{ fontSize: "14px" }}>
+                      Subtotal ({cartItems.length} items)
                     </span>
-                    <span className="text-gray-900 fw-medium text-xl font-heading-two">
-                      Subtotal
+                    <span className="fw-medium" style={{ fontSize: "14px" }}>
+                      ৳{subtotal.toFixed(2)}
                     </span>
                   </div>
-
-                  {cartItems.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex-between gap-24 mb-32 border-bottom border-gray-100 pb-16"
+                  {totalDiscount > 0 && (
+                    <div className="d-flex justify-content-between mb-12">
+                      <span style={{ fontSize: "14px", color: "var(--main-600)" }}>
+                        Discount
+                      </span>
+                      <span
+                        className="fw-medium"
+                        style={{ fontSize: "14px", color: "var(--main-600)" }}
+                      >
+                        -৳{totalDiscount.toFixed(2)}
+                      </span>
+                    </div>
+                  )}
+                  <div className="d-flex justify-content-between mb-12">
+                    <span className="text-gray-500" style={{ fontSize: "14px" }}>
+                      Shipping
+                    </span>
+                    <span className="fw-medium" style={{ fontSize: "14px" }}>
+                      ৳{shippingCharge.toFixed(2)}
+                    </span>
+                  </div>
+                  <div
+                    style={{
+                      height: "1px",
+                      background: "#e8e8e8",
+                      margin: "12px 0",
+                    }}
+                  />
+                  <div className="d-flex justify-content-between">
+                    <span className="fw-bold" style={{ fontSize: "17px" }}>
+                      Total
+                    </span>
+                    <span
+                      className="fw-bold"
+                      style={{ fontSize: "17px", color: "var(--main-600)" }}
                     >
-                      <div className="flex-align gap-12">
-                        <span className="text-gray-900 fw-normal text-sm font-heading-two w-120">
-                          {item.variant?.name || "Product"}
-                        </span>
-                        <span className="text-gray-900 fw-normal text-md font-heading-two">
-                          <i className="ph-bold ph-x" />
-                        </span>
-                        <span className="text-gray-900 fw-semibold text-md font-heading-two">
-                          {item.quantity}
-                        </span>
-                      </div>
-                      <span className="text-gray-900 fw-bold text-md font-heading-two">
-                        ৳{item.discounted_price?.toFixed(2)}
-                      </span>
-                    </div>
-                  ))}
-
-                  <div className="border-top border-gray-100 pt-30 mt-30">
-                    <div className="mb-32 flex-between gap-8">
-                      <span className="text-gray-900 font-heading-two text-xl fw-semibold">
-                        Subtotal
-                      </span>
-                      <span className="text-gray-900 font-heading-two text-md fw-bold">
-                        ৳{subtotal.toFixed(2)}
-                      </span>
-                    </div>
-                    {totalDiscount > 0 && (
-                      <div className="mb-32 flex-between gap-8">
-                        <span className="text-success-600 font-heading-two text-xl fw-semibold">
-                          Discount
-                        </span>
-                        <span className="text-success-600 font-heading-two text-md fw-bold">
-                          -৳{totalDiscount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    <div className="mb-32 flex-between gap-8">
-                      <span className="text-gray-900 font-heading-two text-xl fw-semibold">
-                        Shipping
-                      </span>
-                      <span className="text-gray-900 font-heading-two text-md fw-bold">
-                        ৳{shippingCharge.toFixed(2)}
-                      </span>
-                    </div>
-                    <div className="flex-between gap-8">
-                      <span className="text-gray-900 font-heading-two text-xl fw-semibold">
-                        Total
-                      </span>
-                      <span className="text-gray-900 font-heading-two text-md fw-bold">
-                        ৳{total.toFixed(2)}
-                      </span>
-                    </div>
+                      ৳{total.toFixed(2)}
+                    </span>
                   </div>
                 </div>
 
-                {/* Payment Options */}
-                <div className="mt-32">
-                  <h6 className="mb-16">Payment Method</h6>
+                {/* Payment Method */}
+                <div className="mb-20">
+                  <label
+                    className="d-block fw-medium text-neutral-900 mb-12"
+                    style={{ fontSize: "14px" }}
+                  >
+                    Payment Method
+                  </label>
 
-                  <div className="payment-item mb-12">
-                    <div className="form-check common-check common-radio py-16 mb-0">
-                      <input
-                        className="form-check-input"
-                        type="radio"
-                        name="payment"
-                        id="COD"
-                        checked={selectedPayment === "COD"}
-                        onChange={handlePaymentChange}
+                  {/* COD */}
+                  <label
+                    className="d-flex align-items-center gap-12 p-14 rounded-10 mb-10"
+                    style={{
+                      border: `1.5px solid ${selectedPayment === "COD" ? "var(--main-600)" : "#e8e8e8"}`,
+                      background:
+                        selectedPayment === "COD"
+                          ? "rgba(41,158,96,0.04)"
+                          : "#fff",
+                      cursor: "pointer",
+                    }}
+                    htmlFor="COD"
+                  >
+                    <input
+                      type="radio"
+                      name="payment"
+                      id="COD"
+                      checked={selectedPayment === "COD"}
+                      onChange={() => setSelectedPayment("COD")}
+                      style={{ accentColor: "var(--main-600)", width: "16px", height: "16px" }}
+                    />
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-8"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "rgba(41,158,96,0.1)",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <i
+                        className="ph ph-money"
+                        style={{ fontSize: "18px", color: "var(--main-600)" }}
                       />
-                      <label
-                        className="form-check-label fw-semibold text-neutral-600 flex-align gap-8"
-                        htmlFor="COD"
+                    </div>
+                    <div>
+                      <span
+                        className="fw-semibold d-block"
+                        style={{ fontSize: "14px" }}
                       >
                         Cash on Delivery
-                      </label>
-                    </div>
-                    {selectedPayment === "COD" && (
-                      <div className="payment-item__content px-16 py-24 rounded-8 bg-main-50 position-relative d-block mt-12">
-                        <p className="text-gray-800 text-sm">
-                          Pay with cash upon delivery.
-                        </p>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="payment-item mb-12">
-                    <div className="form-check common-check common-radio py-16 mb-0">
-                      <input
-                        className="form-check-input"
-                        type="radio"
-                        name="payment"
-                        id="payment2"
-                        checked={selectedPayment === "payment2"}
-                        onChange={handlePaymentChange}
-                      />
-                      <label
-                        className="form-check-label fw-semibold text-neutral-600 flex-align gap-8"
-                        htmlFor="payment2"
+                      </span>
+                      <span
+                        className="text-gray-400"
+                        style={{ fontSize: "12px" }}
                       >
-                        Online Payment (Bkash/Nagad/Card)
-                      </label>
+                        Pay when you receive
+                      </span>
                     </div>
-                    {selectedPayment === "payment2" && (
-                      <div className="payment-item__content px-16 py-24 rounded-8 bg-main-50 position-relative d-block mt-12">
-                        <p className="text-gray-800 text-sm">
-                          Secure payment via SSLCommerz gateway.
-                        </p>
-                      </div>
-                    )}
-                  </div>
+                  </label>
+
+                  {/* Online Payment */}
+                  <label
+                    className="d-flex align-items-center gap-12 p-14 rounded-10"
+                    style={{
+                      border: `1.5px solid ${selectedPayment === "payment2" ? "var(--main-600)" : "#e8e8e8"}`,
+                      background:
+                        selectedPayment === "payment2"
+                          ? "rgba(41,158,96,0.04)"
+                          : "#fff",
+                      cursor: "pointer",
+                    }}
+                    htmlFor="payment2"
+                  >
+                    <input
+                      type="radio"
+                      name="payment"
+                      id="payment2"
+                      checked={selectedPayment === "payment2"}
+                      onChange={() => setSelectedPayment("payment2")}
+                      style={{ accentColor: "var(--main-600)", width: "16px", height: "16px" }}
+                    />
+                    <div
+                      className="d-flex align-items-center justify-content-center rounded-8"
+                      style={{
+                        width: "36px",
+                        height: "36px",
+                        background: "rgba(41,158,96,0.1)",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <i
+                        className="ph ph-credit-card"
+                        style={{ fontSize: "18px", color: "var(--main-600)" }}
+                      />
+                    </div>
+                    <div>
+                      <span
+                        className="fw-semibold d-block"
+                        style={{ fontSize: "14px" }}
+                      >
+                        Online Payment
+                      </span>
+                      <span
+                        className="text-gray-400"
+                        style={{ fontSize: "12px" }}
+                      >
+                        Bkash / Nagad / Card via SSLCommerz
+                      </span>
+                    </div>
+                  </label>
                 </div>
 
+                {/* Place Order Button */}
                 <button
                   type="submit"
                   disabled={isSubmitting || loading}
-                  className="btn btn-main mt-40 py-18 w-100 rounded-8"
+                  className="w-100 d-flex align-items-center justify-content-center gap-8 rounded-12 py-16 fw-semibold border-0"
+                  style={{
+                    background:
+                      isSubmitting || loading ? "#8bc4a3" : "var(--main-600)",
+                    color: "#fff",
+                    fontSize: "16px",
+                    boxShadow: "0 4px 16px rgba(41,158,96,0.3)",
+                    cursor:
+                      isSubmitting || loading ? "not-allowed" : "pointer",
+                  }}
                 >
                   {isSubmitting ? (
                     <>
                       <span
-                        className="spinner-border spinner-border-sm me-2"
+                        className="spinner-border spinner-border-sm"
                         role="status"
-                      ></span>
+                      />
                       Processing...
                     </>
                   ) : (
-                    <>Place Order</>
+                    <>
+                      <i
+                        className="ph ph-lock-simple"
+                        style={{ fontSize: "18px" }}
+                      />
+                      Place Order — ৳{total.toFixed(2)}
+                    </>
                   )}
                 </button>
+
+                {/* Security Note */}
+                <div className="d-flex align-items-center justify-content-center gap-8 mt-14">
+                  <i
+                    className="ph ph-shield-check"
+                    style={{ fontSize: "14px", color: "var(--main-600)" }}
+                  />
+                  <span
+                    className="text-gray-400"
+                    style={{ fontSize: "12px" }}
+                  >
+                    Your payment is secure and encrypted
+                  </span>
+                </div>
+
+                {/* Delivery Info */}
+                <div
+                  className="d-flex flex-column gap-10 mt-20 p-14 rounded-10"
+                  style={{
+                    background: "#fafbfc",
+                    border: "1px solid #f0f0f0",
+                  }}
+                >
+                  <div className="d-flex align-items-center gap-10">
+                    <i
+                      className="ph ph-truck"
+                      style={{ fontSize: "16px", color: "var(--main-600)" }}
+                    />
+                    <span style={{ fontSize: "13px", color: "#3d5248" }}>
+                      Estimated delivery: 2-5 business days
+                    </span>
+                  </div>
+                  <div className="d-flex align-items-center gap-10">
+                    <i
+                      className="ph ph-arrow-counter-clockwise"
+                      style={{ fontSize: "16px", color: "var(--main-600)" }}
+                    />
+                    <span style={{ fontSize: "13px", color: "#3d5248" }}>
+                      Easy returns within 7 days
+                    </span>
+                  </div>
+                  <div className="d-flex align-items-center gap-10">
+                    <i
+                      className="ph ph-phone"
+                      style={{ fontSize: "16px", color: "var(--main-600)" }}
+                    />
+                    <span style={{ fontSize: "13px", color: "#3d5248" }}>
+                      24/7 customer support
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

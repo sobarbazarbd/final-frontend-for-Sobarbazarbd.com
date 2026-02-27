@@ -52,7 +52,7 @@ function getCountdownTo(startDate, endDate) {
   return { days, hours, minutes, seconds };
 }
 
-const FlashSalesOne = ({ section }) => {
+const FlashSalesOne = ({ section={} }) => {
   const settings = {
     dots: false,
     arrows: true,
@@ -77,6 +77,11 @@ const FlashSalesOne = ({ section }) => {
   // Store countdowns for each item by id
   const [countdowns, setCountdowns] = useState({});
 
+  // if emty banner_items, return null
+  if (!section?.banner_items || section.banner_items.length === 0) {
+    return null;
+  }
+
   useEffect(() => {
     function updateCountdowns() {
       if (!section?.banner_items) return;
@@ -94,7 +99,7 @@ const FlashSalesOne = ({ section }) => {
   return (
     <section className='flash-sales py-80'>
       <div className='container container-lg'>
-        <div className='section-heading'>
+        <div className='section-heading' data-aos="fade-up">
           <div className='flex-between flex-wrap gap-8'>
             <h5 className='mb-0'>Flash Sales Today</h5>
             <div className='flex-align gap-16 mr-point'>
@@ -107,7 +112,7 @@ const FlashSalesOne = ({ section }) => {
             </div>
           </div>
         </div>
-        <div className='flash-sales__slider arrow-style-two'>
+        <div className='flash-sales__slider arrow-style-two' data-aos="fade-up" data-aos-delay="100">
           <Slider {...settings}>
             {section?.banner_items?.map((item, idx) => {
               const countdown = countdowns[item.id] || { days: 0, hours: 0, minutes: 0, seconds: 0 };

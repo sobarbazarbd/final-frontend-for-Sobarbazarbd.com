@@ -10,9 +10,11 @@ import { useAuth } from "@/context/AuthContext";
 import { headerConfig } from "./data/headerConfig";
 import { navigation } from "./data/navigation";
 import { locationOptions } from "./data/selectOptions";
+import TextSlider from "../TextSlider";
+import CartSidebar from "../CartSidebar";
 
 const HeaderOne = () => {
-  const { cartCount } = useCart();
+  const { cartCount, openSidebar } = useCart();
   const { user, logout } = useAuth();
   let pathname = usePathname();
   const router = useRouter();
@@ -29,14 +31,14 @@ const HeaderOne = () => {
   }, []);
 
   const fallbackLogo = headerConfig.logo.src;
-  const fallbackPhone = headerConfig.contact?.phone ?? "01- 234 567 890";
+  const fallbackPhone = headerConfig.contact?.phone ?? "01713332003";
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       const handleScroll = () => {
-        setScroll(window.pageYOffset > 150);
+        setScroll(window.scrollY > 150);
       };
-      window.addEventListener("scroll", handleScroll);
+      window.addEventListener("scroll", handleScroll, { passive: true });
 
       const selectElement = query(".js-example-basic-single");
       selectElement.select2();
@@ -53,7 +55,11 @@ const HeaderOne = () => {
   const [menuActive, setMenuActive] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
   const handleMenuClick = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+    // Only allow dropdown toggle for items that actually have submenus
+    const item = navigation[index];
+    if (item && item.submenu) {
+      setActiveIndex(activeIndex === index ? null : index);
+    }
   };
   const handleMenuToggle = () => {
     setMenuActive(!menuActive);
@@ -108,10 +114,9 @@ const HeaderOne = () => {
     ));
   };
 
-  console.log("selected category", activeCategory)
-
   return (
     <>
+    <TextSlider></TextSlider>
       <div className='overlay' />
       <div
         className={`side-overlay ${(menuActive || activeCategory) && "show"}`}
@@ -350,12 +355,29 @@ const HeaderOne = () => {
                   </button>
                 </div>
               </div>
-              <div className='location-box bg-white flex-align gap-8 py-6 px-16 rounded-pill border border-gray-100'>
+              <div className='location-box bg-white flex-align gap-8 py-6 px-16 rounded-pill border border-gray-100 d-none d-lg-flex'>
                 <span className='text-gray-900 text-xl d-xs-flex d-none'>
                   <i className='ph ph-map-pin' />
                 </span>
                 <div className='line-height-1'>
                   <span className='text-gray-600 text-xs'>Your Location</span>
+                  <div className='line-height-1'>
+                    <select
+                      defaultValue={1}
+                      className='js-example-basic-single border border-gray-200 border-end-0'
+                      name='state'
+                    >
+                      {renderSelectOptions(locationOptions)}
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div className='location-box bg-white flex-align gap-8 py-6 px-16 rounded-pill border border-gray-100 d-none d-lg-flex'>
+                <span className='text-gray-900 text-xl d-xs-flex d-none'>
+                  <i className='ph ph-map-pin' />
+                </span>
+                <div className='line-height-1'>
+                  <span className='text-gray-600 text-xs'>Shop Location</span>
                   <div className='line-height-1'>
                     <select
                       defaultValue={1}
@@ -384,15 +406,12 @@ const HeaderOne = () => {
                 <Link href='/wishlist' className='flex-align gap-4 item-hover'>
                   <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                     <i className='ph ph-heart' />
-                    <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                      0
-                    </span>
                   </span>
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
                     Wishlist
                   </span>
                 </Link>
-                <Link href='/cart' className='flex-align gap-4 item-hover'>
+                <button type='button' onClick={openSidebar} className='flex-align gap-4 item-hover' style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
                   <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                     <i className='ph ph-shopping-cart-simple' />
                     {cartCount > 0 && (
@@ -404,7 +423,7 @@ const HeaderOne = () => {
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
                     Cart
                   </span>
-                </Link>
+                </button>
               </div>
             </div>
             {/* Header Middle Right End  */}
@@ -471,7 +490,7 @@ const HeaderOne = () => {
                     {categoriesFromApi.length > 0 ? (
                       categoriesFromApi.map((category, idx) => (
                         <li key={category.id} onClick={() => handleCatClick(idx)} className={`has-submenus-submenu ${activeIndexCat === idx ? "active" : ""}`}>
-                          <Link href='#' className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'>
+                          <Link href={`/category/${category.id}`} className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'>
                             <span className='text-xl d-flex'>
                               <i className='ph ph-brandy' />
                             </span>
@@ -485,7 +504,7 @@ const HeaderOne = () => {
                             <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                               {Array.isArray(category.subcategories) && category.subcategories.map((sub) => (
                                 <li key={sub.id}>
-                                  <Link href={`/shop?subcategory=${sub.id}`}>{sub.name}</Link>
+                                  <Link href={`/shop?supplier_product__subcategories=${sub.id}`}>{sub.name}</Link>
                                 </li>
                               ))}
                             </ul>
@@ -524,33 +543,39 @@ const HeaderOne = () => {
               <div className='header-menu d-lg-block d-none'>
                 {/* Nav Menu Start */}
                 <ul className='nav-menu flex-align '>
-                  {navigation.map((item, index) => (
-                    <li key={index} className='on-hover-item nav-menu__item has-submenu'>
-                      {item.badge && renderBadge(item.badge)}
-                      <Link 
-                        href={item.path} 
-                        className={`nav-menu__link ${isActivePath(item.path) && "activePage"}`}
-                      >
-                        {item.title}
-                      </Link>
-                      {item.submenu && (
-                        <ul className='on-hover-dropdown common-dropdown nav-submenu scroll-sm'>
-                          {item.submenu.map((subItem, subIndex) => (
-                            <li key={subIndex} className='common-dropdown__item nav-submenu__item'>
-                              <Link
-                                href={subItem.path}
-                                className={`common-dropdown__link nav-submenu__link hover-bg-neutral-100 ${
-                                  isActivePath(subItem.path) && "activePage"
-                                }`}
-                              >
-                                {subItem.title}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </li>
-                  ))}
+                  {navigation.map((item, index) => {
+                    // Identify items that should not have dropdown
+                    const noDropdownItems = ['Home', 'All Products', 'Store', 'Contact Us'];
+                    const hasDropdown = item.submenu && !noDropdownItems.includes(item.title);
+                    
+                    return (
+                      <li key={index} className={`on-hover-item nav-menu__item ${hasDropdown ? 'has-submenu' : ''}`}>
+                        {item.badge && renderBadge(item.badge)}
+                        <Link 
+                          href={item.path} 
+                          className={`nav-menu__link ${isActivePath(item.path) && "activePage"}`}
+                        >
+                          {item.title}
+                        </Link>
+                        {hasDropdown && (
+                          <ul className='on-hover-dropdown common-dropdown nav-submenu scroll-sm'>
+                            {item.submenu.map((subItem, subIndex) => (
+                              <li key={subIndex} className='common-dropdown__item nav-submenu__item'>
+                                <Link
+                                  href={subItem.path}
+                                  className={`common-dropdown__link nav-submenu__link hover-bg-neutral-100 ${
+                                    isActivePath(subItem.path) && "activePage"
+                                  }`}
+                                >
+                                  {subItem.title}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
                 {/* Nav Menu End */}
               </div>
@@ -591,15 +616,12 @@ const HeaderOne = () => {
                   >
                     <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                       <i className='ph ph-heart' />
-                      <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                        2
-                      </span>
                     </span>
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
                       Wishlist
                     </span>
                   </Link>
-                  <Link href='/cart' className='flex-align gap-4 item-hover'>
+                  <button type='button' onClick={openSidebar} className='flex-align gap-4 item-hover' style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
                     <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
                       <i className='ph ph-shopping-cart-simple' />
                       {cartCount > 0 && (
@@ -611,7 +633,7 @@ const HeaderOne = () => {
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
                       Cart
                     </span>
-                  </Link>
+                  </button>
                 </div>
               </div>
               <button
@@ -630,39 +652,58 @@ const HeaderOne = () => {
       {/* ==================== Header End Here ==================== */}
       
       {/* ==================== Mobile Bottom Navbar Start ==================== */}
-      <nav className="navbar fixed-bottom navbar-light bg-white border-top shadow-sm d-lg-none">
-        <div className="container-fluid d-flex justify-content-between text-center">
-          <Link href="/" className="flex-fill text-decoration-none text-dark py-2">
-            <i className="ph ph-house fs-4 d-block"></i>
-            <small className="d-block">Home</small>
-          </Link>
-          <Link href="/shop" className="flex-fill text-decoration-none text-dark py-2">
-            <i className="ph ph-storefront fs-4 d-block"></i>
-            <small className="d-block">Shop</small>
-          </Link>
-          <Link href="/cart" className="flex-fill text-decoration-none text-dark py-2 position-relative">
-            <i className="ph ph-shopping-cart-simple fs-4 d-block"></i>
-            <small className="d-block">Cart</small>
-            {cartCount > 0 && (
-              <span className="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-danger">
-                {cartCount}
-              </span>
-            )}
-          </Link>
-          <Link href="/wishlist" className="flex-fill text-decoration-none text-dark py-2 position-relative">
-            <i className="ph ph-heart fs-4 d-block"></i>
-            <small className="d-block">Wishlist</small>
-            <span className="position-absolute top-0 start-50 translate-middle badge rounded-pill bg-danger">
-              2
-            </span>
-          </Link>
-          <Link href="/account" className="flex-fill text-decoration-none text-dark py-2">
-            <i className="ph ph-user-circle fs-4 d-block"></i>
-            <small className="d-block">Account</small>
-          </Link>
+      <div className="mobile-bottom-nav d-lg-none">
+        <div className="mobile-bottom-nav__inner">
+          {[
+            { href: "/", icon: "ph-house", iconFill: "ph-fill ph-house", label: "Home" },
+            { href: "/shop", icon: "ph-storefront", iconFill: "ph-fill ph-storefront", label: "Shop" },
+            { href: null, icon: "ph-shopping-cart-simple", iconFill: "ph-fill ph-shopping-cart-simple", label: "Cart", isCart: true },
+            { href: "/wishlist", icon: "ph-heart", iconFill: "ph-fill ph-heart", label: "Wishlist" },
+            { href: "/dashboard", icon: "ph-user-circle", iconFill: "ph-fill ph-user-circle", label: "Account" },
+          ].map((item) => {
+            const isActive = item.href && pathname === item.href;
+
+            if (item.isCart) {
+              return (
+                <button
+                  key="cart"
+                  type="button"
+                  onClick={openSidebar}
+                  className="mobile-bottom-nav__item mobile-bottom-nav__item--cart"
+                >
+                  <span className="mobile-bottom-nav__cart-circle">
+                    <i className={`ph ${item.iconFill}`} />
+                    {cartCount > 0 && (
+                      <span className="mobile-bottom-nav__cart-badge">{cartCount > 99 ? "99+" : cartCount}</span>
+                    )}
+                  </span>
+                  <span className="mobile-bottom-nav__label">{item.label}</span>
+                </button>
+              );
+            }
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`mobile-bottom-nav__item${isActive ? " mobile-bottom-nav__item--active" : ""}`}
+              >
+                <span className="mobile-bottom-nav__icon">
+                  <i className={`ph ${isActive ? item.iconFill : item.icon}`} />
+                </span>
+                {isActive && <span className="mobile-bottom-nav__dot" />}
+                <span className="mobile-bottom-nav__label">{item.label}</span>
+              </Link>
+            );
+          })}
         </div>
-      </nav>
+      </div>
+      {/* Spacer for bottom nav */}
+      <div className="d-lg-none" style={{ height: '72px' }} />
       {/* ==================== Mobile Bottom Navbar End ==================== */}
+
+      {/* ==================== Cart Sidebar ==================== */}
+      <CartSidebar />
     </>
   );
 };

@@ -115,7 +115,7 @@ const DealsOne = ({ section, data = [] }) => {
   return (
     <section className='deals-weeek pt-80'>
       <div className='container container-lg'>
-        <div className='border border-gray-100 p-24 rounded-16'>
+        <div className='border border-gray-100 p-24 rounded-16' data-aos="fade-up">
           <div className='section-heading mb-24'>
             <div className='flex-between flex-wrap gap-8'>
               <h5 className='mb-0'>Deal of The Week</h5>

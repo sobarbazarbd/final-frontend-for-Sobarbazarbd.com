@@ -6,7 +6,7 @@ const Contact = () => {
     <section className='contact py-80'>
       <div className='container container-lg'>
         <div className='row gy-5'>
-          <div className='col-lg-8'>
+          <div className='col-lg-8' data-aos="fade-right">
             <div className='contact-box border border-gray-100 rounded-16 px-24 py-40'>
               <form action='#'>
                 <h6 className='mb-32'>Make Custom Request</h6>
@@ -108,7 +108,7 @@ const Contact = () => {
               </form>
             </div>
           </div>
-          <div className='col-lg-4'>
+          <div className='col-lg-4' data-aos="fade-left">
             <div className='contact-box border border-gray-100 rounded-16 px-24 py-40'>
               <h6 className='mb-48'>Get In Touch</h6>
               <div className='flex-align gap-16 mb-16'>
@@ -116,10 +116,10 @@ const Contact = () => {
                   <i className='ph-fill ph-phone-call' />
                 </span>
                 <a
-                  href='tel:+00123456789'
+                  href='tel:+8801713332003'
                   className='text-md text-gray-900 hover-text-main-600'
                 >
-                  +00 123 456 789
+                  +880 1713-332003
                 </a>
               </div>
               <div className='flex-align gap-16 mb-16'>
@@ -138,7 +138,7 @@ const Contact = () => {
                   <i className='ph-fill ph-map-pin' />
                 </span>
                 <span className='text-md text-gray-900 '>
-                  789 Inner Lane, California, USA
+                  Muktijoddha K S Tower, Sector-12, Uttara, Dhaka
                 </span>
               </div>
             </div>

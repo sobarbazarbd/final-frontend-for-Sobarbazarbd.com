@@ -4,22 +4,22 @@ export const navigation = [
     path: "/",
   },
   {
-    title: "Shop",
+        badge: { text: "New", color: "tertiary" },
+
+    title: "All Products",
     path: "/shop",
   },
   {
-    title: "Vendors",
-    path: "#",
-    badge: { text: "New", color: "tertiary" },
-    submenu: [
-      { title: "Vendors", path: "/vendor" },
-      { title: "Vendor Details", path: "/vendor-details" },
-      { title: "Vendors Two", path: "/vendor-two" },
-      { title: "Vendors Two Details", path: "/vendor-two-details" },
-    ],
+    title: "Stores",
+    path: "/vendor",
+    
   },
   {
     title: "Contact Us",
     path: "/contact",
   },
+  {
+    title: "Sobar Bazar BD",
+    path: "/shop?store=5",
+  }
 ];

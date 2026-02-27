@@ -2,17 +2,17 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
-
+First, run the development server:sdsdsds asdasdasd
+ as
 ```bash
-npm run dev
-# or
-yarn dev
+npm run dev heelo hello romeodf
+# ordd a  
+yarn devda mj aaa aa
 # or ds
 pnpm dev
 # or
-bun dev
-```
+bun devd a
+```aaaaaaa
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

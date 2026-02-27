@@ -59,7 +59,7 @@ const NewArrivalOne = ({ data }) => {
 
   return (
     <section className="new-arrival pb-80">
-      <div className="container container-lg">
+      <div className="container container-lg" data-aos="fade-up">
         {/* Heading */}
         <div className="section-heading">
           <div className="flex-between flex-wrap gap-8">
@@ -83,7 +83,7 @@ const NewArrivalOne = ({ data }) => {
                 product.images?.[0]?.image ||
                 "/assets/images/default-product.png";
               const price = product.default_variant?.final_price || 0;
-              const storeName = product.store?.name || "Unknown Store";
+              const storeName = product.store?.name || "SobarBazarBD";
               const oldPrice = product.default_variant?.discount
                 ? price + product.default_variant.discount
                 : null;
@@ -95,11 +95,21 @@ const NewArrivalOne = ({ data }) => {
                   toast.error("No variant available for this product.");
                   return;
                 }
+                // Capture position before async call
+                const btnRect = e.currentTarget.getBoundingClientRect();
+                const flyStartX = btnRect.left + btnRect.width / 2;
+                const flyStartY = btnRect.top;
+                const flyImage = product.images?.[0]?.image || "/assets/images/thumbs/product-two-img1.png";
+
                 setAddingId(product.id);
                 const result = await addToCart(product.default_variant.id, 1);
                 setAddingId(null);
                 if (result.success) {
                   refreshCart();
+                  // Trigger fly-to-cart animation
+                  window.dispatchEvent(new CustomEvent("flyToCart", {
+                    detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY }
+                  }));
                   toast.success(
                     <span>
                       Added to cart!{" "}
@@ -130,7 +140,7 @@ const NewArrivalOne = ({ data }) => {
                   <div className="product-card px-8 py-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
                     {/* Product Image */}
                     <Link
-                      href={`/product-details/${product.id}`}
+                      href={`/shop/${product.id}`}
                       className="product-card__thumb flex-center"
                     >
                       <img src={image} alt={product.name} />
@@ -141,7 +151,7 @@ const NewArrivalOne = ({ data }) => {
                       {/* Title */}
                       <h6 className="title text-lg fw-semibold mt-12 mb-8">
                         <Link
-                          href={`/product-details/${product.id}`}
+                          href={`/shop/${product.id}`}
                           className="link text-line-2"
                         >
                           {product.name}
@@ -163,11 +173,11 @@ const NewArrivalOne = ({ data }) => {
                         <div className="product-card__price">
                           {oldPrice && (
                             <span className="text-gray-400 text-md fw-semibold text-decoration-line-through d-block">
-                              ${oldPrice}
+                              ৳{oldPrice}
                             </span>
                           )}
                           <span className="text-heading text-md fw-semibold">
-                            ${price}{" "}
+                            ৳{price}{" "}
                             <span className="text-gray-500 fw-normal">/Qty</span>
                           </span>
                         </div>

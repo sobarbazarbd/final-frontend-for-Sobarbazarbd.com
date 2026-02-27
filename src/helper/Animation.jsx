@@ -1,23 +1,25 @@
 "use client";
 import Aos from "aos";
+import "aos/dist/aos.css";
 import { useEffect } from "react";
-import ScrollToTop from "react-scroll-to-top";
 
 const Animation = () => {
   useEffect(() => {
     Aos.init({
-      offset: 0,
-      easing: "ease",
+      offset: 80,
+      easing: "ease-out",
       once: true,
-      duration: 1200,
+      duration: 700,
+      delay: 0,
     });
-    Aos.refresh();
+
+    // Refresh AOS after images/content load
+    const handleLoad = () => Aos.refresh();
+    window.addEventListener("load", handleLoad);
+    return () => window.removeEventListener("load", handleLoad);
   }, []);
-  return (
-    <>
-      <ScrollToTop smooth color='#E8092E' />
-    </>
-  );
+
+  return null;
 };
 
 export default Animation;

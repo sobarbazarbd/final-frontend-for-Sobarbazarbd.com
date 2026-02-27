@@ -3,7 +3,8 @@ import React from "react";
 import Link from "next/link";
 
 const OfferOne = ({ section }) => {
-  // Format date for display
+  // Format date for displa
+  if (!section?.banner_items?.length >= 0) return null;
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -22,9 +23,9 @@ const OfferOne = ({ section }) => {
         <div className='row gy-4'>
           {section?.banner_items?.map((offer, index) => {
             const expired = isExpired(offer.end_date);
-            
+
             return (
-              <div key={offer.id || index} className='col-sm-6'>
+              <div key={offer.id || index} className='col-sm-6' data-aos="zoom-in" data-aos-delay={index * 100}>
                 <div className='offer-card position-relative rounded-16 bg-main-600 overflow-hidden p-16 flex-align gap-16 flex-wrap z-1'>
                   {/* Background Shape */}
                   <img
