@@ -56,7 +56,9 @@ async function getProducts({
   min_price,
   max_price,
   min_rating,
-  ordering
+  ordering,
+  lat,
+  lng,
 }) {
   const params = [];
   if (category)
@@ -78,6 +80,8 @@ async function getProducts({
   if (max_price) params.push(`max_price=${max_price}`);
   if (min_rating) params.push(`min_rating=${min_rating}`);
   if (ordering) params.push(`ordering=${ordering}`);
+  if (lat) params.push(`lat=${lat}`);
+  if (lng) params.push(`lng=${lng}`);
   params.push(`pagination=1`);
   params.push(`page_size=${page_size || 20}`);
   if (page) params.push(`page=${page}`);
@@ -106,6 +110,8 @@ const Page = async ({ searchParams }) => {
   const maxPrice = params?.max_price || null;
   const minRating = params?.min_rating || null;
   const ordering = params?.ordering || null;
+  const lat = params?.lat || null;
+  const lng = params?.lng || null;
 
   const categories = await getCategories();
   const brands = await getBrands();
@@ -121,6 +127,8 @@ const Page = async ({ searchParams }) => {
     max_price: maxPrice,
     min_rating: minRating,
     ordering: ordering,
+    lat,
+    lng,
   });
 
   // Fetch store data if store is selected
@@ -152,6 +160,7 @@ const Page = async ({ searchParams }) => {
         storeData={storeData}
         currentPage={currentPage}
         pageSize={pageSize}
+        hasLocation={!!(lat && lng)}
       />
     </>
   );

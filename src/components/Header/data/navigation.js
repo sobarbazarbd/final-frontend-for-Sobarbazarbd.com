@@ -21,5 +21,10 @@ export const navigation = [
   {
     title: "Sobar Bazar BD",
     path: "/shop?store=5",
+  },
+  {
+    badge: { text: "Hot", color: "danger" },
+    title: "Exclusive",
+    path: "/exclusive",
   }
 ];

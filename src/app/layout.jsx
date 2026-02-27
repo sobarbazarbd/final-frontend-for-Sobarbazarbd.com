@@ -11,6 +11,7 @@ import NavFooterProvider from "@/context/NavFooterProvider";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { ShopModeProvider } from "@/context/ShopModeContext";
+import { GeolocationProvider } from "@/context/GeolocationContext";
 import { Toaster } from "react-hot-toast";
 import FooterOne from "@/components/Footer/FooterOne";
 import TawkToWidget from "@/components/TawkToWidget";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }) {
           <ShopModeProvider>
             <NavFooterProvider initialData={navData}>
               <AuthProvider>
+                <GeolocationProvider>
                 <CartProvider>
                   <HeaderOne />
                   {children}
@@ -60,6 +62,7 @@ export default async function RootLayout({ children }) {
                   <FooterOne />
                   <FloatingCart />
                 </CartProvider>
+                </GeolocationProvider>
               </AuthProvider>
             </NavFooterProvider>
             <TawkToWidget />

@@ -7,6 +7,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
+  const [dropshippingItems, setDropshippingItems] = useState([]);
   const [cartId, setCartId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -49,10 +50,11 @@ export const CartProvider = ({ children }) => {
     }
   };
 
-  // Fetch cart items
+  // Fetch cart items (regular + dropshipping)
   const fetchCartItems = async (currentCartId = cartId) => {
     if (!currentCartId) {
       setCartItems([]);
+      setDropshippingItems([]);
       return;
     }
 
@@ -60,40 +62,49 @@ export const CartProvider = ({ children }) => {
     setError(null);
 
     try {
-      const response = await fetch(
+      // Fetch regular items
+      const itemsResponse = await fetch(
         `${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/items/`
       );
+      const itemsResult = await itemsResponse.json();
 
-      const result = await response.json();
-
-      if (!response.ok) {
-        // Check for invalid cart ID errors
-        const action = result.details?.action;
-
-        if (response.status === 404 || response.status === 400 || action === 'create_new_cart') {
-          // Cart not found, invalid, or malformed UUID - clear it
+      if (!itemsResponse.ok) {
+        const action = itemsResult.details?.action;
+        if (itemsResponse.status === 404 || itemsResponse.status === 400 || action === 'create_new_cart') {
           console.log("Cart not found/invalid/malformed, clearing cart ID");
           localStorage.removeItem("cart_id");
           setCartId(null);
           setCartItems([]);
+          setDropshippingItems([]);
           return;
         }
-        throw new Error(result.message || "Failed to fetch cart items");
+        throw new Error(itemsResult.message || "Failed to fetch cart items");
       }
 
-      if (result.success && Array.isArray(result.data)) {
-        setCartItems(result.data);
-      } else if (Array.isArray(result.data)) {
-        setCartItems(result.data);
-      } else if (Array.isArray(result)) {
-        setCartItems(result);
+      if (itemsResult.success && Array.isArray(itemsResult.data)) {
+        setCartItems(itemsResult.data);
+      } else if (Array.isArray(itemsResult.data)) {
+        setCartItems(itemsResult.data);
+      } else if (Array.isArray(itemsResult)) {
+        setCartItems(itemsResult);
       } else {
         setCartItems([]);
+      }
+
+      // Fetch full cart to get dropshipping_items
+      const cartResponse = await fetch(
+        `${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/`
+      );
+      if (cartResponse.ok) {
+        const cartResult = await cartResponse.json();
+        const ds = cartResult.dropshipping_items || cartResult.data?.dropshipping_items || [];
+        setDropshippingItems(Array.isArray(ds) ? ds : []);
       }
     } catch (err) {
       console.error("Error fetching cart:", err);
       setError(err.message);
       setCartItems([]);
+      setDropshippingItems([]);
     } finally {
       setLoading(false);
     }
@@ -259,9 +270,73 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  // Add a Droploo exclusive product to the cart
+  const addDropshippingToCart = async ({ productId, droplooImageId, size, color, unitPrice, quantity = 1 }) => {
+    setLoading(true);
+    setError(null);
+    try {
+      let currentCartId = cartId;
+      if (!currentCartId) {
+        currentCartId = await createCart();
+        if (!currentCartId) throw new Error("Failed to create cart");
+      }
+
+      const response = await fetch(
+        `${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/add-dropshipping/`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product_id: productId,
+            droploo_image_id: droplooImageId,
+            size,
+            color,
+            unit_price: unitPrice,
+            quantity,
+          }),
+        }
+      );
+
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Failed to add exclusive item to cart");
+
+      const ds = result.data?.dropshipping_items || [];
+      setDropshippingItems(Array.isArray(ds) ? ds : []);
+      return { success: true };
+    } catch (err) {
+      console.error("Error adding exclusive item to cart:", err);
+      setError(err.message);
+      return { success: false, error: err.message };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Remove a Droploo exclusive item from the cart
+  const removeDropshippingFromCart = async (itemId) => {
+    if (!cartId) return;
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/api/v1.0/customers/carts/${cartId}/remove-dropshipping/${itemId}/`,
+        { method: "DELETE" }
+      );
+      if (response.ok) {
+        const result = await response.json();
+        const ds = result.data?.dropshipping_items || [];
+        setDropshippingItems(Array.isArray(ds) ? ds : []);
+      }
+    } catch (err) {
+      console.error("Error removing exclusive item:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Clear entire cart
   const clearCart = () => {
     setCartItems([]);
+    setDropshippingItems([]);
     setCartId(null);
     localStorage.removeItem("cart_id");
   };
@@ -280,10 +355,12 @@ export const CartProvider = ({ children }) => {
     }
   }, [cartId]);
 
-  const cartCount = cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
+  const cartCount =
+    cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0) +
+    dropshippingItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
   // Checkout function with guest support
-  const checkout = async (cartId, paymentMethod, area, shippingAddress, guestData = null) => {
+  const checkout = async (cartId, paymentMethod, area, shippingAddress, guestData = null, deliveryMethod = null) => {
     setLoading(true);
     setError(null);
 
@@ -302,6 +379,10 @@ export const CartProvider = ({ children }) => {
         payment_method: paymentMethod,
         area: area,
       };
+
+      if (deliveryMethod) {
+        requestBody.delivery_method = deliveryMethod;
+      }
 
       // For authenticated users, only send shipping address
       if (token) {
@@ -361,6 +442,7 @@ export const CartProvider = ({ children }) => {
     <CartContext.Provider
       value={{
         cartItems,
+        dropshippingItems,
         cartId,
         cartCount,
         loading,
@@ -368,6 +450,8 @@ export const CartProvider = ({ children }) => {
         addToCart,
         updateQuantity,
         removeFromCart,
+        addDropshippingToCart,
+        removeDropshippingFromCart,
         clearCart,
         refreshCart,
         fetchCartItems,

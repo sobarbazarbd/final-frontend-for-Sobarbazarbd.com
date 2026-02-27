@@ -9,6 +9,12 @@ import toast from "react-hot-toast";
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 
+const DELIVERY_LABELS = {
+  steadfast: { name: "Steadfast", eta: "2–3 business days", icon: "ph-truck" },
+  pathao: { name: "Pathao", eta: "1–2 business days", icon: "ph-motorcycle" },
+  custom: { name: "Custom Delivery", eta: "Varies", icon: "ph-package" },
+};
+
 /* ─── Reusable Field ─── */
 const Field = ({ label, required, children, hint }) => (
   <div className="mb-20">
@@ -44,6 +50,8 @@ const Checkout = () => {
 
   const [selectedPayment, setSelectedPayment] = useState("COD");
   const [selectedArea, setSelectedArea] = useState("IN");
+  const [selectedDelivery, setSelectedDelivery] = useState(null);
+  const [availableMethods, setAvailableMethods] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -52,6 +60,18 @@ const Checkout = () => {
       setIsAuthenticated(true);
       fetchUserData();
     }
+  }, []);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/v1.0/stores/delivery/available-methods/`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data?.methods?.length) {
+          setAvailableMethods(data.methods);
+          setSelectedDelivery(data.methods[0]);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const fetchUserData = async () => {
@@ -146,7 +166,8 @@ const Checkout = () => {
         paymentMethod,
         selectedArea,
         formData.address,
-        customerData
+        customerData,
+        selectedDelivery
       );
       if (result.success) {
         if (result?.order?.data?.GatewayPageURL) {
@@ -575,6 +596,73 @@ const Checkout = () => {
                     </span>
                   </div>
                 </div>
+
+                {/* Delivery Method */}
+                {availableMethods.length > 0 && (
+                  <div className="mb-20">
+                    <label
+                      className="d-block fw-medium text-neutral-900 mb-12"
+                      style={{ fontSize: "14px" }}
+                    >
+                      Delivery Method
+                    </label>
+                    <div className="d-flex flex-column gap-10">
+                      {availableMethods.map((method) => {
+                        const info = DELIVERY_LABELS[method] || {
+                          name: method,
+                          eta: "",
+                          icon: "ph-truck",
+                        };
+                        return (
+                          <label
+                            key={method}
+                            className="d-flex align-items-center gap-12 p-14 rounded-10"
+                            style={{
+                              border: `1.5px solid ${selectedDelivery === method ? "var(--main-600)" : "#e8e8e8"}`,
+                              background:
+                                selectedDelivery === method
+                                  ? "rgba(41,158,96,0.04)"
+                                  : "#fff",
+                              cursor: "pointer",
+                            }}
+                          >
+                            <input
+                              type="radio"
+                              name="delivery"
+                              checked={selectedDelivery === method}
+                              onChange={() => setSelectedDelivery(method)}
+                              style={{ accentColor: "var(--main-600)", width: "16px", height: "16px" }}
+                            />
+                            <div
+                              className="d-flex align-items-center justify-content-center rounded-8"
+                              style={{
+                                width: "36px",
+                                height: "36px",
+                                background: "rgba(41,158,96,0.1)",
+                                flexShrink: 0,
+                              }}
+                            >
+                              <i
+                                className={`ph ${info.icon}`}
+                                style={{ fontSize: "18px", color: "var(--main-600)" }}
+                              />
+                            </div>
+                            <div>
+                              <span className="fw-semibold d-block" style={{ fontSize: "14px" }}>
+                                {info.name}
+                              </span>
+                              {info.eta && (
+                                <span className="text-gray-400" style={{ fontSize: "12px" }}>
+                                  {info.eta}
+                                </span>
+                              )}
+                            </div>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {/* Payment Method */}
                 <div className="mb-20">

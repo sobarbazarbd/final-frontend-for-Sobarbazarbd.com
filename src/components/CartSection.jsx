@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { useCart } from "@/context/CartContext";
 
 const CartSection = () => {
-  const { cartItems, loading, updateQuantity, removeFromCart, refreshCart } = useCart();
+  const { cartItems, dropshippingItems, loading, updateQuantity, removeFromCart, removeDropshippingFromCart, refreshCart } = useCart();
 
   useEffect(() => {
     refreshCart();
@@ -19,9 +19,14 @@ const CartSection = () => {
     await removeFromCart(itemId);
   };
 
+  const dsSubtotal = (dropshippingItems || []).reduce(
+    (sum, item) => sum + (Number(item.unit_price) * item.quantity),
+    0
+  );
+
   const subtotal = cartItems.reduce((sum, item) => {
     return sum + (item.discounted_price || 0);
-  }, 0);
+  }, 0) + dsSubtotal;
 
   const totalDiscount = cartItems.reduce((sum, item) => {
     const originalPrice = (item.variant?.price || 0) * item.quantity;
@@ -46,7 +51,7 @@ const CartSection = () => {
     );
   }
 
-  if (cartItems.length === 0) {
+  if (cartItems.length === 0 && (!dropshippingItems || dropshippingItems.length === 0)) {
     return (
       <section className="cart py-80">
         <div className="container container-lg">
@@ -203,6 +208,86 @@ const CartSection = () => {
                   </tbody>
                 </table>
               </div>
+              {/* Exclusive / Dropshipping Items */}
+              {dropshippingItems && dropshippingItems.length > 0 && (
+                <div className="mt-32">
+                  <h6 className="text-lg fw-semibold mb-16 d-flex align-items-center gap-8">
+                    <span className="badge bg-danger-600 text-white px-12 py-4 rounded-pill">Exclusive</span>
+                    Exclusive Products
+                  </h6>
+                  <div className="overflow-x-auto scroll-sm scroll-sm-horizontal">
+                    <table className="table style-three">
+                      <thead>
+                        <tr>
+                          <th className="h6 mb-0 text-lg fw-bold">Delete</th>
+                          <th className="h6 mb-0 text-lg fw-bold">Product</th>
+                          <th className="h6 mb-0 text-lg fw-bold">Variant</th>
+                          <th className="h6 mb-0 text-lg fw-bold">Price</th>
+                          <th className="h6 mb-0 text-lg fw-bold">Qty</th>
+                          <th className="h6 mb-0 text-lg fw-bold">Subtotal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {dropshippingItems.map((item) => (
+                          <tr key={item.id}>
+                            <td>
+                              <button
+                                onClick={() => removeDropshippingFromCart(item.id)}
+                                type="button"
+                                className="remove-tr-btn flex-align gap-12 hover-text-danger-600"
+                                disabled={loading}
+                              >
+                                <i className="ph ph-x-circle text-2xl d-flex" />
+                                Remove
+                              </button>
+                            </td>
+                            <td>
+                              <div className="table-product d-flex align-items-center gap-16">
+                                <Link
+                                  href={`/exclusive/${item.product}`}
+                                  className="table-product__thumb border border-gray-100 rounded-8 flex-center"
+                                >
+                                  <img
+                                    src={item.product_image_url || "/assets/images/thumbs/product-img1.png"}
+                                    alt={item.product_name}
+                                    onError={(e) => { e.target.onerror = null; e.target.src = "/assets/images/thumbs/product-img1.png"; }}
+                                  />
+                                </Link>
+                                <div className="table-product__content text-start">
+                                  <h6 className="title text-lg fw-semibold mb-4">
+                                    <Link href={`/exclusive/${item.product}`} className="link text-line-2">
+                                      {item.product_name}
+                                    </Link>
+                                  </h6>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <span className="text-gray-600 text-sm">
+                                {[item.color, item.size].filter(Boolean).join(" / ") || "—"}
+                              </span>
+                            </td>
+                            <td>
+                              <span className="text-lg h6 mb-0 fw-semibold">
+                                ৳{Number(item.unit_price).toLocaleString()}
+                              </span>
+                            </td>
+                            <td>
+                              <span className="fw-semibold">{item.quantity}</span>
+                            </td>
+                            <td>
+                              <span className="text-lg h6 mb-0 fw-semibold">
+                                ৳{(Number(item.unit_price) * item.quantity).toLocaleString()}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
               <div className="flex-between flex-wrap gap-16 mt-16">
                 <div className="flex-align gap-16">
                   <input

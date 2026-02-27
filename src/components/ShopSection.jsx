@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import ReactSlider from "react-slider";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { useGeolocation } from "@/context/GeolocationContext";
 import toast from "react-hot-toast";
 
 const ShopSection = ({
@@ -17,6 +18,7 @@ const ShopSection = ({
   storeData,
   currentPage,
   pageSize,
+  hasLocation,
 }) => {
   let [grid, setGrid] = useState(false);
   let [active, setActive] = useState(false);
@@ -27,6 +29,7 @@ const ShopSection = ({
   let [filterOptions, setFilterOptions] = useState(null);
   let [expandedCategories, setExpandedCategories] = useState({});
 
+  const { userLocation, locationStatus, requestLocation, clearLocation } = useGeolocation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const searchParam = searchParams.get("search") || "";
@@ -87,6 +90,31 @@ const ShopSection = ({
   const brandParam = searchParams.get("brand");
   const storeParam = searchParams.get("store");
   const pageParam = searchParams.get("page");
+  const latParam = searchParams.get("lat");
+  const lngParam = searchParams.get("lng");
+
+  // Sync geolocation to URL when location becomes available
+  useEffect(() => {
+    if (userLocation && !latParam) {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("lat", userLocation.lat);
+      params.set("lng", userLocation.lng);
+      params.delete("page");
+      router.push(`/shop?${params.toString()}`);
+    }
+  }, [userLocation]);
+
+  const handleUseLocation = () => {
+    requestLocation();
+  };
+
+  const handleClearLocation = () => {
+    clearLocation();
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("lat");
+    params.delete("lng");
+    router.push(`/shop?${params.toString()}`);
+  };
   
   const currentCategory = categoryParam || selectedCategory;
   const currentBrand = brandParam || selectedBrand;
@@ -865,6 +893,51 @@ const ShopSection = ({
 
           {/* Content Start */}
           <div className='col-lg-9'>
+
+            {/* Location Banner */}
+            {hasLocation ? (
+              <div
+                className="d-flex align-items-center gap-10 px-16 py-10 rounded-10 mb-16"
+                style={{
+                  background: "rgba(41,158,96,0.07)",
+                  border: "1px solid rgba(41,158,96,0.2)",
+                  fontSize: "13px",
+                }}
+              >
+                <i className="ph-fill ph-map-pin" style={{ color: "var(--main-600)", fontSize: "16px" }} />
+                <span style={{ color: "#2d4a3e" }}>Showing nearest stores first</span>
+                <button
+                  onClick={handleClearLocation}
+                  className="ms-auto btn btn-sm"
+                  style={{ fontSize: "12px", color: "#666", padding: "2px 10px" }}
+                  type="button"
+                >
+                  Clear location
+                </button>
+              </div>
+            ) : (
+              <div
+                className="d-flex align-items-center gap-10 px-16 py-10 rounded-10 mb-16"
+                style={{
+                  background: "#f8f9fa",
+                  border: "1px solid #e8e8e8",
+                  fontSize: "13px",
+                }}
+              >
+                <i className="ph ph-map-pin" style={{ color: "#999", fontSize: "16px" }} />
+                <span className="text-gray-500">Sort by nearest store</span>
+                <button
+                  onClick={handleUseLocation}
+                  disabled={locationStatus === "requesting"}
+                  className="ms-auto btn btn-sm btn-outline-main"
+                  style={{ fontSize: "12px", padding: "2px 12px" }}
+                  type="button"
+                >
+                  {locationStatus === "requesting" ? "Detecting..." : "Use my location"}
+                </button>
+              </div>
+            )}
+
             {/* Top Bar */}
             <div className='flex-between gap-16 flex-wrap mb-40'>
               <div className='d-flex align-items-center gap-12 flex-wrap'>
