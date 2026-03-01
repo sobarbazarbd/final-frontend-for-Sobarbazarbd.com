@@ -6,10 +6,12 @@ import { useCart } from "@/context/CartContext";
 const CartSidebar = () => {
   const {
     cartItems,
+    dropshippingItems,
     cartCount,
     loading,
     updateQuantity,
     removeFromCart,
+    removeDropshippingFromCart,
     refreshCart,
     isSidebarOpen,
     closeSidebar,
@@ -36,8 +38,18 @@ const CartSidebar = () => {
     await removeFromCart(itemId);
   };
 
+  const handleRemoveExclusive = async (itemId) => {
+    await removeDropshippingFromCart(itemId);
+  };
+
+  // Calculate subtotal for regular items
   const subtotal = cartItems.reduce((sum, item) => {
     return sum + (item.discounted_price || 0);
+  }, 0);
+
+  // Calculate subtotal for exclusive items
+  const exclusiveSubtotal = dropshippingItems.reduce((sum, item) => {
+    return sum + (parseFloat(item.subtotal) || 0);
   }, 0);
 
   const totalDiscount = cartItems.reduce((sum, item) => {
@@ -47,7 +59,9 @@ const CartSidebar = () => {
   }, 0);
 
   const shipping = 60;
-  const total = subtotal + shipping;
+  const total = subtotal + exclusiveSubtotal + shipping;
+
+  const hasItems = cartItems.length > 0 || dropshippingItems.length > 0;
 
   return (
     <>
@@ -92,13 +106,13 @@ const CartSidebar = () => {
 
         {/* Items */}
         <div className="cart-sidebar__items">
-          {loading && cartItems.length === 0 ? (
+          {loading && !hasItems ? (
             <div className="cart-sidebar__empty">
               <div className="spinner-border" style={{ color: "var(--main-600)" }} role="status">
                 <span className="visually-hidden">Loading...</span>
               </div>
             </div>
-          ) : cartItems.length === 0 ? (
+          ) : !hasItems ? (
             <div className="cart-sidebar__empty">
               <i className="ph ph-shopping-cart-simple cart-sidebar__empty-icon" />
               <p className="cart-sidebar__empty-text">Your cart is empty</p>
@@ -111,7 +125,9 @@ const CartSidebar = () => {
               </Link>
             </div>
           ) : (
-            cartItems.map((item) => (
+            <>
+              {/* Regular Products */}
+              {cartItems.map((item) => (
               <div key={item.id} className="cart-sidebar__item">
                 <Link
                   href={`/product/${item.product?.slug || ""}`}
@@ -190,12 +206,83 @@ const CartSidebar = () => {
                   </div>
                 </div>
               </div>
-            ))
+              ))}
+
+              {/* Exclusive Products */}
+              {dropshippingItems.map((item) => (
+                <div key={`exclusive-${item.id}`} className="cart-sidebar__item">
+                  <Link
+                    href={`/exclusive/${item.product || ""}`}
+                    className="cart-sidebar__item-img"
+                    onClick={closeSidebar}
+                  >
+                    <img
+                      src={
+                        item.product_image_url ||
+                        "/assets/images/thumbs/product-img1.png"
+                      }
+                      alt={item.product_name || "Exclusive Product"}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = "/assets/images/thumbs/product-img1.png";
+                      }}
+                    />
+                  </Link>
+                  <div className="cart-sidebar__item-details">
+                    <div className="cart-sidebar__item-top">
+                      <div style={{ display: "flex", flexDirection: "column", gap: "4px", flex: 1 }}>
+                        <span className="badge bg-danger-600 text-white" style={{ 
+                          fontSize: "10px", 
+                          padding: "2px 8px", 
+                          alignSelf: "flex-start",
+                          borderRadius: "4px"
+                        }}>
+                          Exclusive
+                        </span>
+                        <Link
+                          href={`/exclusive/${item.product || ""}`}
+                          className="cart-sidebar__item-name"
+                          onClick={closeSidebar}
+                        >
+                          {item.product_name || "Exclusive Product"}
+                        </Link>
+                      </div>
+                      <button
+                        type="button"
+                        className="cart-sidebar__item-remove"
+                        onClick={() => handleRemoveExclusive(item.id)}
+                        disabled={loading}
+                        aria-label="Remove item"
+                      >
+                        <i className="ph ph-trash" />
+                      </button>
+                    </div>
+                    {(item.size || item.color) && (
+                      <span className="cart-sidebar__item-variant">
+                        {[item.size, item.color].filter(Boolean).join(" / ")}
+                      </span>
+                    )}
+                    <div className="cart-sidebar__item-bottom">
+                      <div style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
+                        <span style={{ fontSize: "13px", color: "#666", whiteSpace: "nowrap" }}>
+                          Qty: {item.quantity}
+                        </span>
+                      </div>
+                      <div className="cart-sidebar__item-price">
+                        <span className="cart-sidebar__price-current">
+                          ৳{parseFloat(item.subtotal || 0).toFixed(0)}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
           )}
         </div>
 
         {/* Footer */}
-        {cartItems.length > 0 && (
+        {hasItems && (
           <div className="cart-sidebar__footer">
             {/* Promo Code */}
             <div className="cart-sidebar__promo">
@@ -211,10 +298,18 @@ const CartSidebar = () => {
 
             {/* Summary */}
             <div className="cart-sidebar__summary">
-              <div className="cart-sidebar__summary-row">
-                <span>Subtotal</span>
-                <span>৳{subtotal.toFixed(0)}</span>
-              </div>
+              {subtotal > 0 && (
+                <div className="cart-sidebar__summary-row">
+                  <span>Products</span>
+                  <span>৳{subtotal.toFixed(0)}</span>
+                </div>
+              )}
+              {exclusiveSubtotal > 0 && (
+                <div className="cart-sidebar__summary-row">
+                  <span>Exclusive</span>
+                  <span>৳{exclusiveSubtotal.toFixed(0)}</span>
+                </div>
+              )}
               {totalDiscount > 0 && (
                 <div className="cart-sidebar__summary-row cart-sidebar__summary-row--discount">
                   <span>Discount</span>

@@ -36,7 +36,7 @@ const Field = ({ label, required, children, hint }) => (
 
 const Checkout = () => {
   const router = useRouter();
-  const { cartItems, cartId, checkout, loading } = useCart();
+  const { cartItems, dropshippingItems, cartId, checkout, loading } = useCart();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userData, setUserData] = useState(null);
 
@@ -103,12 +103,17 @@ const Checkout = () => {
     (sum, item) => sum + (item.discounted_price || 0),
     0
   );
+  const exclusiveSubtotal = dropshippingItems.reduce(
+    (sum, item) => sum + (parseFloat(item.subtotal) || 0),
+    0
+  );
   const totalDiscount = cartItems.reduce((sum, item) => {
     const originalPrice = (item.variant?.price || 0) * item.quantity;
     return sum + (originalPrice - (item.discounted_price || 0));
   }, 0);
   const shippingCharge = selectedArea === "IN" ? 60 : 120;
-  const total = subtotal + shippingCharge;
+  const total = subtotal + exclusiveSubtotal + shippingCharge;
+  const totalItems = cartItems.length + dropshippingItems.length;
 
   const handleInputChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -144,7 +149,7 @@ const Checkout = () => {
 
   const handleCheckout = async (e) => {
     e.preventDefault();
-    if (!cartId || cartItems.length === 0) {
+    if (!cartId || totalItems === 0) {
       toast.error("Your cart is empty");
       return;
     }
@@ -192,7 +197,7 @@ const Checkout = () => {
   const inputClass = "common-input rounded-8";
 
   /* ─── Empty / Loading State ─── */
-  if (loading || cartItems.length === 0) {
+  if (loading || totalItems === 0) {
     return (
       <section style={{ background: "#f5f7f6", minHeight: "60vh" }}>
         <div className="container container-lg py-80">
@@ -300,7 +305,7 @@ const Checkout = () => {
                     />
                   </div>
                   <h6 className="fw-semibold mb-0">
-                    Order Items ({cartItems.length})
+                    Order Items ({totalItems})
                   </h6>
                   <Link
                     href="/cart"
@@ -390,6 +395,79 @@ const Checkout = () => {
                       </div>
                     );
                   })}
+
+                  {/* Exclusive Products */}
+                  {dropshippingItems.map((item) => (
+                    <div
+                      key={`exclusive-${item.id}`}
+                      className="d-flex align-items-center gap-16 p-12 rounded-12 position-relative"
+                      style={{ background: "#fafbfc", border: "1px solid #f0f0f0" }}
+                    >
+                      {/* Badge */}
+                      <div className="position-absolute" style={{ top: "8px", right: "8px" }}>
+                        <span
+                          className="badge bg-danger-600 text-white"
+                          style={{ fontSize: "10px", padding: "3px 8px" }}
+                        >
+                          Exclusive
+                        </span>
+                      </div>
+
+                      {/* Product Image */}
+                      <div
+                        className="flex-shrink-0 rounded-10 overflow-hidden"
+                        style={{
+                          width: "72px",
+                          height: "72px",
+                          background: "#fff",
+                          border: "1px solid #eee",
+                        }}
+                      >
+                        <img
+                          src={
+                            item.product_image_url ||
+                            "/assets/images/thumbs/placeholder.png"
+                          }
+                          alt={item.product_name || "Exclusive Product"}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                          }}
+                          onError={(e) => {
+                            e.target.src = "/assets/images/thumbs/placeholder.png";
+                          }}
+                        />
+                      </div>
+
+                      {/* Product Info */}
+                      <div className="flex-grow-1" style={{ minWidth: 0 }}>
+                        <h6
+                          className="fw-semibold mb-2 text-truncate"
+                          style={{ fontSize: "14px" }}
+                        >
+                          {item.product_name || "Exclusive Product"}
+                        </h6>
+                        <span
+                          className="d-block text-gray-500"
+                          style={{ fontSize: "12px" }}
+                        >
+                          {[item.size, item.color].filter(Boolean).join(" / ") || "N/A"} &times;{" "}
+                          {item.quantity}
+                        </span>
+                      </div>
+
+                      {/* Price */}
+                      <div className="text-end flex-shrink-0">
+                        <span
+                          className="d-block fw-bold"
+                          style={{ fontSize: "15px", color: "#1a1a2e" }}
+                        >
+                          ৳{parseFloat(item.subtotal || 0).toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -548,14 +626,26 @@ const Checkout = () => {
                   className="p-16 rounded-12 mb-20"
                   style={{ background: "#fafbfc", border: "1px solid #f0f0f0" }}
                 >
-                  <div className="d-flex justify-content-between mb-12">
-                    <span className="text-gray-500" style={{ fontSize: "14px" }}>
-                      Subtotal ({cartItems.length} items)
-                    </span>
-                    <span className="fw-medium" style={{ fontSize: "14px" }}>
-                      ৳{subtotal.toFixed(2)}
-                    </span>
-                  </div>
+                  {subtotal > 0 && (
+                    <div className="d-flex justify-content-between mb-12">
+                      <span className="text-gray-500" style={{ fontSize: "14px" }}>
+                        Products ({cartItems.length} items)
+                      </span>
+                      <span className="fw-medium" style={{ fontSize: "14px" }}>
+                        ৳{subtotal.toFixed(2)}
+                      </span>
+                    </div>
+                  )}
+                  {exclusiveSubtotal > 0 && (
+                    <div className="d-flex justify-content-between mb-12">
+                      <span className="text-gray-500" style={{ fontSize: "14px" }}>
+                        Exclusive ({dropshippingItems.length} items)
+                      </span>
+                      <span className="fw-medium" style={{ fontSize: "14px" }}>
+                        ৳{exclusiveSubtotal.toFixed(2)}
+                      </span>
+                    </div>
+                  )}
                   {totalDiscount > 0 && (
                     <div className="d-flex justify-content-between mb-12">
                       <span style={{ fontSize: "14px", color: "var(--main-600)" }}>

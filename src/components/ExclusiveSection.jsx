@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
 
 const ExclusiveSection = ({ productsData, currentPage, search }) => {
@@ -12,11 +13,21 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
   const { addDropshippingToCart } = useCart();
   const [addingId, setAddingId] = useState(null);
   const [searchValue, setSearchValue] = useState(search || "");
+  const [grid, setGrid] = useState(false);
+  const [active, setActive] = useState(false);
+  const [priceRange, setPriceRange] = useState([0, 100000]);
+  const [selectedRating, setSelectedRating] = useState(null);
 
   const products = productsData?.results || (Array.isArray(productsData) ? productsData : []);
   const totalCount = productsData?.count || products.length;
   const pageSize = 20;
   const totalPages = Math.ceil(totalCount / pageSize);
+
+  const sidebarController = () => setActive(!active);
+  const minPriceParam = searchParams.get("min_price");
+  const maxPriceParam = searchParams.get("max_price");
+  const minRatingParam = searchParams.get("min_rating");
+  const sortParam = searchParams.get("ordering");
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -27,7 +38,56 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
     router.push(`/exclusive?${params.toString()}`);
   };
 
-  const handleAddToCart = async (product) => {
+  const handleSortChange = (value) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) params.set("ordering", value);
+    else params.delete("ordering");
+    params.delete("page");
+    router.push(`/exclusive?${params.toString()}`);
+  };
+
+  const handlePriceFilter = (values) => {
+    setPriceRange(values);
+  };
+
+  const applyPriceFilter = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("min_price", priceRange[0]);
+    params.set("max_price", priceRange[1]);
+    params.delete("page");
+    router.push(`/exclusive?${params.toString()}`);
+  };
+
+  const handleRatingChange = (rating) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (selectedRating === rating) {
+      params.delete("min_rating");
+      setSelectedRating(null);
+    } else {
+      params.set("min_rating", rating);
+      setSelectedRating(rating);
+    }
+    params.delete("page");
+    router.push(`/exclusive?${params.toString()}`);
+  };
+
+  const handleClearFilters = () => {
+    router.push('/exclusive');
+    setSelectedRating(null);
+    setPriceRange([0, 100000]);
+    setSearchValue("");
+  };
+
+  const hasActiveFilters = () => {
+    return minPriceParam || maxPriceParam || minRatingParam || sortParam || searchParams.get("search");
+  };
+
+  // Memoized callbacks for ReactSlider to prevent re-render issues
+  const renderThumb = useCallback((props) => <div {...props} />, []);
+  const getAriaValueText = useCallback((state) => `Thumb value ${state.valueNow}`, []);
+
+  const handleAddToCart = async (product, e) => {
+    if (e) e.preventDefault();
     // For variable products, redirect to detail page to pick a variant
     if (product.is_variable && product.product_images?.length > 0) {
       router.push(`/exclusive/${product.id}`);
@@ -56,164 +116,372 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page);
     router.push(`/exclusive?${params.toString()}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <section className="shop py-80">
       <div className="container container-lg">
-        {/* Header */}
-        <div className="d-flex align-items-center justify-content-between flex-wrap gap-16 mb-32">
-          <div>
-            <h4 className="mb-4">Exclusive Products</h4>
-            <p className="text-gray-500 text-sm">
-              {totalCount} exclusive products available
-            </p>
-          </div>
-          {/* Search */}
-          <form onSubmit={handleSearch} className="d-flex gap-8">
-            <input
-              type="text"
-              className="common-input rounded-8 px-16 py-10"
-              placeholder="Search exclusive products..."
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              style={{ minWidth: 220 }}
-            />
-            <button type="submit" className="btn btn-main rounded-8 px-20 py-10">
-              <i className="ph ph-magnifying-glass" />
-            </button>
-          </form>
-        </div>
+        <div className="row">
+          {/* ======= Sidebar Start ======= */}
+          <div className="col-lg-3">
+            <div className={`shop-sidebar ${active && "active"}`}>
+              <button
+                onClick={sidebarController}
+                type="button"
+                className="shop-sidebar__close d-lg-none d-flex w-32 h-32 flex-center border border-gray-100 rounded-circle hover-bg-main-600 position-absolute inset-inline-end-0 me-10 mt-8 hover-text-white hover-border-main-600"
+              >
+                <i className="ph ph-x" />
+              </button>
 
-        {/* Product Grid */}
-        {products.length === 0 ? (
-          <div className="text-center py-80">
-            <i className="ph ph-package text-gray-300" style={{ fontSize: 64 }} />
-            <p className="text-gray-500 mt-16">No exclusive products found.</p>
-          </div>
-        ) : (
-          <div className="row g-24">
-            {products.map((product) => (
-              <div key={product.id} className="col-xxl-3 col-xl-4 col-sm-6">
-                <div className="product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative overflow-hidden transition-2">
-                  {/* Exclusive badge */}
-                  <div className="position-absolute top-0 start-0 m-12 z-2">
-                    <span className="badge bg-danger-600 text-white px-12 py-4 rounded-pill">
-                      Exclusive
-                    </span>
-                  </div>
-
-                  {/* Image */}
-                  <Link
-                    href={`/exclusive/${product.id}`}
-                    className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
-                    style={{ height: "220px" }}
+              {/* Clear Filters */}
+              {hasActiveFilters() && (
+                <div className="mb-24">
+                  <button
+                    onClick={handleClearFilters}
+                    className="btn btn-outline-danger w-100 rounded-pill"
                   >
-                    <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
-                      <img
-                        src={
-                          product.image_url ||
-                          "/assets/images/thumbs/product-two-img1.png"
-                        }
-                        alt={product.name}
-                        className="img-fluid max-h-100 object-fit-contain"
-                        style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src = "/assets/images/thumbs/product-two-img1.png";
-                        }}
-                      />
-                    </div>
-                  </Link>
+                    <i className="ph ph-x-circle me-8" />
+                    Clear All Filters
+                  </button>
+                </div>
+              )}
 
-                  {/* Content */}
-                  <div className="product-card__content mt-16">
-                    <h6 className="title text-lg fw-semibold mb-8">
-                      <Link
-                        href={`/exclusive/${product.id}`}
-                        className="link text-gray-900 hover-text-main-600 text-line-2"
-                      >
-                        {product.name}
-                      </Link>
-                    </h6>
-
-                    {product.short_description && (
-                      <p className="text-gray-500 text-sm text-line-2 mb-12">
-                        {product.short_description}
-                      </p>
-                    )}
-
-                    {/* Price */}
-                    <div className="d-flex align-items-center gap-8 mb-16">
-                      <span className="text-heading fw-semibold text-xl">
-                        ৳{Number(product.display_price || product.selling_price || product.regular_price).toLocaleString()}
-                      </span>
-                      {product.selling_price && product.regular_price &&
-                        Number(product.selling_price) < Number(product.regular_price) && (
-                          <span className="text-gray-400 text-sm text-decoration-line-through">
-                            ৳{Number(product.regular_price).toLocaleString()}
-                          </span>
-                        )}
-                    </div>
-
-                    {/* Variant indicator */}
-                    {product.is_variable && (
-                      <p className="text-sm text-main-600 mb-12">
-                        <i className="ph ph-palette me-4" />
-                        Multiple variants available
-                      </p>
-                    )}
-
-                    {/* Add to Cart */}
-                    <button
-                      onClick={() => handleAddToCart(product)}
-                      disabled={addingId === product.id}
-                      className="product-card__cart btn btn-main-two w-100 py-10 rounded-8 fw-medium"
-                    >
-                      {addingId === product.id ? (
-                        <span className="spinner-border spinner-border-sm me-8" />
-                      ) : (
-                        <i className="ph ph-shopping-cart me-8" />
-                      )}
-                      {product.is_variable ? "Select Options" : "Add to Cart"}
-                    </button>
-                  </div>
+              {/* Price Range Filter */}
+              <div className="shop-sidebar__box rounded-12 border border-gray-100 p-24 mb-24">
+                <h6 className="text-xl border-bottom border-gray-100 pb-16 mb-16">
+                  Filter by Price
+                </h6>
+                <div className="custom-range mb-24">
+                  <ReactSlider
+                    className="horizontal-slider"
+                    thumbClassName="slider-thumb"
+                    trackClassName="slider-track"
+                    min={0}
+                    max={100000}
+                    step={1000}
+                    value={priceRange}
+                    onChange={handlePriceFilter}
+                    ariaLabel={['Lower thumb', 'Upper thumb']}
+                    ariaValuetext={getAriaValueText}
+                    renderThumb={renderThumb}
+                    pearling
+                    minDistance={1000}
+                  />
+                </div>
+                <div className="flex-between flex-wrap gap-8">
+                  <span className="text-gray-900 text-sm">
+                    Price: ৳{priceRange[0].toLocaleString()} - ৳{priceRange[1].toLocaleString()}
+                  </span>
+                  <button
+                    onClick={applyPriceFilter}
+                    className="btn btn-main btn-sm rounded-pill px-16"
+                  >
+                    Apply
+                  </button>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
 
-        {/* Pagination */}
-        {totalPages > 1 && (
-          <div className="flex-center mt-48 gap-8">
-            <button
-              onClick={() => handlePageChange(currentPage - 1)}
-              disabled={currentPage <= 1}
-              className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8"
-            >
-              <i className="ph ph-caret-left" />
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                onClick={() => handlePageChange(page)}
-                className={`pagination-btn btn rounded-8 px-16 py-8 ${
-                  currentPage === page ? "btn-main" : "btn-outline-gray"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-            <button
-              onClick={() => handlePageChange(currentPage + 1)}
-              disabled={currentPage >= totalPages}
-              className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8"
-            >
-              <i className="ph ph-caret-right" />
-            </button>
+              {/* Rating Filter */}
+              <div className="shop-sidebar__box rounded-12 border border-gray-100 p-24 mb-24">
+                <h6 className="text-xl border-bottom border-gray-100 pb-16 mb-16">
+                  Filter by Rating
+                </h6>
+                <div className="mt-16">
+                  {[5, 4, 3, 2, 1].map((rating) => (
+                    <div key={rating} className="flex-align gap-8 mb-16">
+                      <label className="d-flex align-items-center cursor-pointer gap-8">
+                        <input
+                          type="radio"
+                          name="rating"
+                          className="form-check-input"
+                          checked={selectedRating === rating}
+                          onChange={() => handleRatingChange(rating)}
+                        />
+                        <div className="flex-align gap-4">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <i
+                              key={star}
+                              className={`ph-fill ph-star text-15 ${
+                                star <= rating ? "text-warning-600" : "text-gray-400"
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-gray-900 text-sm">& Up</span>
+                      </label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Info Box */}
+              <div className="shop-sidebar__box rounded-12 border border-gray-100 p-24 bg-main-50">
+                <div className="mb-16">
+                  <i className="ph ph-lightning text-main-600 text-4xl mb-12" />
+                  <h6 className="text-lg fw-semibold mb-8">Exclusive Products</h6>
+                  <p className="text-sm text-gray-700">
+                    Premium dropshipping products with fast delivery and quality guarantee.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-        )}
+
+          {/* ======= Content Area Start ======= */}
+          <div className="col-lg-9">
+            {/* Header with Search & Sort */}
+            <div className="flex-between gap-16 flex-wrap mb-40">
+              <span className="text-gray-900">
+                Showing {products.length > 0 ? (currentPage - 1) * pageSize + 1 : 0}–
+                {Math.min(currentPage * pageSize, totalCount)} of {totalCount} results
+              </span>
+              <div className="flex-align gap-16 flex-wrap">
+                {/* Mobile Filter Toggle */}
+                <button
+                  onClick={sidebarController}
+                  type="button"
+                  className="w-44 h-44 d-lg-none d-flex flex-center border border-gray-100 rounded-6 text-gray-600 hover-bg-main-600 hover-text-white hover-border-main-600"
+                >
+                  <i className="ph-bold ph-funnel" />
+                </button>
+
+                {/* Grid/List Toggle */}
+                <div className="flex-align gap-8">
+                  <button
+                    onClick={() => setGrid(false)}
+                    type="button"
+                    className={`w-44 h-44 flex-center border rounded-6 ${
+                      !grid
+                        ? "border-gray-900 bg-main-600 text-white"
+                        : "border-gray-100 text-gray-600 hover-bg-main-600 hover-text-white hover-border-main-600"
+                    }`}
+                  >
+                    <i className="ph-bold ph-squares-four" />
+                  </button>
+                  <button
+                    onClick={() => setGrid(true)}
+                    type="button"
+                    className={`w-44 h-44 flex-center border rounded-6 ${
+                      grid
+                        ? "border-gray-900 bg-main-600 text-white"
+                        : "border-gray-100 text-gray-600 hover-bg-main-600 hover-text-white hover-border-main-600"
+                    }`}
+                  >
+                    <i className="ph-bold ph-list-dashes" />
+                  </button>
+                </div>
+
+                {/* Search */}
+                <form onSubmit={handleSearch} className="flex-align gap-8">
+                  <input
+                    type="text"
+                    className="common-input rounded-pill px-16 py-10"
+                    placeholder="Search products..."
+                    value={searchValue}
+                    onChange={(e) => setSearchValue(e.target.value)}
+                    style={{ minWidth: 200 }}
+                  />
+                  <button type="submit" className="btn btn-main rounded-pill px-20 py-10">
+                    <i className="ph ph-magnifying-glass" />
+                  </button>
+                </form>
+
+                {/* Sort Dropdown */}
+                <div className="position-relative">
+                  <select
+                    className="common-input rounded-pill px-16 py-10 text-sm cursor-pointer"
+                    value={sortParam || ""}
+                    onChange={(e) => handleSortChange(e.target.value)}
+                    style={{ minWidth: 150 }}
+                  >
+                    <option value="">Default sorting</option>
+                    <option value="name">Name: A-Z</option>
+                    <option value="-name">Name: Z-A</option>
+                    <option value="regular_price">Price: Low to High</option>
+                    <option value="-regular_price">Price: High to Low</option>
+                    <option value="-created_at">Newest First</option>
+                    <option value="created_at">Oldest First</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* Products Grid/List */}
+            {products.length === 0 ? (
+              <div className="text-center py-80">
+                <i className="ph ph-package text-6xl text-gray-300 mb-16" />
+                <h4 className="text-gray-600 mb-8">No exclusive products found</h4>
+                <p className="text-gray-500">Try adjusting your search or filters</p>
+              </div>
+            ) : (
+              <div className="row g-20">
+                {products.map((product) => {
+                  const currentPrice = product.display_price || product.selling_price || product.regular_price;
+                  const hasDiscount =
+                    product.selling_price &&
+                    product.regular_price &&
+                    Number(product.selling_price) < Number(product.regular_price);
+
+                  return (
+                    <div
+                      key={product.id}
+                      className={`${grid ? "col-12" : "col-xxl-3 col-lg-4 col-sm-6"}`}
+                    >
+                      <div className="product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
+                        {/* Exclusive Badge */}
+                        <div className="position-absolute top-0 start-0 m-12 z-2">
+                          <span className="badge bg-danger-600 text-white px-12 py-4 rounded-pill">
+                            <i className="ph ph-lightning-fill me-4" />
+                            Exclusive
+                          </span>
+                        </div>
+
+                        {/* Discount Badge */}
+                        {hasDiscount && (
+                          <div className="position-absolute top-0 end-0 m-12 z-2">
+                            <span className="badge bg-success-600 text-white px-12 py-4 rounded-pill">
+                              Save ৳
+                              {(Number(product.regular_price) - Number(product.selling_price)).toLocaleString()}
+                            </span>
+                          </div>
+                        )}
+
+                              {/* Image */}
+                        <Link
+                          href={`/exclusive/${product.id}`}
+                          className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
+                          style={{ height: grid ? "150px" : "220px" }}
+                        >
+                          <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
+                            <img
+                              src={product.image_url || "/assets/images/thumbs/product-two-img1.png"}
+                              alt={product.name}
+                              className="img-fluid max-h-100 object-fit-contain"
+                              style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+                              onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src = "/assets/images/thumbs/product-two-img1.png";
+                              }}
+                            />
+                          </div>
+                        </Link>
+
+                        {/* Content */}
+                        <div className="product-card__content mt-16">
+                          <h6 className="title text-lg fw-semibold mb-8">
+                            <Link
+                              href={`/exclusive/${product.id}`}
+                              className="link text-gray-900 hover-text-main-600 text-line-2"
+                            >
+                              {product.name}
+                            </Link>
+                          </h6>
+
+                          {product.short_description && (
+                            <p className="text-gray-500 text-sm text-line-2 mb-12">
+                              {product.short_description}
+                            </p>
+                          )}
+
+                          {/* Price */}
+                          <div className="d-flex align-items-center gap-8 mb-16">
+                            <span className="text-heading fw-semibold text-xl">
+                              ৳{Number(currentPrice).toLocaleString()}
+                            </span>
+                            {hasDiscount && (
+                              <span className="text-gray-400 text-sm text-decoration-line-through">
+                                ৳{Number(product.regular_price).toLocaleString()}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Variant indicator */}
+                          {product.is_variable && (
+                            <p className="text-sm text-main-600 mb-12">
+                              <i className="ph ph-palette me-4" />
+                              Multiple variants available
+                            </p>
+                          )}
+
+                          {/* Stock Status */}
+                          {product.stock_quantity !== undefined && (
+                            <p className={`text-sm mb-12 ${product.stock_quantity > 0 ? "text-success-600" : "text-danger-600"}`}>
+                              <i className={`ph ${product.stock_quantity > 0 ? "ph-check-circle" : "ph-x-circle"} me-4`} />
+                              {product.stock_quantity > 0 ? `${product.stock_quantity} in stock` : "Out of stock"}
+                            </p>
+                          )}
+
+                          {/* Add to Cart */}
+                          <button
+                            onClick={(e) => handleAddToCart(product, e)}
+                            disabled={addingId === product.id || product.stock_quantity === 0}
+                            className="product-card__cart btn btn-main-two w-100 py-10 rounded-8 fw-medium"
+                          >
+                            {addingId === product.id ? (
+                              <>
+                                <span className="spinner-border spinner-border-sm me-8" />
+                                Adding...
+                              </>
+                            ) : (
+                              <>
+                                <i className="ph ph-shopping-cart me-8" />
+                                {product.is_variable ? "Select Options" : product.stock_quantity === 0 ? "Out of Stock" : "Add to Cart"}
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex-center mt-48 gap-8 flex-wrap">
+                <button
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage <= 1}
+                  className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8 disabled:opacity-50"
+                >
+                  <i className="ph ph-caret-left" />
+                </button>
+                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+                  let pageNum;
+                  if (totalPages <= 5) {
+                    pageNum = i + 1;
+                  } else if (currentPage <= 3) {
+                    pageNum = i + 1;
+                  } else if (currentPage >= totalPages - 2) {
+                    pageNum = totalPages - 4 + i;
+                  } else {
+                    pageNum = currentPage - 2 + i;
+                  }
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => handlePageChange(pageNum)}
+                      className={`pagination-btn btn rounded-8 px-16 py-8 ${
+                        currentPage === pageNum ? "btn-main" : "btn-outline-gray"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage >= totalPages}
+                  className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8 disabled:opacity-50"
+                >
+                  <i className="ph ph-caret-right" />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );
