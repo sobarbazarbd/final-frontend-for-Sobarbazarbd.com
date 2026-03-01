@@ -5,6 +5,16 @@ import Link from "next/link";
 const TopVendorsOne = ({ data }) => {
   if (!data || data.length === 0) return null;
 
+  // Add Rokomari fake store at the beginning
+  const rokomariStore = {
+    id: "rokomari",
+    name: "Rokomari",
+    logo: "/assets/images/thumbs/rokomari-logo.png",
+    isExclusive: true
+  };
+
+  const vendors = [rokomariStore, ...data];
+
   return (
     <section className='top-vendors py-80'>
       <div className='container container-lg'>
@@ -20,11 +30,11 @@ const TopVendorsOne = ({ data }) => {
           </div>
         </div>
         <div className='row gy-4 vendor-card-wrapper'>
-          {data.map((vendor, index) => (
+          {vendors.map((vendor, index) => (
             <div key={vendor.id} className='col-xxl-3 col-lg-4 col-sm-6 col-6' data-aos="fade-up" data-aos-delay={index * 50}>
-              <Link href={`/shop?store=${vendor.id}`}>
+              <Link href={vendor.isExclusive ? '/rokomari' : `/shop?store=${vendor.id}`}>
                 <div className='vendor-card text-center px-16 pb-24 cursor-pointer'>
-                  <div className=''>
+                  <div className='position-relative'>
                     <img
                       src={vendor.logo || '/assets/images/thumbs/vendor-logo2.png'}
                       alt={vendor.name}
@@ -34,9 +44,16 @@ const TopVendorsOne = ({ data }) => {
                         e.target.src = '/assets/images/thumbs/vendor-logo2.png';
                       }}
                     />
-                    <h6 className='title mt-32'>{vendor.name}</h6>
+                    <h6 className='title mt-32'>
+                      {vendor.name}
+                      {vendor.isExclusive && (
+                        <span className="badge bg-danger-600 text-white text-10 ms-8 rounded-pill px-8 py-2">
+                          Exclusive
+                        </span>
+                      )}
+                    </h6>
                     <span className='text-heading text-sm d-block'>
-                      Delivery by 6:15am
+                      {vendor.isExclusive ? 'Fast Delivery' : 'Delivery by 6:15am'}
                     </span>
                   </div>
                   <div className='vendor-card__list mt-22 flex-center flex-wrap gap-8'>

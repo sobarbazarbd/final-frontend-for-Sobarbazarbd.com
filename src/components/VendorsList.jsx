@@ -43,6 +43,24 @@ const VendorsList = () => {
       }
     });
 
+  // Add Rokomari fake store at the beginning
+  const rokomariStore = {
+    id: "rokomari",
+    name: "Rokomari",
+    code: "ROKO2024",
+    city: "Online Shopping Store",
+    description: "Exclusive products with fast delivery and quality guarantee. Discover our premium collection.",
+    logo: null, // Will show placeholder
+    isExclusive: true
+  };
+
+  // Add Rokomari to the beginning if it matches search
+  const displayStores = searchTerm === "" || 
+    rokomariStore.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    rokomariStore.code.toLowerCase().includes(searchTerm.toLowerCase())
+    ? [rokomariStore, ...filteredStores]
+    : filteredStores;
+
   if (loading) {
     return (
       <section className='vendors-list py-80'>
@@ -58,7 +76,7 @@ const VendorsList = () => {
       <div className='container container-lg'>
         <div className='flex-between flex-wrap gap-8 mb-40'>
           <span className='text-neutral-600 fw-medium px-40 py-12 rounded-pill border border-neutral-100'>
-            Showing {filteredStores.length} of {stores.length} stores
+            Showing {displayStores.length} of {stores.length + 1} stores
           </span>
           <div className='flex-align gap-16'>
             <form
@@ -94,27 +112,50 @@ const VendorsList = () => {
           </div>
         </div>
         <div className='row gy-4 vendor-card-wrapper'>
-          {filteredStores.length === 0 ? (
+          {displayStores.length === 0 ? (
             <div className='col-12 text-center py-5'>
               <p className='text-neutral-600'>No stores found.</p>
             </div>
           ) : (
-            filteredStores.map((store) => (
+            displayStores.map((store) => (
               <div className='col-xxl-3 col-lg-4 col-sm-6' key={store.id}>
                 <div className='vendor-card text-center px-16 pb-24'>
                   <div className=''>
-                    <img
+                    {store.isExclusive ? (
+                      // Rokomari Store - Logo Placeholder (matching other vendor cards)
+                      <div 
+                        className="vendor-card__logo m-12 mx-auto d-flex align-items-center justify-content-center"
+                        style={{ 
+                          width: "64px", 
+                          height: "64px",
+                          borderRadius: '50%',
+                          background: '#fff',
+                          border: '2px dashed #ddd'
+                        }}
+                      >
+                        <div className="text-center">
+                          <i className="ph ph-image text-xl text-gray-400" />
+                        </div>
+                      </div>
+                    ) : (
+                      <img
                         src={store.logo || '/assets/images/thumbs/vendor-logo2.png'}
                         alt={store.name}
                         className='vendor-card__logo m-12'
                         style={{width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff'}}
-                    />
+                      />
+                    )}
                     <h6 className='title mt-32'>
                       <Link
-                        href={`/shop?store=${store.id}`}
+                        href={store.isExclusive ? '/rokomari' : `/shop?store=${store.id}`}
                         className='text-inherit'
                       >
                         {store.name}
+                        {store.isExclusive && (
+                          <span className="badge bg-danger-600 text-white text-10 ms-8 rounded-pill px-8 py-2">
+                            Exclusive
+                          </span>
+                        )}
                       </Link>
                     </h6>
                      <div className='mb-8'>
@@ -137,10 +178,10 @@ const VendorsList = () => {
                        </div>
                      )}
                     <Link
-                      href={`/shop?store=${store.id}`}
+                      href={store.isExclusive ? '/rokomari' : `/shop?store=${store.id}`}
                       className='bg-white text-neutral-600 hover-bg-main-600 hover-text-white rounded-pill py-6 px-16 text-12 mt-8 d-inline-block'
                     >
-                      View Products
+                      {store.isExclusive ? 'Visit Store' : 'View Products'}
                     </Link>
                   </div>
                 </div>
