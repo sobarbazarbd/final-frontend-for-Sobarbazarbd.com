@@ -181,6 +181,7 @@ const CartSection = () => {
                   const lineTotal = Number(item.discounted_price || 0);
                   const originalLineTotal = Number(item.total_price || 0);
                   const maxStock = Number(item.variant?.available_stock || 0);
+                  const currentQty = Number(item.quantity || 0);
 
                   return (
                     <article className="cart-redesign__item" key={item.id}>
@@ -231,17 +232,17 @@ const CartSection = () => {
                             <span className="cart-redesign__label-sm">Quantity</span>
                             <div className="cart-redesign__qty">
                               <button
-                                onClick={() => handleQuantityChange(item.id, item.quantity - 1)}
+                                onClick={() => handleQuantityChange(item.id, currentQty - 1)}
                                 type="button"
-                                disabled={loading || item.quantity <= 1}
+                                disabled={loading || currentQty <= 1}
                               >
                                 <i className="ph ph-minus" />
                               </button>
-                              <input type="number" value={item.quantity} readOnly />
+                              <input type="number" value={currentQty} readOnly />
                               <button
-                                onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
+                                onClick={() => handleQuantityChange(item.id, currentQty + 1)}
                                 type="button"
-                                disabled={loading || (maxStock > 0 ? item.quantity >= maxStock : false)}
+                                disabled={loading || (maxStock > 0 ? currentQty >= maxStock : false)}
                               >
                                 <i className="ph ph-plus" />
                               </button>

@@ -197,6 +197,7 @@ export const CartProvider = ({ children }) => {
   // Update item quantity
   const updateQuantity = async (itemId, newQuantity) => {
     if (!cartId) return;
+    const quantity = Math.max(1, parseInt(newQuantity, 10) || 1);
 
     setLoading(true);
     setError(null);
@@ -209,7 +210,7 @@ export const CartProvider = ({ children }) => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ quantity: newQuantity }),
+          body: JSON.stringify({ quantity }),
         }
       );
 

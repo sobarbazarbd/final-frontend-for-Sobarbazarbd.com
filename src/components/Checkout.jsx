@@ -540,7 +540,7 @@ const Checkout = () => {
                       </Field>
                     </div>
                     <div className="col-md-6">
-                      <Field label="Email Address" required>
+                      <Field label="Email Address">
                         <input
                           type="email"
                           name="email"
