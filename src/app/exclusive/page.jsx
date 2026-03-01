@@ -10,9 +10,13 @@ export const metadata = {
 
 const BASE_URL = "https://api.hetdcl.com";
 
-async function getExclusiveProducts({ page = 1, search = "" } = {}) {
+async function getExclusiveProducts({ page = 1, search = "", minPrice, maxPrice, minRating, ordering } = {}) {
   const params = [`page=${page}`, "page_size=20"];
   if (search) params.push(`search=${encodeURIComponent(search)}`);
+  if (minPrice) params.push(`min_price=${minPrice}`);
+  if (maxPrice) params.push(`max_price=${maxPrice}`);
+  if (minRating) params.push(`min_rating=${minRating}`);
+  if (ordering) params.push(`ordering=${ordering}`);
   const url = `${BASE_URL}/api/v1.0/customers/exclusive/?${params.join("&")}`;
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -28,8 +32,19 @@ const ExclusivePage = async ({ searchParams }) => {
   const params = await searchParams;
   const currentPage = params?.page ? parseInt(params.page) : 1;
   const search = params?.search || "";
+  const minPrice = params?.min_price;
+  const maxPrice = params?.max_price;
+  const minRating = params?.min_rating;
+  const ordering = params?.ordering;
 
-  const productsData = await getExclusiveProducts({ page: currentPage, search });
+  const productsData = await getExclusiveProducts({ 
+    page: currentPage, 
+    search,
+    minPrice,
+    maxPrice,
+    minRating,
+    ordering
+  });
 
   return (
     <>

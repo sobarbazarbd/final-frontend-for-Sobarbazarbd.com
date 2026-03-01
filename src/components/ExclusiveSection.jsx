@@ -439,45 +439,61 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex-center mt-48 gap-8 flex-wrap">
-                <button
-                  onClick={() => handlePageChange(currentPage - 1)}
-                  disabled={currentPage <= 1}
-                  className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8 disabled:opacity-50"
-                >
-                  <i className="ph ph-caret-left" />
-                </button>
-                {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
-                  let pageNum;
-                  if (totalPages <= 5) {
-                    pageNum = i + 1;
-                  } else if (currentPage <= 3) {
-                    pageNum = i + 1;
-                  } else if (currentPage >= totalPages - 2) {
-                    pageNum = totalPages - 4 + i;
-                  } else {
-                    pageNum = currentPage - 2 + i;
-                  }
-                  return (
+            {totalPages > 0 && (
+              <div className="mt-60">
+                <ul className="pagination flex-center flex-wrap gap-8">
+                  <li className="page-item">
                     <button
-                      key={pageNum}
-                      onClick={() => handlePageChange(pageNum)}
-                      className={`pagination-btn btn rounded-8 px-16 py-8 ${
-                        currentPage === pageNum ? "btn-main" : "btn-outline-gray"
-                      }`}
+                      className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                      onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
+                      disabled={currentPage <= 1}
                     >
-                      {pageNum}
+                      <i className="ph-bold ph-arrow-left" />
                     </button>
-                  );
-                })}
-                <button
-                  onClick={() => handlePageChange(currentPage + 1)}
-                  disabled={currentPage >= totalPages}
-                  className="pagination-btn btn btn-outline-gray rounded-8 px-16 py-8 disabled:opacity-50"
-                >
-                  <i className="ph ph-caret-right" />
-                </button>
+                  </li>
+
+                  {(() => {
+                    const pages = [];
+                    const showPage = (num) => (
+                      <li key={num} className={`page-item ${currentPage === num ? 'active' : ''}`}>
+                        <button
+                          className="page-link h-48 w-48 flex-center text-md rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                          onClick={() => handlePageChange(num)}
+                        >
+                          {num}
+                        </button>
+                      </li>
+                    );
+                    const showEllipsis = (key) => (
+                      <li key={key} className="page-item">
+                        <span className="page-link h-48 w-48 flex-center text-md text-gray-400 border-0">...</span>
+                      </li>
+                    );
+
+                    if (totalPages <= 5) {
+                      for (let i = 1; i <= totalPages; i++) pages.push(showPage(i));
+                    } else {
+                      pages.push(showPage(1));
+                      if (currentPage > 3) pages.push(showEllipsis('start'));
+                      const start = Math.max(2, currentPage - 1);
+                      const end = Math.min(totalPages - 1, currentPage + 1);
+                      for (let i = start; i <= end; i++) pages.push(showPage(i));
+                      if (currentPage < totalPages - 2) pages.push(showEllipsis('end'));
+                      pages.push(showPage(totalPages));
+                    }
+                    return pages;
+                  })()}
+
+                  <li className="page-item">
+                    <button
+                      className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                      onClick={() => currentPage < totalPages && handlePageChange(currentPage + 1)}
+                      disabled={currentPage >= totalPages}
+                    >
+                      <i className="ph-bold ph-arrow-right" />
+                    </button>
+                  </li>
+                </ul>
               </div>
             )}
           </div>
