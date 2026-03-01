@@ -11,7 +11,7 @@ yarn devda mj aaa aa h
 # or ds
 pnpm dev hello change
 # or
-bun devd a
+bun devd aaeasda 
 ```aaaaaaa
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
