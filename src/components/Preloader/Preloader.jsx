@@ -52,11 +52,9 @@ const Preloader = ({ onComplete }) => {
     setTimeout(() => {
       onComplete && onComplete();
 
-      // Redirect based on shop type
-      if (shopType === "retail") {
-        router.push("/?mode=retail");
-      } else if (shopType === "wholesale") {
-        router.push("/?mode=wholesale");
+      // Keep current URL for retail so deep links (e.g. product pages) are preserved
+      if (shopType === "wholesale") {
+        router.push("/wholesale");
       }
     }, 500);
   };
