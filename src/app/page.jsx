@@ -13,6 +13,7 @@ import PromotionalThree from "@/components/PromotionalThree";
 import RecommendedOne from "@/components/RecommendedOne";
 import TopVendorsOne from "@/components/TopVendorsOne";
 import Trending from "@/components/Trending";
+import RakamariProductsHome from "@/components/RakamariProductsHome";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
@@ -42,8 +43,31 @@ const getHomePageData = async () => {
   }
 };
 
+const getRakamariProducts = async () => {
+  try {
+    const res = await fetch(
+      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=6",
+      {
+        next: { revalidate: 300 },
+      }
+    );
+    if (!res.ok) {
+      throw new Error(`HTTP error! status: ${res.status}`);
+    }
+
+    const json = await res.json();
+    return json?.data?.results || json?.results || [];
+  } catch (err) {
+    console.error("Failed to fetch RAKAMARI products:", err);
+    return [];
+  }
+};
+
 const Page = async () => {
-  const homeData = await getHomePageData();
+  const [homeData, rakamariProducts] = await Promise.all([
+    getHomePageData(),
+    getRakamariProducts(),
+  ]);
 
   let bannerMap = {};
   if (homeData?.data?.banner_sections) {
@@ -62,6 +86,7 @@ const Page = async () => {
 
       <FeatureOne data={homeData?.data?.subcategories || []} />
        <TopVendorsOne data={homeData?.data?.stores}/>
+      <RakamariProductsHome products={rakamariProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
       <RecommendedOne data={homeData?.data?.recommended_products} categories={homeData?.data?.categories}  />
