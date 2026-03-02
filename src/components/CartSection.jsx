@@ -271,7 +271,7 @@ const CartSection = () => {
                   <div className="cart-redesign__exclusive">
                     <div className="cart-redesign__exclusive-head">
                       <span className="badge bg-danger-600 text-white px-12 py-6 rounded-pill">Exclusive</span>
-                      <h6 className="mb-0">Rokomari / Exclusive Products</h6>
+                      <h6 className="mb-0">RAKAMARI / Exclusive Products</h6>
                     </div>
 
                     {dropshippingItems.map((item) => (

@@ -6,8 +6,8 @@ import CategoryGrid from "@/components/CategoryGrid";
 import RokomariStore from "@/components/RokomariStore";
 
 export const metadata = {
-  title: "Rokomari Store - Exclusive Products | SobarbazarBD",
-  description: "Shop exclusive products from Rokomari store with fast delivery",
+  title: "RAKAMARI Store - Exclusive Products | SobarbazarBD",
+  description: "Shop exclusive products from RAKAMARI store with fast delivery",
 };
 
 const BASE_URL = "https://api.hetdcl.com";
@@ -55,7 +55,7 @@ const RokomariPage = async ({ searchParams }) => {
     <>
       <ColorInit color={true} />
       <ScrollToTopInit color="#FA6400" />
-      <Breadcrumb title="Rokomari Store" />
+      <Breadcrumb title="RAKAMARI Store" />
       
       {/* Product Banner Slider */}
       <ProductBannerSlider featuredProducts={featuredProducts} />

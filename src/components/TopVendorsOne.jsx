@@ -8,7 +8,7 @@ const TopVendorsOne = ({ data }) => {
   // Add Rokomari fake store at the beginning
   const rokomariStore = {
     id: "rokomari",
-    name: "Rokomari",
+    name: "RAKAMARI",
     logo: "/assets/images/thumbs/rokomari-logo.png",
     isExclusive: true
   };

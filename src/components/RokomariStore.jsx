@@ -312,7 +312,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                     </div>
                   </div>
                   
-                  <h6 className="title mt-32">Rokomari</h6>
+                  <h6 className="title mt-32">RAKAMARI</h6>
                   <span className="text-neutral-600 text-sm d-block fw-semibold">
                     Online Shopping Store
                   </span>
@@ -552,7 +552,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                         <div className="position-absolute top-0 start-0 m-12 z-2">
                           <span className="badge bg-danger-600 text-white px-12 py-4 rounded-pill">
                             <i className="ph ph-storefront-fill me-4" />
-                            Rokomari
+                            RAKAMARI
                           </span>
                         </div>
 

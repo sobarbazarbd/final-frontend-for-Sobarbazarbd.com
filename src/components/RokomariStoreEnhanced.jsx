@@ -142,7 +142,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
             <div className="product-badges position-absolute top-0 start-0 p-3 z-3">
               <span className="rokomari-badge bg-main-600 text-white px-3 py-2 rounded-pill fw-semibold mb-2">
                 <i className="ph ph-storefront-fill me-2" />
-                Rokomari
+                RAKAMARI
               </span>
               {discountPercent > 0 && (
                 <span className="discount-badge bg-danger-gradient text-white px-3 py-2 rounded-pill fw-semibold">
@@ -372,7 +372,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
                     </div>
 
                     <h4 className="vendor-card__title text-18 fw-600 text-heading mb-8">
-                      Rokomari Store
+                      RAKAMARI Store
                     </h4>
                     <p className="vendor-card__desc text-gray-500 mb-16">
                       Premium quality products with fast delivery

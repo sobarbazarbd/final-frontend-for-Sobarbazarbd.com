@@ -46,7 +46,7 @@ const VendorsList = () => {
   // Add Rokomari fake store at the beginning
   const rokomariStore = {
     id: "rokomari",
-    name: "Rokomari",
+    name: "RAKAMARI",
     code: "ROKO2024",
     city: "Online Shopping Store",
     description: "Exclusive products with fast delivery and quality guarantee. Discover our premium collection.",
