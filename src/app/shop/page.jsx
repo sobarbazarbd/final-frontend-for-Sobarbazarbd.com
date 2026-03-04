@@ -10,24 +10,66 @@ export const metadata = {
 
 const BASE_URL = "https://api.hetdcl.com";
 
+async function parseJsonSafely(res, fallback = null) {
+  try {
+    const text = await res.text();
+    if (!text) return fallback;
+    return JSON.parse(text);
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function normalizeArrayPayload(payload) {
+  if (Array.isArray(payload?.data)) return payload.data;
+  if (Array.isArray(payload?.results)) return payload.results;
+  if (Array.isArray(payload)) return payload;
+  return [];
+}
+
+function normalizePaginatedPayload(payload) {
+  const source = payload?.data ?? payload;
+  if (source && Array.isArray(source.results)) {
+    return {
+      ...source,
+      results: source.results,
+      count: Number.isFinite(Number(source.count))
+        ? Number(source.count)
+        : source.results.length,
+    };
+  }
+  if (Array.isArray(source)) {
+    return { results: source, count: source.length };
+  }
+  return { results: [], count: 0 };
+}
+
 async function getCategories() {
-  const res = await fetch(
-    `${BASE_URL}/api/v1.0/stores/categories/?pagination=0`,
-    { cache: "no-store" }
-  );
-  if (!res.ok) return null;
-  const json = await res.json();
-  return json?.data ?? null;
+  try {
+    const res = await fetch(
+      `${BASE_URL}/api/v1.0/stores/categories/?pagination=0`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return [];
+    const json = await parseJsonSafely(res, {});
+    return normalizeArrayPayload(json);
+  } catch (error) {
+    return [];
+  }
 }
 
 async function getBrands() {
-  const res = await fetch(
-    `${BASE_URL}/api/v1.0/stores/brands/?pagination=0`,
-    { cache: "no-store" }
-  );
-  if (!res.ok) return null;
-  const json = await res.json();
-  return json?.data ?? null;
+  try {
+    const res = await fetch(
+      `${BASE_URL}/api/v1.0/stores/brands/?pagination=0`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return [];
+    const json = await parseJsonSafely(res, {});
+    return normalizeArrayPayload(json);
+  } catch (error) {
+    return [];
+  }
 }
 
 async function getStoreById(storeId) {
@@ -37,7 +79,7 @@ async function getStoreById(storeId) {
       { cache: "no-store" }
     );
     if (!res.ok) return null;
-    const json = await res.json();
+    const json = await parseJsonSafely(res, {});
     return json.data ?? null;
   } catch (e) {
     console.error("Error fetching store:", e);
@@ -88,11 +130,40 @@ async function getProducts({
   const url = `${BASE_URL}/api/v1.0/customers/products/?${params.join("&")}`;
   try {
     const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return null;
-    const json = await res.json();
-    return json?.data ?? null;
+    if (!res.ok) return { results: [], count: 0 };
+    const json = await parseJsonSafely(res, {});
+    return normalizePaginatedPayload(json);
   } catch (e) {
-    return null;
+    return { results: [], count: 0 };
+  }
+}
+
+async function getExclusiveProducts({
+  page,
+  page_size,
+  search,
+  min_price,
+  max_price,
+  min_rating,
+  ordering,
+}) {
+  const params = [];
+  if (search) params.push(`search=${encodeURIComponent(search)}`);
+  if (min_price) params.push(`min_price=${min_price}`);
+  if (max_price) params.push(`max_price=${max_price}`);
+  if (min_rating) params.push(`min_rating=${min_rating}`);
+  if (ordering) params.push(`ordering=${ordering}`);
+  params.push(`page_size=${page_size || 20}`);
+  if (page) params.push(`page=${page}`);
+
+  const url = `${BASE_URL}/api/v1.0/customers/exclusive/?${params.join("&")}`;
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return { results: [], count: 0 };
+    const json = await parseJsonSafely(res, {});
+    return normalizePaginatedPayload(json);
+  } catch (e) {
+    return { results: [], count: 0 };
   }
 }
 
@@ -113,29 +184,49 @@ const Page = async ({ searchParams }) => {
   const lat = params?.lat || null;
   const lng = params?.lng || null;
 
-  const categories = await getCategories();
-  const brands = await getBrands();
-  const productsData = await getProducts({
-    category: selectedCategory,
-    subcategories: subCategory,
-    brand: selectedBrand,
-    store: selectedStore,
-    page: currentPage,
-    page_size: pageSize,
-    search,
-    min_price: minPrice,
-    max_price: maxPrice,
-    min_rating: minRating,
-    ordering: ordering,
-    lat,
-    lng,
-  });
+  const shouldIncludeExclusive =
+    !selectedCategory && !subCategory && !selectedBrand && !selectedStore;
 
-  // Fetch store data if store is selected
-  const storeData = selectedStore ? await getStoreById(selectedStore) : null;
+  const [categories, brands, productsData, exclusiveProductsData, storeData] =
+    await Promise.all([
+      getCategories(),
+      getBrands(),
+      getProducts({
+        category: selectedCategory,
+        subcategories: subCategory,
+        brand: selectedBrand,
+        store: selectedStore,
+        page: currentPage,
+        page_size: pageSize,
+        search,
+        min_price: minPrice,
+        max_price: maxPrice,
+        min_rating: minRating,
+        ordering: ordering,
+        lat,
+        lng,
+      }),
+      shouldIncludeExclusive
+        ? getExclusiveProducts({
+            page: currentPage,
+            page_size: pageSize,
+            search,
+            min_price: minPrice,
+            max_price: maxPrice,
+            min_rating: minRating,
+            ordering: ordering,
+          })
+        : Promise.resolve(null),
+      selectedStore ? getStoreById(selectedStore) : Promise.resolve(null),
+    ]);
+
+  const safeProductsData = productsData || { results: [], count: 0 };
+  const extraExclusiveProducts = shouldIncludeExclusive
+    ? (exclusiveProductsData?.results || [])
+    : [];
 
   // SSR loading/error handling
-  if (!categories || !brands || !productsData) {
+  if (!safeProductsData) {
     return <div>Loading or error...</div>;
   }
 
@@ -153,7 +244,8 @@ const Page = async ({ searchParams }) => {
       <ShopSection
         categories={categories}
         brands={brands}
-        productsData={productsData}
+        productsData={safeProductsData}
+        exclusiveProducts={extraExclusiveProducts}
         selectedCategory={selectedCategory}
         selectedBrand={selectedBrand}
         selectedStore={selectedStore}

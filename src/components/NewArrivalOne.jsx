@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Slider from "react-slick";
+import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 
@@ -34,9 +35,9 @@ function SamplePrevArrow(props) {
 }
 
 const NewArrivalOne = ({ data }) => {
-  const { addToCart, refreshCart } = useCart();
+  const { addToCart, addDropshippingToCart, refreshCart } = useCart();
   const [addingId, setAddingId] = React.useState(null);
-  const router = typeof window !== "undefined" ? require("next/navigation").useRouter() : null;
+  const router = useRouter();
 
   const settings = {
     dots: false,
@@ -87,10 +88,48 @@ const NewArrivalOne = ({ data }) => {
               const oldPrice = product.default_variant?.discount
                 ? price + product.default_variant.discount
                 : null;
+              const isExclusive = Boolean(product?.is_exclusive);
+              const exclusiveId = Number(
+                product?.exclusive_id ??
+                  product?.exclusive_product_id ??
+                  String(product?.id || "").replace("exclusive-", "")
+              );
+              const detailUrl =
+                isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
+                  ? `/exclusive/${exclusiveId}`
+                  : `/shop/${product.id}`;
 
               // --- Add to Cart handler ---
               const handleAddToCart = async (e) => {
                 e.preventDefault();
+                if (isExclusive) {
+                  if (product?.is_variable && (product?.product_images?.length || 0) > 0) {
+                    if (router) router.push(detailUrl);
+                    return;
+                  }
+                  if (!Number.isFinite(exclusiveId) || exclusiveId <= 0) {
+                    toast.error("Exclusive product is not ready yet.");
+                    return;
+                  }
+                  setAddingId(product.id);
+                  const result = await addDropshippingToCart({
+                    productId: exclusiveId,
+                    droplooImageId: null,
+                    size: "",
+                    color: "",
+                    unitPrice: price || 0,
+                    quantity: 1,
+                  });
+                  setAddingId(null);
+                  if (result.success) {
+                    refreshCart();
+                    toast.success("Added to cart!");
+                  } else {
+                    toast.error(result.error || "Failed to add to cart");
+                  }
+                  return;
+                }
+
                 if (!product.default_variant?.id) {
                   toast.error("No variant available for this product.");
                   return;
@@ -140,7 +179,7 @@ const NewArrivalOne = ({ data }) => {
                   <div className="product-card px-8 py-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
                     {/* Product Image */}
                     <Link
-                      href={`/shop/${product.id}`}
+                      href={detailUrl}
                       className="product-card__thumb flex-center"
                     >
                       <img src={image} alt={product.name} />
@@ -151,7 +190,7 @@ const NewArrivalOne = ({ data }) => {
                       {/* Title */}
                       <h6 className="title text-lg fw-semibold mt-12 mb-8">
                         <Link
-                          href={`/shop/${product.id}`}
+                          href={detailUrl}
                           className="link text-line-2"
                         >
                           {product.name}
@@ -194,7 +233,10 @@ const NewArrivalOne = ({ data }) => {
                           {addingId === product.id ? (
                             "Adding..."
                           ) : (
-                            <>Add <i className="ph ph-shopping-cart" /></>
+                            <>
+                              {isExclusive && product?.is_variable ? "Select" : "Add"}{" "}
+                              <i className="ph ph-shopping-cart" />
+                            </>
                           )}
                         </button>
                       </div>

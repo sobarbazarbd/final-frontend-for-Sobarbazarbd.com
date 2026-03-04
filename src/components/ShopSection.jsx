@@ -12,6 +12,7 @@ const ShopSection = ({
   categories,
   brands,
   productsData,
+  exclusiveProducts = [],
   selectedCategory,
   selectedBrand,
   selectedStore,
@@ -76,7 +77,7 @@ const ShopSection = ({
   }, [minRatingParam]);
 
   let sidebarController = () => setActive(!active);
-  const { addToCart, refreshCart } = useCart();
+  const { addToCart, addDropshippingToCart, refreshCart } = useCart();
 
   // Products data
   const products = productsData?.results || [];
@@ -226,15 +227,17 @@ const ShopSection = ({
 
   const handleAddToCart = async (product, e) => {
     e.preventDefault();
-    if (!product.default_variant?.id) {
-      toast.error("No variant available for this product.");
-      return;
-    }
+
     // Capture position before async call (event gets nullified after await)
     const btnRect = e.currentTarget.getBoundingClientRect();
     const flyStartX = btnRect.left + btnRect.width / 2;
     const flyStartY = btnRect.top;
     const flyImage = product.images?.[0]?.image || "/assets/images/thumbs/product-two-img1.png";
+
+    if (!product.default_variant?.id) {
+      toast.error("No variant available for this product.");
+      return;
+    }
 
     setAddingId(product.id);
     const result = await addToCart(product.default_variant.id, 1);
@@ -257,6 +260,32 @@ const ShopSection = ({
         </span>,
         { duration: 4000 }
       );
+    } else {
+      toast.error(result.error || "Failed to add to cart");
+    }
+  };
+
+  const handleAddExclusiveToCart = async (product, e) => {
+    e.preventDefault();
+    if (product.is_variable && product.product_images?.length > 0) {
+      router.push(`/exclusive/${product.id}`);
+      return;
+    }
+
+    setAddingId(`exclusive-${product.id}`);
+    const result = await addDropshippingToCart({
+      productId: product.id,
+      droplooImageId: null,
+      size: "",
+      color: "",
+      unitPrice: product.display_price || product.selling_price || product.regular_price || 0,
+      quantity: 1,
+    });
+    setAddingId(null);
+
+    if (result.success) {
+      refreshCart();
+      toast.success("Added to cart!");
     } else {
       toast.error(result.error || "Failed to add to cart");
     }
@@ -1043,6 +1072,87 @@ const ShopSection = ({
                 {renderProducts()}
               </div>
             </div>
+
+            {/* RAKAMARI Exclusive Products */}
+            {exclusiveProducts.length > 0 && (
+              <div className='mt-60'>
+                <div className='flex-between gap-16 flex-wrap mb-24'>
+                  <h5 className='mb-0'>RAKAMARI Exclusive Products</h5>
+                  <Link href='/rokomari' className='text-main-600 fw-medium hover-text-decoration-underline'>
+                    View All
+                  </Link>
+                </div>
+                <div className='row g-30'>
+                  {exclusiveProducts.map((product) => {
+                    const currentPrice =
+                      product.display_price || product.selling_price || product.regular_price || 0;
+                    const cardId = `exclusive-${product.id}`;
+                    return (
+                      <div key={cardId} className='col-xxl-3 col-lg-4 col-sm-6 col-12'>
+                        <div className='product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 hover-shadow-lg overflow-hidden'>
+                          <div className="position-absolute top-0 start-0 m-12 z-2">
+                            <span className='badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
+                              Exclusive
+                            </span>
+                          </div>
+                          <Link
+                            href={`/exclusive/${product.id}`}
+                            className='product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8'
+                            style={{ height: '220px' }}
+                          >
+                            <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
+                              <img
+                                src={product.image_url || "/assets/images/thumbs/product-two-img1.png"}
+                                alt={product.name}
+                                className="img-fluid max-h-100 object-fit-contain"
+                                style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                                onError={(e) => {
+                                  e.target.onerror = null;
+                                  e.target.src = "/assets/images/thumbs/product-two-img1.png";
+                                }}
+                              />
+                            </div>
+                          </Link>
+                          <div className='product-card__content mt-16'>
+                            <h6 className='title text-lg fw-semibold mb-12'>
+                              <Link
+                                href={`/exclusive/${product.id}`}
+                                className='link text-gray-900 hover-text-main-600 text-line-2'
+                              >
+                                {product.name}
+                              </Link>
+                            </h6>
+                            <div className='product-card__price my-20'>
+                              <span className='text-heading text-md fw-semibold'>
+                                ৳{Number(currentPrice).toLocaleString()}
+                                <span className='text-gray-500 fw-normal'> /Qty</span>
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              className='btn btn-main w-100 py-12 px-24 rounded-8 d-flex align-items-center justify-content-center gap-8 fw-medium'
+                              onClick={(e) => handleAddExclusiveToCart(product, e)}
+                              disabled={addingId === cardId}
+                            >
+                              {addingId === cardId ? (
+                                <>
+                                  <span className="spinner-border spinner-border-sm me-2"></span>
+                                  Adding...
+                                </>
+                              ) : (
+                                <>
+                                  {product.is_variable ? "Select Options" : "Add To Cart"} <i className='ph ph-shopping-cart' />
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Pagination */}
             {totalPages > 1 && (

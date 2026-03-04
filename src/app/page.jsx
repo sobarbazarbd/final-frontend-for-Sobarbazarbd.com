@@ -46,7 +46,7 @@ const getHomePageData = async () => {
 const getRakamariProducts = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=6",
+      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
         next: { revalidate: 300 },
       }
@@ -61,6 +61,99 @@ const getRakamariProducts = async () => {
     console.error("Failed to fetch RAKAMARI products:", err);
     return [];
   }
+};
+
+const toNumber = (value, fallback = 0) => {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+
+const mapExclusiveToHomeProduct = (product) => {
+  const regularPrice = toNumber(product?.regular_price, 0);
+  const displayPrice = toNumber(
+    product?.display_price ?? product?.selling_price ?? product?.regular_price,
+    0
+  );
+  const discountAmount =
+    regularPrice > 0 && displayPrice > 0 && displayPrice < regularPrice
+      ? regularPrice - displayPrice
+      : 0;
+
+  return {
+    id: `exclusive-${product.id}`,
+    exclusive_id: product.id,
+    is_exclusive: true,
+    is_variable: Boolean(product?.is_variable),
+    product_images: Array.isArray(product?.product_images) ? product.product_images : [],
+    name: product?.name || "Exclusive Product",
+    images: [
+      {
+        image: product?.image_url || "/assets/images/thumbs/product-two-img1.png",
+        alt_text: product?.name || "Exclusive Product",
+      },
+    ],
+    store: {
+      id: "rokomari",
+      name: "RAKAMARI",
+      logo: "/assets/images/thumbs/rokomari-logo.png",
+    },
+    subcategories: [],
+    rating: toNumber(product?.rating, 0),
+    reviews: 0,
+    review_count: 0,
+    default_variant: {
+      id: null,
+      name: product?.is_variable ? "Select Variant" : "Default",
+      price: regularPrice || displayPrice,
+      final_price: displayPrice || regularPrice,
+      discount: discountAmount,
+      stock: toNumber(product?.qty, 0),
+      sold: 0,
+    },
+    display_price: displayPrice,
+    regular_price: regularPrice,
+    selling_price: toNumber(product?.selling_price, displayPrice),
+  };
+};
+
+const getProductKey = (product) => {
+  if (!product) return "unknown";
+  if (product?.is_exclusive) {
+    return `x-${product?.exclusive_id ?? product?.id}`;
+  }
+  return `r-${product?.id}`;
+};
+
+const dedupeProducts = (products = []) => {
+  const map = new Map();
+  products.forEach((product) => {
+    if (!product) return;
+    const key = getProductKey(product);
+    if (!map.has(key)) {
+      map.set(key, product);
+    }
+  });
+  return Array.from(map.values());
+};
+
+const hashString = (value) => {
+  let hash = 0;
+  const str = String(value ?? "");
+  for (let i = 0; i < str.length; i += 1) {
+    hash = ((hash << 5) - hash + str.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+};
+
+const pickRandomProducts = (products = [], limit = 0, salt = "default") => {
+  if (!Array.isArray(products) || products.length === 0 || limit <= 0) return [];
+  const timeBucket = Math.floor(Date.now() / (1000 * 60 * 10)); // rotate every 10 mins
+  const seeded = [...products].sort((a, b) => {
+    const scoreA = hashString(`${salt}-${timeBucket}-${getProductKey(a)}`);
+    const scoreB = hashString(`${salt}-${timeBucket}-${getProductKey(b)}`);
+    return scoreA - scoreB;
+  });
+  return seeded.slice(0, Math.min(limit, seeded.length));
 };
 
 const Page = async () => {
@@ -78,6 +171,32 @@ const Page = async () => {
     });
   }
 
+  const recommendedProducts = homeData?.data?.recommended_products || [];
+  const newlyArrivedProducts = homeData?.data?.newly_arrived_products || [];
+  const mappedExclusiveForHome = (rakamariProducts || []).map(mapExclusiveToHomeProduct);
+  const productPool = dedupeProducts([
+    ...recommendedProducts,
+    ...newlyArrivedProducts,
+    ...mappedExclusiveForHome,
+  ]);
+
+  const rakamariHomeProducts = pickRandomProducts(
+    rakamariProducts || [],
+    12,
+    "rakamari-home"
+  );
+  const recommendedHomeProducts = pickRandomProducts(
+    productPool,
+    24,
+    "recommended"
+  );
+  const hotDealsHomeProducts = pickRandomProducts(productPool, 18, "hot-deals");
+  const trendingHomeProducts = pickRandomProducts(productPool, 24, "trending");
+  const dealsHomeProducts = pickRandomProducts(productPool, 18, "deals");
+  const bestSellsHomeProducts = pickRandomProducts(productPool, 8, "best-sells");
+  const organicHomeProducts = pickRandomProducts(productPool, 18, "organic");
+  const newArrivalHomeProducts = pickRandomProducts(productPool, 18, "new-arrival");
+
   return (
     <>
       <ScrollToTopInit color="#299E60" />
@@ -86,23 +205,23 @@ const Page = async () => {
 
       <FeatureOne data={homeData?.data?.subcategories || []} />
        <TopVendorsOne data={homeData?.data?.stores}/>
-      <RakamariProductsHome products={rakamariProducts} />
+      <RakamariProductsHome products={rakamariHomeProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
-      <RecommendedOne data={homeData?.data?.recommended_products} categories={homeData?.data?.categories}  />
-      <HotDealsOne section={bannerMap?.Deals}  data={homeData?.data?.recommended_products} />
+      <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories}  />
+      <HotDealsOne section={bannerMap?.Deals}  data={hotDealsHomeProducts} />
       <PopularProductsOne categories={homeData?.data?.categories} section={bannerMap?.PopularProducts} />
-      <Trending data={homeData?.data?.recommended_products} />
-      <DealsOne section={bannerMap?.Deals}  data={homeData?.data?.recommended_products} />
+      <Trending data={trendingHomeProducts} />
+      <DealsOne section={bannerMap?.Deals}  data={dealsHomeProducts} />
       <PromotionalThree section={bannerMap?.PromotionalTwo} />
       <OfferOne section={bannerMap?.Offer} />
       
      
-      <BestSellsOne section={bannerMap?.Deals} data={homeData?.data?.recommended_products} />
-      <OrganicOne section={bannerMap?.Deals}  data={homeData?.data?.recommended_products} />
+      <BestSellsOne section={bannerMap?.Deals} data={bestSellsHomeProducts} />
+      <OrganicOne section={bannerMap?.Deals}  data={organicHomeProducts} />
       {/* <ShortProductOne /> */}
       <BrandOne data={homeData?.data?.brands || []} />
-      <NewArrivalOne data={homeData?.data?.newly_arrived_products} />
+      <NewArrivalOne data={newArrivalHomeProducts} />
     </>
   );
 };

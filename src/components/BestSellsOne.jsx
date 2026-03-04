@@ -81,6 +81,16 @@ const BestSellsOne = ({ section, data = [] }) => {
                   const badgeClass = "bg-danger-600";
                   const sold = product.sold ?? "18/35";
                   const progress = product.progress ?? 35;
+                  const isExclusive = Boolean(product?.is_exclusive);
+                  const exclusiveId = Number(
+                    product?.exclusive_id ??
+                      product?.exclusive_product_id ??
+                      String(product?.id || "").replace("exclusive-", "")
+                  );
+                  const detailUrl =
+                    isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
+                      ? `/exclusive/${exclusiveId}`
+                      : `/shop/${product.id}`;
 
                   return (
                     <div className='col-md-6' key={product.id}>
@@ -92,7 +102,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                             {badgeText}
                           </span>
                           <Link
-                            href={`/shop/${product.id}`}
+                            href={detailUrl}
                             className='product-card__thumb flex-center'
                           >
                             <img src={imageUrl} alt={product.name} />
@@ -137,7 +147,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                           </div>
                           <h6 className='title text-lg fw-semibold mt-12 mb-8'>
                             <Link
-                              href={`/product-details/${product.id}`}
+                              href={detailUrl}
                               className='link text-line-2'
                             >
                               {product.name}

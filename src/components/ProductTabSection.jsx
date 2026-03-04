@@ -6,23 +6,72 @@ import toast from "react-hot-toast";
 
 export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
   const router = useRouter();
-  const { addToCart, refreshCart } = useCart
+  const { addToCart, addDropshippingToCart, refreshCart } = useCart
     ? useCart()
-    : { addToCart: () => {}, refreshCart: () => {} };
+    : {
+        addToCart: async () => ({ success: false }),
+        addDropshippingToCart: async () => ({ success: false }),
+        refreshCart: () => {},
+      };
   const [addingId, setAddingId] = useState(null);
 
   const { name, brand, default_variant, images, store, badge } = product;
+  const isExclusive = Boolean(product?.is_exclusive);
+  const exclusiveId = Number(
+    product?.exclusive_id ??
+      product?.exclusive_product_id ??
+      String(product?.id || "").replace("exclusive-", "")
+  );
+  const detailUrl =
+    isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
+      ? `/exclusive/${exclusiveId}`
+      : `/shop/${product.id}`;
   const imageUrl =
     images?.[0]?.image || "https://via.placeholder.com/200x200?text=No+Image";
   const rating = product.rating ?? 4.5;
   const reviews = product.reviews ?? 32;
  
   const handleProductClick = () => {
-    router.push(`/shop/${product.id}`);
+    router.push(detailUrl);
   };
 
   const handleAddToCart = async (e) => {
     e.stopPropagation();
+    if (isExclusive) {
+      if (product?.is_variable && (product?.product_images?.length || 0) > 0) {
+        router.push(detailUrl);
+        return;
+      }
+      if (!Number.isFinite(exclusiveId) || exclusiveId <= 0) {
+        toast.error("Exclusive product is not ready yet.");
+        return;
+      }
+      const unitPrice =
+        default_variant?.final_price ??
+        default_variant?.price ??
+        product?.display_price ??
+        product?.selling_price ??
+        product?.regular_price ??
+        0;
+      setAddingId(product.id);
+      const result = await addDropshippingToCart({
+        productId: exclusiveId,
+        droplooImageId: null,
+        size: "",
+        color: "",
+        unitPrice,
+        quantity: 1,
+      });
+      setAddingId(null);
+      if (result.success) {
+        refreshCart();
+        toast.success("Added to cart!");
+      } else {
+        toast.error(result.error || "Failed to add to cart");
+      }
+      return;
+    }
+
     if (!default_variant?.id) {
       toast.error("No variant available for this product.");
       return;

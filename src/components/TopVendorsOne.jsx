@@ -3,9 +3,7 @@ import React from "react";
 import Link from "next/link";
 
 const TopVendorsOne = ({ data }) => {
-  if (!data || data.length === 0) return null;
-
-  // Add Rokomari fake store at the beginning
+  // Keep RAKAMARI visible even if API stores are empty
   const rokomariStore = {
     id: "rokomari",
     name: "RAKAMARI",
@@ -13,7 +11,21 @@ const TopVendorsOne = ({ data }) => {
     isExclusive: true
   };
 
-  const vendors = [rokomariStore, ...data];
+  const apiVendors = Array.isArray(data) ? data : [];
+  const hasRakamariFromApi = apiVendors.some(
+    (vendor) =>
+      String(vendor?.id || "").toLowerCase() === "rokomari" ||
+      String(vendor?.name || "").trim().toLowerCase() === "rakamari"
+  );
+
+  const middleIndex = Math.floor(apiVendors.length / 2);
+  const vendors = hasRakamariFromApi
+    ? apiVendors
+    : [
+        ...apiVendors.slice(0, middleIndex),
+        rokomariStore,
+        ...apiVendors.slice(middleIndex),
+      ];
 
   return (
     <section className='top-vendors py-80'>
