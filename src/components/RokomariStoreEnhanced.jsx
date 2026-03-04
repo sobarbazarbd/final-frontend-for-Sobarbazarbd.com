@@ -117,7 +117,7 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
     }
   };
 
-  const ProductCard = ({ product, isDiscount = false }) => {
+  const ProductCard = ({ product }) => {
     const currentPrice = Number(
       product.display_price || product.selling_price || product.regular_price || 0
     );
@@ -133,85 +133,79 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
         : 0);
     const stockCount = Number(product?.stock_quantity ?? product?.qty ?? 0);
     const inStock = stockCount > 0;
-    const ratingValue = Number(product?.rating || 4.8).toFixed(1);
-    const saveAmount = hasDiscount ? regularPrice - currentPrice : 0;
     const imageSrc =
       product.thumbnail ||
       product.image_url ||
       product.image ||
       "/assets/images/thumbs/product-img1.png";
+
+    const detailUrl = `/exclusive/${product.id}`;
+    const oldPrice = hasDiscount ? regularPrice : null;
+    const storeName = "RAKAMARI";
+    const isVariable = Boolean(product?.is_variable);
+    const disableAdd = addingId === product.id || (!inStock && !isVariable);
+
     return (
-      <div className={`rokomari-product-card h-100 position-relative transition-all ${isDiscount ? "discount-card" : ""}`}>
-        <div className="product-card-inner bg-white rounded-20 overflow-hidden h-100 position-relative">
-          <div className="product-badges position-absolute top-0 start-0 p-3 z-3">
-            <span className="rokomari-badge bg-main-600 text-white px-3 py-2 rounded-pill fw-semibold">
-              <i className="ph ph-storefront-fill me-2" />
-              RAKAMARI
+      <div className="product-card px-8 py-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 h-100">
+        {discountPercent > 0 && (
+          <span className="product-card__badge bg-danger-600 px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0">
+            -{discountPercent}%
+          </span>
+        )}
+
+        <Link href={detailUrl} className="product-card__thumb flex-center">
+          <img
+            src={imageSrc}
+            alt={product.name}
+            onError={(e) => {
+              e.currentTarget.src = "/assets/images/thumbs/product-img1.png";
+            }}
+          />
+        </Link>
+
+        <div className="product-card__content mt-12">
+          <h6 className="title text-lg fw-semibold mt-12 mb-8">
+            <Link href={detailUrl} className="link text-line-2">
+              {product.name}
+            </Link>
+          </h6>
+
+          <div className="flex-align gap-4">
+            <span className="text-main-600 text-md d-flex">
+              <i className="ph-fill ph-storefront" />
             </span>
-            {discountPercent > 0 && (
-              <span className="discount-badge bg-danger-gradient text-white px-3 py-2 rounded-pill fw-semibold">
-                <i className="ph ph-fire me-2" />
-                -{discountPercent}%
-              </span>
-            )}
+            <span className="text-gray-500 text-xs">By {storeName}</span>
           </div>
-          <Link href={`/exclusive/${product.id}`} className="product-card__thumb d-block">
-            <div className="product-image-shell">
-              <img
-                src={imageSrc}
-                alt={product.name}
-                className="product-image w-100 h-100"
-                onError={(e) => {
-                  e.currentTarget.src = "/assets/images/thumbs/product-img1.png";
-                }}
-              />
-            </div>
-          </Link>
-          <div className="product-card__content p-4">
-            <div className="product-rating mb-2">
-              <span className="rating-chip">
-                <i className="ph-fill ph-star" />
-                {ratingValue}
-              </span>
-              <span className={`stock-chip ${inStock ? "in" : "out"}`}>
-                {inStock ? "In Stock" : "Out of Stock"}
-              </span>
-            </div>
-            <h6 className="product-title fw-semibold mb-2 text-line-2">
-              <Link href={`/exclusive/${product.id}`} className="text-heading text-decoration-none hover-text-main">
-                {product.name}
-              </Link>
-            </h6>
-            <p className="product-subtitle mb-3">Fast delivery from RAKAMARI store</p>
-            <div className="product-price mb-3">
-              <span className="price-current text-main fw-bold">
-                Tk {currentPrice.toLocaleString()}
-              </span>
-              {hasDiscount && (
-                <span className="price-original text-gray-400 text-decoration-line-through">
-                  Tk {regularPrice.toLocaleString()}
+
+          <div className="flex-between gap-8 mt-24 flex-wrap">
+            <div className="product-card__price">
+              {oldPrice && (
+                <span className="text-gray-400 text-md fw-semibold text-decoration-line-through d-block">
+                  Tk {oldPrice.toLocaleString()}
                 </span>
               )}
+              <span className="text-heading text-md fw-semibold">
+                Tk {currentPrice.toLocaleString()}{" "}
+                <span className="text-gray-500 fw-normal">/Qty</span>
+              </span>
             </div>
-            {hasDiscount && (
-              <div className="savings text-success mb-3">
-                Save Tk {saveAmount.toLocaleString()}
-              </div>
-            )}
+
             <button
+              type="button"
               onClick={() => handleAddToCart(product)}
-              disabled={addingId === product.id || !inStock}
-              className="product-cart-btn btn bg-main-gradient text-white w-100 fw-semibold border-0"
+              disabled={disableAdd}
+              className="product-card__cart btn btn-main py-11 px-24 rounded-pill flex-align gap-8"
+              style={{
+                pointerEvents: disableAdd ? "none" : "auto",
+                opacity: disableAdd ? 0.7 : 1,
+              }}
             >
               {addingId === product.id ? (
-                <>
-                  <i className="ph ph-spinner spin me-2" />
-                  Adding...
-                </>
+                "Adding..."
               ) : (
                 <>
-                  <i className={`ph ${product?.is_variable ? "ph-cursor-click" : "ph-shopping-cart"} me-2`} />
-                  {product?.is_variable ? "Select Options" : inStock ? "Add To Cart" : "Out of Stock"}
+                  {isVariable ? "Select" : inStock ? "Add" : "Out"}{" "}
+                  <i className="ph ph-shopping-cart" />
                 </>
               )}
             </button>
@@ -267,7 +261,7 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
               <div className="row g-4">
                 {discountProducts.slice(0, 8).map((product, index) => (
                   <div key={product.id} className="col-xxl-3 col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay={index * 50}>
-                    <ProductCard product={product} isDiscount={true} />
+                    <ProductCard product={product} />
                   </div>
                 ))}
               </div>
