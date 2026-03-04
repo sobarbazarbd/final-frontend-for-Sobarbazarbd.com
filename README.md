@@ -9,7 +9,7 @@ npm run dev heelo hello romeodf
 # ordd a  
 yarn devda mj aaa aa hasdasda
 # or ds aded
-pnpm dev hello changeko
+pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb
 # or
 bun devd aaeasda
 jhasd
