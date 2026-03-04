@@ -19,16 +19,19 @@ const Preloader = ({ onComplete }) => {
       return;
     }
 
+    const DOOR_OPEN_DELAY = 320;
+    const WELCOME_SHOW_DELAY = 2100;
+
     // Start door animation after a short delay
     const doorTimer = setTimeout(() => {
       setDoorOpen(true);
-    }, 500);
+    }, DOOR_OPEN_DELAY);
 
     // Show welcome text after door opens
     const welcomeTimer = setTimeout(() => {
       setShowWelcome(true);
       setStage("welcome");
-    }, 2000);
+    }, WELCOME_SHOW_DELAY);
 
     return () => {
       clearTimeout(doorTimer);
@@ -65,7 +68,7 @@ const Preloader = ({ onComplete }) => {
   }
 
   return (
-    <div className={`preloader-container ${fadeOut ? "fade-out" : ""}`}>
+    <div className={`preloader-container stage-${stage} ${fadeOut ? "fade-out" : ""}`}>
       {/* Door Animation */}
       <div className={`door-container ${doorOpen ? "open" : ""}`}>
         {/* Left Door */}
@@ -110,25 +113,20 @@ const Preloader = ({ onComplete }) => {
 
       {/* Welcome Content */}
       <div className={`welcome-content ${showWelcome ? "show" : ""}`}>
-        <div className="welcome-logo">
-          <img src="/assets/images/logo/logo.png" alt="SobarBazarBD" className="logo-img" />
+        <div className="welcome-logo welcome-logo--round">
+          <img
+            src="/assets/images/logo/sobarbazarbd-logo.png"
+            alt="SobarBazarBD"
+            className="logo-img logo-img-round"
+          />
         </div>
-        <h1 className="welcome-title">
-          <span className="welcome-text">Welcome to</span>
-          <span className="brand-name">SobarBazarBD</span>
-        </h1>
-        <p className="welcome-tagline">Your One-Stop Online Shopping Destination</p>
+        <h1 className="welcome-title-single">Welcome to SobarBazarBD</h1>
 
         <button
           className={`start-shopping-btn ${showWelcome ? "show" : ""}`}
           onClick={handleStartShopping}
         >
-          <span className="btn-text">Start Shopping</span>
-          <span className="btn-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </span>
+          <span className="btn-text">Go to Store</span>
         </button>
       </div>
 
