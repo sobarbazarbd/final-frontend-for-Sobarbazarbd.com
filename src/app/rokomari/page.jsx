@@ -1,9 +1,8 @@
+import HeroSection2 from "@/components/HeroSection2";
+import CategoryGrid from "@/components/CategoryGrid";
+import RokomariStoreEnhanced from "@/components/RokomariStoreEnhanced";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
-import Breadcrumb from "@/components/Breadcrumb";
-import ProductBannerSlider from "@/components/ProductBannerSlider";
-import CategoryGrid from "@/components/CategoryGrid";
-import RokomariStore from "@/components/RokomariStore";
 
 export const metadata = {
   title: "RAKAMARI Store - Exclusive Products | SobarbazarBD",
@@ -12,8 +11,25 @@ export const metadata = {
 
 const BASE_URL = "https://api.hetdcl.com";
 
-async function getExclusiveProducts({ page = 1, search = "", minPrice, maxPrice, minRating, ordering } = {}) {
-  const params = [`page=${page}`, "page_size=20"];
+async function parseJsonSafely(res, fallback = null) {
+  try {
+    const text = await res.text();
+    if (!text) return fallback;
+    return JSON.parse(text);
+  } catch {
+    return fallback;
+  }
+}
+
+async function getExclusiveProducts({
+  page = 1,
+  search = "",
+  minPrice,
+  maxPrice,
+  minRating,
+  ordering,
+} = {}) {
+  const params = [`page=${page}`, "page_size=120"];
   if (search) params.push(`search=${encodeURIComponent(search)}`);
   if (minPrice) params.push(`min_price=${minPrice}`);
   if (maxPrice) params.push(`max_price=${maxPrice}`);
@@ -23,8 +39,27 @@ async function getExclusiveProducts({ page = 1, search = "", minPrice, maxPrice,
   try {
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) return null;
-    const json = await res.json();
+    const json = await parseJsonSafely(res, null);
     return json?.data ?? json ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function getHomeHeroSection() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/v1.0/base/home-page-data/`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return null;
+
+    const json = await parseJsonSafely(res, null);
+    const bannerSections = json?.data?.banner_sections;
+    if (!Array.isArray(bannerSections)) return null;
+
+    return (
+      bannerSections.find((section) => section?.type === "HeroBanner") || null
+    );
   } catch {
     return null;
   }
@@ -39,37 +74,86 @@ const RokomariPage = async ({ searchParams }) => {
   const minRating = params?.min_rating;
   const ordering = params?.ordering;
 
-  const productsData = await getExclusiveProducts({ 
-    page: currentPage, 
-    search,
-    minPrice,
-    maxPrice,
-    minRating,
-    ordering
-  });
+  const [productsData, homeHeroSection] = await Promise.all([
+    getExclusiveProducts({
+      page: currentPage,
+      search,
+      minPrice,
+      maxPrice,
+      minRating,
+      ordering,
+    }),
+    getHomeHeroSection(),
+  ]);
 
-  // Get featured products for banner (first 5 products with images)
-  const featuredProducts = productsData?.results?.filter(p => p.thumbnail || p.image)?.slice(0, 5) || [];
+  const totalProducts = Number(productsData?.count || 0);
+  const listedProducts = Array.isArray(productsData?.results)
+    ? productsData.results
+    : [];
+  const discountedCount = listedProducts.filter((item) => {
+    const regular = Number(item?.regular_price || 0);
+    const sale = Number(item?.selling_price || item?.display_price || 0);
+    return regular > 0 && sale > 0 && sale < regular;
+  }).length;
+  const maxListedPrice = listedProducts.reduce((max, product) => {
+    const price = Number(
+      product?.display_price || product?.selling_price || product?.regular_price || 0
+    );
+    return price > max ? price : max;
+  }, 0);
 
   return (
-    <>
-      <ColorInit color={true} />
-      <ScrollToTopInit color="#FA6400" />
-      <Breadcrumb title="RAKAMARI Store" />
-      
-      {/* Product Banner Slider */}
-      <ProductBannerSlider featuredProducts={featuredProducts} />
-      
-      {/* Category Grid - Static Categories */}
-      <CategoryGrid />
-      
-      {/* All Products Section */}
-      <RokomariStore
+    <div className="rokomari-page-modern">
+      <ColorInit color={false} />
+      <ScrollToTopInit color="#299E60" />
+
+      <section className="rokomari-showcase">
+        <div className="container container-lg">
+          <div className="rokomari-showcase__panel">
+            <div className="rokomari-showcase__content">
+              <span className="rokomari-showcase__badge">
+                RAKAMARI Exclusive Store
+              </span>
+              <h1 className="rokomari-showcase__title">
+                Modern Shopping Experience with Trusted Delivery
+              </h1>
+              <p className="rokomari-showcase__subtitle">
+                Curated products, competitive pricing, and smooth checkout in one
+                premium storefront.
+              </p>
+            </div>
+
+            <div className="rokomari-showcase__stats">
+              <div className="rokomari-stat-card">
+                <span className="rokomari-stat-card__value">{totalProducts}+</span>
+                <span className="rokomari-stat-card__label">Exclusive Products</span>
+              </div>
+              <div className="rokomari-stat-card">
+                <span className="rokomari-stat-card__value">{discountedCount}+</span>
+                <span className="rokomari-stat-card__label">Hot Deals Live</span>
+              </div>
+              <div className="rokomari-stat-card">
+                <span className="rokomari-stat-card__value">
+                  ৳{maxListedPrice.toLocaleString()}
+                </span>
+                <span className="rokomari-stat-card__label">Top Product Value</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="rokomari-home-slider-wrap">
+        <HeroSection2 section={homeHeroSection} />
+      </div>
+
+      <CategoryGrid title="Explore RAKAMARI Categories" />
+
+      <RokomariStoreEnhanced
         productsData={productsData}
-        currentPage={currentPage}
         search={search}
       />
-    </>
+    </div>
   );
 };
 

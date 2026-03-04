@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -13,16 +13,16 @@ if (typeof window !== "undefined") {
   AOS = require("aos");
 }
 
-const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
+const RokomariStoreEnhanced = ({ productsData, search }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addDropshippingToCart } = useCart();
   const [addingId, setAddingId] = useState(null);
   const [searchValue, setSearchValue] = useState(search || "");
-  const [grid, setGrid] = useState(false);
   const [active, setActive] = useState(false);
   const [priceRange, setPriceRange] = useState([0, 100000]);
   const [selectedRating, setSelectedRating] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(12);
 
   // Initialize AOS animations
   useEffect(() => {
@@ -36,9 +36,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
   }, []);
 
   const allProducts = productsData?.results || (Array.isArray(productsData) ? productsData : []); 
-  const totalCount = productsData?.count || allProducts.length;
-  const pageSize = 20;
-  const totalPages = Math.ceil(totalCount / pageSize);
+  const totalCount = allProducts.length;
 
   // Split products into discount and regular products
   const discountProducts = allProducts.filter(product => {
@@ -50,20 +48,15 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
     return discountPercent > 0;
   });
 
-  const regularProducts = allProducts.filter(product => {
-    const hasDiscount = product.selling_price && 
-                       product.regular_price && 
-                       Number(product.selling_price) < Number(product.regular_price);
-    const discountPercent = product.discount_percentage || 
-                           (hasDiscount ? Math.round(((product.regular_price - product.selling_price) / product.regular_price) * 100) : 0);
-    return discountPercent === 0;
-  });
-
   const sidebarController = () => setActive(!active);
   const minPriceParam = searchParams.get("min_price");
   const maxPriceParam = searchParams.get("max_price");
   const minRatingParam = searchParams.get("min_rating");
   const sortParam = searchParams.get("ordering");
+
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [search, minPriceParam, maxPriceParam, minRatingParam, sortParam, allProducts.length]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -101,10 +94,15 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
   };
 
   const handleAddToCart = async (product) => {
+    if (product?.is_variable) {
+      router.push(`/exclusive/${product.id}`);
+      return;
+    }
+
     setAddingId(product.id);
     const result = await addDropshippingToCart({
-      product_id: product.id,
-      vendor_id: product.vendor || 1,
+      productId: product.id,
+      droplooImageId: null,
       size: "",
       color: "",
       unitPrice: product.display_price || product.selling_price || product.regular_price,
@@ -119,141 +117,104 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
     }
   };
 
-  const handlePageChange = (page) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("page", page);
-    router.push(`/rokomari?${params.toString()}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const ProductCard = ({ product, isGrid, isDiscount = false }) => {
-    const currentPrice = product.display_price || product.selling_price || product.regular_price;
-    const hasDiscount = product.selling_price && 
-                       product.regular_price && 
-                       Number(product.selling_price) < Number(product.regular_price);
-    const discountPercent = product.discount_percentage || 
-                           (hasDiscount ? Math.round(((product.regular_price - product.selling_price) / product.regular_price) * 100) : 0);
-
+  const ProductCard = ({ product, isDiscount = false }) => {
+    const currentPrice = Number(
+      product.display_price || product.selling_price || product.regular_price || 0
+    );
+    const regularPrice = Number(product.regular_price || currentPrice || 0);
+    const hasDiscount =
+      regularPrice > 0 &&
+      currentPrice > 0 &&
+      currentPrice < regularPrice;
+    const discountPercent =
+      product.discount_percentage ||
+      (hasDiscount
+        ? Math.round(((regularPrice - currentPrice) / regularPrice) * 100)
+        : 0);
+    const stockCount = Number(product?.stock_quantity ?? product?.qty ?? 0);
+    const inStock = stockCount > 0;
+    const ratingValue = Number(product?.rating || 4.8).toFixed(1);
+    const saveAmount = hasDiscount ? regularPrice - currentPrice : 0;
+    const imageSrc =
+      product.thumbnail ||
+      product.image_url ||
+      product.image ||
+      "/assets/images/thumbs/product-img1.png";
     return (
-      <div className={`${isGrid ? "col-12" : "col-12"}`}>
-        <div className={`rokomari-product-card h-100 position-relative transition-all ${isDiscount ? 'discount-card' : ''}`}>
-          <div className="product-card-inner bg-white rounded-20 overflow-hidden h-100 position-relative">
-            {/* Product Badges */}
-            <div className="product-badges position-absolute top-0 start-0 p-3 z-3">
-              <span className="rokomari-badge bg-main-600 text-white px-3 py-2 rounded-pill fw-semibold mb-2">
-                <i className="ph ph-storefront-fill me-2" />
-                RAKAMARI
+      <div className={`rokomari-product-card h-100 position-relative transition-all ${isDiscount ? "discount-card" : ""}`}>
+        <div className="product-card-inner bg-white rounded-20 overflow-hidden h-100 position-relative">
+          <div className="product-badges position-absolute top-0 start-0 p-3 z-3">
+            <span className="rokomari-badge bg-main-600 text-white px-3 py-2 rounded-pill fw-semibold">
+              <i className="ph ph-storefront-fill me-2" />
+              RAKAMARI
+            </span>
+            {discountPercent > 0 && (
+              <span className="discount-badge bg-danger-gradient text-white px-3 py-2 rounded-pill fw-semibold">
+                <i className="ph ph-fire me-2" />
+                -{discountPercent}%
               </span>
-              {discountPercent > 0 && (
-                <span className="discount-badge bg-danger-gradient text-white px-3 py-2 rounded-pill fw-semibold">
-                  <i className="ph ph-fire me-2" />
-                  -{discountPercent}%
+            )}
+          </div>
+          <Link href={`/exclusive/${product.id}`} className="product-card__thumb d-block">
+            <div className="product-image-shell">
+              <img
+                src={imageSrc}
+                alt={product.name}
+                className="product-image w-100 h-100"
+                onError={(e) => {
+                  e.currentTarget.src = "/assets/images/thumbs/product-img1.png";
+                }}
+              />
+            </div>
+          </Link>
+          <div className="product-card__content p-4">
+            <div className="product-rating mb-2">
+              <span className="rating-chip">
+                <i className="ph-fill ph-star" />
+                {ratingValue}
+              </span>
+              <span className={`stock-chip ${inStock ? "in" : "out"}`}>
+                {inStock ? "In Stock" : "Out of Stock"}
+              </span>
+            </div>
+            <h6 className="product-title fw-semibold mb-2 text-line-2">
+              <Link href={`/exclusive/${product.id}`} className="text-heading text-decoration-none hover-text-main">
+                {product.name}
+              </Link>
+            </h6>
+            <p className="product-subtitle mb-3">Fast delivery from RAKAMARI store</p>
+            <div className="product-price mb-3">
+              <span className="price-current text-main fw-bold">
+                Tk {currentPrice.toLocaleString()}
+              </span>
+              {hasDiscount && (
+                <span className="price-original text-gray-400 text-decoration-line-through">
+                  Tk {regularPrice.toLocaleString()}
                 </span>
               )}
             </div>
-
-            {/* Product Image */}
-            <div className="product-card__thumb position-relative overflow-hidden">
-              {/* Background gradient overlay */}
-              <div className="product-thumb-overlay position-absolute inset-0 z-1"></div>
-              
-              <Link href={`/product/${product.id}`} className="d-block position-relative z-2">
-                <div className="product-image-wrapper position-relative">
-                  <img
-                    src={product.thumbnail || product.image || "/assets/images/thumbs/product-img1.png"}
-                    alt={product.name}
-                    className="product-image w-100 h-100 object-fit-cover"
-                    style={{ height: "250px" }}
-                    onError={(e) => {
-                      e.target.src = "/assets/images/thumbs/product-img1.png";
-                    }}
-                  />
-                  {/* Image overlay on hover */}
-                  <div className="product-image-overlay position-absolute inset-0 d-flex align-items-center justify-content-center">
-                    <div className="quick-view-btn bg-white rounded-circle p-3 shadow">
-                      <i className="ph ph-eye fs-4 text-main"></i>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-              
-              {/* Add to cart button */}
-              <button
-                onClick={() => handleAddToCart(product)}
-                disabled={addingId === product.id}
-                className="product-cart-btn position-absolute bottom-0 start-0 w-100 btn bg-main-gradient text-white py-3 fw-semibold border-0 transition-all"
-              >
-                {addingId === product.id ? (
-                  <>
-                    <i className="ph ph-spinner spin me-2" />
-                    Adding...
-                  </>
-                ) : (
-                  <>
-                    <i className="ph ph-shopping-cart me-2" />
-                    Add To Cart
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Product Content */}
-            <div className="product-card__content p-4">
-              <div className="product-rating mb-2">
-                <div className="d-flex align-items-center gap-1">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <i key={star} className="ph-fill ph-star text-warning fs-6" />
-                  ))}
-                  <span className="text-gray-500 ms-2 small">(4.8)</span>
-                </div>
+            {hasDiscount && (
+              <div className="savings text-success mb-3">
+                Save Tk {saveAmount.toLocaleString()}
               </div>
-              
-              <h6 className="product-title fw-semibold mb-3 text-line-2">
-                <Link href={`/product/${product.id}`} className="text-heading text-decoration-none hover-text-main">
-                  {product.name}
-                </Link>
-              </h6>
-              
-              <div className="product-price mb-3">
-                {hasDiscount ? (
-                  <div className="price-wrapper">
-                    <div className="d-flex align-items-center gap-2">
-                      <span className="price-current text-main fw-bold fs-5">
-                        ৳{currentPrice}
-                      </span>
-                      <span className="price-original text-gray-400 text-decoration-line-through">
-                        ৳{product.regular_price}
-                      </span>
-                    </div>
-                    <div className="savings text-success small mt-1">
-                      <i className="ph ph-check-circle me-1"></i>
-                      Save ৳{product.regular_price - currentPrice}
-                    </div>
-                  </div>
-                ) : (
-                  <span className="price-current text-main fw-bold fs-5">
-                    ৳{currentPrice}
-                  </span>
-                )}
-              </div>
-
-              {/* Product features */}
-              <div className="product-features">
-                <div className="d-flex flex-wrap gap-2">
-                  <span className="feature-tag bg-gray-50 text-gray-600 px-2 py-1 rounded-pill small">
-                    <i className="ph ph-truck me-1"></i>Fast Delivery
-                  </span>
-                  {hasDiscount && (
-                    <span className="feature-tag bg-danger-50 text-danger px-2 py-1 rounded-pill small">
-                      <i className="ph ph-fire me-1"></i>Hot Deal
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Hover shine effect */}
-            <div className="product-shine position-absolute inset-0 pointer-events-none"></div>
+            )}
+            <button
+              onClick={() => handleAddToCart(product)}
+              disabled={addingId === product.id || !inStock}
+              className="product-cart-btn btn bg-main-gradient text-white w-100 fw-semibold border-0"
+            >
+              {addingId === product.id ? (
+                <>
+                  <i className="ph ph-spinner spin me-2" />
+                  Adding...
+                </>
+              ) : (
+                <>
+                  <i className={`ph ${product?.is_variable ? "ph-cursor-click" : "ph-shopping-cart"} me-2`} />
+                  {product?.is_variable ? "Select Options" : inStock ? "Add To Cart" : "Out of Stock"}
+                </>
+              )}
+            </button>
           </div>
         </div>
       </div>
@@ -306,7 +267,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
               <div className="row g-4">
                 {discountProducts.slice(0, 8).map((product, index) => (
                   <div key={product.id} className="col-xxl-3 col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay={index * 50}>
-                    <ProductCard product={product} isGrid={false} isDiscount={true} />
+                    <ProductCard product={product} isDiscount={true} />
                   </div>
                 ))}
               </div>
@@ -416,14 +377,14 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
                         step={100}
                         renderThumb={(props, state) => (
                           <div {...props} className="price-range__thumb">
-                            <span className="price-tooltip">৳{state.valueNow}</span>
+                            <span className="price-tooltip">à§³{state.valueNow}</span>
                           </div>
                         )}
                       />
                     </div>
                     <div className="flex-between gap-8 mb-20">
-                      <span className="w-50 text-center py-6 text-gray-600 fw-500">৳{priceRange[0]}</span>
-                      <span className="w-50 text-center py-6 text-gray-600 fw-500">৳{priceRange[1]}</span>
+                      <span className="w-50 text-center py-6 text-gray-600 fw-500">à§³{priceRange[0]}</span>
+                      <span className="w-50 text-center py-6 text-gray-600 fw-500">à§³{priceRange[1]}</span>
                     </div>
                     <button
                       onClick={() => handlePriceFilter(priceRange)}
@@ -480,26 +441,10 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
                 </button>
 
                 <p className="text-gray-600">
-                  Showing {((currentPage - 1) * pageSize) + 1}-{Math.min(currentPage * pageSize, totalCount)} of {totalCount} results
+                  Showing {totalCount === 0 ? 0 : 1}-{Math.min(visibleCount, totalCount)} of {totalCount} results
                 </p>
 
                 <div className="flex-align gap-16">
-                  {/* View Toggle */}
-                  <div className="flex-align gap-8">
-                    <button
-                      onClick={() => setGrid(false)}
-                      className={`w-44 h-44 flex-center border rounded-6 text-2xl transition-2 ${!grid ? 'border-main-600 text-main-600' : 'border-gray-100 text-gray-400 hover-border-main-600 hover-text-main-600'}`}
-                    >
-                      <i className="ph ph-grid-four" />
-                    </button>
-                    <button
-                      onClick={() => setGrid(true)}
-                      className={`w-44 h-44 flex-center border rounded-6 text-2xl transition-2 ${grid ? 'border-main-600 text-main-600' : 'border-gray-100 text-gray-400 hover-border-main-600 hover-text-main-600'}`}
-                    >
-                      <i className="ph ph-list-dashes" />
-                    </button>
-                  </div>
-
                   {/* Sort Dropdown */}
                   <div className="position-relative">
                     <select
@@ -529,68 +474,23 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
                 </div>
               ) : (
                 <div className="row g-20">
-                  {allProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} isGrid={grid} />
+                  {allProducts.slice(0, visibleCount).map((product) => (
+                    <div key={product.id} className="col-xxl-3 col-xl-4 col-sm-6">
+                      <ProductCard product={product} />
+                    </div>
                   ))}
                 </div>
               )}
 
-              {/* Pagination */}
-              {totalPages > 0 && (
-                <div className="mt-60">
-                  <ul className="pagination flex-center flex-wrap gap-8">
-                    <li className="page-item">
-                      <button
-                        className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
-                        onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
-                        disabled={currentPage <= 1}
-                      >
-                        <i className="ph-bold ph-arrow-left" />
-                      </button>
-                    </li>
-
-                    {(() => {
-                      const pages = [];
-                      const showPage = (num) => (
-                        <li key={num} className={`page-item ${currentPage === num ? 'active' : ''}`}>
-                          <button
-                            className="page-link h-48 w-48 flex-center text-md rounded-8 fw-medium text-neutral-600 border border-gray-100"
-                            onClick={() => handlePageChange(num)}
-                          >
-                            {num}
-                          </button>
-                        </li>
-                      );
-                      const showEllipsis = (key) => (
-                        <li key={key} className="page-item">
-                          <span className="page-link h-48 w-48 flex-center text-md text-gray-400 border-0">...</span>
-                        </li>
-                      );
-
-                      if (totalPages <= 5) {
-                        for (let i = 1; i <= totalPages; i++) pages.push(showPage(i));
-                      } else {
-                        pages.push(showPage(1));
-                        if (currentPage > 3) pages.push(showEllipsis('start'));
-                        const start = Math.max(2, currentPage - 1);
-                        const end = Math.min(totalPages - 1, currentPage + 1);
-                        for (let i = start; i <= end; i++) pages.push(showPage(i));
-                        if (currentPage < totalPages - 2) pages.push(showEllipsis('end'));
-                        pages.push(showPage(totalPages));
-                      }
-                      return pages;
-                    })()}
-
-                    <li className="page-item">
-                      <button
-                        className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
-                        onClick={() => currentPage < totalPages && handlePageChange(currentPage + 1)}
-                        disabled={currentPage >= totalPages}
-                      >
-                        <i className="ph-bold ph-arrow-right" />
-                      </button>
-                    </li>
-                  </ul>
+              {visibleCount < totalCount && (
+                <div className="mt-48 text-center">
+                  <button
+                    type="button"
+                    className="btn btn-main rounded-pill px-40 py-14 fw-semibold"
+                    onClick={() => setVisibleCount((prev) => Math.min(prev + 12, totalCount))}
+                  >
+                    Load More Products
+                  </button>
                 </div>
               )}
             </div>
@@ -602,3 +502,5 @@ const RokomariStoreEnhanced = ({ productsData, currentPage, search }) => {
 };
 
 export default RokomariStoreEnhanced;
+
+

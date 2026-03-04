@@ -987,16 +987,16 @@ a, button, input, select, textarea,
 
 // CSS Variables for consistent theming
 :root {
-  --rokomari-primary: #fa7436;
-  --rokomari-secondary: #f97316;
+  --rokomari-primary: #1f9b5f;
+  --rokomari-secondary: #47c27d;
   --rokomari-danger: #ef4444;
-  --rokomari-success: #10b981;
+  --rokomari-success: #1f9b5f;
   --rokomari-warning: #f59e0b;
   --rokomari-info: #3b82f6;
-  --rokomari-light: #f8fafc;
-  --rokomari-dark: #1e293b;
-  --rokomari-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-  --rokomari-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --rokomari-light: #f3fbf6;
+  --rokomari-dark: #103b2a;
+  --rokomari-shadow: 0 8px 28px rgba(16, 59, 42, 0.1);
+  --rokomari-shadow-lg: 0 14px 44px rgba(16, 59, 42, 0.14);
   --rokomari-radius: 20px;
   --rokomari-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1012,6 +1012,118 @@ a, button, input, select, textarea,
 
 .text-shadow {
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+// ==================== Modern RAKAMARI Page ====================
+.rokomari-page-modern {
+  background: linear-gradient(180deg, #f1fbf5 0%, #ffffff 38%);
+}
+
+.rokomari-showcase {
+  padding: 24px 0 8px;
+
+  &__panel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 40px;
+    background: linear-gradient(130deg, #0f5a39 0%, #197d4d 55%, #3bb273 100%);
+    box-shadow: 0 18px 42px rgba(16, 59, 42, 0.26);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 15%, rgba(255, 255, 255, 0.25), transparent 42%),
+                  radial-gradient(circle at 10% 100%, rgba(255, 255, 255, 0.16), transparent 38%);
+      pointer-events: none;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 14px 0 12px;
+    color: #fff;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.02rem;
+    max-width: 640px;
+  }
+
+  &__stats {
+    position: relative;
+    z-index: 1;
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.rokomari-stat-card {
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  &__value {
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+    line-height: 1.1;
+  }
+
+  &__label {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+.rokomari-home-slider-wrap {
+  .hero2 {
+    padding-top: 16px;
+  }
+
+  .hero2__slider-inner,
+  .hero2__promo-card {
+    border: 1px solid rgba(31, 155, 95, 0.18);
+  }
 }
 
 // ==================== Product Banner Slider ====================
@@ -1032,7 +1144,7 @@ a, button, input, select, textarea,
 
   .rokomari-banner-slide {
     .slide-content {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #fa7436 100%);
+      background: linear-gradient(135deg, #166c43 0%, #238e57 50%, #39af70 100%);
       min-height: 500px;
       display: flex;
       align-items: center;
@@ -1081,12 +1193,12 @@ a, button, input, select, textarea,
     }
 
     .btn-main-gradient {
-      box-shadow: 0 4px 15px rgba(250, 116, 54, 0.4);
+      box-shadow: 0 4px 15px rgba(31, 155, 95, 0.35);
       border: none;
       
       &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(250, 116, 54, 0.6);
+        box-shadow: 0 6px 20px rgba(31, 155, 95, 0.45);
       }
     }
 
@@ -1181,7 +1293,7 @@ a, button, input, select, textarea,
       background: var(--rokomari-primary);
       color: white;
       transform: translateY(-50%) scale(1.1);
-      box-shadow: 0 6px 30px rgba(250, 116, 54, 0.4);
+      box-shadow: 0 6px 30px rgba(31, 155, 95, 0.35);
     }
 
     &--prev {
@@ -1316,7 +1428,7 @@ a, button, input, select, textarea,
     }
 
     .category-bg-pattern {
-      background: radial-gradient(circle at 50% 50%, rgba(250, 116, 54, 0.05) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 50%, rgba(31, 155, 95, 0.08) 0%, transparent 70%);
       opacity: 0;
       transition: var(--rokomari-transition);
     }
@@ -1335,7 +1447,7 @@ a, button, input, select, textarea,
     .category-card__icon-bg {
       width: 60px;
       height: 60px;
-      background: rgba(250, 116, 54, 0.1);
+      background: rgba(31, 155, 95, 0.12);
       transition: var(--rokomari-transition);
     }
 
@@ -1367,19 +1479,19 @@ a, button, input, select, textarea,
   }
 
   .btn-main-gradient {
-    box-shadow: 0 4px 15px rgba(250, 116, 54, 0.3);
+    box-shadow: 0 4px 15px rgba(31, 155, 95, 0.3);
     transition: var(--rokomari-transition);
     
     &:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(250, 116, 54, 0.4);
+      box-shadow: 0 8px 25px rgba(31, 155, 95, 0.4);
     }
   }
 }
 
 // ==================== Discount Products Section ====================
 .rokomari-discount-products {
-  background: linear-gradient(135deg, #fef7f0 0%, #fff5eb 100%);
+  background: linear-gradient(135deg, #eefaf3 0%, #f8fef9 100%);
   position: relative;
   overflow: hidden;
   
@@ -1390,7 +1502,7 @@ a, button, input, select, textarea,
     right: 0;
     width: 200px;
     height: 200px;
-    background: radial-gradient(circle, rgba(250, 116, 54, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(31, 155, 95, 0.12) 0%, transparent 70%);
     border-radius: 50%;
   }
 
@@ -1420,7 +1532,7 @@ a, button, input, select, textarea,
     .decoration-circle {
       position: absolute;
       border-radius: 50%;
-      background: linear-gradient(135deg, rgba(250, 116, 54, 0.1), rgba(249, 115, 22, 0.1));
+      background: linear-gradient(135deg, rgba(31, 155, 95, 0.14), rgba(71, 194, 125, 0.16));
       animation: float 8s ease-in-out infinite;
       
       &-1 {
@@ -1564,13 +1676,13 @@ a, button, input, select, textarea,
   
   // Button styling
   .btn-main-gradient {
-    box-shadow: 0 4px 15px rgba(250, 116, 54, 0.3);
+    box-shadow: 0 4px 15px rgba(31, 155, 95, 0.3);
     transition: var(--rokomari-transition);
     border: none;
     
     &:hover:not(:disabled) {
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(250, 116, 54, 0.5);
+      box-shadow: 0 6px 20px rgba(31, 155, 95, 0.45);
     }
     
     &:disabled {
@@ -1599,7 +1711,7 @@ a, button, input, select, textarea,
       .badge {
         font-size: 0.875rem;
         padding: 0.5rem 1rem;
-        box-shadow: 0 4px 15px rgba(250, 116, 54, 0.3);
+        box-shadow: 0 4px 15px rgba(31, 155, 95, 0.3);
       }
     }
   }
@@ -1607,7 +1719,7 @@ a, button, input, select, textarea,
 
 // ==================== Discount Products Section ====================
 .discount-products-section {
-  background: linear-gradient(135deg, #fff5f5 0%, #fff1f1 100%);
+  background: linear-gradient(135deg, #eefaf3 0%, #f8fef9 100%);
   position: relative;
   overflow: hidden;
   
@@ -1707,6 +1819,22 @@ a, button, input, select, textarea,
 }
 
 // ==================== Responsive Design ====================
+@media (max-width: 991px) {
+  .rokomari-showcase {
+    padding-top: 16px;
+
+    &__panel {
+      padding: 28px 22px;
+    }
+
+    &__stats {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+  }
+}
+
 @media (max-width: 1200px) {
   .rokomari-categories .rokomari-category-card .category-card__inner {
     min-height: 140px;
@@ -1755,6 +1883,16 @@ a, button, input, select, textarea,
 }
 
 @media (max-width: 576px) {
+  .rokomari-showcase {
+    &__title {
+      font-size: 1.55rem;
+    }
+
+    &__subtitle {
+      font-size: 0.95rem;
+    }
+  }
+
   .rokomari-banner-slider .slide-content {
     min-height: 350px;
   }
