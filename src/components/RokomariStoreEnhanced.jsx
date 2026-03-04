@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
   AOS = require("aos");
 }
 
-const RokomariStoreEnhanced = ({ productsData, search }) => {
+const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addDropshippingToCart } = useCart();
@@ -22,7 +22,6 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
   const [active, setActive] = useState(false);
   const [priceRange, setPriceRange] = useState([0, 100000]);
   const [selectedRating, setSelectedRating] = useState(null);
-  const [visibleCount, setVisibleCount] = useState(12);
 
   // Initialize AOS animations
   useEffect(() => {
@@ -35,8 +34,10 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
     }
   }, []);
 
-  const allProducts = productsData?.results || (Array.isArray(productsData) ? productsData : []); 
-  const totalCount = allProducts.length;
+  const allProducts = productsData?.results || (Array.isArray(productsData) ? productsData : []);
+  const totalCount = Number(productsData?.count ?? allProducts.length);
+  const pageSize = 20;
+  const totalPages = Math.ceil(totalCount / pageSize);
 
   // Split products into discount and regular products
   const discountProducts = allProducts.filter(product => {
@@ -53,10 +54,6 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
   const maxPriceParam = searchParams.get("max_price");
   const minRatingParam = searchParams.get("min_rating");
   const sortParam = searchParams.get("ordering");
-
-  useEffect(() => {
-    setVisibleCount(12);
-  }, [search, minPriceParam, maxPriceParam, minRatingParam, sortParam, allProducts.length]);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -116,6 +113,33 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
       toast.error(result.error || "Failed to add to cart");
     }
   };
+
+  const handlePageChange = (page) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", page);
+    router.push(`/rokomari?${params.toString()}#all-products`, { scroll: false });
+  };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash !== "#all-products") return;
+
+    const timer = window.setTimeout(() => {
+      const productsSection = document.getElementById("all-products");
+      if (!productsSection) return;
+
+      const headerOffset = 110;
+      const targetTop =
+        productsSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+      window.scrollTo({
+        top: Math.max(targetTop, 0),
+        behavior: "smooth",
+      });
+    }, 50);
+
+    return () => window.clearTimeout(timer);
+  }, [currentPage, allProducts.length]);
 
   const ProductCard = ({ product }) => {
     const currentPrice = Number(
@@ -435,7 +459,8 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
                 </button>
 
                 <p className="text-gray-600">
-                  Showing {totalCount === 0 ? 0 : 1}-{Math.min(visibleCount, totalCount)} of {totalCount} results
+                  Showing {totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1}-
+                  {Math.min(currentPage * pageSize, totalCount)} of {totalCount} results
                 </p>
 
                 <div className="flex-align gap-16">
@@ -468,7 +493,7 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
                 </div>
               ) : (
                 <div className="row g-20">
-                  {allProducts.slice(0, visibleCount).map((product) => (
+                  {allProducts.map((product) => (
                     <div key={product.id} className="col-xxl-3 col-xl-4 col-sm-6">
                       <ProductCard product={product} />
                     </div>
@@ -476,15 +501,64 @@ const RokomariStoreEnhanced = ({ productsData, search }) => {
                 </div>
               )}
 
-              {visibleCount < totalCount && (
-                <div className="mt-48 text-center">
-                  <button
-                    type="button"
-                    className="btn btn-main rounded-pill px-40 py-14 fw-semibold"
-                    onClick={() => setVisibleCount((prev) => Math.min(prev + 12, totalCount))}
-                  >
-                    Load More Products
-                  </button>
+              {totalPages > 1 && (
+                <div className="mt-60">
+                  <ul className="pagination flex-center flex-wrap gap-8">
+                    <li className="page-item">
+                      <button
+                        className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                        onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
+                        disabled={currentPage <= 1}
+                      >
+                        <i className="ph-bold ph-arrow-left" />
+                      </button>
+                    </li>
+
+                    {(() => {
+                      const pages = [];
+
+                      const renderPage = (num) => (
+                        <li key={num} className={`page-item ${currentPage === num ? "active" : ""}`}>
+                          <button
+                            className="page-link h-48 w-48 flex-center text-md rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                            onClick={() => handlePageChange(num)}
+                          >
+                            {num}
+                          </button>
+                        </li>
+                      );
+
+                      const renderDots = (key) => (
+                        <li key={key} className="page-item">
+                          <span className="page-link h-48 w-48 flex-center text-md text-gray-400 border-0">...</span>
+                        </li>
+                      );
+
+                      if (totalPages <= 7) {
+                        for (let i = 1; i <= totalPages; i += 1) pages.push(renderPage(i));
+                      } else {
+                        pages.push(renderPage(1));
+                        if (currentPage > 3) pages.push(renderDots("dots-start"));
+                        const start = Math.max(2, currentPage - 1);
+                        const end = Math.min(totalPages - 1, currentPage + 1);
+                        for (let i = start; i <= end; i += 1) pages.push(renderPage(i));
+                        if (currentPage < totalPages - 2) pages.push(renderDots("dots-end"));
+                        pages.push(renderPage(totalPages));
+                      }
+
+                      return pages;
+                    })()}
+
+                    <li className="page-item">
+                      <button
+                        className="page-link h-48 w-48 flex-center text-xl rounded-8 fw-medium text-neutral-600 border border-gray-100"
+                        onClick={() => currentPage < totalPages && handlePageChange(currentPage + 1)}
+                        disabled={currentPage >= totalPages}
+                      >
+                        <i className="ph-bold ph-arrow-right" />
+                      </button>
+                    </li>
+                  </ul>
                 </div>
               )}
             </div>

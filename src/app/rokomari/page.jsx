@@ -29,7 +29,7 @@ async function getExclusiveProducts({
   minRating,
   ordering,
 } = {}) {
-  const params = [`page=${page}`, "page_size=120"];
+  const params = [`page=${page}`, "page_size=20"];
   if (search) params.push(`search=${encodeURIComponent(search)}`);
   if (minPrice) params.push(`min_price=${minPrice}`);
   if (maxPrice) params.push(`max_price=${maxPrice}`);
@@ -151,6 +151,7 @@ const RokomariPage = async ({ searchParams }) => {
 
       <RokomariStoreEnhanced
         productsData={productsData}
+        currentPage={currentPage}
         search={search}
       />
     </div>

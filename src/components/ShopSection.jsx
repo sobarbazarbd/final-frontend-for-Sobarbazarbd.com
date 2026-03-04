@@ -152,8 +152,29 @@ const ShopSection = ({
     const params = new URLSearchParams(searchParams.toString());
     params.set("page", page);
     if (currentCategory) params.set("category", currentCategory);
-    router.push(`/shop?${params.toString()}`);
+    router.push(`/shop?${params.toString()}#all-products`, { scroll: false });
   };
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash !== "#all-products") return;
+
+    const timer = window.setTimeout(() => {
+      const productsSection = document.getElementById("all-products");
+      if (!productsSection) return;
+
+      const headerOffset = 110;
+      const targetTop =
+        productsSection.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+      window.scrollTo({
+        top: Math.max(targetTop, 0),
+        behavior: "smooth",
+      });
+    }, 50);
+
+    return () => window.clearTimeout(timer);
+  }, [currentPg, products.length, exclusiveProducts.length]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -825,7 +846,7 @@ const ShopSection = ({
   };
 
   return (
-    <section className='shop py-80'>
+    <section id='all-products' className='shop py-80'>
       <div className={`side-overlay ${active && "show"}`}></div>
       <div className='container container-lg'>
         <div className='row'>
