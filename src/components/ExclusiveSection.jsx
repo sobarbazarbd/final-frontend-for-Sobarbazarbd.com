@@ -7,7 +7,7 @@ import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
 
-const ExclusiveSection = ({ productsData, currentPage, search }) => {
+const ExclusiveSection = ({ productsData, currentPage, search, categories = [] }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addDropshippingToCart } = useCart();
@@ -17,6 +17,7 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
   const [active, setActive] = useState(false);
   const [priceRange, setPriceRange] = useState([0, 100000]);
   const [selectedRating, setSelectedRating] = useState(null);
+  const [expandedCats, setExpandedCats] = useState({});
 
   const products = productsData?.results || (Array.isArray(productsData) ? productsData : []);
   const totalCount = productsData?.count || products.length;
@@ -28,6 +29,37 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
   const maxPriceParam = searchParams.get("max_price");
   const minRatingParam = searchParams.get("min_rating");
   const sortParam = searchParams.get("ordering");
+  const categoryParam = searchParams.get("category");
+  const subcategoryParam = searchParams.get("subcategory");
+
+  const handleCategoryClick = (catId) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (String(categoryParam) === String(catId) && !subcategoryParam) {
+      params.delete("category");
+    } else {
+      params.set("category", catId);
+      params.delete("subcategory");
+    }
+    params.delete("page");
+    router.push(`/exclusive?${params.toString()}`);
+  };
+
+  const handleSubcategoryClick = (subId, parentId) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (String(subcategoryParam) === String(subId)) {
+      params.delete("subcategory");
+      params.delete("category");
+    } else {
+      params.set("subcategory", subId);
+      params.set("category", parentId);
+    }
+    params.delete("page");
+    router.push(`/exclusive?${params.toString()}`);
+  };
+
+  const toggleExpand = (catId) => {
+    setExpandedCats((prev) => ({ ...prev, [catId]: !prev[catId] }));
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -79,7 +111,7 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
   };
 
   const hasActiveFilters = () => {
-    return minPriceParam || maxPriceParam || minRatingParam || sortParam || searchParams.get("search");
+    return minPriceParam || maxPriceParam || minRatingParam || sortParam || searchParams.get("search") || categoryParam || subcategoryParam;
   };
 
   // Memoized callbacks for ReactSlider to prevent re-render issues
@@ -144,6 +176,72 @@ const ExclusiveSection = ({ productsData, currentPage, search }) => {
                     <i className="ph ph-x-circle me-8" />
                     Clear All Filters
                   </button>
+                </div>
+              )}
+
+              {/* Category Filter */}
+              {categories.length > 0 && (
+                <div className="shop-sidebar__box rounded-12 border border-gray-100 p-24 mb-24">
+                  <h6 className="text-xl border-bottom border-gray-100 pb-16 mb-16">
+                    Categories
+                  </h6>
+                  <ul className="list-unstyled mb-0">
+                    <li className="mb-8">
+                      <button
+                        onClick={() => {
+                          const params = new URLSearchParams(searchParams.toString());
+                          params.delete("category");
+                          params.delete("subcategory");
+                          params.delete("page");
+                          router.push(`/exclusive?${params.toString()}`);
+                        }}
+                        className={`d-flex align-items-center gap-8 text-sm w-100 text-start border-0 bg-transparent p-0 ${!categoryParam ? "text-main-600 fw-semibold" : "text-gray-700"}`}
+                      >
+                        <i className="ph ph-squares-four" /> All Categories
+                      </button>
+                    </li>
+                    {categories.map((cat) => {
+                      const isCatActive = String(categoryParam) === String(cat.droploo_id);
+                      const isExpanded = expandedCats[cat.droploo_id] ?? isCatActive;
+                      return (
+                        <li key={cat.droploo_id} className="mb-8">
+                          <div className="d-flex align-items-center justify-content-between">
+                            <button
+                              onClick={() => handleCategoryClick(cat.droploo_id)}
+                              className={`d-flex align-items-center gap-8 text-sm border-0 bg-transparent p-0 flex-grow-1 text-start ${isCatActive && !subcategoryParam ? "text-main-600 fw-semibold" : "text-gray-700 hover-text-main-600"}`}
+                            >
+                              <i className="ph ph-tag" /> {cat.name}
+                            </button>
+                            {cat.subcategories?.length > 0 && (
+                              <button
+                                onClick={() => toggleExpand(cat.droploo_id)}
+                                className="border-0 bg-transparent p-0 text-gray-500 ms-4"
+                              >
+                                <i className={`ph ph-caret-${isExpanded ? "up" : "down"} text-xs`} />
+                              </button>
+                            )}
+                          </div>
+                          {isExpanded && cat.subcategories?.length > 0 && (
+                            <ul className="list-unstyled ms-16 mt-8 mb-0">
+                              {cat.subcategories.map((sub) => {
+                                const isSubActive = String(subcategoryParam) === String(sub.droploo_id);
+                                return (
+                                  <li key={sub.droploo_id} className="mb-6">
+                                    <button
+                                      onClick={() => handleSubcategoryClick(sub.droploo_id, cat.droploo_id)}
+                                      className={`d-flex align-items-center gap-6 text-sm border-0 bg-transparent p-0 ${isSubActive ? "text-main-600 fw-semibold" : "text-gray-600 hover-text-main-600"}`}
+                                    >
+                                      <i className="ph ph-dot-outline text-xs" /> {sub.name}
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
               )}
 
