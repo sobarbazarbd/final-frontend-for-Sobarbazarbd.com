@@ -5,7 +5,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 First, run the development server:sdsdsds asdasdasd
  as
 ```bash
-npm run dev heelo hello romeodfasdasdasd
+npm run dev heelo hello romeodfasdasdasd as
 # ordd a  
 yarn devda mj aaa aa hasdasdaasdasdasd
 # or ds aded
