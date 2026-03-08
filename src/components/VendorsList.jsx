@@ -122,21 +122,13 @@ const VendorsList = () => {
                 <div className='vendor-card text-center px-16 pb-24'>
                   <div className=''>
                     {store.isExclusive ? (
-                      // Rokomari Store - Logo Placeholder (matching other vendor cards)
-                      <div 
-                        className="vendor-card__logo m-12 mx-auto d-flex align-items-center justify-content-center"
-                        style={{ 
-                          width: "64px", 
-                          height: "64px",
-                          borderRadius: '50%',
-                          background: '#fff',
-                          border: '2px dashed #ddd'
-                        }}
-                      >
-                        <div className="text-center">
-                          <i className="ph ph-image text-xl text-gray-400" />
-                        </div>
-                      </div>
+                      <img
+                        src='/assets/images/thumbs/rokomari-logo.png'
+                        alt='RAKAMARI'
+                        className='vendor-card__logo m-12'
+                        style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff' }}
+                        onError={(e) => { e.target.onerror = null; e.target.src = '/assets/images/thumbs/vendor-logo2.png'; }}
+                      />
                     ) : (
                       <img
                         src={store.logo || '/assets/images/thumbs/vendor-logo2.png'}
