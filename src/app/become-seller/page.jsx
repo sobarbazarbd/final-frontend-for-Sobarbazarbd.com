@@ -28,7 +28,7 @@ const BecomeSeller = () => {
               Reach thousands of customers across Bangladesh. Set up your store in minutes and start earning today.
             </p>
             <Link
-              href="/register"
+              href="/account"
               className="btn btn-main rounded-pill py-16 px-48 text-lg mt-32 d-inline-flex align-items-center gap-8"
             >
               <i className="ph ph-storefront" />
