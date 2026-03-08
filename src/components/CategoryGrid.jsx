@@ -11,7 +11,31 @@ if (typeof window !== "undefined") {
   AOS = require("aos");
 }
 
-const CategoryGrid = ({ title = "Shop by Categories" }) => {
+// Map common category name keywords to Phosphor icons
+const getIconForCategory = (name = "") => {
+  const n = name.toLowerCase();
+  if (n.includes("book") || n.includes("stationery") || n.includes("education")) return "ph ph-book-open";
+  if (n.includes("electronic") || n.includes("laptop") || n.includes("computer")) return "ph ph-laptop";
+  if (n.includes("mobile") || n.includes("phone") || n.includes("tablet")) return "ph ph-device-mobile";
+  if (n.includes("fashion") || n.includes("clothing") || n.includes("shirt") || n.includes("dress")) return "ph ph-t-shirt";
+  if (n.includes("home") || n.includes("kitchen") || n.includes("furniture")) return "ph ph-house";
+  if (n.includes("sport") || n.includes("fitness") || n.includes("gym")) return "ph ph-basketball";
+  if (n.includes("beauty") || n.includes("cosmetic") || n.includes("skincare")) return "ph ph-sparkle";
+  if (n.includes("toy") || n.includes("game") || n.includes("kids") || n.includes("children")) return "ph ph-game-controller";
+  if (n.includes("health") || n.includes("medicine") || n.includes("pharmacy")) return "ph ph-heart";
+  if (n.includes("bag") || n.includes("luggage") || n.includes("travel")) return "ph ph-handbag";
+  if (n.includes("automotive") || n.includes("car") || n.includes("vehicle")) return "ph ph-car";
+  if (n.includes("food") || n.includes("grocery") || n.includes("organic")) return "ph ph-shopping-cart";
+  if (n.includes("jewel") || n.includes("watch") || n.includes("accessory") || n.includes("accessories")) return "ph ph-watch";
+  if (n.includes("tool") || n.includes("hardware")) return "ph ph-wrench";
+  if (n.includes("pet") || n.includes("animal")) return "ph ph-paw-print";
+  if (n.includes("music") || n.includes("instrument")) return "ph ph-music-note";
+  if (n.includes("camera") || n.includes("photo")) return "ph ph-camera";
+  if (n.includes("baby") || n.includes("infant")) return "ph ph-baby";
+  return "ph ph-package";
+};
+
+const CategoryGrid = ({ title = "Shop by Categories", categories = [] }) => {
   // Initialize AOS animations
   useEffect(() => {
     if (AOS) {
@@ -44,60 +68,59 @@ const CategoryGrid = ({ title = "Shop by Categories" }) => {
         
         <div className="categories-wrapper" data-aos="fade-up" data-aos-delay="100">
           <div className="row g-4">
-            {categoryData.map((category, index) => (
-              <div key={category.id} className="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">
-                <Link 
-                  href={`/rokomari?category=${category.slug}`}
-                  className="rokomari-category-card text-decoration-none d-block"
-                  data-aos="zoom-in"
-                  data-aos-delay={index * 50}
-                >
-                  <div className="category-card__inner bg-white rounded-20 p-4 h-100 text-center position-relative overflow-hidden">
-                    {/* Background pattern */}
-                    <div className="category-bg-pattern position-absolute inset-0"></div>
-                    
-                    {/* Content */}
-                    <div className="position-relative z-2">
-                      <div className="category-card__icon-wrapper mb-3 position-relative">
-                        <div className="category-card__icon-bg position-absolute inset-0 rounded-circle"></div>
-                        {category.iconType === 'phosphor' ? (
-                          <i className={`${category.icon} category-card__icon position-relative z-1`}></i>
-                        ) : category.iconType === 'image' ? (
-                          <Image
-                            src={category.icon}
-                            alt={category.name}
-                            width={50}
-                            height={50}
-                            className="category-card__icon position-relative z-1"
-                          />
-                        ) : (
-                          <div className="category-placeholder bg-main text-white rounded-circle d-flex align-items-center justify-content-center mx-auto position-relative z-1" style={{width: '50px', height: '50px'}}>
-                            <i className="ph ph-package fs-4"></i>
+            {(categories.length > 0 ? categories : categoryData).map((category, index) => {
+              const isApi = categories.length > 0;
+              const id = isApi ? category.droploo_id : category.id;
+              const name = category.name;
+              const href = isApi
+                ? `/rokomari?category=${category.droploo_id}#all-products`
+                : `/rokomari?category=${category.slug}`;
+              const icon = isApi ? getIconForCategory(name) : category.icon;
+              const itemCount = isApi ? null : category.itemCount;
+
+              return (
+                <div key={id} className="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">
+                  <Link
+                    href={href}
+                    className="rokomari-category-card text-decoration-none d-block"
+                    data-aos="zoom-in"
+                    data-aos-delay={index * 50}
+                  >
+                    <div className="category-card__inner bg-white rounded-20 p-4 h-100 text-center position-relative overflow-hidden">
+                      {/* Background pattern */}
+                      <div className="category-bg-pattern position-absolute inset-0"></div>
+
+                      {/* Content */}
+                      <div className="position-relative z-2">
+                        <div className="category-card__icon-wrapper mb-3 position-relative">
+                          <div className="category-card__icon-bg position-absolute inset-0 rounded-circle"></div>
+                          <i className={`${icon} category-card__icon position-relative z-1`}></i>
+                        </div>
+
+                        <h6 className="category-card__title text-heading mb-2 fw-semibold">
+                          {name}
+                        </h6>
+
+                        {itemCount && (
+                          <div className="category-card__count">
+                            <span className="text-gray-500 small">{itemCount}</span>
+                            <span className="text-gray-400 small ms-1">items</span>
                           </div>
                         )}
+
+                        {/* Hover arrow */}
+                        <div className="category-card__arrow position-absolute top-50 end-0 translate-middle-y me-3">
+                          <i className="ph ph-arrow-right text-main fs-5"></i>
+                        </div>
                       </div>
-                      
-                      <h6 className="category-card__title text-heading mb-2 fw-semibold">
-                        {category.name}
-                      </h6>
-                      
-                      <div className="category-card__count">
-                        <span className="text-gray-500 small">{category.itemCount}</span>
-                        <span className="text-gray-400 small ms-1">items</span>
-                      </div>
-                      
-                      {/* Hover arrow */}
-                      <div className="category-card__arrow position-absolute top-50 end-0 translate-middle-y me-3">
-                        <i className="ph ph-arrow-right text-main fs-5"></i>
-                      </div>
+
+                      {/* Shine effect */}
+                      <div className="category-shine position-absolute inset-0"></div>
                     </div>
-                    
-                    {/* Shine effect */}
-                    <div className="category-shine position-absolute inset-0"></div>
-                  </div>
-                </Link>
-              </div>
-            ))}
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
         

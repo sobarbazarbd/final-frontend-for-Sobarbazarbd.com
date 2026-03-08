@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
   AOS = require("aos");
 }
 
-const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search }) => {
+const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categories = [], category: categoryProp, subcategory: subcategoryProp }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addDropshippingToCart } = useCart();
@@ -22,6 +22,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search }) => {
   const [active, setActive] = useState(false);
   const [priceRange, setPriceRange] = useState([0, 100000]);
   const [selectedRating, setSelectedRating] = useState(null);
+  const [expandedCats, setExpandedCats] = useState({});
 
   // Initialize AOS animations
   useEffect(() => {
@@ -54,6 +55,48 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search }) => {
   const maxPriceParam = searchParams.get("max_price");
   const minRatingParam = searchParams.get("min_rating");
   const sortParam = searchParams.get("ordering");
+  const categoryParam = searchParams.get("category") || categoryProp;
+  const subcategoryParam = searchParams.get("subcategory") || subcategoryProp;
+
+  const handleCategoryClick = (catId) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (String(categoryParam) === String(catId) && !subcategoryParam) {
+      params.delete("category");
+    } else {
+      params.set("category", catId);
+      params.delete("subcategory");
+    }
+    params.delete("page");
+    router.push(`/rokomari?${params.toString()}#all-products`);
+  };
+
+  const handleSubcategoryClick = (subId, parentId) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (String(subcategoryParam) === String(subId)) {
+      params.delete("subcategory");
+      params.delete("category");
+    } else {
+      params.set("subcategory", subId);
+      params.set("category", parentId);
+    }
+    params.delete("page");
+    router.push(`/rokomari?${params.toString()}#all-products`);
+  };
+
+  const toggleExpand = (catId) => {
+    setExpandedCats((prev) => ({ ...prev, [catId]: !prev[catId] }));
+  };
+
+  const hasActiveFilters = () => {
+    return minPriceParam || maxPriceParam || minRatingParam || sortParam || searchParams.get("search") || categoryParam || subcategoryParam;
+  };
+
+  const handleClearFilters = () => {
+    router.push("/rokomari#all-products");
+    setSelectedRating(null);
+    setPriceRange([0, 100000]);
+    setSearchValue("");
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -361,6 +404,83 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search }) => {
                       <span className="text-gray-600 text-xs">4.8 (2.5k Reviews)</span>
                     </div>
                   </div>
+
+                  {/* Clear Filters */}
+                  {hasActiveFilters() && (
+                    <div>
+                      <button
+                        onClick={handleClearFilters}
+                        className="btn btn-outline-danger w-100 rounded-pill"
+                      >
+                        <i className="ph ph-x-circle me-8" />
+                        Clear All Filters
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Category Filter */}
+                  {categories.length > 0 && (
+                    <div className="shop-sidebar__box bg-white p-16 border border-gray-100 rounded-8">
+                      <h6 className="text-lg fw-medium text-heading mb-16">Categories</h6>
+                      <ul className="list-unstyled mb-0">
+                        <li className="mb-8">
+                          <button
+                            onClick={() => {
+                              const params = new URLSearchParams(searchParams.toString());
+                              params.delete("category");
+                              params.delete("subcategory");
+                              params.delete("page");
+                              router.push(`/rokomari?${params.toString()}#all-products`);
+                            }}
+                            className={`d-flex align-items-center gap-8 text-sm w-100 text-start border-0 bg-transparent p-0 ${!categoryParam ? "text-main-600 fw-semibold" : "text-gray-700"}`}
+                          >
+                            <i className="ph ph-squares-four" /> All Categories
+                          </button>
+                        </li>
+                        {categories.map((cat) => {
+                          const isCatActive = String(categoryParam) === String(cat.droploo_id);
+                          const isExpanded = expandedCats[cat.droploo_id] ?? isCatActive;
+                          return (
+                            <li key={cat.droploo_id} className="mb-8">
+                              <div className="d-flex align-items-center justify-content-between">
+                                <button
+                                  onClick={() => handleCategoryClick(cat.droploo_id)}
+                                  className={`d-flex align-items-center gap-8 text-sm border-0 bg-transparent p-0 flex-grow-1 text-start ${isCatActive && !subcategoryParam ? "text-main-600 fw-semibold" : "text-gray-700 hover-text-main-600"}`}
+                                >
+                                  <i className="ph ph-tag" /> {cat.name}
+                                </button>
+                                {cat.subcategories?.length > 0 && (
+                                  <button
+                                    onClick={() => toggleExpand(cat.droploo_id)}
+                                    className="border-0 bg-transparent p-0 text-gray-500 ms-4"
+                                  >
+                                    <i className={`ph ph-caret-${isExpanded ? "up" : "down"} text-xs`} />
+                                  </button>
+                                )}
+                              </div>
+                              {isExpanded && cat.subcategories?.length > 0 && (
+                                <ul className="list-unstyled ms-16 mt-8 mb-0">
+                                  {cat.subcategories.map((sub) => {
+                                    const isSubActive = String(subcategoryParam) === String(sub.droploo_id);
+                                    return (
+                                      <li key={sub.droploo_id} className="mb-6">
+                                        <button
+                                          onClick={() => handleSubcategoryClick(sub.droploo_id, cat.droploo_id)}
+                                          className={`d-flex align-items-center gap-6 text-sm border-0 bg-transparent p-0 ${isSubActive ? "text-main-600 fw-semibold" : "text-gray-600 hover-text-main-600"}`}
+                                        >
+                                          <i className="ph ph-dot-outline text-xs" /> {sub.name}
+                                        </button>
+                                      </li>
+                                    );
+                                  })}
+                                </ul>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
 
                   {/* Search */}
                   <div className="shop-sidebar__box bg-white p-16 border border-gray-100 rounded-8">

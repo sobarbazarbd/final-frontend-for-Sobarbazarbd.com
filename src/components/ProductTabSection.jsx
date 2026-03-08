@@ -214,6 +214,10 @@ const ProductTabSection = ({
   sectionTitle = "Trending Products",
   categories = [],
   data = [],
+  exclusiveProducts = [],
+  activeCatId,
+  onTabChange,
+  isLoading = false,
   color = "main-600",
   badgeColors = {
     "Best Seller": "bg-tertiary-600",
@@ -225,45 +229,35 @@ const ProductTabSection = ({
   tabClassName = "common-tab nav-pills",
 }) => {
   const router = useRouter();
-  
-  // All ট্যাবকে ডিফল্ট হিসেবে সেট করুন
-  const [activeCategory, setActiveCategory] = useState("all");
-  
-  // Filtered products with useMemo
+
+  // If controlled from outside (e.g. RecommendedOne), use external state; otherwise manage internally
+  const [internalActive, setInternalActive] = useState("all");
+  const activeCategory = activeCatId !== undefined ? activeCatId : internalActive;
+
+  // Filtered products — when controlled externally, `data` is already filtered
   const filteredProducts = useMemo(() => {
-    if (activeCategory === "all") {
-      return data; // All ট্যাবের জন্য সব প্রোডাক্ট
+    if (activeCatId !== undefined) return data; // parent controls filtering
+    if (activeCategory === "all") return data;
+    if (String(activeCategory).startsWith("exclusive-")) {
+      return exclusiveProducts.length > 0
+        ? exclusiveProducts
+        : data.filter((p) => Boolean(p?.is_exclusive));
     }
-    
-    // নির্দিষ্ট ক্যাটাগরির প্রোডাক্ট ফিল্টার করুন
     return data.filter((product) => {
-      // যদি product.categories array থাকে
-      if (Array.isArray(product.categories)) {
-        return product.categories.some(cat => cat.id === activeCategory);
-      }
-      
-      // যদি product.category_id থাকে
-      if (product.category_id) {
-        return product.category_id === activeCategory;
-      }
-      
-      // যদি product.subcategories array থাকে
-      if (Array.isArray(product.subcategories)) {
-        return product.subcategories.some(sub => sub.id === activeCategory);
-      }
-      
-      // যদি product.subcategory_id থাকে
-      if (product.subcategory_id) {
-        return product.subcategory_id === activeCategory;
-      }
-      
+      if (Array.isArray(product.categories)) return product.categories.some((c) => c.id === activeCategory);
+      if (product.category_id) return product.category_id === activeCategory;
+      if (Array.isArray(product.subcategories)) return product.subcategories.some((s) => s.id === activeCategory);
+      if (product.subcategory_id) return product.subcategory_id === activeCategory;
       return false;
     });
-  }, [data, activeCategory]);
+  }, [data, activeCategory, activeCatId, exclusiveProducts]);
 
-  // Handle tab click
   const handleTabClick = (categoryId) => {
-    setActiveCategory(categoryId);
+    if (onTabChange) {
+      onTabChange(categoryId);
+    } else {
+      setInternalActive(categoryId);
+    }
   };
 
   return (
@@ -273,31 +267,22 @@ const ProductTabSection = ({
           <div className="section-heading mb-24">
             <div className="flex-between flex-wrap gap-8">
               <h5 className="mb-0">{sectionTitle}</h5>
-              <ul
-                className={`nav ${tabClassName}`}
-                id="pills-tab"
-                role="tablist"
-              >
-                {/* All ট্যাব - ডিফল্টভাবে active */}
+              <ul className={`nav ${tabClassName}`} id="pills-tab" role="tablist">
                 <li className="nav-item" role="presentation">
                   <button
                     className={`nav-link ${activeCategory === "all" ? "active" : ""}`}
                     onClick={() => handleTabClick("all")}
                     type="button"
-                    aria-selected={activeCategory === "all"}
                   >
                     All
                   </button>
                 </li>
-                
-                {/* অন্যান্য ক্যাটাগরি ট্যাব */}
                 {categories.map((cat) => (
                   <li key={cat.id} className="nav-item" role="presentation">
                     <button
                       className={`nav-link ${activeCategory === cat.id ? "active" : ""}`}
                       onClick={() => handleTabClick(cat.id)}
                       type="button"
-                      aria-selected={activeCategory === cat.id}
                     >
                       {cat.name}
                     </button>
@@ -306,67 +291,24 @@ const ProductTabSection = ({
               </ul>
             </div>
           </div>
-          
-          <div className="tab-content" id="pills-tabContent">
-            <div 
-              className={`tab-pane fade ${activeCategory === "all" ? "show active" : ""}`}
-              id="all"
-              role="tabpanel"
-              aria-labelledby="all-tab"
-            >
-              <div className="row g-12">
-                {filteredProducts.length > 0 ? (
-                  filteredProducts.map((product) => (
-                    <div
-                      className="col-xxl-2 col-lg-3 col-sm-4 col-6"
-                      key={product.id}
-                    >
-                      <ProductCard
-                        product={product}
-                        color={color}
-                        badgeColors={badgeColors}
-                      />
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-center w-100 py-5 text-gray-500">
-                    No products available in this category.
-                  </div>
-                )}
+
+          {/* Single products grid — no duplicate tab-panes */}
+          <div className="row g-12">
+            {isLoading ? (
+              <div className="text-center w-100 py-5 text-gray-500">
+                <i className="ph ph-spinner" /> Loading products...
               </div>
-            </div>
-            
-            {/* অন্যান্য ক্যাটাগরির জন্য ট্যাব প্যানেল */}
-            {categories.map((cat) => (
-              <div
-                key={cat.id}
-                className={`tab-pane fade ${activeCategory === cat.id ? "show active" : ""}`}
-                id={`cat-${cat.id}`}
-                role="tabpanel"
-                aria-labelledby={`cat-${cat.id}-tab`}
-              >
-                <div className="row g-12">
-                  {filteredProducts.length > 0 ? (
-                    filteredProducts.map((product) => (
-                      <div
-                        className="col-xxl-2 col-lg-3 col-sm-4 col-6"
-                        key={product.id}
-                      >
-                        <ProductCard
-                          product={product}
-                          color={color}
-                          badgeColors={badgeColors}
-                        />
-                      </div>
-                    ))
-                  ) : (
-                    <div className="text-center w-100 py-5 text-gray-500">
-                      No products available in {cat.name} category.
-                    </div>
-                  )}
+            ) : filteredProducts.length > 0 ? (
+              filteredProducts.map((product) => (
+                <div className="col-xxl-2 col-lg-3 col-sm-4 col-6" key={product.id}>
+                  <ProductCard product={product} color={color} badgeColors={badgeColors} />
                 </div>
+              ))
+            ) : (
+              <div className="text-center w-100 py-5 text-gray-500">
+                No products available in this category.
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>

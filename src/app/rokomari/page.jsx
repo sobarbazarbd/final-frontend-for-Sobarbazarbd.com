@@ -28,6 +28,8 @@ async function getExclusiveProducts({
   maxPrice,
   minRating,
   ordering,
+  category,
+  subcategory,
 } = {}) {
   const params = [`page=${page}`, "page_size=20"];
   if (search) params.push(`search=${encodeURIComponent(search)}`);
@@ -35,6 +37,8 @@ async function getExclusiveProducts({
   if (maxPrice) params.push(`max_price=${maxPrice}`);
   if (minRating) params.push(`min_rating=${minRating}`);
   if (ordering) params.push(`ordering=${ordering}`);
+  if (subcategory) params.push(`subcategory=${subcategory}`);
+  else if (category) params.push(`category=${category}`);
   const url = `${BASE_URL}/api/v1.0/customers/exclusive/?${params.join("&")}`;
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -43,6 +47,17 @@ async function getExclusiveProducts({
     return json?.data ?? json ?? null;
   } catch {
     return null;
+  }
+}
+
+async function getExclusiveCategories() {
+  try {
+    const res = await fetch(`${BASE_URL}/api/v1.0/customers/exclusive/categories/`, { cache: "force-cache" });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json?.data ?? [];
+  } catch {
+    return [];
   }
 }
 
@@ -73,8 +88,10 @@ const RokomariPage = async ({ searchParams }) => {
   const maxPrice = params?.max_price;
   const minRating = params?.min_rating;
   const ordering = params?.ordering;
+  const category = params?.category;
+  const subcategory = params?.subcategory;
 
-  const [productsData, homeHeroSection] = await Promise.all([
+  const [productsData, homeHeroSection, categories] = await Promise.all([
     getExclusiveProducts({
       page: currentPage,
       search,
@@ -82,8 +99,11 @@ const RokomariPage = async ({ searchParams }) => {
       maxPrice,
       minRating,
       ordering,
+      category,
+      subcategory,
     }),
     getHomeHeroSection(),
+    getExclusiveCategories(),
   ]);
 
   const totalProducts = Number(productsData?.count || 0);
@@ -147,12 +167,15 @@ const RokomariPage = async ({ searchParams }) => {
         <HeroSection2 section={homeHeroSection} />
       </div>
 
-      <CategoryGrid title="Explore RAKAMARI Categories" />
+      <CategoryGrid title="Explore RAKAMARI Categories" categories={categories} />
 
       <RokomariStoreEnhanced
         productsData={productsData}
         currentPage={currentPage}
         search={search}
+        categories={categories}
+        category={category}
+        subcategory={subcategory}
       />
     </div>
   );

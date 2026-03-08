@@ -63,6 +63,20 @@ const getRakamariProducts = async () => {
   }
 };
 
+const getExclusiveCategories = async () => {
+  try {
+    const res = await fetch(
+      "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json?.data ?? [];
+  } catch {
+    return [];
+  }
+};
+
 const toNumber = (value, fallback = 0) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
@@ -157,9 +171,10 @@ const pickRandomProducts = (products = [], limit = 0, salt = "default") => {
 };
 
 const Page = async () => {
-  const [homeData, rakamariProducts] = await Promise.all([
+  const [homeData, rakamariProducts, exclusiveCategories] = await Promise.all([
     getHomePageData(),
     getRakamariProducts(),
+    getExclusiveCategories(),
   ]);
 
   let bannerMap = {};
@@ -208,7 +223,7 @@ const Page = async () => {
       <RakamariProductsHome products={rakamariHomeProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
-      <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories}  />
+      <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories} exclusiveCategories={exclusiveCategories} exclusiveProducts={mappedExclusiveForHome} />
       <HotDealsOne section={bannerMap?.Deals}  data={hotDealsHomeProducts} />
       <PopularProductsOne categories={homeData?.data?.categories} section={bannerMap?.PopularProducts} />
       <Trending data={trendingHomeProducts} />
