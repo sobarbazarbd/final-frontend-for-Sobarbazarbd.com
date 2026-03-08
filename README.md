@@ -8,7 +8,7 @@ First, run the development server:sdsdsds asdasdasd
 npm run dev heelo hello romeodfasdasdasd as
 # ordd a  sASas
 yarn devda mj aaa aa hasdasdaasdasdasd asdasdasd
-# or ds aded asdasdasd
+# or ds aded asdasdasddasdasdasd
 pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb AS
 # or
 bun devd aaeasda
