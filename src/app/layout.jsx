@@ -27,16 +27,39 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   let navData = null;
   try {
-    const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/base/navbar-data/",
-      {
-        cache: "force-cache",
-      }
-    );
-    if (res.ok) {
-      const json = await res.json();
-      navData = json?.data ?? null;
+    const [navRes, homeRes] = await Promise.all([
+      fetch("https://api.hetdcl.com/api/v1.0/base/navbar-data/", { cache: "force-cache" }).catch(() => null),
+      fetch("https://api.hetdcl.com/api/v1.0/base/home-page-data/", { next: { revalidate: 300 } }).catch(() => null),
+    ]);
+
+    let categories = [];
+    let ownerInfo = null;
+
+    if (navRes && navRes.ok) {
+      const navJson = await navRes.json();
+      navData = navJson?.data ?? null;
+      ownerInfo = navData?.owner_info ?? null;
+      categories = navData?.categories ?? [];
     }
+
+    // If categories are empty from navbar API, fallback to home-page-data categories
+    if (categories.length === 0 && homeRes && homeRes.ok) {
+      const homeJson = await homeRes.json();
+      categories = homeJson?.data?.categories ?? [];
+      if (!ownerInfo) ownerInfo = homeJson?.data?.owner_info ?? null;
+    }
+
+    // Fetch exclusive (RAKAMARI) categories
+    let exclusiveCategories = [];
+    try {
+      const excRes = await fetch("https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/", { next: { revalidate: 3600 } });
+      if (excRes.ok) {
+        const excJson = await excRes.json();
+        exclusiveCategories = excJson?.data ?? [];
+      }
+    } catch {}
+
+    navData = { ...(navData ?? {}), owner_info: ownerInfo, categories, exclusive_categories: exclusiveCategories };
   } catch (e) {
     navData = null;
   }

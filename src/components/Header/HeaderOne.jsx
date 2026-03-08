@@ -23,6 +23,7 @@ const HeaderOne = () => {
   const navFooter = useContext(NavFooterContext);
   const ownerInfo = navFooter?.ownerInfo ?? null;
   const categoriesFromApi = navFooter?.categories ?? [];
+  const exclusiveCategoriesFromApi = navFooter?.exclusiveCategories ?? [];
 
   const [showFallback, setShowFallback] = useState(false);
   useEffect(() => {
@@ -532,6 +533,48 @@ const HeaderOne = () => {
                             </ul>
                           </div>
                         </li>
+                      </>
+                    )}
+
+                    {/* RAKAMARI (Exclusive) Categories */}
+                    {exclusiveCategoriesFromApi.length > 0 && (
+                      <>
+                        <li className='px-16 py-8'>
+                          <span className='text-xs fw-semibold text-main-600 text-uppercase d-flex align-items-center gap-6'>
+                            <i className='ph ph-storefront' /> RAKAMARI Store
+                          </span>
+                          <hr className='mt-6 mb-0' style={{ borderColor: '#e5e7eb' }} />
+                        </li>
+                        {exclusiveCategoriesFromApi.map((cat, idx) => {
+                          const excIdx = `exc-${idx}`;
+                          return (
+                            <li key={cat.droploo_id} onClick={() => handleCatClick(excIdx)} className={`has-submenus-submenu ${activeIndexCat === excIdx ? "active" : ""}`}>
+                              <Link href={`/rokomari?category=${cat.droploo_id}#all-products`} className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'>
+                                <span className='text-xl d-flex'>
+                                  <i className='ph ph-tag' />
+                                </span>
+                                <span>{cat.name}</span>
+                                {cat.subcategories?.length > 0 && (
+                                  <span className='icon text-md d-flex ms-auto'>
+                                    <i className='ph ph-caret-right' />
+                                  </span>
+                                )}
+                              </Link>
+                              {cat.subcategories?.length > 0 && (
+                                <div className={`submenus-submenu py-16 ${activeIndexCat === excIdx ? "open" : ""}`}>
+                                  <h6 className='text-lg px-16 submenus-submenu__title'>{cat.name}</h6>
+                                  <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
+                                    {cat.subcategories.map((sub) => (
+                                      <li key={sub.droploo_id}>
+                                        <Link href={`/rokomari?subcategory=${sub.droploo_id}&category=${cat.droploo_id}#all-products`}>{sub.name}</Link>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                            </li>
+                          );
+                        })}
                       </>
                     )}
                   </ul>
