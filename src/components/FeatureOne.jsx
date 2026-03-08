@@ -5,20 +5,6 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-// 🔹 Default categories as fallback
-const defaultCategories = [
-  { id: 1, title: "Vegetables", image: "/assets/images/thumbs/feature-img1.png", productCount: "125+ Products" },
-  { id: 2, title: "Fish & Meats", image: "/assets/images/thumbs/feature-img2.png", productCount: "125+ Products" },
-  { id: 3, title: "Desserts", image: "/assets/images/thumbs/feature-img3.png", productCount: "125+ Products" },
-  { id: 4, title: "Drinks & Juice", image: "/assets/images/thumbs/feature-img4.png", productCount: "125+ Products" },
-  { id: 5, title: "Animals Food", image: "/assets/images/thumbs/feature-img5.png", productCount: "125+ Products" },
-  { id: 6, title: "Fresh Fruits", image: "/assets/images/thumbs/feature-img6.png", productCount: "125+ Products" },
-  { id: 7, title: "Yummy Candy", image: "/assets/images/thumbs/feature-img7.png", productCount: "125+ Products" },
-  { id: 8, title: "Dairy & Eggs", image: "/assets/images/thumbs/feature-img8.png", productCount: "125+ Products" },
-  { id: 9, title: "Snacks", image: "/assets/images/thumbs/feature-img9.png", productCount: "125+ Products" },
-  { id: 10, title: "Frozen Foods", image: "/assets/images/thumbs/feature-img10.png", productCount: "125+ Products" },
-];
-
 // 🔹 Function to convert title → slug
 const toSlug = (title) => 
   title ? title.toLowerCase().replace(/&/g, "and").replace(/\s+/g, "-") : "";
@@ -31,32 +17,31 @@ const FeatureOne = ({
   showArrows = true,
   sliderConfig = {},
 }) => {
-  const [categories, setCategories] = useState(defaultCategories);
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // 🔹 Fetch dynamic categories if apiEndpoint is provided
+  // 🔹 Build categories from data prop + exclusive categories
   useEffect(() => {
+    const exclusiveFormatted = exclusiveCategories.map(cat => ({
+      id: `exclusive-${cat.droploo_id}`,
+      title: cat.name,
+      image: cat.image_url || cat.image || "/assets/images/thumbs/feature-img1.png",
+      productCount: "RAKAMARI",
+      href: `/rokomari?category=${cat.droploo_id}#all-products`,
+    }));
+
     if (data && data.length > 0) {
-      // Use provided data prop if available
+      // Main categories + exclusive categories together
       const formattedData = data.map(item => ({
         id: item.id,
         title: item.name || item.title || "Category",
         image: item.image || "/assets/images/thumbs/feature-img1.png",
-        productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`
+        productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`,
+        href: `/shop/?supplier_product__subcategories=${item.id}`,
       }));
-
-      // Append exclusive categories
-      const exclusiveFormatted = exclusiveCategories.map(cat => ({
-        id: `exclusive-${cat.droploo_id}`,
-        title: cat.name,
-        image: cat.image_url || cat.image || "/assets/images/thumbs/feature-img1.png",
-        productCount: "RAKAMARI",
-        href: `/rokomari?category=${cat.droploo_id}#all-products`,
-      }));
-
       setCategories([...formattedData, ...exclusiveFormatted]);
     } else if (apiEndpoint) {
-      // Fetch from API endpoint
+      // Fetch from API endpoint and append exclusive categories
       const fetchCategories = async () => {
         setLoading(true);
         try {
@@ -67,18 +52,25 @@ const FeatureOne = ({
               id: item.id,
               title: item.name || item.title || "Category",
               image: item.image || "/assets/images/thumbs/feature-img1.png",
-              productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`
+              productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`,
+              href: `/shop/?supplier_product__subcategories=${item.id}`,
             }));
-            setCategories(formattedData);
+            setCategories([...formattedData, ...exclusiveFormatted]);
+          } else {
+            // No main categories from API — still show exclusive categories
+            setCategories(exclusiveFormatted);
           }
         } catch (err) {
           console.error("Error fetching categories:", err);
-          setCategories(defaultCategories); // Fallback to default
+          setCategories(exclusiveFormatted);
         } finally {
           setLoading(false);
         }
       };
       fetchCategories();
+    } else {
+      // No data prop, no apiEndpoint — show only exclusive categories
+      setCategories(exclusiveFormatted);
     }
   }, [apiEndpoint, data, exclusiveCategories]);
 
