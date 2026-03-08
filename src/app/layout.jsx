@@ -30,8 +30,8 @@ export default async function RootLayout({ children }) {
   let navData = null;
   try {
     const [navRes, homeRes] = await Promise.all([
-      fetch("https://api.hetdcl.com/api/v1.0/base/navbar-data/", { cache: "force-cache" }).catch(() => null),
-      fetch("https://api.hetdcl.com/api/v1.0/base/home-page-data/", { next: { revalidate: 300 } }).catch(() => null),
+      fetch("http://localhost:8000/api/v1.0/base/navbar-data/", { cache: "force-cache" }).catch(() => null),
+      fetch("http://localhost:8000/api/v1.0/base/home-page-data/", { next: { revalidate: 300 } }).catch(() => null),
     ]);
 
     let categories = [];
@@ -54,7 +54,7 @@ export default async function RootLayout({ children }) {
     // Fetch exclusive (RAKAMARI) categories
     let exclusiveCategories = [];
     try {
-      const excRes = await fetch("https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/", { next: { revalidate: 3600 } });
+      const excRes = await fetch("http://localhost:8000/api/v1.0/customers/exclusive/categories/", { next: { revalidate: 3600 } });
       if (excRes.ok) {
         const excJson = await excRes.json();
         exclusiveCategories = excJson?.data ?? [];

@@ -7,7 +7,7 @@ import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
 const DELIVERY_LABELS = {
   steadfast: { name: "Steadfast", eta: "2–3 business days", icon: "ph-truck" },

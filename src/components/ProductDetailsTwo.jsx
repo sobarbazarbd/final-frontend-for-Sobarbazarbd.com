@@ -12,7 +12,7 @@ import ProductCompare from "./ProductCompare";
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com/api/v1.0";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1.0";
 
 const ProductDetailsTwo = ({ product, discountText }) => {
   const [timeLeft, setTimeLeft] = useState({

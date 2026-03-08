@@ -26,7 +26,7 @@ export const metadata = {
 const getHomePageData = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
+      "http://localhost:8000/api/v1.0/base/home-page-data/",
       {
         next: { revalidate: 300 }, // revalidate every 5 minutes
       }
@@ -46,7 +46,7 @@ const getHomePageData = async () => {
 const getRakamariProducts = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
+      "http://localhost:8000/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
         next: { revalidate: 300 },
       }
@@ -66,7 +66,7 @@ const getRakamariProducts = async () => {
 const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
+      "http://localhost:8000/api/v1.0/customers/exclusive/categories/",
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];

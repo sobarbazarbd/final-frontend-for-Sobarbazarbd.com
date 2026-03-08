@@ -3,7 +3,7 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 
 async function getExclusiveProduct(id) {
   const res = await fetch(`${BASE_URL}/api/v1.0/customers/exclusive/${id}/`, {
