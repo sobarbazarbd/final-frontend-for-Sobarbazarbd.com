@@ -4,6 +4,45 @@ import Link from "next/link";
 import { FaGoogle, FaFacebookF, FaEye, FaEyeSlash } from "react-icons/fa";
 import toast from "react-hot-toast";
 
+// Keep wrapper components outside the main component so inputs don't remount on each keystroke.
+const Field = ({ label, required, error, children, className = "" }) => (
+  <div className={`mb-20 ${className}`}>
+    <label className="d-block fw-medium text-neutral-900 mb-8" style={{ fontSize: "14px" }}>
+      {label}
+      {required && <span className="text-danger ms-4">*</span>}
+    </label>
+    {children}
+    {error && (
+      <span className="d-block mt-4 text-danger" style={{ fontSize: "12px" }}>
+        <i className="ph ph-warning-circle me-4" />
+        {error}
+      </span>
+    )}
+  </div>
+);
+
+const SectionHead = ({ step, icon, title, subtitle }) => (
+  <div className="d-flex align-items-center gap-16 mb-24 mt-8">
+    <div
+      className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-12"
+      style={{
+        width: "44px",
+        height: "44px",
+        background: "rgba(41, 158, 96, 0.1)",
+      }}
+    >
+      <i className={icon} style={{ fontSize: "20px", color: "var(--main-600)" }} />
+    </div>
+    <div>
+      <span className="text-gray-400 fw-medium d-block" style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+        Step {step}
+      </span>
+      <h6 className="mb-0 fw-semibold" style={{ fontSize: "16px" }}>{title}</h6>
+      {subtitle && <span className="text-gray-500" style={{ fontSize: "12px" }}>{subtitle}</span>}
+    </div>
+  </div>
+);
+
 const Account = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -112,46 +151,6 @@ const Account = () => {
       setLoading(false);
     }
   };
-
-  // Reusable field wrapper
-  const Field = ({ label, required, error, children, className = "" }) => (
-    <div className={`mb-20 ${className}`}>
-      <label className="d-block fw-medium text-neutral-900 mb-8" style={{ fontSize: "14px" }}>
-        {label}
-        {required && <span className="text-danger ms-4">*</span>}
-      </label>
-      {children}
-      {error && (
-        <span className="d-block mt-4 text-danger" style={{ fontSize: "12px" }}>
-          <i className="ph ph-warning-circle me-4" />
-          {error}
-        </span>
-      )}
-    </div>
-  );
-
-  // Section heading
-  const SectionHead = ({ step, icon, title, subtitle }) => (
-    <div className="d-flex align-items-center gap-16 mb-24 mt-8">
-      <div
-        className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-12"
-        style={{
-          width: "44px",
-          height: "44px",
-          background: "rgba(41, 158, 96, 0.1)",
-        }}
-      >
-        <i className={icon} style={{ fontSize: "20px", color: "var(--main-600)" }} />
-      </div>
-      <div>
-        <span className="text-gray-400 fw-medium d-block" style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-          Step {step}
-        </span>
-        <h6 className="mb-0 fw-semibold" style={{ fontSize: "16px" }}>{title}</h6>
-        {subtitle && <span className="text-gray-500" style={{ fontSize: "12px" }}>{subtitle}</span>}
-      </div>
-    </div>
-  );
 
   const inputClass = (field) =>
     `common-input rounded-8 ${errors[field] ? "border-danger" : ""}`;
