@@ -12,7 +12,7 @@ yarn devda mj aaa aa hasdasdaasdasdasd asdasdasd
 pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb AS
 # or
 bun devd aaeasda
-jhasd asdasdasdad
+jhasd asdasdasdad asdasdasdasd
 ```aaaaaaa
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the r asdasdesult.

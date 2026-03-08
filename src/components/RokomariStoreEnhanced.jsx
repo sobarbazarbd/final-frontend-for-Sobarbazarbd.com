@@ -376,22 +376,13 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
                 <div className="d-flex flex-column gap-12 px-lg-0 px-16 py-lg-0 py-24">
                   {/* Store Card */}
                   <div className="vendor-card style-two text-center px-16 pb-24 bg-main-50">
-                    {/* Logo Placeholder */}
-                    <div 
-                      className="vendor-card__logo m-12 mx-auto d-flex align-items-center justify-content-center"
-                      style={{ 
-                        width: "120px", 
-                        height: "120px",
-                        background: '#fff',
-                        border: "2px dashed #ddd",
-                        borderRadius: "8px"
-                      }}
-                    >
-                      <div className="text-center">
-                        <i className="ph ph-storefront text-4xl text-gray-400 mb-2"></i>
-                        <div className="text-xs text-gray-500">Store Logo</div>
-                      </div>
-                    </div>
+                    <img
+                      src="/assets/images/thumbs/rokomari-logo.png"
+                      alt="RAKAMARI"
+                      className="vendor-card__logo m-12 mx-auto d-block"
+                      style={{ width: 120, height: 120, objectFit: "contain", borderRadius: "8px", background: "#fff" }}
+                      onError={(e) => { e.target.onerror = null; e.target.src = "/assets/images/thumbs/vendor-logo2.png"; }}
+                    />
 
                     <h4 className="vendor-card__title text-18 fw-600 text-heading mb-8">
                       RAKAMARI Store
