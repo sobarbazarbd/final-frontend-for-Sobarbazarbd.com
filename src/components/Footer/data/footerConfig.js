@@ -10,8 +10,9 @@ export const footerConfig = {
       text: "Uttara 12 No Sector, Dhaka"
     },
     phones: [
-      { number: "+00 123 456 789", href: "tel:+00123456789" },
-      { number: "+00 987 654 012", href: "tel:+00987654012" }
+      { number: "+880 1713-332003", href: "tel:+8801713332003" },
+      { number: "01978975584", href: "tel:+8801978975584" },
+      { number: "01540578869", href: "tel:+8801540578869" }
     ],
     email: {
       address: "support24@Sobarbazarbd.com",
