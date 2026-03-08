@@ -12,10 +12,10 @@ yarn devda mj aaa aa hasdasdaasdasdasd
 pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb AS
 # or
 bun devd aaeasda
-jhasd
+jhasd asdasdasdad
 ```aaaaaaa
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the r asdasdesult.
 
 You can start editing the page by modifying `app/page.js`n a. s.; asda.s,.ldk asd.a s/ð, as.d a/ as.d / as.d  as.d  aßð asd. , asd.; . asd .. The page auto-updates as you edit the file.
 
