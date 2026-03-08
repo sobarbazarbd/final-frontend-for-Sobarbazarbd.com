@@ -69,27 +69,30 @@ const TopVendorsOne = ({ data }) => {
                     </span>
                   </div>
                   <div className='vendor-card__list mt-22 flex-center flex-wrap gap-8'>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img1.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img2.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img3.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img4.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img5.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img5.png' alt='' />
-                    </div>
-                    <div className='vendor-card__item bg-white rounded-circle flex-center'>
-                      <img src='/assets/images/thumbs/vendor-img5.png' alt='' />
-                    </div>
+                    {(vendor.isExclusive
+                      ? [
+                          "/assets/images/thumbs/rakamari/cat-1.png",
+                          "/assets/images/thumbs/rakamari/cat-2.png",
+                          "/assets/images/thumbs/rakamari/cat-3.png",
+                          "/assets/images/thumbs/rakamari/cat-4.png",
+                          "/assets/images/thumbs/rakamari/cat-5.png",
+                          "/assets/images/thumbs/rakamari/cat-6.png",
+                          "/assets/images/thumbs/rakamari/cat-7.png",
+                        ]
+                      : [
+                          "/assets/images/thumbs/vendor-img1.png",
+                          "/assets/images/thumbs/vendor-img2.png",
+                          "/assets/images/thumbs/vendor-img3.png",
+                          "/assets/images/thumbs/vendor-img4.png",
+                          "/assets/images/thumbs/vendor-img5.png",
+                          "/assets/images/thumbs/vendor-img5.png",
+                          "/assets/images/thumbs/vendor-img5.png",
+                        ]
+                    ).map((src, i) => (
+                      <div key={i} className='vendor-card__item bg-white rounded-circle flex-center'>
+                        <img src={src} alt='' />
+                      </div>
+                    ))}
                   </div>
                 </div>
               </Link>
