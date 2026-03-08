@@ -3,6 +3,8 @@ import RouteScrollToTop from "@/helper/RouteScrollToTop";
 import "./font.css";
 import "./globals.scss";
 import PhosphorIconInit from "@/helper/PhosphorIconInit";
+import { Suspense } from "react";
+import MetaPixel from "@/components/MetaPixel";
 import HeaderOne from "@/components/Header/HeaderOne";
 import NewsletterOne from "@/components/NewsletterOne";
 import ShippingOne from "@/components/ShippingOne";
@@ -67,6 +69,9 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body suppressHydrationWarning={true}>
+        <Suspense fallback={null}>
+          <MetaPixel />
+        </Suspense>
         <BootstrapInit />
         <Toaster position="top-right" />
         <PhosphorIconInit />
