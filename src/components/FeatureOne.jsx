@@ -26,6 +26,7 @@ const toSlug = (title) =>
 const FeatureOne = ({
   apiEndpoint = "",
   data = [],
+  exclusiveCategories = [],
   sectionId = "featureSection",
   showArrows = true,
   sliderConfig = {},
@@ -43,7 +44,17 @@ const FeatureOne = ({
         image: item.image || "/assets/images/thumbs/feature-img1.png",
         productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`
       }));
-      setCategories(formattedData);
+
+      // Append exclusive categories
+      const exclusiveFormatted = exclusiveCategories.map(cat => ({
+        id: `exclusive-${cat.droploo_id}`,
+        title: cat.name,
+        image: cat.image_url || cat.image || "/assets/images/thumbs/feature-img1.png",
+        productCount: "RAKAMARI",
+        href: `/rokomari?category=${cat.droploo_id}#all-products`,
+      }));
+
+      setCategories([...formattedData, ...exclusiveFormatted]);
     } else if (apiEndpoint) {
       // Fetch from API endpoint
       const fetchCategories = async () => {
@@ -69,7 +80,7 @@ const FeatureOne = ({
       };
       fetchCategories();
     }
-  }, [apiEndpoint, data]);
+  }, [apiEndpoint, data, exclusiveCategories]);
 
   // 🔹 Slider settings - Fixed for your template
   const defaultSliderSettings = {
@@ -179,7 +190,7 @@ const FeatureOne = ({
                     <div key={item.id} className="feature-item text-center px-2">
                       <div className="feature-item__thumb rounded-circle mx-auto">
                         <Link
-                          href={`/shop/?supplier_product__subcategories=${item.id}`}
+                          href={item.href || `/shop/?supplier_product__subcategories=${item.id}`}
                           className="w-100 h-100 flex-center"
                         >
                           <img
@@ -197,7 +208,7 @@ const FeatureOne = ({
                       <div className="feature-item__content mt-3">
                         <h6 className="text-base md:text-lg font-medium mb-2 line-clamp-1">
                           <Link
-                            href={`/shop/?subcategories=${item.id}`}
+                            href={item.href || `/shop/?subcategories=${item.id}`}
                             className="text-inherit text-xl hover:text-main-600 transition-colors"
                           >
                             {item.title}

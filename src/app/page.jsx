@@ -218,7 +218,7 @@ const Page = async () => {
       <ColorInit color={false} />
       <HeroSection2 section={bannerMap?.HeroBanner} />
 
-      <FeatureOne data={homeData?.data?.subcategories || []} />
+      <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={homeData?.data?.stores}/>
       <RakamariProductsHome products={rakamariHomeProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
