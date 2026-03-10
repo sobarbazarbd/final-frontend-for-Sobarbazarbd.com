@@ -4,7 +4,7 @@ const NewsletterOne = () => {
     return (
         <div className="newsletter">
             <div className="container container-lg">
-                <div className="newsletter-box position-relative rounded-16 flex-align gap-16 flex-wrap z-1" data-aos="fade-up">
+                <div className="newsletter-box position-relative rounded-16 flex-align gap-16 flex-wrap z-1">
                     <img
                         src="/assets/images/bg/newsletter-bg.png"
                         alt=""

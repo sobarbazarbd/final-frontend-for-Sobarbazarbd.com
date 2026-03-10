@@ -7,7 +7,7 @@ const PromotionalThree = ({ section }) => {
       <div className='container container-lg'>
         <div className='row gy-4'>
           {section?.banner_items?.map((item, idx) => (
-            <div className='col-sm-6' key={item.id || idx} data-aos={idx % 2 === 0 ? "fade-right" : "fade-left"} data-aos-delay={idx * 100}>
+            <div className='col-sm-6' key={item.id || idx}>
               <div
                 className='promo-three-item bg-img rounded-16 overflow-hidden'
                 style={{

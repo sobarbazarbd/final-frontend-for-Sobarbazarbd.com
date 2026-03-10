@@ -30,10 +30,15 @@ export const revalidate = 60;
 // Fetch data on the server side
 const getHomePageData = async () => {
   try {
+    // Response is >2MB — may exceed Next.js per-item fetch cache limit (warnings are non-fatal).
+    // Page-level ISR (export const revalidate = 60) still caches the rendered HTML.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
-      { next: { revalidate: 60 } }
+      { next: { revalidate: 60 }, signal: controller.signal }
     );
+    clearTimeout(timer);
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
     }

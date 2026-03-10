@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, memo } from "react";
 import Link from "next/link";
 
 // Helper to get countdown for a given end date or fallback to start_date + 24h
@@ -25,28 +25,37 @@ function getCountdownTo(startDate, endDate) {
   return { days, hours, minutes, seconds };
 }
 
-const PopularProductsOne = ({ section, categories = [] }) => {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
+// Isolated countdown component — only this re-renders every second, not the whole page
+const CountdownTimer = memo(function CountdownTimer({ startDate, endDate }) {
+  const [timeLeft, setTimeLeft] = useState(() => getCountdownTo(startDate, endDate));
 
-  const featuredOffer = section?.banner_items?.[0];
-
-  // Countdown logic
   useEffect(() => {
-    if (!featuredOffer) return;
-
-    function updateCountdown() {
-      setTimeLeft(getCountdownTo(featuredOffer.start_date, featuredOffer.end_date));
-    }
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
+    if (!endDate && !startDate) return;
+    const interval = setInterval(() => {
+      setTimeLeft(getCountdownTo(startDate, endDate));
+    }, 1000);
     return () => clearInterval(interval);
-  }, [featuredOffer]);
+  }, [startDate, endDate]);
+
+  return (
+    <div className="countdown mt-4">
+      <ul className="countdown-list style-four flex-center flex-wrap">
+        {["days", "hours", "minutes", "seconds"].map((unit) => (
+          <li
+            key={unit}
+            className="countdown-list__item flex-align flex-column text-sm fw-medium text-white rounded-circle bg-neutral-600 w-56 h-56"
+          >
+            {timeLeft[unit]} <br />
+            {unit.charAt(0).toUpperCase() + unit.slice(1, -1)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+});
+
+const PopularProductsOne = ({ section, categories = [] }) => {
+  const featuredOffer = section?.banner_items?.[0];
 
   // Limit categories & subcategories
   const limitedCategories = categories.slice(0, 8).map((cat) => ({
@@ -57,7 +66,7 @@ const PopularProductsOne = ({ section, categories = [] }) => {
   return (
     <section className="popular-products pt-80">
       <div className="container container-lg">
-        <div className="border border-gray-100 p-24 rounded-16" data-aos="fade-up">
+        <div className="border border-gray-100 p-24 rounded-16">
           {/* Section Heading */}
           <div className="section-heading mb-24">
             <div className="flex-between flex-wrap gap-8">
@@ -88,19 +97,7 @@ const PopularProductsOne = ({ section, categories = [] }) => {
                 <h6 className="mb-0">{featuredOffer?.title || "Exclusive Offer"}</h6>
               </div>
               {featuredOffer?.end_date && (
-                <div className="countdown mt-4">
-                  <ul className="countdown-list style-four flex-center flex-wrap">
-                    {["days", "hours", "minutes", "seconds"].map((unit) => (
-                      <li
-                        key={unit}
-                        className="countdown-list__item flex-align flex-column text-sm fw-medium text-white rounded-circle bg-neutral-600 w-56 h-56"
-                      >
-                        {timeLeft[unit]} <br />
-                        {unit.charAt(0).toUpperCase() + unit.slice(1, -1)}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <CountdownTimer startDate={featuredOffer.start_date} endDate={featuredOffer.end_date} />
               )}
               <Link
                 href={featuredOffer?.link_url || "/shop"}

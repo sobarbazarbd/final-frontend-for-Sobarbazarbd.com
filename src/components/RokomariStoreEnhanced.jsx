@@ -7,12 +7,6 @@ import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
 
-// Dynamic import for AOS to avoid SSR issues
-let AOS;
-if (typeof window !== "undefined") {
-  AOS = require("aos");
-}
-
 const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categories = [], category: categoryProp, subcategory: subcategoryProp }) => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -23,17 +17,6 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
   const [priceRange, setPriceRange] = useState([0, 100000]);
   const [selectedRating, setSelectedRating] = useState(null);
   const [expandedCats, setExpandedCats] = useState({});
-
-  // Initialize AOS animations
-  useEffect(() => {
-    if (AOS) {
-      AOS.init({
-        duration: 800,
-        easing: 'ease-out-cubic',
-        once: true,
-      });
-    }
-  }, []);
 
   const allProducts = productsData?.results || (Array.isArray(productsData) ? productsData : []);
   const totalCount = Number(productsData?.count ?? allProducts.length);
@@ -290,7 +273,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
           <div className="container container-lg">
             <div className="row mb-50">
               <div className="col-12">
-                <div className="discount-section-header position-relative" data-aos="fade-up">
+                <div className="discount-section-header position-relative">
                   <div className="section-heading flex-between align-items-center">
                     <div className="section-heading__left">
                       <div className="section-badge mb-2">
@@ -324,10 +307,10 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
               </div>
             </div>
             
-            <div className="discount-products-grid" data-aos="fade-up" data-aos-delay="100">
+            <div className="discount-products-grid">
               <div className="row g-4">
                 {discountProducts.slice(0, 8).map((product, index) => (
-                  <div key={product.id} className="col-xxl-3 col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay={index * 50}>
+                  <div key={product.id} className="col-xxl-3 col-lg-4 col-md-6">
                     <ProductCard product={product} />
                   </div>
                 ))}
@@ -343,7 +326,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
         <div className="container container-lg">
           <div className="row mb-50">
             <div className="col-12">
-              <div className="all-products-header" data-aos="fade-up">
+              <div className="all-products-header">
                 <div className="section-heading text-center">
                   <div className="section-badge mb-3">
                     <span className="badge bg-main-gradient text-white px-3 py-2 rounded-pill fw-semibold">

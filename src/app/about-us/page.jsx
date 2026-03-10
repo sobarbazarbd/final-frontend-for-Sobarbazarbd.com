@@ -19,7 +19,7 @@ const page = () => {
       <section className="py-80">
         <div className="container container-lg">
           <div className="row gy-4 align-items-center">
-            <div className="col-lg-6" data-aos="fade-right">
+            <div className="col-lg-6">
               <span className="text-main-600 fw-semibold text-sm mb-8 d-block">
                 WHO WE ARE
               </span>
@@ -54,7 +54,7 @@ const page = () => {
                 </div>
               </div>
             </div>
-            <div className="col-lg-6" data-aos="fade-left">
+            <div className="col-lg-6">
               <div className="bg-main-50 rounded-24 p-32 text-center">
                 <div
                   className="bg-white rounded-16 p-48 d-inline-flex flex-column align-items-center gap-24"
@@ -91,7 +91,7 @@ const page = () => {
       {/* Why Choose Us */}
       <section className="py-80 bg-main-50">
         <div className="container container-lg">
-          <div className="text-center mb-48" data-aos="fade-up">
+          <div className="text-center mb-48">
             <span className="text-main-600 fw-semibold text-sm mb-8 d-block">
               WHY CHOOSE US
             </span>
@@ -130,7 +130,7 @@ const page = () => {
                 desc: "Changed your mind? No problem. Our simple return and refund process makes it hassle-free for you.",
               },
             ].map((item, idx) => (
-              <div className="col-sm-6 col-lg-4" key={idx} data-aos="fade-up" data-aos-delay={idx * 80}>
+              <div className="col-sm-6 col-lg-4" key={idx}>
                 <div className="bg-white rounded-16 p-32 h-100 border border-gray-100 hover-border-main-600 transition-1">
                   <span className="w-56 h-56 flex-center bg-main-50 text-main-600 rounded-circle text-2xl mb-24">
                     <i className={item.icon} />
@@ -148,7 +148,7 @@ const page = () => {
       <section className="py-80">
         <div className="container container-lg">
           <div className="row gy-4 align-items-center">
-            <div className="col-lg-6 order-lg-2" data-aos="fade-left">
+            <div className="col-lg-6 order-lg-2">
               <span className="text-main-600 fw-semibold text-sm mb-8 d-block">
                 OUR STORY
               </span>
@@ -192,7 +192,7 @@ const page = () => {
                 </div>
               </div>
             </div>
-            <div className="col-lg-6 order-lg-1" data-aos="fade-right">
+            <div className="col-lg-6 order-lg-1">
               <div className="bg-main-50 rounded-24 p-32">
                 <div className="row g-3">
                   <div className="col-6">
@@ -240,7 +240,7 @@ const page = () => {
 
       {/* CTA */}
       <section className="py-48 bg-main-600">
-        <div className="container container-lg text-center" data-aos="zoom-in">
+        <div className="container container-lg text-center">
           <h3 className="text-white mb-16">Ready to Start Shopping?</h3>
           <p className="text-white mb-32" style={{ opacity: 0.85 }}>
             Browse thousands of products from verified sellers across Bangladesh.

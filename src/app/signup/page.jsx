@@ -181,9 +181,9 @@ const SignupPage = () => {
                   <div className="col-6">
                     <button
                       type="button"
-                      onClick={() => console.log("Google signup")}
+                      disabled
                       className="w-100 d-flex align-items-center justify-content-center gap-8 bg-white border border-gray-200 rounded-8 py-12 fw-medium hover-border-main-600 transition-2"
-                      style={{ fontSize: "14px", cursor: "pointer" }}
+                      style={{ fontSize: "14px", cursor: "not-allowed", opacity: 0.5 }}
                     >
                       <FaGoogle className="text-danger" />
                       <span className="text-gray-700">Google</span>
@@ -192,9 +192,9 @@ const SignupPage = () => {
                   <div className="col-6">
                     <button
                       type="button"
-                      onClick={() => console.log("Facebook signup")}
+                      disabled
                       className="w-100 d-flex align-items-center justify-content-center gap-8 bg-white border border-gray-200 rounded-8 py-12 fw-medium hover-border-main-600 transition-2"
-                      style={{ fontSize: "14px", cursor: "pointer" }}
+                      style={{ fontSize: "14px", cursor: "not-allowed", opacity: 0.5 }}
                     >
                       <FaFacebookF style={{ color: "#1877f2" }} />
                       <span className="text-gray-700">Facebook</span>

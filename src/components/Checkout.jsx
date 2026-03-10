@@ -284,7 +284,7 @@ const Checkout = () => {
         <form onSubmit={handleCheckout}>
           <div className="row g-4">
             {/* ══════════ LEFT COLUMN ══════════ */}
-            <div className="col-lg-7" data-aos="fade-right" data-aos-duration="500">
+            <div className="col-lg-7">
               {/* ── Order Items Card ── */}
               <div
                 className="bg-white rounded-16 p-24 mb-24"
@@ -611,7 +611,7 @@ const Checkout = () => {
             </div>
 
             {/* ══════════ RIGHT COLUMN — ORDER SUMMARY ══════════ */}
-            <div className="col-lg-5" data-aos="fade-left" data-aos-duration="500">
+            <div className="col-lg-5">
               <div
                 className="bg-white rounded-16 p-24 position-sticky"
                 style={{

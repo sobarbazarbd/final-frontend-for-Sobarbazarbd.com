@@ -8,7 +8,6 @@ import MetaPixel from "@/components/MetaPixel";
 import HeaderOne from "@/components/Header/HeaderOne";
 import NewsletterOne from "@/components/NewsletterOne";
 import ShippingOne from "@/components/ShippingOne";
-import "./dashboard/dashboard.css";
 import NavFooterProvider from "@/context/NavFooterProvider";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
@@ -20,6 +19,19 @@ import TawkToWidget from "@/components/TawkToWidget";
 import PreloaderWrapper from "@/components/Preloader/PreloaderWrapper";
 import Animation from "@/helper/Animation";
 import FloatingCart from "@/components/FloatingCart";
+import { Inter, Quicksand } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-quicksand",
+});
 
 export const metadata = {
   title: "SobazarBd - Online Shopping Complex",
@@ -81,7 +93,7 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${quicksand.variable}`}>
       <body suppressHydrationWarning={true}>
         <Suspense fallback={null}>
           <MetaPixel />

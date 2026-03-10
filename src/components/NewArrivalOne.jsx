@@ -60,7 +60,7 @@ const NewArrivalOne = ({ data }) => {
 
   return (
     <section className="new-arrival pb-80">
-      <div className="container container-lg" data-aos="fade-up">
+      <div className="container container-lg">
         {/* Heading */}
         <div className="section-heading">
           <div className="flex-between flex-wrap gap-8">

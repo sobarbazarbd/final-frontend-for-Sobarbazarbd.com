@@ -6,7 +6,7 @@ const Contact = () => {
     <section className='contact py-80'>
       <div className='container container-lg'>
         <div className='row gy-5'>
-          <div className='col-lg-8' data-aos="fade-right">
+          <div className='col-lg-8'>
             <div className='contact-box border border-gray-100 rounded-16 px-24 py-40'>
               <form action='#'>
                 <h6 className='mb-32'>Make Custom Request</h6>
@@ -108,7 +108,7 @@ const Contact = () => {
               </form>
             </div>
           </div>
-          <div className='col-lg-4' data-aos="fade-left">
+          <div className='col-lg-4'>
             <div className='contact-box border border-gray-100 rounded-16 px-24 py-40'>
               <h6 className='mb-48'>Get In Touch</h6>
               <div className='flex-align gap-16 mb-16'>

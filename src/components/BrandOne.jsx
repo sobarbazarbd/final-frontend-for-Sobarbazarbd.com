@@ -54,7 +54,7 @@ const BrandOne = ({ data }) => {
   return (
     <div className="brand py-80">
       <div className="container container-lg">
-        <div className="brand-inner bg-color-one p-24 rounded-16" data-aos="fade-up">
+        <div className="brand-inner bg-color-one p-24 rounded-16">
           <div className="section-heading">
             <div className="flex-between flex-wrap gap-8">
               <h5 className="mb-0">Shop by Brands</h5>

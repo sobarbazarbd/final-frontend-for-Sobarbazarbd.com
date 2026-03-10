@@ -30,7 +30,7 @@ const TopVendorsOne = ({ data }) => {
   return (
     <section className='top-vendors py-80'>
       <div className='container container-lg'>
-        <div className='section-heading' data-aos="fade-up">
+        <div className='section-heading'>
           <div className='flex-between flex-wrap gap-8'>
             <h5 className='mb-0'>Weekly Top Shop</h5>
             <Link
@@ -43,7 +43,7 @@ const TopVendorsOne = ({ data }) => {
         </div>
         <div className='row gy-4 vendor-card-wrapper'>
           {vendors.map((vendor, index) => (
-            <div key={vendor.id} className='col-xxl-3 col-lg-4 col-sm-6 col-6' data-aos="fade-up" data-aos-delay={index * 50}>
+            <div key={vendor.id} className='col-xxl-3 col-lg-4 col-sm-6 col-6'>
               <Link href={vendor.isExclusive ? '/rokomari' : `/shop?store=${vendor.id}`}>
                 <div className='vendor-card text-center px-16 pb-24 cursor-pointer'>
                   <div className='position-relative'>

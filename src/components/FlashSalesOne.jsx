@@ -99,7 +99,7 @@ const FlashSalesOne = ({ section={} }) => {
   return (
     <section className='flash-sales py-80'>
       <div className='container container-lg'>
-        <div className='section-heading' data-aos="fade-up">
+        <div className='section-heading'>
           <div className='flex-between flex-wrap gap-8'>
             <h5 className='mb-0'>Flash Sales Today</h5>
             <div className='flex-align gap-16 mr-point'>
@@ -112,7 +112,7 @@ const FlashSalesOne = ({ section={} }) => {
             </div>
           </div>
         </div>
-        <div className='flash-sales__slider arrow-style-two' data-aos="fade-up" data-aos-delay="100">
+        <div className='flash-sales__slider arrow-style-two'>
           <Slider {...settings}>
             {section?.banner_items?.map((item, idx) => {
               const countdown = countdowns[item.id] || { days: 0, hours: 0, minutes: 0, seconds: 0 };

@@ -5,7 +5,7 @@ const Breadcrumb = ({ title }) => {
   return (
     <div className='breadcrumb mb-0 py-26 bg-main-two-50'>
       <div className='container container-lg'>
-        <div className='breadcrumb-wrapper flex-between flex-wrap gap-16' data-aos="fade-down" data-aos-duration="400">
+        <div className='breadcrumb-wrapper flex-between flex-wrap gap-16'>
           <h6 className='mb-0'>{title}</h6>
           <ul className='flex-align gap-8 flex-wrap'>
             <li className='text-sm'>

@@ -62,16 +62,17 @@ export const CartProvider = ({ children }) => {
     setError(null);
 
     try {
-      // Fetch regular items
-      const itemsResponse = await fetch(
-        `${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/items/`
-      );
+      // Fetch items and cart details in parallel instead of sequentially
+      const [itemsResponse, cartResponse] = await Promise.all([
+        fetch(`${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/items/`),
+        fetch(`${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/`),
+      ]);
+
       const itemsResult = await itemsResponse.json();
 
       if (!itemsResponse.ok) {
         const action = itemsResult.details?.action;
         if (itemsResponse.status === 404 || itemsResponse.status === 400 || action === 'create_new_cart') {
-          console.log("Cart not found/invalid/malformed, clearing cart ID");
           localStorage.removeItem("cart_id");
           setCartId(null);
           setCartItems([]);
@@ -91,10 +92,7 @@ export const CartProvider = ({ children }) => {
         setCartItems([]);
       }
 
-      // Fetch full cart to get dropshipping_items
-      const cartResponse = await fetch(
-        `${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/`
-      );
+      // Process cart response for dropshipping items
       if (cartResponse.ok) {
         const cartResult = await cartResponse.json();
         const ds = cartResult.dropshipping_items || cartResult.data?.dropshipping_items || [];
@@ -152,8 +150,6 @@ export const CartProvider = ({ children }) => {
         if ((errorMessage.includes("Invalid cart ID") ||
              errorMessage.includes("Invalid cart") ||
              action === 'create_new_cart') && retryCount < 1) {
-          console.log("Invalid cart ID detected (malformed or non-existent), creating new cart and retrying...");
-
           // Clear old cart ID
           localStorage.removeItem("cart_id");
           setCartId(null);
@@ -171,7 +167,6 @@ export const CartProvider = ({ children }) => {
 
       // Check if backend created a new cart (auto-recovery)
       if (result.new_cart_id) {
-        console.log("Backend created new cart:", result.new_cart_id);
         setCartId(result.new_cart_id);
         localStorage.setItem("cart_id", result.new_cart_id);
       }
@@ -217,7 +212,6 @@ export const CartProvider = ({ children }) => {
       if (!response.ok) {
         // Handle invalid cart
         if (response.status === 404 || response.status === 400) {
-          console.log("Cart invalid during update, clearing cart");
           localStorage.removeItem("cart_id");
           setCartId(null);
           setCartItems([]);
@@ -253,7 +247,6 @@ export const CartProvider = ({ children }) => {
       if (!response.ok) {
         // Handle invalid cart
         if (response.status === 404 || response.status === 400) {
-          console.log("Cart invalid during remove, clearing cart");
           localStorage.removeItem("cart_id");
           setCartId(null);
           setCartItems([]);

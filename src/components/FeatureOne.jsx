@@ -2,8 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+// slick CSS already imported in globals.scss — no duplicate import needed
 
 const EMPTY_ARRAY = [];
 const EMPTY_OBJECT = {};
@@ -202,7 +201,7 @@ const FeatureOne = ({
   }
 
   return (
-    <div className="feature" id={sectionId} data-aos="fade-up">
+    <div className="feature" id={sectionId}>
       <div className="container container-lg">
         <div className="position-relative arrow-center">
           <div className="feature-item-wrapper">

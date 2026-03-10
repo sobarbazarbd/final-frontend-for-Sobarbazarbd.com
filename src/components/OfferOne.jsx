@@ -25,7 +25,7 @@ const OfferOne = ({ section }) => {
             const expired = isExpired(offer.end_date);
 
             return (
-              <div key={offer.id || index} className='col-sm-6' data-aos="zoom-in" data-aos-delay={index * 100}>
+              <div key={offer.id || index} className='col-sm-6'>
                 <div className='offer-card position-relative rounded-16 bg-main-600 overflow-hidden p-16 flex-align gap-16 flex-wrap z-1'>
                   {/* Background Shape */}
                   <img
