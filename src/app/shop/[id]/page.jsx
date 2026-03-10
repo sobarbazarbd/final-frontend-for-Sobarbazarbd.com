@@ -5,8 +5,10 @@ import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 
 const BASE_URL = "https://api.hetdcl.com";
 
+export const revalidate = 120;
+
 async function getProductDetail(id) {
-  const res = await fetch(`${BASE_URL}/api/v1.0/customers/products/${id}/`, { cache: "no-store" });
+  const res = await fetch(`${BASE_URL}/api/v1.0/customers/products/${id}/`, { next: { revalidate: 120 } });
   if (!res.ok) return null;
   const json = await res.json();
   return json?.data ?? null;

@@ -22,12 +22,17 @@ export const metadata = {
   description: "User-friendly online marketplace..",
 };
 
+// ISR: cache rendered page for 60 seconds so repeated visits are instant.
+// The fetch response is too large (>2 MB) for Next.js fetch-level cache, but
+// the rendered HTML output IS cached at the page/ISR level.
+export const revalidate = 60;
+
 // Fetch data on the server side
 const getHomePageData = async () => {
   try {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
-      { cache: "no-store" }
+      { next: { revalidate: 60 } }
     );
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);

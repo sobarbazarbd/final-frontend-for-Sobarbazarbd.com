@@ -5,7 +5,6 @@ import HeaderOne from "@/components/Header/HeaderOne";
 import NewsletterOne from "@/components/NewsletterOne";
 import VendorsListTwo from "@/components/VendorsListTwo";
 import ColorInit from "@/helper/ColorInit";
-import Preloader from "@/helper/Preloader";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {

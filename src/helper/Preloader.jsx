@@ -1,25 +1,4 @@
-"use client";
-import { useEffect, useState } from "react";
-
-const Preloader = () => {
-  let [active, setActive] = useState(true);
-  useEffect(() => {
-    setTimeout(function () {
-      setActive(false);
-    }, 1000);
-  }, []);
-
-  return (
-    <>
-      {active ? (
-        <div className='preloader'>
-          <img src='/assets/images/icon/preloader.gif' alt='' />
-        </div>
-      ) : (
-        <div></div>
-      )}
-    </>
-  );
-};
-
+// Preloader removed — full-screen fixed overlay was blocking all interactions
+// for ~1 second on every page load (z-index:9999, position:fixed, 100vw/vh).
+const Preloader = () => null;
 export default Preloader;
