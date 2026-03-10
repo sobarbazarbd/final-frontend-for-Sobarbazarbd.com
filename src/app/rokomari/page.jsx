@@ -9,7 +9,7 @@ export const metadata = {
   description: "Shop exclusive products from RAKAMARI store with fast delivery",
 };
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "https://api.hetdcl.com";
 
 async function parseJsonSafely(res, fallback = null) {
   try {
@@ -61,25 +61,6 @@ async function getExclusiveCategories() {
   }
 }
 
-async function getHomeHeroSection() {
-  try {
-    const res = await fetch(`${BASE_URL}/api/v1.0/base/home-page-data/`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return null;
-
-    const json = await parseJsonSafely(res, null);
-    const bannerSections = json?.data?.banner_sections;
-    if (!Array.isArray(bannerSections)) return null;
-
-    return (
-      bannerSections.find((section) => section?.type === "HeroBanner") || null
-    );
-  } catch {
-    return null;
-  }
-}
-
 const RokomariPage = async ({ searchParams }) => {
   const params = await searchParams;
   const currentPage = params?.page ? parseInt(params.page) : 1;
@@ -91,7 +72,7 @@ const RokomariPage = async ({ searchParams }) => {
   const category = params?.category;
   const subcategory = params?.subcategory;
 
-  const [productsData, homeHeroSection, categories] = await Promise.all([
+  const [productsData, categories] = await Promise.all([
     getExclusiveProducts({
       page: currentPage,
       search,
@@ -102,9 +83,10 @@ const RokomariPage = async ({ searchParams }) => {
       category,
       subcategory,
     }),
-    getHomeHeroSection(),
     getExclusiveCategories(),
   ]);
+
+  const homeHeroSection = null;
 
   const totalProducts = Number(productsData?.count || 0);
   const listedProducts = Array.isArray(productsData?.results)

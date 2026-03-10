@@ -660,6 +660,9 @@
   max-height: 500px;
   height: 100%;
   transition: all 2s linear !important;
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
   /* Adjust this value based on your content */
 }
 
@@ -676,6 +679,9 @@
     max-height: 500px;
     height: 100%;
     transition: all 0.5s linear !important;
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
   }
 }
 
@@ -716,10 +722,13 @@
   padding: 10px 8px;
 }
 
-.has-submenus-submenu:focus-within .submenus-submenu {
-  visibility: visible;
-  opacity: 1;
-}
+// Removed :focus-within rule — it was keeping .submenus-submenu visible
+// after navigation (the clicked <a> retains focus), blocking the entire page.
+// The submenu is now shown only via :hover (desktop) or .open class (mobile).
+// .has-submenus-submenu:focus-within .submenus-submenu {
+//   visibility: visible;
+//   opacity: 1;
+// }
 
 .Marquee_text-slider {
   .rfm-child {

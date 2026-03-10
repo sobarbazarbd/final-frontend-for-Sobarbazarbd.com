@@ -16,7 +16,7 @@ const SubcategoryGrid = ({ subcategories, categoryName }) => {
           {subcategories.map((sub) => (
             <div key={sub.id} className="col-6 col-sm-4 col-md-3 col-lg-2">
               <Link
-                href={`/shop/?supplier_product__subcategories=${sub.id}`}
+                href={`/shop?supplier_product__subcategories=${sub.id}`}
                 className="d-block text-center border border-gray-100 rounded-16 p-16 h-100 hover-border-main-600 transition-2"
                 style={{ textDecoration: "none" }}
               >

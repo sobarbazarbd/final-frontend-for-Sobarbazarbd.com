@@ -5,8 +5,8 @@ import ColorInit from "@/helper/ColorInit";
 import Preloader from "@/helper/Preloader";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
-const ProductDetailPage = ({ params }) => {
-  const { slug } = params;
+const ProductDetailPage = async ({ params }) => {
+  const { slug } = await params;
 
   return (
     <>

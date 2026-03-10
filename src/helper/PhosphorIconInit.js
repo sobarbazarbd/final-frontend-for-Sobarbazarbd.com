@@ -3,10 +3,16 @@ import { useEffect } from "react";
 export default function PhosphorIconInit() {
 
   useEffect(() => {
-    var head = document.getElementsByTagName("head")[0];
+    const head = document.getElementsByTagName("head")[0];
+    if (!head) return;
 
-    for (const weight of ["regular", "thin", "light", "bold", "fill", "duotone"]) {
-      var link = document.createElement("link");
+    // The project uses regular, bold and fill classes.
+    for (const weight of ["regular", "bold", "fill"]) {
+      const id = `phosphor-${weight}-css`;
+      if (document.getElementById(id)) continue;
+
+      const link = document.createElement("link");
+      link.id = id;
       link.rel = "stylesheet";
       link.type = "text/css";
       link.href =

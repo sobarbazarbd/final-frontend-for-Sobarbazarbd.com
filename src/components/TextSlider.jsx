@@ -24,7 +24,7 @@ const TextSlider = () => {
             >
               <span className='flex-shrink-0'>
                 <img
-                  src='assets/images/icon/star-color.png'
+                  src='/assets/images/icon/star-color.png'
                   alt='icon'
                   style={{ width: "16px", height: "16px" }}
                 />

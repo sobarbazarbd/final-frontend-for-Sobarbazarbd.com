@@ -6,7 +6,7 @@ import FeatureOne from "@/components/FeatureOne";
 import SubcategoryGrid from "@/components/SubcategoryGrid";
 import CategoryProducts from "@/components/CategoryProducts";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "https://api.hetdcl.com";
 
 async function getCategories() {
   try {

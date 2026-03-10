@@ -26,10 +26,8 @@ export const metadata = {
 const getHomePageData = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/base/home-page-data/",
-      {
-        next: { revalidate: 300 }, // revalidate every 5 minutes
-      }
+      "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
+      { cache: "no-store" }
     );
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
@@ -46,7 +44,7 @@ const getHomePageData = async () => {
 const getRakamariProducts = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/customers/exclusive/?page=1&page_size=20",
+      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
         next: { revalidate: 300 },
       }
@@ -66,7 +64,7 @@ const getRakamariProducts = async () => {
 const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/customers/exclusive/categories/",
+      "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
       { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];
@@ -159,15 +157,25 @@ const hashString = (value) => {
   return hash;
 };
 
-const pickRandomProducts = (products = [], limit = 0, salt = "default") => {
-  if (!Array.isArray(products) || products.length === 0 || limit <= 0) return [];
+const buildSeededOrder = (products = [], salt = "default") => {
+  if (!Array.isArray(products) || products.length === 0) return [];
   const timeBucket = Math.floor(Date.now() / (1000 * 60 * 10)); // rotate every 10 mins
-  const seeded = [...products].sort((a, b) => {
+  return [...products].sort((a, b) => {
     const scoreA = hashString(`${salt}-${timeBucket}-${getProductKey(a)}`);
     const scoreB = hashString(`${salt}-${timeBucket}-${getProductKey(b)}`);
     return scoreA - scoreB;
   });
-  return seeded.slice(0, Math.min(limit, seeded.length));
+};
+
+const pickFromSeeded = (seeded = [], start = 0, limit = 0) => {
+  if (!Array.isArray(seeded) || seeded.length === 0 || limit <= 0) return [];
+
+  const max = Math.min(limit, seeded.length);
+  const items = [];
+  for (let i = 0; i < max; i += 1) {
+    items.push(seeded[(start + i) % seeded.length]);
+  }
+  return items;
 };
 
 const Page = async () => {
@@ -195,22 +203,17 @@ const Page = async () => {
     ...mappedExclusiveForHome,
   ]);
 
-  const rakamariHomeProducts = pickRandomProducts(
-    rakamariProducts || [],
-    12,
-    "rakamari-home"
-  );
-  const recommendedHomeProducts = pickRandomProducts(
-    productPool,
-    24,
-    "recommended"
-  );
-  const hotDealsHomeProducts = pickRandomProducts(productPool, 18, "hot-deals");
-  const trendingHomeProducts = pickRandomProducts(productPool, 24, "trending");
-  const dealsHomeProducts = pickRandomProducts(productPool, 18, "deals");
-  const bestSellsHomeProducts = pickRandomProducts(productPool, 8, "best-sells");
-  const organicHomeProducts = pickRandomProducts(productPool, 18, "organic");
-  const newArrivalHomeProducts = pickRandomProducts(productPool, 18, "new-arrival");
+  const seededHomePool = buildSeededOrder(productPool, "home-pool");
+  const seededRakamari = buildSeededOrder(rakamariProducts || [], "rakamari-home");
+
+  const rakamariHomeProducts = pickFromSeeded(seededRakamari, 0, 12);
+  const recommendedHomeProducts = pickFromSeeded(seededHomePool, 0, 24);
+  const hotDealsHomeProducts = pickFromSeeded(seededHomePool, 24, 18);
+  const trendingHomeProducts = pickFromSeeded(seededHomePool, 42, 24);
+  const dealsHomeProducts = pickFromSeeded(seededHomePool, 66, 18);
+  const bestSellsHomeProducts = pickFromSeeded(seededHomePool, 84, 8);
+  const organicHomeProducts = pickFromSeeded(seededHomePool, 92, 18);
+  const newArrivalHomeProducts = pickFromSeeded(seededHomePool, 110, 18);
 
   return (
     <>

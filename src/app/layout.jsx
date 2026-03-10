@@ -26,42 +26,56 @@ export const metadata = {
   description: "SobazarBd - Online Shopping Complex",
 };
 
+const API_BASE = "https://api.hetdcl.com/api/v1.0";
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(url, { ...options, signal: controller.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default async function RootLayout({ children }) {
   let navData = null;
   try {
-    const [navRes, homeRes] = await Promise.all([
-      fetch("http://localhost:8000/api/v1.0/base/navbar-data/", { cache: "force-cache" }).catch(() => null),
-      fetch("http://localhost:8000/api/v1.0/base/home-page-data/", { next: { revalidate: 300 } }).catch(() => null),
+    const [navJson, exclusiveJson] = await Promise.all([
+      fetchJsonWithTimeout(`${API_BASE}/base/navbar-data/`, {
+        next: { revalidate: 900 },
+      }),
+      fetchJsonWithTimeout(`${API_BASE}/customers/exclusive/categories/`, {
+        next: { revalidate: 3600 },
+      }),
     ]);
 
-    let categories = [];
-    let ownerInfo = null;
+    const navPayload = navJson?.data ?? null;
+    let categories = navPayload?.categories ?? [];
+    const ownerInfo = navPayload?.owner_info ?? null;
 
-    if (navRes && navRes.ok) {
-      const navJson = await navRes.json();
-      navData = navJson?.data ?? null;
-      ownerInfo = navData?.owner_info ?? null;
-      categories = navData?.categories ?? [];
+    // Lightweight fallback only when navbar categories are unavailable.
+    if (!Array.isArray(categories) || categories.length === 0) {
+      const categoryJson = await fetchJsonWithTimeout(
+        `${API_BASE}/stores/categories/?pagination=0`,
+        { next: { revalidate: 1800 } }
+      );
+      categories = categoryJson?.data ?? [];
     }
 
-    // If categories are empty from navbar API, fallback to home-page-data categories
-    if (categories.length === 0 && homeRes && homeRes.ok) {
-      const homeJson = await homeRes.json();
-      categories = homeJson?.data?.categories ?? [];
-      if (!ownerInfo) ownerInfo = homeJson?.data?.owner_info ?? null;
-    }
+    const exclusiveCategories = exclusiveJson?.data ?? [];
 
-    // Fetch exclusive (RAKAMARI) categories
-    let exclusiveCategories = [];
-    try {
-      const excRes = await fetch("http://localhost:8000/api/v1.0/customers/exclusive/categories/", { next: { revalidate: 3600 } });
-      if (excRes.ok) {
-        const excJson = await excRes.json();
-        exclusiveCategories = excJson?.data ?? [];
-      }
-    } catch {}
-
-    navData = { ...(navData ?? {}), owner_info: ownerInfo, categories, exclusive_categories: exclusiveCategories };
+    navData = {
+      ...(navPayload ?? {}),
+      owner_info: ownerInfo,
+      categories,
+      exclusive_categories: exclusiveCategories,
+    };
   } catch (e) {
     navData = null;
   }

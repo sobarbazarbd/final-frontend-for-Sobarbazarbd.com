@@ -13,6 +13,39 @@
 @import "/public/assets/sass/main.scss";
 @import "../components/hero2.scss";
 
+// ==================== Critical overlay & submenu pointer-events fix ====================
+// Ensure hidden overlays NEVER block pointer events
+.side-overlay {
+  pointer-events: none !important;
+  &.show {
+    pointer-events: auto !important;
+  }
+}
+.overlay {
+  pointer-events: none !important;
+  &.show-overlay {
+    pointer-events: auto !important;
+  }
+}
+// .submenus-submenu is hidden by default — ensure it never intercepts clicks
+.submenus-submenu {
+  pointer-events: none !important;
+}
+// Re-enable pointer-events when shown via hover or .open class
+@media (min-width: 992px) {
+  .has-submenus-submenu:hover .submenus-submenu {
+    pointer-events: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+.submenus-submenu.open {
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+// ============================================================
+
 // Smooth transitions for interactive elements only (not all elements - that breaks animations)
 a, button, input, select, textarea,
 .btn, .nav-link, .form-control, .product-card,

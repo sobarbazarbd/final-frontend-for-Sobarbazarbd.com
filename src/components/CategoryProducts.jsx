@@ -20,7 +20,7 @@ const CategoryProducts = ({ productsData, categoryId, categoryName }) => {
             </span>
           </div>
           <Link
-            href={`/shop/?category=${categoryId}`}
+            href={`/shop?category=${categoryId}`}
             className="btn btn-main rounded-8 px-24 py-12 fw-medium flex-align gap-8"
           >
             View All <i className="ph ph-arrow-right" />
@@ -57,7 +57,7 @@ const CategoryProducts = ({ productsData, categoryId, categoryName }) => {
         {totalCount > products.length && (
           <div className="text-center mt-40">
             <Link
-              href={`/shop/?category=${categoryId}`}
+              href={`/shop?category=${categoryId}`}
               className="btn btn-main rounded-pill px-40 py-14 fw-medium"
             >
               View All {totalCount} Products

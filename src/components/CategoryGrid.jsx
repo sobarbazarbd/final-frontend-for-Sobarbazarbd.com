@@ -128,7 +128,7 @@ const CategoryGrid = ({ title = "Shop by Categories", categories = [] }) => {
         <div className="row mt-5">
           <div className="col-12 text-center" data-aos="fade-up" data-aos-delay="200">
             <Link 
-              href="/categories"
+              href="/shop"
               className="btn btn-main-gradient rounded-pill px-5 py-3 fw-semibold d-inline-flex align-items-center gap-2"
             >
               <span>View All Categories</span>

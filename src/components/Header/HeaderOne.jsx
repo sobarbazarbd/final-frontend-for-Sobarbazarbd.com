@@ -35,21 +35,35 @@ const HeaderOne = () => {
   const fallbackPhone = headerConfig.contact?.phone ?? "01713332003";
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const handleScroll = () => {
-        setScroll(window.scrollY > 150);
-      };
-      window.addEventListener("scroll", handleScroll, { passive: true });
+    const handleScroll = () => {
+      const next = window.scrollY > 150;
+      setScroll((prev) => (prev === next ? prev : next));
+    };
 
-      const selectElement = query(".js-example-basic-single");
-      selectElement.select2();
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-        if (selectElement.data("select2")) {
-          selectElement.select2("destroy");
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    const selectElement = query(".js-example-basic-single");
+    if (selectElement.length > 0 && typeof selectElement.select2 === "function") {
+      selectElement.each((_, element) => {
+        const current = query(element);
+        if (!current.hasClass("select2-hidden-accessible")) {
+          current.select2();
         }
-      };
+      });
     }
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (selectElement.length > 0 && typeof selectElement.select2 === "function") {
+        selectElement.each((_, element) => {
+          const current = query(element);
+          if (current.hasClass("select2-hidden-accessible")) {
+            current.select2("destroy");
+          }
+        });
+      }
+    };
   }, []);
 
   // Mobile menu support
@@ -81,6 +95,26 @@ const HeaderOne = () => {
   const handleCatClick = (index) => {
     setActiveIndexCat(activeIndexCat === index ? null : index);
   };
+
+  // Close all menus (used by overlay click or navigation)
+  const closeAllMenus = () => {
+    setMenuActive(false);
+    setActiveCategory(false);
+    setActiveIndex(null);
+    setActiveIndexCat(null);
+  };
+
+  // Reset all menus when route changes
+  useEffect(() => {
+    setMenuActive(false);
+    setActiveCategory(false);
+    setActiveIndex(null);
+    setActiveIndexCat(null);
+    // Blur any focused element so :focus-within CSS doesn't keep submenus open
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }, [pathname]);
 
   // Header search state
   const [headerSearch, setHeaderSearch] = useState("");
@@ -121,6 +155,8 @@ const HeaderOne = () => {
       <div className='overlay' />
       <div
         className={`side-overlay ${(menuActive || activeCategory) && "show"}`}
+        onClick={closeAllMenus}
+        style={{ cursor: "pointer" }}
       />
       
       {/* ==================== Search Box Start Here ==================== */}
@@ -186,7 +222,13 @@ const HeaderOne = () => {
                     activeIndex === index ? "d-block" : ""
                   }`}
                 >
-                  <Link href={item.path} className='nav-menu__link'>
+                  <Link
+                    href={item.path}
+                    className='nav-menu__link'
+                    onClick={() => {
+                      if (!item.submenu) setMenuActive(false);
+                    }}
+                  >
                     {item.badge && renderBadge(item.badge)}
                     {item.title}
                   </Link>
@@ -201,7 +243,10 @@ const HeaderOne = () => {
                           <Link
                             href={subItem.path}
                             className='common-dropdown__link nav-submenu__link hover-bg-neutral-100'
-                            onClick={() => setActiveIndex(null)}
+                            onClick={() => {
+                              setActiveIndex(null);
+                              setMenuActive(false);
+                            }}
                           >
                             {subItem.title}
                           </Link>
@@ -490,22 +535,46 @@ const HeaderOne = () => {
                   <ul className='scroll-sm p-0 py-8 w-300 max-h-400 overflow-y-auto'>
                     {categoriesFromApi.length > 0 ? (
                       categoriesFromApi.map((category, idx) => (
-                        <li key={category.id} onClick={() => handleCatClick(idx)} className={`has-submenus-submenu ${activeIndexCat === idx ? "active" : ""}`}>
-                          <Link href={`/category/${category.id}`} className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'>
-                            <span className='text-xl d-flex'>
-                              <i className='ph ph-brandy' />
-                            </span>
-                            <span>{category.name}</span>
-                            <span className='icon text-md d-flex ms-auto'>
-                              <i className='ph ph-caret-right' />
-                            </span>
-                          </Link>
+                        <li key={category.id} className={`has-submenus-submenu ${activeIndexCat === idx ? "active" : ""}`}>
+                          <div className="d-flex align-items-center">
+                            <Link
+                              href={`/category/${category.id}`}
+                              className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0 flex-grow-1'
+                              onClick={() => {
+                                setActiveCategory(false);
+                                setActiveIndexCat(null);
+                              }}
+                            >
+                              <span className='text-xl d-flex'>
+                                <i className='ph ph-brandy' />
+                              </span>
+                              <span>{category.name}</span>
+                            </Link>
+                            {Array.isArray(category.subcategories) && category.subcategories.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); handleCatClick(idx); }}
+                                className="py-12 px-12 text-gray-400 hover-text-main-600"
+                                style={{ background: "none", border: "none", cursor: "pointer" }}
+                              >
+                                <i className='ph ph-caret-right' />
+                              </button>
+                            )}
+                          </div>
                           <div className={`submenus-submenu py-16 ${activeIndexCat === idx ? "open" : ""}`}>
                             <h6 className='text-lg px-16 submenus-submenu__title'>{category.name}</h6>
                             <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                               {Array.isArray(category.subcategories) && category.subcategories.map((sub) => (
                                 <li key={sub.id}>
-                                  <Link href={`/shop?supplier_product__subcategories=${sub.id}`}>{sub.name}</Link>
+                                  <Link
+                                    href={`/shop?supplier_product__subcategories=${sub.id}`}
+                                    onClick={() => {
+                                      setActiveCategory(false);
+                                      setActiveIndexCat(null);
+                                    }}
+                                  >
+                                    {sub.name}
+                                  </Link>
                                 </li>
                               ))}
                             </ul>
@@ -548,25 +617,47 @@ const HeaderOne = () => {
                         {exclusiveCategoriesFromApi.map((cat, idx) => {
                           const excIdx = `exc-${idx}`;
                           return (
-                            <li key={cat.droploo_id} onClick={() => handleCatClick(excIdx)} className={`has-submenus-submenu ${activeIndexCat === excIdx ? "active" : ""}`}>
-                              <Link href={`/rokomari?category=${cat.droploo_id}#all-products`} className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0'>
-                                <span className='text-xl d-flex'>
-                                  <i className='ph ph-tag' />
-                                </span>
-                                <span>{cat.name}</span>
-                                {cat.subcategories?.length > 0 && (
-                                  <span className='icon text-md d-flex ms-auto'>
-                                    <i className='ph ph-caret-right' />
+                            <li key={cat.droploo_id} className={`has-submenus-submenu ${activeIndexCat === excIdx ? "active" : ""}`}>
+                              <div className="d-flex align-items-center">
+                                <Link
+                                  href={`/rokomari?category=${cat.droploo_id}#all-products`}
+                                  className='text-gray-500 text-15 py-12 px-16 flex-align gap-8 rounded-0 flex-grow-1'
+                                  onClick={() => {
+                                    setActiveCategory(false);
+                                    setActiveIndexCat(null);
+                                  }}
+                                >
+                                  <span className='text-xl d-flex'>
+                                    <i className='ph ph-tag' />
                                   </span>
+                                  <span>{cat.name}</span>
+                                </Link>
+                                {cat.subcategories?.length > 0 && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => { e.stopPropagation(); handleCatClick(excIdx); }}
+                                    className="py-12 px-12 text-gray-400 hover-text-main-600"
+                                    style={{ background: "none", border: "none", cursor: "pointer" }}
+                                  >
+                                    <i className='ph ph-caret-right' />
+                                  </button>
                                 )}
-                              </Link>
+                              </div>
                               {cat.subcategories?.length > 0 && (
                                 <div className={`submenus-submenu py-16 ${activeIndexCat === excIdx ? "open" : ""}`}>
                                   <h6 className='text-lg px-16 submenus-submenu__title'>{cat.name}</h6>
                                   <ul className='submenus-submenu__list max-h-300 overflow-y-auto scroll-sm'>
                                     {cat.subcategories.map((sub) => (
                                       <li key={sub.droploo_id}>
-                                        <Link href={`/rokomari?subcategory=${sub.droploo_id}&category=${cat.droploo_id}#all-products`}>{sub.name}</Link>
+                                        <Link
+                                          href={`/rokomari?subcategory=${sub.droploo_id}&category=${cat.droploo_id}#all-products`}
+                                          onClick={() => {
+                                            setActiveCategory(false);
+                                            setActiveIndexCat(null);
+                                          }}
+                                        >
+                                          {sub.name}
+                                        </Link>
                                       </li>
                                     ))}
                                   </ul>

@@ -1,78 +1,114 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-// 🔹 Function to convert title → slug
-const toSlug = (title) => 
-  title ? title.toLowerCase().replace(/&/g, "and").replace(/\s+/g, "-") : "";
+const EMPTY_ARRAY = [];
+const EMPTY_OBJECT = {};
 
 const FeatureOne = ({
   apiEndpoint = "",
-  data = [],
-  exclusiveCategories = [],
+  data = EMPTY_ARRAY,
+  exclusiveCategories = EMPTY_ARRAY,
   sectionId = "featureSection",
   showArrows = true,
-  sliderConfig = {},
+  sliderConfig = EMPTY_OBJECT,
 }) => {
-  const [categories, setCategories] = useState([]);
+  const [apiCategories, setApiCategories] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // 🔹 Build categories from data prop + exclusive categories
-  useEffect(() => {
-    const exclusiveFormatted = exclusiveCategories.map(cat => ({
-      id: `exclusive-${cat.droploo_id}`,
-      title: cat.name,
-      image: cat.image_url || cat.image || "/assets/images/thumbs/feature-img1.png",
-      productCount: "RAKAMARI",
-      href: `/rokomari?category=${cat.droploo_id}#all-products`,
-    }));
+  const exclusiveFormatted = useMemo(
+    () =>
+      (Array.isArray(exclusiveCategories) ? exclusiveCategories : EMPTY_ARRAY).map((cat) => ({
+        id: `exclusive-${cat.droploo_id}`,
+        title: cat.name,
+        image: cat.image_url || cat.image || "/assets/images/thumbs/feature-img1.png",
+        productCount: "RAKAMARI",
+        href: `/rokomari?category=${cat.droploo_id}#all-products`,
+      })),
+    [exclusiveCategories]
+  );
 
-    if (data && data.length > 0) {
-      // Main categories + exclusive categories together
-      const formattedData = data.map(item => ({
+  const propCategories = useMemo(
+    () =>
+      (Array.isArray(data) ? data : EMPTY_ARRAY).map((item) => ({
         id: item.id,
         title: item.name || item.title || "Category",
         image: item.image || "/assets/images/thumbs/feature-img1.png",
         productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`,
-        href: `/shop/?supplier_product__subcategories=${item.id}`,
-      }));
-      setCategories([...formattedData, ...exclusiveFormatted]);
-    } else if (apiEndpoint) {
-      // Fetch from API endpoint and append exclusive categories
-      const fetchCategories = async () => {
-        setLoading(true);
-        try {
-          const res = await fetch(apiEndpoint);
-          const apiData = await res.json();
-          if (Array.isArray(apiData) && apiData.length > 0) {
-            const formattedData = apiData.map(item => ({
-              id: item.id,
-              title: item.name || item.title || "Category",
-              image: item.image || "/assets/images/thumbs/feature-img1.png",
-              productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`,
-              href: `/shop/?supplier_product__subcategories=${item.id}`,
-            }));
-            setCategories([...formattedData, ...exclusiveFormatted]);
-          } else {
-            // No main categories from API — still show exclusive categories
-            setCategories(exclusiveFormatted);
-          }
-        } catch (err) {
-          console.error("Error fetching categories:", err);
-          setCategories(exclusiveFormatted);
-        } finally {
+        href: `/shop?supplier_product__subcategories=${item.id}`,
+      })),
+    [data]
+  );
+
+  // Fetch only when apiEndpoint is provided and prop data is empty.
+  // This prevents render loops from unstable array references.
+  useEffect(() => {
+    const shouldFetchFromApi = Boolean(apiEndpoint) && propCategories.length === 0;
+
+    if (!shouldFetchFromApi) {
+      setLoading(false);
+      setApiCategories((prev) => (prev.length > 0 ? [] : prev));
+      return;
+    }
+
+    let active = true;
+
+    const fetchCategories = async () => {
+      setLoading(true);
+      try {
+        const res = await fetch(apiEndpoint);
+        const apiData = await res.json();
+        const normalized = Array.isArray(apiData)
+          ? apiData
+          : Array.isArray(apiData?.data)
+            ? apiData.data
+            : EMPTY_ARRAY;
+        if (active) {
+          setApiCategories(normalized);
+        }
+      } catch (err) {
+        console.error("Error fetching categories:", err);
+        if (active) {
+          setApiCategories([]);
+        }
+      } finally {
+        if (active) {
           setLoading(false);
         }
-      };
-      fetchCategories();
-    } else {
-      // No data prop, no apiEndpoint — show only exclusive categories
-      setCategories(exclusiveFormatted);
+      }
+    };
+
+    fetchCategories();
+
+    return () => {
+      active = false;
+    };
+  }, [apiEndpoint, propCategories.length]);
+
+  const apiFormatted = useMemo(
+    () =>
+      apiCategories.map((item) => ({
+        id: item.id,
+        title: item.name || item.title || "Category",
+        image: item.image || "/assets/images/thumbs/feature-img1.png",
+        productCount: `${item.customer_products_count || item.supplier_products_count || 0}+ Products`,
+        href: `/shop?supplier_product__subcategories=${item.id}`,
+      })),
+    [apiCategories]
+  );
+
+  const categories = useMemo(() => {
+    if (propCategories.length > 0) {
+      return [...propCategories, ...exclusiveFormatted];
     }
-  }, [apiEndpoint, data, exclusiveCategories]);
+    if (apiEndpoint) {
+      return [...apiFormatted, ...exclusiveFormatted];
+    }
+    return [...exclusiveFormatted];
+  }, [propCategories, apiEndpoint, apiFormatted, exclusiveFormatted]);
 
   // 🔹 Slider settings - Fixed for your template
   const defaultSliderSettings = {
@@ -177,12 +213,11 @@ const FeatureOne = ({
             ) : (
               <Slider {...settings}>
                 {categories.map((item) => {
-                  const slug = toSlug(item.title);
                   return (
                     <div key={item.id} className="feature-item text-center px-2">
                       <div className="feature-item__thumb rounded-circle mx-auto">
                         <Link
-                          href={item.href || `/shop/?supplier_product__subcategories=${item.id}`}
+                          href={item.href || `/shop?supplier_product__subcategories=${item.id}`}
                           className="w-100 h-100 flex-center"
                         >
                           <img
@@ -200,7 +235,7 @@ const FeatureOne = ({
                       <div className="feature-item__content mt-3">
                         <h6 className="text-base md:text-lg font-medium mb-2 line-clamp-1">
                           <Link
-                            href={item.href || `/shop/?subcategories=${item.id}`}
+                            href={item.href || `/shop?subcategories=${item.id}`}
                             className="text-inherit text-xl hover:text-main-600 transition-colors"
                           >
                             {item.title}

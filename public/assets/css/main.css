@@ -8066,7 +8066,7 @@ input:focus-visible {
 
 .submenus-submenu {
     position: absolute;
-    z-index: 99999999999;
+    z-index: 999;
     background: hsl(var(--white));
     width: 300px;
     inset-inline-start: 100%;
@@ -8075,6 +8075,7 @@ input:focus-visible {
     visibility: hidden;
     opacity: 0;
     overflow: hidden;
+    pointer-events: none;
 }
 
 .submenus-submenu__list li a {
@@ -8118,6 +8119,7 @@ input:focus-visible {
     .has-submenus-submenu:hover .submenus-submenu {
         visibility: visible;
         opacity: 1;
+        pointer-events: auto;
     }
 }
 
