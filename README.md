@@ -6,7 +6,7 @@ First, run the development server:sdsdsds asdasdasd
  as
 ```bash asdasdasdasd
 npm run dev heelo hello romeodfasdasdasd as asda asd asdasd asd asd asd 
-# ordd a  sASas
+# ordd a  sASas asdasda
 yarn devda mj aaa aa hasdasdaasdasdasd asdasdasd
 # or ds aded asdasdasddasdasdasd
 pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb AS
