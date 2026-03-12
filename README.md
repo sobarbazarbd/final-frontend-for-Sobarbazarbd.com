@@ -10,7 +10,7 @@ npm run dev heelo hello romeodfasdasdasd as asda asd asdasd a asdasdasdasdasdasd
 yarn devda mj aaa aa hasdasdaasdasdasd asdasdasdasdasdas
 # or ds aded asdasdasddasdasdasd asdasdasdsdasd
 pnpm dev hello changeko jiby mnkhk m,bn lhuigh lm,hbnnj.m,j yhjykmn,bhu7n mb AS
-# or
+# ordasdasdasda
 bun devd aaeasda
 jhasd asdasdasdad asdasdasdasd jhjhnlhjlkh
 ```aaaaaaa
