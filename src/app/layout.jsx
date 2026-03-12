@@ -20,6 +20,7 @@ import PreloaderWrapper from "@/components/Preloader/PreloaderWrapper";
 import Animation from "@/helper/Animation";
 import FloatingCart from "@/components/FloatingCart";
 import CategorySidebar from "@/components/CategorySidebar";
+import WhatsappFloat from "@/components/WhatsappFloat";
 import { Inter, Quicksand } from "next/font/google";
 
 const inter = Inter({
@@ -119,6 +120,7 @@ export default async function RootLayout({ children }) {
                     <FooterOne />
                   </div>
                   <FloatingCart />
+                  <WhatsappFloat />
                 </CartProvider>
                 </GeolocationProvider>
               </AuthProvider>
