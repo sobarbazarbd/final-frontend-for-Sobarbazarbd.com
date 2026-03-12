@@ -342,7 +342,7 @@ const Checkout = () => {
                           <img
                             src={
                               item.variant?.image
-                                ? `${API_BASE_URL}${item.variant.image}`
+                                ? (item.variant.image.startsWith("http") ? item.variant.image : `${API_BASE_URL}${item.variant.image}`)
                                 : "/assets/images/thumbs/placeholder.png"
                             }
                             alt={item.product?.name || item.variant?.name}
@@ -425,8 +425,9 @@ const Checkout = () => {
                       >
                         <img
                           src={
-                            item.product_image_url ||
-                            "/assets/images/thumbs/placeholder.png"
+                            item.product_image_url
+                              ? (item.product_image_url.startsWith("http") ? item.product_image_url : `${API_BASE_URL}${item.product_image_url}`)
+                              : "/assets/images/thumbs/placeholder.png"
                           }
                           alt={item.product_name || "Exclusive Product"}
                           style={{

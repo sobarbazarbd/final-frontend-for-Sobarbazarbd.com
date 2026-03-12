@@ -272,8 +272,9 @@ const HeaderOne = () => {
                 <li key={index} className='border-right-item'>
                   <Link
                     href={link.href}
-                    className='text-white text-sm hover-text-decoration-underline'
+                    className={link.highlight ? 'header-top__highlight-link' : 'text-white text-sm hover-text-decoration-underline'}
                   >
+                    {link.highlight && <i className='ph-fill ph-storefront me-1' />}
                     {link.text}
                   </Link>
                 </li>
@@ -531,7 +532,14 @@ const HeaderOne = () => {
             </div>
             
             {/* Header Right start */}
-            <div className='header-right flex-align'>
+            <div className='header-right flex-align gap-8'>
+              <Link
+                href='/become-seller'
+                className='become-seller-nav-btn d-lg-flex d-none'
+              >
+                <i className='ph-fill ph-storefront' />
+                Become a Seller
+              </Link>
               <a
                 href={ownerInfo?.phone ? `tel:${ownerInfo.phone}` : `tel:${fallbackPhone}`}
                 className='bg-main-600 text-white p-12 h-100 hover-bg-main-800 flex-align gap-8 text-lg d-lg-flex d-none'

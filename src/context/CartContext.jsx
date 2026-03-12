@@ -62,10 +62,11 @@ export const CartProvider = ({ children }) => {
     setError(null);
 
     try {
-      // Fetch items and cart details in parallel instead of sequentially
-      const [itemsResponse, cartResponse] = await Promise.all([
+      // Fetch items, cart details, and products in parallel
+      const [itemsResponse, cartResponse, productsResponse] = await Promise.all([
         fetch(`${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/items/`),
         fetch(`${API_BASE_URL}/api/v1.0/customers/carts/${currentCartId}/`),
+        fetch(`${API_BASE_URL}/api/v1.0/customers/products/?page_size=500`),
       ]);
 
       const itemsResult = await itemsResponse.json();
@@ -82,15 +83,78 @@ export const CartProvider = ({ children }) => {
         throw new Error(itemsResult.message || "Failed to fetch cart items");
       }
 
-      if (itemsResult.success && Array.isArray(itemsResult.data)) {
-        setCartItems(itemsResult.data);
-      } else if (Array.isArray(itemsResult.data)) {
-        setCartItems(itemsResult.data);
-      } else if (Array.isArray(itemsResult)) {
-        setCartItems(itemsResult);
-      } else {
-        setCartItems([]);
+      // Build variant_id → product map from products API
+      let variantProductMap = {};
+      let productNameMap = {};
+      if (productsResponse.ok) {
+        const productsResult = await productsResponse.json();
+        const products = productsResult.data?.results || productsResult.results || [];
+        for (const p of products) {
+          const featureImg = p.images?.find((img) => img.is_feature) || p.images?.[0];
+          const productInfo = {
+            name: p.name || "",
+            slug: p.slug || "",
+            image: featureImg?.image || null,
+          };
+          // Map each variant id to this product (from detail API's variants array)
+          if (p.variants && Array.isArray(p.variants)) {
+            for (const v of p.variants) {
+              variantProductMap[v.id] = productInfo;
+            }
+          }
+          // Map default_variant id
+          if (p.default_variant?.id) {
+            variantProductMap[p.default_variant.id] = productInfo;
+          }
+          // Map by product name for fallback matching
+          if (p.name) {
+            productNameMap[p.name.toLowerCase()] = productInfo;
+          }
+        }
       }
+
+      // Parse cart items and enrich with product data
+      let items = [];
+      if (itemsResult.success && Array.isArray(itemsResult.data)) {
+        items = itemsResult.data;
+      } else if (Array.isArray(itemsResult.data)) {
+        items = itemsResult.data;
+      } else if (Array.isArray(itemsResult)) {
+        items = itemsResult;
+      }
+
+      // Enrich each cart item with product info and fallback image
+      const enrichedItems = items.map((item) => {
+        const variantId = item.variant?.id;
+        let productInfo = variantProductMap[variantId];
+
+        // Fallback: try matching by variant name (variant name often contains product name)
+        if (!productInfo && item.variant?.name) {
+          const variantName = item.variant.name.toLowerCase();
+          for (const [pName, pInfo] of Object.entries(productNameMap)) {
+            if (variantName.includes(pName) || pName.includes(variantName)) {
+              productInfo = pInfo;
+              break;
+            }
+          }
+        }
+
+        const enriched = { ...item };
+
+        // Add product info if not present
+        if (!enriched.product && productInfo) {
+          enriched.product = { name: productInfo.name, slug: productInfo.slug };
+        }
+
+        // If variant has no image, use product feature image
+        if (enriched.variant && !enriched.variant.image && productInfo?.image) {
+          enriched.variant = { ...enriched.variant, image: productInfo.image };
+        }
+
+        return enriched;
+      });
+
+      setCartItems(enrichedItems);
 
       // Process cart response for dropshipping items
       if (cartResponse.ok) {
@@ -172,10 +236,11 @@ export const CartProvider = ({ children }) => {
       }
 
       if (result.success && Array.isArray(result.data)) {
-        setCartItems(result.data);
+        // Refresh cart to get enriched items with product images
+        await fetchCartItems(currentCartId);
         return { success: true, data: result.data };
       } else if (Array.isArray(result)) {
-        setCartItems(result);
+        await fetchCartItems(currentCartId);
         return { success: true, data: result };
       }
 

@@ -3,6 +3,13 @@ import React, { useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
+  if (!url) return fallback;
+  if (url.startsWith("http")) return url;
+  return `${API_BASE_URL}${url}`;
+};
+
 const CartSidebar = () => {
   const {
     cartItems,
@@ -135,11 +142,9 @@ const CartSidebar = () => {
                   onClick={closeSidebar}
                 >
                   <img
-                    src={
-                      item.variant?.image ||
-                      "/assets/images/thumbs/product-img1.png"
-                    }
+                    src={resolveImg(item.variant?.image)}
                     alt={item.product?.name || "Product"}
+                    onError={(e) => { e.target.onerror = null; e.target.src = "/assets/images/thumbs/product-img1.png"; }}
                   />
                 </Link>
                 <div className="cart-sidebar__item-details">
@@ -217,10 +222,7 @@ const CartSidebar = () => {
                     onClick={closeSidebar}
                   >
                     <img
-                      src={
-                        item.product_image_url ||
-                        "/assets/images/thumbs/product-img1.png"
-                      }
+                      src={resolveImg(item.product_image_url)}
                       alt={item.product_name || "Exclusive Product"}
                       onError={(e) => {
                         e.target.onerror = null;

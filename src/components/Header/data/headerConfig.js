@@ -5,7 +5,7 @@ export const headerConfig = {
   },
   topLinks: [
     { text: "About Us", href: "/about-us" },
-    { text: "Become A Seller", href: "/become-seller" },
+    { text: "Become A Seller", href: "/become-seller", highlight: true },
     { text: "Return Policy", href: "/return-policy" },
     { text: "Contact Us", href: "/contact" },
   ],

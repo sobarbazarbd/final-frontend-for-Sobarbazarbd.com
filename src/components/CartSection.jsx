@@ -3,6 +3,13 @@ import Link from "next/link";
 import React, { useEffect } from "react";
 import { useCart } from "@/context/CartContext";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
+  if (!url) return fallback;
+  if (url.startsWith("http")) return url;
+  return `${API_BASE_URL}${url}`;
+};
+
 const formatPrice = (value) => {
   const amount = Number(value || 0);
   return `Tk ${amount.toLocaleString("en-BD", {
@@ -187,8 +194,9 @@ const CartSection = () => {
                     <article className="cart-redesign__item" key={item.id}>
                       <Link href={`/product/${item.product?.slug || ""}`} className="cart-redesign__thumb">
                         <img
-                          src={item.variant?.image || "/assets/images/thumbs/product-img1.png"}
+                          src={resolveImg(item.variant?.image)}
                           alt={item.product?.name || "Product"}
+                          onError={(e) => { e.target.onerror = null; e.target.src = "/assets/images/thumbs/product-img1.png"; }}
                         />
                       </Link>
 
@@ -278,7 +286,7 @@ const CartSection = () => {
                       <article className="cart-redesign__item cart-redesign__item--exclusive" key={item.id}>
                         <Link href={`/exclusive/${item.product}`} className="cart-redesign__thumb">
                           <img
-                            src={item.product_image_url || "/assets/images/thumbs/product-img1.png"}
+                            src={resolveImg(item.product_image_url)}
                             alt={item.product_name}
                             onError={(e) => {
                               e.target.onerror = null;

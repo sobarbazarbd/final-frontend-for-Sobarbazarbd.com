@@ -109,7 +109,7 @@ const RokomariPage = async ({ searchParams }) => {
       <ColorInit color={false} />
       <ScrollToTopInit color="#299E60" />
 
-      <section className="rokomari-showcase">
+      {/* <section className="rokomari-showcase">
         <div className="container container-lg">
           <div className="rokomari-showcase__panel">
             <div className="rokomari-showcase__content">
@@ -143,11 +143,11 @@ const RokomariPage = async ({ searchParams }) => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
-      <div className="rokomari-home-slider-wrap">
+      {/* <div className="rokomari-home-slider-wrap">
         <HeroSection2 section={homeHeroSection} />
-      </div>
+      </div> */}
 
       <CategoryGrid title="Explore RAKAMARI Categories" categories={categories} />
 
