@@ -316,13 +316,14 @@
 // ==================== Global Sticky Sidebar ====================
 
 $sidebar-width: 260px;
+$sidebar-collapsed-width: 68px;
 
 .global-sidebar {
   position: fixed;
   top: 0;
   left: 0;
   bottom: 0;
-  width: $sidebar-width;
+  width: $sidebar-collapsed-width;
   z-index: 999;
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
@@ -330,9 +331,46 @@ $sidebar-width: 260px;
   flex-direction: column;
   overflow: hidden;
   box-shadow: 2px 0 20px rgba(0, 0, 0, 0.04);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
   @media (min-width: 1200px) {
     display: flex;
+  }
+
+  &:hover {
+    width: $sidebar-width;
+
+    .global-sidebar__header {
+      justify-content: flex-start;
+      
+      span {
+        opacity: 1;
+        width: auto;
+      }
+    }
+
+    .global-sidebar__link {
+      justify-content: flex-start;
+    }
+
+    .global-sidebar__name {
+      opacity: 1;
+      width: auto;
+    }
+
+    .global-sidebar__arrow {
+      display: flex;
+    }
+
+    .global-sidebar__footer {
+      .global-sidebar__browse-all span {
+        display: inline;
+      }
+    }
+
+    .global-sidebar__skeleton-text {
+      display: block;
+    }
   }
 
   &__inner {
@@ -354,6 +392,15 @@ $sidebar-width: 260px;
     flex-shrink: 0;
     position: relative;
     overflow: hidden;
+    justify-content: center;
+
+    span {
+      opacity: 0;
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: opacity 0.25s ease, width 0.25s ease;
+    }
 
     &::after {
       content: "";
@@ -443,6 +490,7 @@ $sidebar-width: 260px;
     border-radius: 10px;
     margin: 2px 0;
     position: relative;
+    justify-content: center;
 
     &:hover {
       background: #f9fafb;
@@ -481,6 +529,9 @@ $sidebar-width: 260px;
     text-overflow: ellipsis;
     line-height: 1.3;
     font-weight: 500;
+    opacity: 0;
+    width: 0;
+    transition: opacity 0.25s ease, width 0.25s ease;
   }
 
   &__arrow {
@@ -489,7 +540,7 @@ $sidebar-width: 260px;
     opacity: 0;
     transition: all 0.25s ease;
     flex-shrink: 0;
-    display: flex;
+    display: none;
   }
 
   &__footer {
@@ -518,6 +569,11 @@ $sidebar-width: 260px;
       font-size: 16px;
     }
 
+    span {
+      display: none;
+      white-space: nowrap;
+    }
+
     &:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
@@ -529,6 +585,7 @@ $sidebar-width: 260px;
   &__skeleton {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 12px;
     padding: 9px 12px;
     margin: 2px 8px;
@@ -552,6 +609,7 @@ $sidebar-width: 260px;
     background-size: 200% 100%;
     animation: sidebar-shimmer 1.5s ease-in-out infinite;
     animation-delay: 0.15s;
+    display: none;
   }
 }
 
@@ -563,6 +621,12 @@ $sidebar-width: 260px;
 // Push entire page content to the right when sidebar is visible
 @media (min-width: 1200px) {
   .page-wrapper-with-sidebar {
+    margin-left: $sidebar-collapsed-width;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // When sidebar is hovered, push the body content further right
+  .global-sidebar:hover + .page-wrapper-with-sidebar {
     margin-left: $sidebar-width;
   }
 }

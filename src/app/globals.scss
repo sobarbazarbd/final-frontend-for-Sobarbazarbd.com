@@ -7,10 +7,329 @@
 @import "../components/hero2.scss";
 
 // ==================== Global Sidebar - Fixed Header Override ====================
+$sidebar-collapsed: 68px;
+$sidebar-expanded: 260px;
+
 @media (min-width: 1200px) {
   .header.fixed-header {
-    left: 260px !important;
-    width: calc(100% - 260px) !important;
+    left: $sidebar-collapsed !important;
+    width: calc(100% - #{$sidebar-collapsed}) !important;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  // When sidebar is hovered, push fixed header too
+  .global-sidebar:hover ~ .page-wrapper-with-sidebar .header.fixed-header {
+    left: $sidebar-expanded !important;
+    width: calc(100% - #{$sidebar-expanded}) !important;
+  }
+
+  // ==================== Premium Desktop Header ====================
+
+  // 1) Top bar — sleek gradient strip
+  .header-top {
+    padding: 0 !important;
+    background: linear-gradient(135deg, var(--main-600) 0%, #15803d 50%, #166534 100%) !important;
+    border-bottom: none !important;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    }
+
+    .container {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .border-right-item {
+      border-color: rgba(255, 255, 255, 0.2) !important;
+
+      &::before {
+        background-color: rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+
+    .border-right-item a,
+    .border-right-item .text-sm,
+    .text-sm {
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      font-size: 11.5px !important;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+      opacity: 0.92;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    .ph-user-circle {
+      font-size: 15px !important;
+    }
+
+    // Dropdown items
+    .common-dropdown {
+      border-radius: 10px !important;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.12) !important;
+      border: 1px solid #f0f0f0 !important;
+      overflow: hidden;
+    }
+  }
+
+  // 2) Middle header — premium white section
+  .header-middle {
+    padding: 14px 0 !important;
+    background: #ffffff !important;
+    border-bottom: none !important;
+    box-shadow: 0 1px 0 #f0f1f3;
+
+    .header-inner {
+      align-items: center;
+    }
+
+    .logo img {
+      max-width: 155px;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.02);
+      }
+    }
+
+    // Premium search bar
+    .search-category {
+      height: 44px !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1.5px solid #e5e7eb !important;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+      &:focus-within {
+        border-color: var(--main-600) !important;
+        box-shadow: 0 2px 12px rgba(34, 197, 94, 0.15) !important;
+      }
+
+      .js-example-basic-single, select {
+        border: none !important;
+        background: #f8faf9 !important;
+        font-size: 12.5px !important;
+      }
+    }
+
+    .search-form__input {
+      padding: 8px 14px !important;
+      font-size: 13.5px !important;
+      border: none !important;
+      background: transparent !important;
+
+      &::placeholder {
+        color: #adb5bd;
+        font-weight: 400;
+      }
+
+      &:focus {
+        box-shadow: none !important;
+      }
+    }
+
+    // Search button
+    .w-32.h-32 {
+      width: 32px !important;
+      height: 32px !important;
+      transition: transform 0.2s ease;
+
+      &:hover {
+        transform: scale(1.08);
+      }
+    }
+
+    // Location pills
+    .location-box {
+      padding: 6px 14px !important;
+      border-radius: 10px !important;
+      border: 1.5px solid #e9ecef !important;
+      background: #fafbfc !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:hover {
+        border-color: #d1d5db !important;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      }
+
+      .text-xs {
+        font-size: 10px !important;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: #9ca3af !important;
+        font-weight: 600;
+      }
+
+      .text-xl {
+        font-size: 16px !important;
+        color: var(--main-600) !important;
+      }
+    }
+
+    // Action icons — premium style
+    .header-right .flex-align {
+      gap: 8px !important;
+    }
+
+    .item-hover {
+      position: relative;
+      padding: 6px 12px !important;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+
+      &:hover {
+        background: #f5f7f6;
+      }
+    }
+
+    .item-hover__text {
+      font-size: 12px !important;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      color: #4b5563 !important;
+    }
+
+    .text-2xl {
+      font-size: 21px !important;
+      color: #374151 !important;
+    }
+
+    // Cart badge
+    .bg-main-600.rounded-circle {
+      font-size: 9px !important;
+      font-weight: 700;
+      width: 18px !important;
+      height: 18px !important;
+      box-shadow: 0 2px 6px rgba(34, 197, 94, 0.4);
+    }
+  }
+
+  // 3) Nav bar — clean minimal navigation
+  .header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #f0f1f3 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+    &.fixed-header {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(20px) !important;
+    }
+
+    .header-inner {
+      min-height: auto;
+    }
+
+    .nav-menu {
+      gap: 2px;
+
+      &__item {
+        position: relative;
+      }
+
+      &__link {
+        padding: 10px 16px !important;
+        font-size: 13.5px !important;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        letter-spacing: 0.1px;
+        color: #4b5563 !important;
+        position: relative;
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(34, 197, 94, 0.06), rgba(21, 128, 61, 0.04));
+          color: var(--main-600) !important;
+        }
+
+        &.activePage {
+          background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(21, 128, 61, 0.06));
+          color: var(--main-600) !important;
+
+          &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--main-600);
+            border-radius: 2px;
+          }
+        }
+      }
+
+      // Dropdown styling
+      .common-dropdown {
+        border-radius: 12px !important;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1) !important;
+        border: 1px solid #f0f0f0 !important;
+        padding: 6px !important;
+        margin-top: 4px;
+        animation: dropdownFadeIn 0.2s ease;
+      }
+
+      .common-dropdown__link {
+        border-radius: 8px !important;
+        padding: 8px 14px !important;
+        font-size: 13px !important;
+        font-weight: 500;
+        transition: all 0.15s ease;
+
+        &:hover {
+          background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(21, 128, 61, 0.04)) !important;
+          color: var(--main-600) !important;
+        }
+      }
+    }
+
+    // Phone CTA button — premium pill
+    .header-right > a {
+      padding: 8px 20px !important;
+      font-size: 13px !important;
+      border-radius: 10px;
+      gap: 8px !important;
+      font-weight: 600;
+      margin: 6px 0;
+      letter-spacing: 0.2px;
+      background: linear-gradient(135deg, var(--main-600), #15803d) !important;
+      box-shadow: 0 2px 10px rgba(34, 197, 94, 0.25);
+      transition: all 0.25s ease;
+
+      &:hover {
+        box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4) !important;
+        transform: translateY(-1px);
+      }
+
+      .text-32 {
+        font-size: 18px !important;
+      }
+    }
+  }
+
+  @keyframes dropdownFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
