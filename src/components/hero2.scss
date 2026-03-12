@@ -353,6 +353,10 @@ $sidebar-collapsed-width: 68px;
       justify-content: flex-start;
     }
 
+    .global-sidebar__link--parent {
+      justify-content: flex-start;
+    }
+
     .global-sidebar__name {
       opacity: 1;
       width: auto;
@@ -360,6 +364,14 @@ $sidebar-collapsed-width: 68px;
 
     .global-sidebar__arrow {
       display: flex;
+    }
+
+    .global-sidebar__submenu-link {
+      padding-left: 58px;
+      
+      &:hover {
+        padding-left: 62px;
+      }
     }
 
     .global-sidebar__footer {
@@ -393,6 +405,13 @@ $sidebar-collapsed-width: 68px;
     position: relative;
     overflow: hidden;
     justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #1b7a3d 0%, var(--main-600) 100%);
+    }
 
     span {
       opacity: 0;
@@ -610,6 +629,93 @@ $sidebar-collapsed-width: 68px;
     animation: sidebar-shimmer 1.5s ease-in-out infinite;
     animation-delay: 0.15s;
     display: none;
+  }
+
+  // Parent link with subcategories
+  &__link--parent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: #374151;
+    text-decoration: none;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+    margin: 2px 0;
+    position: relative;
+    justify-content: center;
+
+    &:hover {
+      background: #f9fafb;
+      color: var(--main-600);
+
+      .global-sidebar__icon-box {
+        transform: scale(1.1);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+      }
+
+      .global-sidebar__arrow {
+        opacity: 1;
+        color: var(--main-600);
+      }
+    }
+  }
+
+  &__link-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__arrow.expanded {
+    transform: rotate(180deg);
+  }
+
+  // Submenu styles
+  &__submenu {
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 8px 0;
+    background: #f9fafb;
+    border-radius: 0 0 10px 10px;
+    overflow: hidden;
+  }
+
+  &__submenu-item {
+    margin: 0;
+  }
+
+  &__submenu-link {
+    display: block;
+    padding: 8px 12px 8px 58px;
+    font-size: 12.5px;
+    color: #6b7280;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+      color: var(--main-600);
+      background: rgba(34, 197, 94, 0.05);
+      padding-left: 62px;
+    }
+  }
+
+  // Rakamari special item
+  &__item--rakamari {
+    .global-sidebar__link--parent {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(239, 68, 68, 0.03) 100%);
+      
+      &:hover {
+        background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(239, 68, 68, 0.06) 100%);
+      }
+    }
   }
 }
 

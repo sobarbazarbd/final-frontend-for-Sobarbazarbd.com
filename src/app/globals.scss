@@ -6,6 +6,12 @@
 @import "/public/assets/sass/main.scss";
 @import "../components/hero2.scss";
 
+// ==================== Smooth Scroll Behavior ====================
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; // Account for fixed header
+}
+
 // ==================== Global Sidebar - Fixed Header Override ====================
 $sidebar-collapsed: 68px;
 $sidebar-expanded: 260px;

@@ -1,5 +1,5 @@
 "use client";
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NavFooterContext } from "@/context/NavFooterProvider";
@@ -10,7 +10,7 @@ const getIconForCategory = (name = "") => {
   if (n.includes("book") || n.includes("stationery") || n.includes("education")) return "ph-fill ph-book-open-text";
   if (n.includes("electronic") || n.includes("laptop") || n.includes("computer")) return "ph-fill ph-desktop-tower";
   if (n.includes("mobile") || n.includes("phone") || n.includes("tablet")) return "ph-fill ph-device-mobile";
-  if (n.includes("fashion") || n.includes("clothing") || n.includes("shirt") || n.includes("dress")) return "ph-fill ph-t-shirt";
+  if (n.includes("fashion") || n.includes("clothing") || n.includes("shirt") || n.includes("dress") || n.includes("apparel")) return "ph-fill ph-t-shirt";
   if (n.includes("home") || n.includes("kitchen") || n.includes("furniture")) return "ph-fill ph-house-line";
   if (n.includes("sport") || n.includes("fitness") || n.includes("gym")) return "ph-fill ph-football";
   if (n.includes("beauty") || n.includes("cosmetic") || n.includes("skincare")) return "ph-fill ph-flower-lotus";
@@ -54,41 +54,112 @@ const iconColors = [
 const CategorySidebar = () => {
   const navFooter = useContext(NavFooterContext);
   const categories = navFooter?.categories ?? [];
+  const exclusiveCategories = navFooter?.exclusiveCategories ?? [];
   const pathname = usePathname();
+  const [expandedCategories, setExpandedCategories] = useState({});
+
+  const toggleCategory = (catId) => {
+    setExpandedCategories((prev) => ({
+      ...prev,
+      [catId]: !prev[catId],
+    }));
+  };
 
   return (
     <aside className="global-sidebar">
       <div className="global-sidebar__inner">
-        <div className="global-sidebar__header">
+        <Link href="/rokomari#all-products" className="global-sidebar__header">
           <div className="global-sidebar__header-icon">
             <i className="ph-fill ph-squares-four" />
           </div>
           <span>All Categories</span>
-        </div>
+        </Link>
         <nav className="global-sidebar__nav">
           <ul className="global-sidebar__list">
+            {/* Rakamari / Exclusive Categories Section */}
+            {exclusiveCategories.length > 0 && (
+              <li className="global-sidebar__item global-sidebar__item--rakamari">
+                <div
+                  className="global-sidebar__link global-sidebar__link--parent"
+                  onClick={() => toggleCategory('exclusive')}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <span
+                    className="global-sidebar__icon-box"
+                    style={{ background: '#fee2e2', color: '#dc2626' }}
+                  >
+                    <i className="ph-fill ph-fire" />
+                  </span>
+                  <span className="global-sidebar__name">Rakamari</span>
+                  <span className={`global-sidebar__arrow ${expandedCategories['exclusive'] ? 'expanded' : ''}`}>
+                    <i className="ph ph-caret-down" />
+                  </span>
+                </div>
+                {expandedCategories['exclusive'] && (
+                  <ul className="global-sidebar__submenu">
+                    {exclusiveCategories.map((exCat) => (
+                      <li key={exCat.id} className="global-sidebar__submenu-item">
+                        <Link
+                          href={`/rokomari?category=${exCat.droploo_id}#all-products`}
+                          className="global-sidebar__submenu-link"
+                        >
+                          {exCat.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            )}
+
+            {/* Regular Categories with Subcategories */}
             {categories.length > 0
               ? categories.map((cat, idx) => {
-                  const isActive = pathname === `/category/${cat.id}`;
+                  const isExpanded = expandedCategories[cat.id];
+                  const hasSubcategories = cat.subcategories && cat.subcategories.length > 0;
                   const iconClass = getIconForCategory(cat.name);
                   const colorSet = iconColors[idx % iconColors.length];
+                  
                   return (
-                    <li key={cat.id} className={`global-sidebar__item${isActive ? " active" : ""}`}>
-                      <Link
-                        href={`/category/${cat.id}`}
-                        className="global-sidebar__link"
+                    <li key={cat.id} className="global-sidebar__item">
+                      <div
+                        className="global-sidebar__link global-sidebar__link--parent"
+                        onClick={() => hasSubcategories && toggleCategory(cat.id)}
+                        style={{ cursor: hasSubcategories ? 'pointer' : 'default' }}
                       >
-                        <span
-                          className="global-sidebar__icon-box"
-                          style={{ background: colorSet.bg, color: colorSet.color }}
+                        <Link
+                          href={`/category/${cat.id}`}
+                          className="global-sidebar__link-inner"
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          <i className={iconClass} />
-                        </span>
-                        <span className="global-sidebar__name">{cat.name}</span>
-                        <span className="global-sidebar__arrow">
-                          <i className="ph ph-caret-right" />
-                        </span>
-                      </Link>
+                          <span
+                            className="global-sidebar__icon-box"
+                            style={{ background: colorSet.bg, color: colorSet.color }}
+                          >
+                            <i className={iconClass} />
+                          </span>
+                          <span className="global-sidebar__name">{cat.name}</span>
+                        </Link>
+                        {hasSubcategories && (
+                          <span className={`global-sidebar__arrow ${isExpanded ? 'expanded' : ''}`}>
+                            <i className="ph ph-caret-down" />
+                          </span>
+                        )}
+                      </div>
+                      {hasSubcategories && isExpanded && (
+                        <ul className="global-sidebar__submenu">
+                          {cat.subcategories.map((subCat) => (
+                            <li key={subCat.id} className="global-sidebar__submenu-item">
+                              <Link
+                                href={`/subcategory/${subCat.id}`}
+                                className="global-sidebar__submenu-link"
+                              >
+                                {subCat.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </li>
                   );
                 })
