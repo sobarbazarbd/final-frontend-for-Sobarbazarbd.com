@@ -23,7 +23,6 @@ export const footerConfig = {
     { text: "About Us", href: "/about-us" },
     { text: "Become a Vendor", href: "/become-seller" },
     { text: "Our Vendors", href: "/vendor" },
-    { text: "Return Policy", href: "/return-policy" },
     { text: "Blog", href: "/blog" },
     { text: "Contact Us", href: "/contact" }
   ],
@@ -31,8 +30,8 @@ export const footerConfig = {
     { text: "Help Center", href: "/contact" },
     { text: "Contact Us", href: "/contact" },
     { text: "Return Policy", href: "/return-policy" },
-    { text: "Report Abuse", href: "/contact" },
-    { text: "Submit and Dispute", href: "/contact" },
+    { text: "Privacy Policy", href: "/privacy-policy" },
+    { text: "Terms & Conditions", href: "/terms-conditions" },
     { text: "Online Shopping", href: "/shop" }
   ],
   myAccount: [
@@ -43,13 +42,11 @@ export const footerConfig = {
     { text: "Login", href: "/login" },
     { text: "Sign Up", href: "/signup" }
   ],
-  dailyGroceries: [
-    { text: "Dairy & Eggs", href: "/shop" },
-    { text: "Meat & Seafood", href: "/shop" },
-    { text: "Breakfast Food", href: "/shop" },
-    { text: "Household Supplies", href: "/shop" },
-    { text: "Bread & Bakery", href: "/shop" },
-    { text: "Pantry Staples", href: "/shop" }
+  policies: [
+    { text: "Privacy Policy", href: "/privacy-policy" },
+    { text: "Terms & Conditions", href: "/terms-conditions" },
+    { text: "Return Policy", href: "/return-policy" },
+    { text: "Vendor Policy", href: "/become-seller" }
   ],
   mobileApps: {
     title: "Shop on The Go",

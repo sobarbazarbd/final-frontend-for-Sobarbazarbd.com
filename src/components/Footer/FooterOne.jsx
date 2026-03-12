@@ -148,11 +148,11 @@ const FooterOne = () => {
             </ul>
           </div>
 
-          {/* Daily Groceries */}
+          {/* Policies */}
           <div className='footer-item'>
-            <h6 className='footer-item__title'>Daily Groceries</h6>
+            <h6 className='footer-item__title'>All Policies</h6>
             <ul className='footer-menu'>
-              {footerConfig.dailyGroceries.map((link, index) => (
+              {footerConfig.policies.map((link, index) => (
                 <li key={index} className='mb-16'>
                   <Link
                     href={link.href}
