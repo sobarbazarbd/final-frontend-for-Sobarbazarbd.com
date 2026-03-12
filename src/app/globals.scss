@@ -2339,3 +2339,24 @@ a, button, input, select, textarea,
     min-height: 100px;
   }
 }
+// ==================== Vendor Card Hover Effect ====================
+.vendor-card-link {
+  text-decoration: none;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-8px);
+    
+    .vendor-card {
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+    }
+  }
+  
+  .vendor-card {
+    transition: box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    cursor: pointer;
+  }
+}

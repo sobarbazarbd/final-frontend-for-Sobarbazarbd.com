@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
+import toast from "react-hot-toast";
 
 // Helper for countdown
 function getCountdownTo(startDate, endDate) {
@@ -27,6 +29,8 @@ function getCountdownTo(startDate, endDate) {
 const BestSellsOne = ({ section, data = [] }) => {
   // Maintain countdowns for each product
   const [countdowns, setCountdowns] = useState({});
+  const [addingId, setAddingId] = useState(null);
+  const { addToCart, addDropshippingToCart } = useCart();
 
   useEffect(() => {
     function updateCountdowns() {
@@ -43,6 +47,61 @@ const BestSellsOne = ({ section, data = [] }) => {
     const interval = setInterval(updateCountdowns, 1000);
     return () => clearInterval(interval);
   }, [data]);
+
+  const handleAddToCart = async (product) => {
+    if (addingId) return;
+    setAddingId(product.id);
+
+    try {
+      console.log("BestSells - Product data:", {
+        id: product.id,
+        is_exclusive: product?.is_exclusive,
+        exclusive_id: product?.exclusive_id,
+        default_variant: product?.default_variant,
+      });
+
+      const isExclusive = Boolean(product?.is_exclusive);
+      
+      if (isExclusive) {
+        // Handle exclusive/dropshipping product
+        const exclusiveId = Number(
+          product?.exclusive_id ??
+            product?.exclusive_product_id ??
+            String(product?.id || "").replace("exclusive-", "")
+        );
+        
+        console.log("BestSells - Exclusive ID extracted:", exclusiveId);
+        
+        if (!Number.isFinite(exclusiveId) || exclusiveId <= 0) {
+          toast.error("Invalid exclusive product ID");
+          console.error("Invalid exclusive ID:", exclusiveId);
+          return;
+        }
+
+        await addDropshippingToCart(exclusiveId, 1);
+        toast.success(`${product.name} added to cart!`);
+      } else {
+        // Handle regular product
+        const variantId = product?.default_variant?.id;
+        
+        console.log("BestSells - Variant ID:", variantId);
+        
+        if (!variantId) {
+          toast.error("No variant available for this product");
+          console.error("No variant ID found:", product);
+          return;
+        }
+
+        await addToCart(variantId, 1);
+        toast.success(`${product.name} added to cart!`);
+      }
+    } catch (error) {
+      console.error("BestSells - Add to cart error:", error);
+      toast.error(error?.message || "Failed to add product to cart");
+    } finally {
+      setAddingId(null);
+    }
+  };
 
   return (
     <section className='best sells pb-80'>
@@ -179,12 +238,21 @@ const BestSellsOne = ({ section, data = [] }) => {
                               Sold: {sold}
                             </span>
                           </div>
-                          <Link
-                            href='/cart'
+                          <button
+                            onClick={() => handleAddToCart(product)}
+                            disabled={addingId === product.id}
                             className='product-card__cart btn bg-main-50 text-main-600 hover-bg-main-600 hover-text-white py-11 px-24 rounded-pill flex-align gap-8 mt-24 w-100 justify-content-center'
+                            style={{
+                              opacity: addingId === product.id ? 0.7 : 1,
+                              cursor: addingId === product.id ? 'not-allowed' : 'pointer'
+                            }}
                           >
-                            Add To Cart <i className='ph ph-shopping-cart' />
-                          </Link>
+                            {addingId === product.id ? (
+                              <>Adding... <i className='ph ph-spinner' /></>
+                            ) : (
+                              <>Add To Cart <i className='ph ph-shopping-cart' /></>
+                            )}
+                          </button>
                         </div>
                       </div>
                     </div>

@@ -5,8 +5,7 @@ import "./preloader.css";
 
 const Preloader = ({ onComplete }) => {
   const router = useRouter();
-  const [stage, setStage] = useState("door"); // door, welcome, popup
-  const [doorOpen, setDoorOpen] = useState(false);
+  const [stage, setStage] = useState("welcome"); // welcome, popup
   const [showWelcome, setShowWelcome] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
@@ -19,22 +18,12 @@ const Preloader = ({ onComplete }) => {
       return;
     }
 
-    const DOOR_OPEN_DELAY = 320;
-    const WELCOME_SHOW_DELAY = 2100;
-
-    // Start door animation after a short delay
-    const doorTimer = setTimeout(() => {
-      setDoorOpen(true);
-    }, DOOR_OPEN_DELAY);
-
-    // Show welcome text after door opens
+    // Show welcome screen immediately with fade-in animation
     const welcomeTimer = setTimeout(() => {
       setShowWelcome(true);
-      setStage("welcome");
-    }, WELCOME_SHOW_DELAY);
+    }, 100);
 
     return () => {
-      clearTimeout(doorTimer);
       clearTimeout(welcomeTimer);
     };
   }, []);
@@ -68,49 +57,7 @@ const Preloader = ({ onComplete }) => {
   }
 
   return (
-    <div className={`preloader-container stage-${stage} ${fadeOut ? "fade-out" : ""}`}>
-      {/* Door Animation */}
-      <div className={`door-container ${doorOpen ? "open" : ""}`}>
-        {/* Left Door */}
-        <div className="door door-left">
-          <div className="door-pattern">
-            <div className="door-panel"></div>
-            <div className="door-panel"></div>
-            <div className="door-handle"></div>
-          </div>
-          <div className="door-brand">
-            <span>S</span>
-            <span>O</span>
-            <span>B</span>
-            <span>A</span>
-            <span>R</span>
-          </div>
-        </div>
-
-        {/* Right Door */}
-        <div className="door door-right">
-          <div className="door-pattern">
-            <div className="door-panel"></div>
-            <div className="door-panel"></div>
-            <div className="door-handle left"></div>
-          </div>
-          <div className="door-brand">
-            <span>B</span>
-            <span>A</span>
-            <span>Z</span>
-            <span>A</span>
-            <span>R</span>
-          </div>
-        </div>
-
-        {/* Door Frame */}
-        <div className="door-frame">
-          <div className="frame-top"></div>
-          <div className="frame-left"></div>
-          <div className="frame-right"></div>
-        </div>
-      </div>
-
+    <div className={`preloader-container stage-${stage} no-door ${fadeOut ? "fade-out" : ""}`}>
       {/* Welcome Content */}
       <div className={`welcome-content ${showWelcome ? "show" : ""}`}>
         <div className="welcome-logo welcome-logo--round">
@@ -121,12 +68,14 @@ const Preloader = ({ onComplete }) => {
           />
         </div>
         <h1 className="welcome-title-single">Welcome to SobarBazarBD</h1>
+        <p className="welcome-subtitle">Your One-Stop Shopping Destination</p>
 
         <button
           className={`start-shopping-btn ${showWelcome ? "show" : ""}`}
           onClick={handleStartShopping}
         >
-          <span className="btn-text">Go to Store</span>
+          <span className="btn-text">Start Shopping</span>
+          <i className="ph-bold ph-arrow-right"></i>
         </button>
       </div>
 

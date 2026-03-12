@@ -119,64 +119,63 @@ const VendorsList = () => {
           ) : (
             displayStores.map((store) => (
               <div className='col-xxl-3 col-lg-4 col-sm-6' key={store.id}>
-                <div className='vendor-card text-center px-16 pb-24'>
-                  <div className=''>
-                    {store.isExclusive ? (
-                      <img
-                        src='/assets/images/thumbs/rokomari-logo.png'
-                        alt='RAKAMARI'
-                        className='vendor-card__logo m-12'
-                        style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff' }}
-                        onError={(e) => { e.target.onerror = null; e.target.src = '/assets/images/thumbs/vendor-logo2.png'; }}
-                      />
-                    ) : (
-                      <img
-                        src={store.logo || '/assets/images/thumbs/vendor-logo2.png'}
-                        alt={store.name}
-                        className='vendor-card__logo m-12'
-                        style={{width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff'}}
-                      />
-                    )}
-                    <h6 className='title mt-32'>
-                      <Link
-                        href={store.isExclusive ? '/rokomari' : `/shop?store=${store.id}`}
-                        className='text-inherit'
-                      >
-                        {store.name}
-                        {store.isExclusive && (
-                          <span className="badge bg-danger-600 text-white text-10 ms-8 rounded-pill px-8 py-2">
-                            Exclusive
-                          </span>
-                        )}
-                      </Link>
-                    </h6>
-                     <div className='mb-8'>
-                       {store.website_url && (
-                         <a href={store.website_url} target='_blank' rel='noopener noreferrer' className='text-xs text-main-600 d-inline-block'>
-                           <i className='ph ph-globe me-1'></i> Website
-                         </a>
-                       )}
-                     </div>
-                    <span className='text-heading text-sm d-block'>
-                      {store.city || "Location not specified"}
-                    </span>
-                    <span className='text-neutral-600 text-xs d-block mt-2'>
-                      Store Code: {store.code}
-                    </span>
-                     {store.description && (
-                       <div className='text-xs text-gray-700 mt-2' style={{whiteSpace: 'pre-line'}}>
-                        {/* truncate description if too long */}
-                         {store?.description.length > 100 ? store?.description.substring(0, 100) + "..." : store?.description}
+                <Link 
+                  href={store.isExclusive ? '/rokomari' : `/shop?store=${store.id}`}
+                  className="vendor-card-link"
+                >
+                  <div className='vendor-card text-center px-16 pb-24'>
+                    <div className=''>
+                      {store.isExclusive ? (
+                        <img
+                          src='/assets/images/thumbs/rokomari-logo.png'
+                          alt='RAKAMARI'
+                          className='vendor-card__logo m-12'
+                          style={{ width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff' }}
+                          onError={(e) => { e.target.onerror = null; e.target.src = '/assets/images/thumbs/vendor-logo2.png'; }}
+                        />
+                      ) : (
+                        <img
+                          src={store.logo || '/assets/images/thumbs/vendor-logo2.png'}
+                          alt={store.name}
+                          className='vendor-card__logo m-12'
+                          style={{width: 64, height: 64, objectFit: 'contain', borderRadius: '50%', background: '#fff'}}
+                        />
+                      )}
+                      <h6 className='title mt-32'>
+                        <span className='text-inherit'>
+                          {store.name}
+                          {store.isExclusive && (
+                            <span className="badge bg-danger-600 text-white text-10 ms-8 rounded-pill px-8 py-2">
+                              Exclusive
+                            </span>
+                          )}
+                        </span>
+                      </h6>
+                       <div className='mb-8'>
+                         {store.website_url && (
+                           <span className='text-xs text-main-600 d-inline-block'>
+                             <i className='ph ph-globe me-1'></i> Website
+                           </span>
+                         )}
                        </div>
-                     )}
-                    <Link
-                      href={store.isExclusive ? '/rokomari' : `/shop?store=${store.id}`}
-                      className='bg-white text-neutral-600 hover-bg-main-600 hover-text-white rounded-pill py-6 px-16 text-12 mt-8 d-inline-block'
-                    >
-                      {store.isExclusive ? 'Visit Store' : 'View Products'}
-                    </Link>
+                      <span className='text-heading text-sm d-block'>
+                        {store.city || "Location not specified"}
+                      </span>
+                      <span className='text-neutral-600 text-xs d-block mt-2'>
+                        Store Code: {store.code}
+                      </span>
+                       {store.description && (
+                         <div className='text-xs text-gray-700 mt-2' style={{whiteSpace: 'pre-line'}}>
+                          {/* truncate description if too long */}
+                           {store?.description.length > 100 ? store?.description.substring(0, 100) + "..." : store?.description}
+                         </div>
+                       )}
+                      <span className='bg-white text-neutral-600 hover-bg-main-600 hover-text-white rounded-pill py-6 px-16 text-12 mt-8 d-inline-block'>
+                        {store.isExclusive ? 'Visit Store' : 'View Products'}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                </Link>
               </div>
             ))
           )}
