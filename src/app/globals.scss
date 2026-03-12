@@ -6,6 +6,14 @@
 @import "/public/assets/sass/main.scss";
 @import "../components/hero2.scss";
 
+// ==================== Global Sidebar - Fixed Header Override ====================
+@media (min-width: 1200px) {
+  .header.fixed-header {
+    left: 260px !important;
+    width: calc(100% - 260px) !important;
+  }
+}
+
 // ==================== Critical overlay & submenu pointer-events fix ====================
 // Ensure hidden overlays NEVER block pointer events
 .side-overlay {

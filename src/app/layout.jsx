@@ -19,6 +19,7 @@ import TawkToWidget from "@/components/TawkToWidget";
 import PreloaderWrapper from "@/components/Preloader/PreloaderWrapper";
 import Animation from "@/helper/Animation";
 import FloatingCart from "@/components/FloatingCart";
+import CategorySidebar from "@/components/CategorySidebar";
 import { Inter, Quicksand } from "next/font/google";
 
 const inter = Inter({
@@ -109,11 +110,14 @@ export default async function RootLayout({ children }) {
               <AuthProvider>
                 <GeolocationProvider>
                 <CartProvider>
-                  <HeaderOne />
-                  {children}
-                  <ShippingOne />
-                  <NewsletterOne />
-                  <FooterOne />
+                  <CategorySidebar />
+                  <div className="page-wrapper-with-sidebar">
+                    <HeaderOne />
+                    {children}
+                    <ShippingOne />
+                    <NewsletterOne />
+                    <FooterOne />
+                  </div>
                   <FloatingCart />
                 </CartProvider>
                 </GeolocationProvider>
