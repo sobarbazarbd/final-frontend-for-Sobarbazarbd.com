@@ -80,13 +80,25 @@ const Preloader = ({ onComplete }) => {
         <h1 className="welcome-title-single">Welcome to SobarBazarBD</h1>
         <p className="welcome-subtitle">Your One-Stop Shopping Destination</p>
 
-        <button
-          className={`start-shopping-btn ${showWelcome ? "show" : ""}`}
-          onClick={handleStartShopping}
-        >
-          <span className="btn-text">Start Shopping</span>
-          <i className="ph-bold ph-arrow-right"></i>
-        </button>
+        <div className="welcome-buttons">
+          <button
+            className={`start-shopping-btn ${showWelcome ? "show" : ""}`}
+            onClick={handleStartShopping}
+          >
+            <span className="btn-text">Start Shopping</span>
+            <i className="ph-bold ph-arrow-right"></i>
+          </button>
+          <a
+            href="/become-seller"
+            className={`become-seller-btn ${showWelcome ? "show" : ""}`}
+            onClick={() => {
+              sessionStorage.setItem("sobarbazar_visited", "true");
+            }}
+          >
+            <i className="ph-fill ph-storefront"></i>
+            <span className="btn-text">Become a Seller</span>
+          </a>
+        </div>
       </div>
 
       {/* Shop Selection Popup */}
