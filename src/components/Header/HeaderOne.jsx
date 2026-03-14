@@ -543,7 +543,25 @@ const HeaderOne = () => {
                                 <div className='mega-menu-loading'>Loading stores...</div>
                               ) : (
                                 <div className='mega-menu-stores'>
-                                  {stores.slice(0, 8).map((store) => (
+                                  {/* Rakamari Fake Store - Always first */}
+                                  <Link
+                                    href="/rokomari"
+                                    className='mega-menu-store-item mega-menu-store-item--featured'
+                                    onClick={closeAllMenus}
+                                  >
+                                    <div className='store-logo'>
+                                      <div className='store-logo-placeholder store-logo-rakamari'>
+                                        <i className='ph-fill ph-storefront' />
+                                      </div>
+                                    </div>
+                                    <div className='store-info'>
+                                      <h4 className='store-name'>RAKAMARI</h4>
+                                      <p className='store-location'>Exclusive Store</p>
+                                    </div>
+                                  </Link>
+                                  
+                                  {/* API Stores */}
+                                  {stores.slice(0, 11).map((store) => (
                                     <Link
                                       key={store.id}
                                       href={`/shop?store=${store.id}`}
