@@ -25,6 +25,10 @@ const HeaderOne = () => {
   const categoriesFromApi = navFooter?.categories ?? [];
   const exclusiveCategoriesFromApi = navFooter?.exclusiveCategories ?? [];
 
+  // Stores for mega menu
+  const [stores, setStores] = useState([]);
+  const [storesLoading, setStoresLoading] = useState(true);
+
   const [showFallback, setShowFallback] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setShowFallback(true), 700);
@@ -33,6 +37,24 @@ const HeaderOne = () => {
 
   const fallbackLogo = headerConfig.logo.src;
   const fallbackPhone = headerConfig.contact?.phone ?? "01713332003";
+
+  // Fetch stores for mega menu
+  useEffect(() => {
+    const fetchStores = async () => {
+      try {
+        const response = await fetch("https://api.hetdcl.com/api/v1.0/stores/public/");
+        if (response.ok) {
+          const data = await response.json();
+          setStores(data?.data || []);
+        }
+      } catch (error) {
+        console.error("Error fetching stores:", error);
+      } finally {
+        setStoresLoading(false);
+      }
+    };
+    fetchStores();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -493,12 +515,14 @@ const HeaderOne = () => {
                 {/* Nav Menu Start */}
                 <ul className='nav-menu flex-align '>
                   {navigation.filter(item => !item.mobileOnly).map((item, index) => {
+                    // Check if item has mega menu
+                    const hasMegaMenu = item.hasMegaMenu;
                     // Identify items that should not have dropdown
-                    const noDropdownItems = ['Home', 'All Products', 'Store', 'Contact Us'];
+                    const noDropdownItems = ['Home', 'Store', 'Contact us', 'Contact Us'];
                     const hasDropdown = item.submenu && !noDropdownItems.includes(item.title);
                     
                     return (
-                      <li key={index} className={`on-hover-item nav-menu__item ${hasDropdown ? 'has-submenu' : ''}`}>
+                      <li key={index} className={`on-hover-item nav-menu__item ${hasDropdown || hasMegaMenu ? 'has-submenu' : ''}`}>
                         {item.badge && renderBadge(item.badge)}
                         <Link 
                           href={item.path} 
@@ -506,6 +530,46 @@ const HeaderOne = () => {
                         >
                           {item.title}
                         </Link>
+                        {hasMegaMenu && (
+                          <div className='on-hover-dropdown common-dropdown mega-menu-dropdown'>
+                            <div className='mega-menu-content'>
+                              <div className='mega-menu-header'>
+                                <h3 className='mega-menu-title'>Our Stores</h3>
+                                <Link href='/vendor' className='view-all-link'>
+                                  View All Stores <i className='ph ph-arrow-right' />
+                                </Link>
+                              </div>
+                              {storesLoading ? (
+                                <div className='mega-menu-loading'>Loading stores...</div>
+                              ) : (
+                                <div className='mega-menu-stores'>
+                                  {stores.slice(0, 8).map((store) => (
+                                    <Link
+                                      key={store.id}
+                                      href={`/shop?store=${store.id}`}
+                                      className='mega-menu-store-item'
+                                      onClick={closeAllMenus}
+                                    >
+                                      <div className='store-logo'>
+                                        {store.logo ? (
+                                          <img src={store.logo} alt={store.name} />
+                                        ) : (
+                                          <div className='store-logo-placeholder'>
+                                            <i className='ph-fill ph-storefront' />
+                                          </div>
+                                        )}
+                                      </div>
+                                      <div className='store-info'>
+                                        <h4 className='store-name'>{store.name}</h4>
+                                        <p className='store-location'>{store.city || 'Dhaka'}</p>
+                                      </div>
+                                    </Link>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
                         {hasDropdown && (
                           <ul className='on-hover-dropdown common-dropdown nav-submenu scroll-sm'>
                             {item.submenu.map((subItem, subIndex) => (

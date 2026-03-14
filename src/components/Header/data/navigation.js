@@ -11,6 +11,7 @@ export const navigation = [
   {
     title: "Store",
     path: "/vendor",
+    hasMegaMenu: true, // Enable mega menu for stores
   },
   {
     title: "Sobarbazarbd",
