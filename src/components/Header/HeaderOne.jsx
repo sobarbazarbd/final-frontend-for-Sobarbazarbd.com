@@ -335,6 +335,19 @@ const HeaderOne = () => {
                   ))}
                 </ul>
               </li>
+              <li className='border-right-item d-lg-none'>
+                <Link
+                  href='/become-seller'
+                  className='text-white text-sm py-8 flex-align gap-6'
+                >
+                  <span className='icon text-md d-flex'>
+                    <i className='ph-fill ph-storefront' />
+                  </span>
+                  <span className='hover-text-decoration-underline'>
+                    Become a Seller
+                  </span>
+                </Link>
+              </li>
               <li className='border-right-item'>
                 {user ? (
                   <div className="dropdown">
