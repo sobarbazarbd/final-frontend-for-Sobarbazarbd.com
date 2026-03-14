@@ -518,7 +518,7 @@ const HeaderOne = () => {
                     // Check if item has mega menu
                     const hasMegaMenu = item.hasMegaMenu;
                     // Identify items that should not have dropdown
-                    const noDropdownItems = ['Home', 'Store', 'Contact us', 'Contact Us'];
+                    const noDropdownItems = ['Home', 'All Product', 'Store', 'Contact us', 'Contact Us'];
                     const hasDropdown = item.submenu && !noDropdownItems.includes(item.title);
                     
                     return (

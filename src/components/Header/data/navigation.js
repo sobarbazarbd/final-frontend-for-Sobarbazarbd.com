@@ -9,6 +9,10 @@ export const navigation = [
     path: "/exclusive",
   },
   {
+    title: "All Product",
+    path: "/shop",
+  },
+  {
     title: "Store",
     path: "/vendor",
     hasMegaMenu: true, // Enable mega menu for stores
