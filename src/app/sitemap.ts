@@ -1,78 +1,116 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from 'next';
 
-// This is a placeholder for your product type.
-// You might need to adjust this based on your actual product data structure.
-type Product = {
+// Define a generic type for sitemap items
+type SitemapItem = {
   slug: string;
-  updatedAt: string; // or Date
-}
-type Post = {
-    slug: string;
-    updatedAt: string;
-}
+  updated_at?: string | Date; // Use 'updated_at' based on Django REST Framework convention
+  updatedAt?: string | Date;
+};
 
+const BASE_URL = 'https://sobarbazarbd.com';
+
+/**
+ * Fetches all items from a paginated API endpoint.
+ * It will recursively fetch pages until there are no more results.
+ * @param url - The API endpoint URL without page number.
+ * @returns An array of all items.
+ */
+async function fetchAllPaginatedItems(url: string): Promise<SitemapItem[]> {
+  let allItems: SitemapItem[] = [];
+  let nextPageUrl: string | null = `${url}&pagination=1&page_size=100`;
+  let page = 1;
+
+  while (nextPageUrl && page < 100) { // Safety break at 100 pages (10,000 items)
+    try {
+      const res = await fetch(nextPageUrl, { next: { revalidate: 3600 } }); // Revalidate every hour
+      if (!res.ok) {
+        // If an error occurs, break the loop and return what we have.
+        break;
+      }
+      const data = await res.json();
+      
+      const items = data.results || data.data || [];
+      if (items.length > 0) {
+        allItems = [...allItems, ...items];
+      }
+
+      // Check for the next page. The API might use 'next' or we increment page.
+      if (data.next) {
+        nextPageUrl = data.next;
+      } else if (items.length > 0) {
+        page++;
+        nextPageUrl = `${url}&pagination=1&page_size=100&page=${page}`;
+      } else {
+        nextPageUrl = null;
+      }
+
+    } catch (error) {
+      console.error(`Failed to fetch sitemap data from ${nextPageUrl}:`, error);
+      nextPageUrl = null; // Stop on error
+    }
+  }
+
+  return allItems;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://sobarbazarbd.com';
-
-  // Static pages
   const staticRoutes = [
-    '/',
-    '/about-us',
-    '/account',
-    '/become-seller',
-    '/blog',
-    '/cart',
-    '/checkout',
-    '/contact',
-    '/dashboard',
-    '/exclusive',
-    '/forgot-password',
-    '/login',
-    '/order-failed',
-    '/order-success',
-    '/privacy-policy',
-    '/reset-password',
-    '/return-policy',
-    '/rokomari',
-    '/shop',
-    '/signup',
-    '/terms-conditions',
-    '/vendor',
-    '/wholesale',
-    '/wishlist',
+    '/', '/about-us', '/account', '/become-seller', '/blog', '/cart',
+    '/checkout', '/contact', '/dashboard', '/exclusive', '/forgot-password',
+    '/login', '/order-failed', '/order-success', '/privacy-policy',
+    '/reset-password', '/return-policy', '/rokomari', '/shop', '/signup',
+    '/terms-conditions', '/vendor', '/wholesale', '/wishlist',
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${BASE_URL}${route}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
-    priority: 0.8,
+    priority: 0.7,
   }));
 
-  // Example for fetching dynamic product routes
-  // IMPORTANT: You need to implement the fetching logic for your products.
-  // Replace 'https://your-api.com/products' with your actual API endpoint.
-  /*
-  const products: Product[] = await fetch('https://your-api.com/products').then(res => res.json());
-  const productRoutes = products.map((product) => ({
-    url: `${baseUrl}/product/${product.slug}`,
-    lastModified: new Date(product.updatedAt),
+  // Fetching dynamic routes
+  const [products, categories, brands] = await Promise.all([
+    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/customers/products/?`),
+    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/stores/categories/?`),
+    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/stores/brands/?`),
+  ]);
+
+  const productRoutes = products.map((item) => ({
+    url: `${BASE_URL}/product/${item.slug}`,
+    lastModified: item.updated_at || item.updatedAt || new Date(),
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
-  */
 
-  // Example for fetching dynamic blog routes
+  const categoryRoutes = categories.map((item) => ({
+    url: `${BASE_URL}/category/${item.slug}`,
+    lastModified: item.updated_at || item.updatedAt || new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+  
+  const brandRoutes = brands.map((item) => ({
+    url: `${BASE_URL}/brand/${item.slug}`, // Assuming a /brand/[slug] route exists
+    lastModified: item.updated_at || item.updatedAt || new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  // Example for Blog (left here for future implementation)
   /*
-  const posts: Post[] = await fetch('https://your-api.com/posts').then(res => res.json());
+  const posts = await fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/blogs/posts/?`);
   const blogRoutes = posts.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.updatedAt),
+      url: `${BASE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.updated_at),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
   }));
   */
  
-  // Remember to add the dynamic routes to the returned array once you implement them
-  // For example: return [...staticRoutes, ...productRoutes, ...blogRoutes];
-  return [...staticRoutes];
+  return [
+    ...staticRoutes,
+    ...productRoutes,
+    ...categoryRoutes,
+    ...brandRoutes,
+    // ...blogRoutes, // Add when implemented
+  ];
 }
