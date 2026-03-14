@@ -120,4 +120,12 @@
         width: 120px !important;
     }
 }
+
+/* Mobile responsive - reduce top spacing */
+@media (max-width: 767px) {
+    .feature {
+        margin-top: 16px;
+    }
+}
+
 /* ============================ Feature Section Css End =============================== */

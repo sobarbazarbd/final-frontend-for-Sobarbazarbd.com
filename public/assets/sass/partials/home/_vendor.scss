@@ -117,4 +117,12 @@
   background: #ebf1da;
 }
 
+/* Mobile responsive - reduce section spacing */
+@media (max-width: 767px) {
+  .top-vendors {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
 /* ===================================== Vendor Css End ================================== */

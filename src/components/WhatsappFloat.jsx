@@ -161,7 +161,7 @@ const WhatsappFloat = () => {
         /* Mobile responsive */
         @media (max-width: 768px) {
           .whatsapp-float {
-            bottom: 20px;
+            bottom: 90px;
             right: 20px;
             width: 56px;
             height: 56px;

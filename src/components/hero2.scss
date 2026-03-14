@@ -212,6 +212,8 @@
 // Tablet landscape & small desktop
 @media (max-width: 1199px) {
   .hero2 {
+    padding-top: 12px;
+
     &__wrapper {
       gap: 12px;
     }
@@ -227,6 +229,8 @@
 // Tablet portrait
 @media (max-width: 991px) {
   .hero2 {
+    padding-top: 8px;
+
     &__wrapper {
       flex-direction: column;
     }
@@ -263,7 +267,7 @@
 // Mobile
 @media (max-width: 575px) {
   .hero2 {
-    padding: 12px 0 16px;
+    padding: 0 0 16px;
 
     &__slider-inner {
       border-radius: 12px;

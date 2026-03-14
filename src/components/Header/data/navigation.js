@@ -19,6 +19,10 @@ export const navigation = [
     path: "/contact",
   },
   {
+    title: "Become Seller",
+    path: "/account",
+  },
+  {
     title: "Sobar Bazar BD",
     path: "/shop?store=5",
   },
