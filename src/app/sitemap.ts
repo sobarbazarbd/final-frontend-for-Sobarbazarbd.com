@@ -8,6 +8,7 @@ type SitemapItem = {
 };
 
 const BASE_URL = 'https://sobarbazarbd.com';
+const API_BASE_URL = 'https://api.hetdcl.com';
 
 /**
  * Fetches all items from a paginated API endpoint.
@@ -17,7 +18,8 @@ const BASE_URL = 'https://sobarbazarbd.com';
  */
 async function fetchAllPaginatedItems(url: string): Promise<SitemapItem[]> {
   let allItems: SitemapItem[] = [];
-  let nextPageUrl: string | null = `${url}&pagination=1&page_size=100`;
+  const initialSeparator = url.includes('?') ? '&' : '?';
+  let nextPageUrl: string | null = `${url}${initialSeparator}pagination=1&page_size=100`;
   let page = 1;
 
   while (nextPageUrl && page < 100) { // Safety break at 100 pages (10,000 items)
@@ -25,6 +27,7 @@ async function fetchAllPaginatedItems(url: string): Promise<SitemapItem[]> {
       const res = await fetch(nextPageUrl, { next: { revalidate: 3600 } }); // Revalidate every hour
       if (!res.ok) {
         // If an error occurs, break the loop and return what we have.
+        console.error(`Failed to fetch sitemap data from ${nextPageUrl}. Status: ${res.status}`);
         break;
       }
       const data = await res.json();
@@ -39,7 +42,8 @@ async function fetchAllPaginatedItems(url: string): Promise<SitemapItem[]> {
         nextPageUrl = data.next;
       } else if (items.length > 0) {
         page++;
-        nextPageUrl = `${url}&pagination=1&page_size=100&page=${page}`;
+        const separator = url.includes('?') ? '&' : '?';
+        nextPageUrl = `${url}${separator}pagination=1&page_size=100&page=${page}`;
       } else {
         nextPageUrl = null;
       }
@@ -68,10 +72,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Fetching dynamic routes
-  const [products, categories, brands] = await Promise.all([
-    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/customers/products/?`),
-    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/stores/categories/?`),
-    fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/stores/brands/?`),
+  const [products, categories, brands, posts] = await Promise.all([
+    fetchAllPaginatedItems(`${API_BASE_URL}/api/v1.0/customers/products/?`),
+    fetchAllPaginatedItems(`${API_BASE_URL}/api/v1.0/stores/categories/?`),
+    fetchAllPaginatedItems(`${API_BASE_URL}/api/v1.0/stores/brands/?`),
+    fetchAllPaginatedItems(`${API_BASE_URL}/api/v1.0/blogs/posts/?`),
   ]);
 
   const productRoutes = products.map((item) => ({
@@ -95,22 +100,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  // Example for Blog (left here for future implementation)
-  /*
-  const posts = await fetchAllPaginatedItems(`${BASE_URL}/api/v1.0/blogs/posts/?`);
   const blogRoutes = posts.map((post) => ({
       url: `${BASE_URL}/blog/${post.slug}`,
       lastModified: new Date(post.updated_at),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
   }));
-  */
  
   return [
     ...staticRoutes,
     ...productRoutes,
     ...categoryRoutes,
     ...brandRoutes,
-    // ...blogRoutes, // Add when implemented
+    ...blogRoutes,
   ];
 }
