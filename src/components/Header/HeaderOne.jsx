@@ -28,6 +28,7 @@ const HeaderOne = () => {
   // Stores for mega menu
   const [stores, setStores] = useState([]);
   const [storesLoading, setStoresLoading] = useState(true);
+  const [storeSearchQuery, setStoreSearchQuery] = useState("");
 
   const [showFallback, setShowFallback] = useState(false);
   useEffect(() => {
@@ -124,6 +125,7 @@ const HeaderOne = () => {
     setActiveCategory(false);
     setActiveIndex(null);
     setActiveIndexCat(null);
+    setStoreSearchQuery(""); // Reset store search when closing menu
   };
 
   // Reset all menus when route changes
@@ -132,6 +134,7 @@ const HeaderOne = () => {
     setActiveCategory(false);
     setActiveIndex(null);
     setActiveIndexCat(null);
+    setStoreSearchQuery(""); // Reset store search on route change
     // Blur any focused element so :focus-within CSS doesn't keep submenus open
     if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
@@ -148,6 +151,13 @@ const HeaderOne = () => {
       setActiveSearch(false);
     }
   };
+
+  // Filter stores based on search query
+  const filteredStores = stores.filter(store => 
+    store.name?.toLowerCase().includes(storeSearchQuery.toLowerCase()) ||
+    store.city?.toLowerCase().includes(storeSearchQuery.toLowerCase()) ||
+    store.code?.toLowerCase().includes(storeSearchQuery.toLowerCase())
+  );
 
   const isActivePath = (path) => {
     return pathname === path;
@@ -535,6 +545,16 @@ const HeaderOne = () => {
                             <div className='mega-menu-content'>
                               <div className='mega-menu-header'>
                                 <h3 className='mega-menu-title'>Our Stores</h3>
+                                <div className='mega-menu-search'>
+                                  <input
+                                    type='text'
+                                    className='mega-menu-search-input'
+                                    placeholder='Search stores...'
+                                    value={storeSearchQuery}
+                                    onChange={(e) => setStoreSearchQuery(e.target.value)}
+                                  />
+                                  <i className='ph ph-magnifying-glass mega-menu-search-icon' />
+                                </div>
                                 <Link href='/vendor' className='view-all-link'>
                                   View All Stores <i className='ph ph-arrow-right' />
                                 </Link>
@@ -543,25 +563,30 @@ const HeaderOne = () => {
                                 <div className='mega-menu-loading'>Loading stores...</div>
                               ) : (
                                 <div className='mega-menu-stores'>
-                                  {/* Rakamari Fake Store - Always first */}
-                                  <Link
-                                    href="/rokomari"
-                                    className='mega-menu-store-item mega-menu-store-item--featured'
-                                    onClick={closeAllMenus}
-                                  >
-                                    <div className='store-logo'>
-                                      <div className='store-logo-placeholder store-logo-rakamari'>
-                                        <i className='ph-fill ph-storefront' />
+                                  {/* Rakamari Fake Store - Show if matches search or no search */}
+                                  {(storeSearchQuery === '' || 
+                                    'RAKAMARI'.toLowerCase().includes(storeSearchQuery.toLowerCase()) ||
+                                    'Exclusive Store'.toLowerCase().includes(storeSearchQuery.toLowerCase())
+                                  ) && (
+                                    <Link
+                                      href="/rokomari"
+                                      className='mega-menu-store-item mega-menu-store-item--featured'
+                                      onClick={closeAllMenus}
+                                    >
+                                      <div className='store-logo'>
+                                        <div className='store-logo-placeholder store-logo-rakamari'>
+                                          <i className='ph-fill ph-storefront' />
+                                        </div>
                                       </div>
-                                    </div>
-                                    <div className='store-info'>
-                                      <h4 className='store-name'>RAKAMARI</h4>
-                                      <p className='store-location'>Exclusive Store</p>
-                                    </div>
-                                  </Link>
+                                      <div className='store-info'>
+                                        <h4 className='store-name'>RAKAMARI</h4>
+                                        <p className='store-location'>Exclusive Store</p>
+                                      </div>
+                                    </Link>
+                                  )}
                                   
-                                  {/* API Stores */}
-                                  {stores.slice(0, 11).map((store) => (
+                                  {/* API Stores - Filtered */}
+                                  {filteredStores.slice(0, 11).map((store) => (
                                     <Link
                                       key={store.id}
                                       href={`/shop?store=${store.id}`}
@@ -583,6 +608,19 @@ const HeaderOne = () => {
                                       </div>
                                     </Link>
                                   ))}
+                                  
+                                  {/* No results message */}
+                                  {filteredStores.length === 0 && 
+                                   storeSearchQuery !== '' && 
+                                   !(storeSearchQuery === '' || 
+                                     'RAKAMARI'.toLowerCase().includes(storeSearchQuery.toLowerCase()) ||
+                                     'Exclusive Store'.toLowerCase().includes(storeSearchQuery.toLowerCase())
+                                   ) && (
+                                    <div className='mega-menu-no-results'>
+                                      <i className='ph ph-magnifying-glass' />
+                                      <p>No stores found matching "{storeSearchQuery}"</p>
+                                    </div>
+                                  )}
                                 </div>
                               )}
                             </div>
