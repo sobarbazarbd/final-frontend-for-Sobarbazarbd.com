@@ -776,8 +776,7 @@ const HeaderOne = () => {
           })}
         </div>
       </div>
-      {/* Spacer for bottom nav */}
-      <div className="d-lg-none" style={{ height: '72px' }} />
+      {/* Spacer for bottom nav - removed for better mobile spacing */}
       {/* ==================== Mobile Bottom Navbar End ==================== */}
 
       {/* ==================== Cart Sidebar ==================== */}

@@ -26,7 +26,7 @@ const TextSlider = () => {
                 <img
                   src='/assets/images/icon/star-color.png'
                   alt='icon'
-                  style={{ width: "16px", height: "16px" }}
+                  style={{ width: "16px", height: "16px", objectFit: "contain" }}
                 />
               </span>
 

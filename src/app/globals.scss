@@ -698,6 +698,58 @@ $sidebar-expanded: 260px;
     }
   }
 
+  // ==================== Banner Slider Image Fix ====================
+  .banner-slider {
+    .banner-slider__item {
+      .banner-item__thumb {
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain !important;
+          object-position: center;
+          max-height: 400px;
+        }
+      }
+    }
+  }
+
+  .banner-img {
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  // Fix all slick slider images
+  .slick-slider {
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  // Ensure product images in sliders are proper
+  .product-card__thumb {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover !important;
+      object-position: center !important;
+    }
+  }
+
+  @media (max-width: 991px) {
+    .banner-slider {
+      .banner-slider__item {
+        .banner-item__thumb {
+          img {
+            max-height: 250px !important;
+          }
+        }
+      }
+    }
+  }
+
   @keyframes dropdownFadeIn {
     from {
       opacity: 0;
@@ -2631,6 +2683,48 @@ a, button, input, select, textarea,
     min-height: 100px;
   }
 }
+
+// ==================== Mobile Header Spacing Fix ====================
+@media (max-width: 991px) {
+  .header-top {
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    
+    .container {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+  }
+
+  .header-middle {
+    padding: 8px 0 4px 0 !important;
+    margin-bottom: 0 !important;
+    
+    .logo img {
+      max-width: 140px;
+    }
+  }
+
+  .header {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    
+    .header-inner {
+      padding: 6px 0 4px 0 !important;
+      min-height: auto !important;
+    }
+    
+    .container {
+      padding-bottom: 0 !important;
+    }
+  }
+  
+  // Remove spacing after fixed header
+  body {
+    padding-top: 0 !important;
+  }
+}
+
 // ==================== Vendor Card Hover Effect ====================
 .vendor-card-link {
   text-decoration: none;
