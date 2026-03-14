@@ -4,31 +4,25 @@ export const navigation = [
     path: "/",
   },
   {
-        badge: { text: "New", color: "tertiary" },
-
-    title: "All Products",
-    path: "/shop",
+    badge: { text: "Hot", color: "danger" },
+    title: "Exclusive",
+    path: "/exclusive",
   },
   {
-    title: "Stores",
+    title: "Store",
     path: "/vendor",
-    
   },
   {
-    title: "Contact Us",
+    title: "Sobarbazarbd",
+    path: "/shop?store=5",
+  },
+  {
+    title: "Contact us",
     path: "/contact",
   },
   {
     title: "Become Seller",
-    path: "/account",
+    path: "/become-seller",
+    mobileOnly: true, // Only show in mobile menu
   },
-  {
-    title: "Sobar Bazar BD",
-    path: "/shop?store=5",
-  },
-  {
-    badge: { text: "Hot", color: "danger" },
-    title: "Exclusive",
-    path: "/exclusive",
-  }
 ];

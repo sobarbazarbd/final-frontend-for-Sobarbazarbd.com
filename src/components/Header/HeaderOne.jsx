@@ -492,7 +492,7 @@ const HeaderOne = () => {
               <div className='header-menu d-lg-block d-none'>
                 {/* Nav Menu Start */}
                 <ul className='nav-menu flex-align '>
-                  {navigation.map((item, index) => {
+                  {navigation.filter(item => !item.mobileOnly).map((item, index) => {
                     // Identify items that should not have dropdown
                     const noDropdownItems = ['Home', 'All Products', 'Store', 'Contact Us'];
                     const hasDropdown = item.submenu && !noDropdownItems.includes(item.title);
