@@ -256,13 +256,15 @@ const HeaderOne = () => {
                 >
                   <Link
                     href={item.path}
-                    className='nav-menu__link'
+                    className='nav-menu__link nav-menu__link--mobile'
                     onClick={() => {
                       if (!item.submenu) setMenuActive(false);
                     }}
                   >
-                    {item.badge && renderBadge(item.badge)}
-                    {item.title}
+                    <span className='nav-menu__link-content'>
+                      {item.title}
+                      {item.badge && <span className={`badge-notification-mobile bg-${item.badge.color}-600 text-white`}>{item.badge.text}</span>}
+                    </span>
                   </Link>
                   {item.submenu && (
                     <ul

@@ -9,6 +9,7 @@ export const navigation = [
     path: "/exclusive",
   },
   {
+    badge: { text: "New", color: "tertiary" },
     title: "All Product",
     path: "/shop",
   },
