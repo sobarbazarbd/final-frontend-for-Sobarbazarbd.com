@@ -1,9 +1,17 @@
 /** @type {import('next').NextConfig} */
+const path = require('path');
+
 const nextConfig = {
   reactStrictMode: false,
 
   // Enable gzip/brotli compression for smaller bundles
   compress: true,
+
+  // Configure webpack to handle @ alias properly
+  webpack: (config) => {
+    config.resolve.alias['@'] = path.resolve(__dirname, 'src');
+    return config;
+  },
 
   // Optimize images served from the API domain
   images: {
