@@ -99,6 +99,15 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${quicksand.variable}`}>
       <head>
+        {/* Google Tag Manager (Stape) */}
+        <Script
+          id="gtm-stape-script"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://boztcmtf.usb.stape.io/5boztcmtf.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','7=DxBQJCA3QjYhNy5QOEIkRBBJX01F');`,
+          }}
+        />
+        {/* End Google Tag Manager (Stape) */}
         {/* Google Tag Manager */}
         <Script
           id="gtm-script"
@@ -114,6 +123,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager */}
       </head>
       <body suppressHydrationWarning={true}>
+        {/* Google Tag Manager (noscript) - Stape */}
+        <noscript>
+          <iframe
+            src="https://boztcmtf.usb.stape.io/ns.html?id=GTM-TGCC3L8K"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+        {/* End Google Tag Manager (noscript) - Stape */}
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
