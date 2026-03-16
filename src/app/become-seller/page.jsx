@@ -32,7 +32,7 @@ const BecomeSeller = () => {
               className="btn btn-main rounded-pill py-16 px-48 text-lg mt-32 d-inline-flex align-items-center gap-8"
             >
               <i className="ph ph-storefront" />
-              Register as Supplier
+              Register as Seller/Store Owner
             </Link>
           </div>
 
