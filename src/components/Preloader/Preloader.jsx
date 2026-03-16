@@ -3,16 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import "./preloader.css";
 
-const FAKE_STORES = [
-  { name: "রাকামারি দোকান", category: "ইলেক্ট্রনিক্স", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "১২০০+" },
-  { name: "ফ্যাশন হাব", category: "পোশাক", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৮৫০+" },
-  { name: "গ্রোসারি মার্ট", category: "মুদি সামগ্রী", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "২০০০+" },
-  { name: "হোম ডেকোর", category: "গৃহসজ্জা", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৬৫০+" },
-  { name: "বুক কর্নার", category: "বইপত্র", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৩২০০+" },
-  { name: "হেলথ প্লাস", category: "স্বাস্থ্য সেবা", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৪৮০+" },
-  { name: "কিডস ওয়ার্ল্ড", category: "শিশু পণ্য", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৯৫০+" },
-  { name: "টেক জোন", category: "মোবাইল ও গ্যাজেট", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৭৩০+" },
-];
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 
 const Preloader = ({ onComplete }) => {
   const router = useRouter();
@@ -20,6 +11,7 @@ const Preloader = ({ onComplete }) => {
   const [showWelcome, setShowWelcome] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
+  const [activeStores, setActiveStores] = useState([]);
 
   useEffect(() => {
     // Check if user has already selected shop type in this session
@@ -33,6 +25,30 @@ const Preloader = ({ onComplete }) => {
     const welcomeTimer = setTimeout(() => {
       setShowWelcome(true);
     }, 100);
+
+    // Rakamari exclusive store (always shown)
+    const rakamariStore = {
+      id: "rokomari",
+      name: "RAKAMARI",
+      logo: "/assets/images/thumbs/rokomari-logo.png",
+      description: "Exclusive Online Store",
+      isExclusive: true,
+    };
+
+    // Fetch active stores from API
+    fetch(`${API_BASE_URL}/api/v1.0/stores/public/`)
+      .then((res) => res.ok ? res.json() : null)
+      .then((json) => {
+        const stores = json?.data || (Array.isArray(json) ? json : []);
+        const active = stores.filter((s) => s.is_active !== false);
+        // Insert Rakamari in the middle of the list
+        const mid = Math.floor(active.length / 2);
+        const withRakamari = [...active.slice(0, mid), rakamariStore, ...active.slice(mid)];
+        setActiveStores(withRakamari.length > 1 ? withRakamari : [rakamariStore, ...active]);
+      })
+      .catch(() => {
+        setActiveStores([rakamariStore]);
+      });
 
     return () => {
       clearTimeout(welcomeTimer);
@@ -125,7 +141,7 @@ const Preloader = ({ onComplete }) => {
           </button>
 
           <div className="popup-full-header">
-            <h2>আপনার শপিং অভিজ্ঞতা বেছে নিন</h2>
+            <h2>আপনাদের সেবা বেছে নিন</h2>
             <p>Choose Your Shopping Experience</p>
           </div>
 
@@ -166,6 +182,7 @@ const Preloader = ({ onComplete }) => {
           </div>
 
           {/* Active Stores Slider */}
+          {activeStores.length > 0 && (
           <div className="popup-stores-section">
             <h4 className="stores-section-title">
               <span className="stores-dot"></span>
@@ -173,21 +190,25 @@ const Preloader = ({ onComplete }) => {
             </h4>
             <div className="stores-slider-wrapper">
               <div className="stores-slider-track">
-                {[...FAKE_STORES, ...FAKE_STORES].map((store, i) => (
+                {[...activeStores, ...activeStores].map((store, i) => (
                   <div className="store-slide-card" key={i}>
                     <div className="store-slide-img">
-                      <img src={store.img} alt={store.name} />
+                      <img
+                        src={store.logo || "/assets/images/logo/sobarbazarbd-logo.png"}
+                        alt={store.name}
+                        onError={(e) => { e.currentTarget.src = "/assets/images/logo/sobarbazarbd-logo.png"; }}
+                      />
                     </div>
                     <div className="store-slide-info">
                       <h5>{store.name}</h5>
-                      <span className="store-slide-cat">{store.category}</span>
-                      <span className="store-slide-products">{store.products} পণ্য</span>
+                      <span className="store-slide-cat">{store.description || store.store_type || ""}</span>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>
