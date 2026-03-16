@@ -23,6 +23,7 @@ import FloatingCart from "@/components/FloatingCart";
 import CategorySidebar from "@/components/CategorySidebar";
 import WhatsappFloat from "@/components/WhatsappFloat";
 import CookieConsent from "@/components/CookieConsent";
+import I18nProvider from "@/components/I18nProvider";
 import { Inter, Quicksand } from "next/font/google";
 
 const inter = Inter({
@@ -152,6 +153,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <RouteScrollToTop />
         <Animation />
         <PreloaderWrapper>
+          <I18nProvider>
           <ShopModeProvider>
             <NavFooterProvider initialData={navData}>
               <AuthProvider>
@@ -174,6 +176,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             </NavFooterProvider>
             <TawkToWidget />
           </ShopModeProvider>
+          </I18nProvider>
         </PreloaderWrapper>
       </body>
     </html>

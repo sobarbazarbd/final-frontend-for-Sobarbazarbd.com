@@ -20,33 +20,33 @@ export const footerConfig = {
     }
   },
   informationLinks: [
-    { text: "About Us", href: "/about-us" },
-    { text: "Become a Vendor", href: "/become-seller" },
-    { text: "Our Vendors", href: "/vendor" },
-    { text: "Blog", href: "/blog" },
-    { text: "Contact Us", href: "/contact" }
+    { text: "About Us", textKey: "footer.aboutUs", href: "/about-us" },
+    { text: "Become a Vendor", textKey: "footer.becomeVendor", href: "/become-seller" },
+    { text: "Our Vendors", textKey: "footer.ourVendors", href: "/vendor" },
+    { text: "Blog", textKey: "footer.blog", href: "/blog" },
+    { text: "Contact Us", textKey: "footer.contactUs", href: "/contact" }
   ],
   customerSupport: [
-    { text: "Help Center", href: "/contact" },
-    { text: "Contact Us", href: "/contact" },
-    { text: "Return Policy", href: "/return-policy" },
-    { text: "Privacy Policy", href: "/privacy-policy" },
-    { text: "Terms & Conditions", href: "/terms-conditions" },
-    { text: "Online Shopping", href: "/shop" }
+    { text: "Help Center", textKey: "footer.helpCenter", href: "/contact" },
+    { text: "Contact Us", textKey: "footer.contactUs", href: "/contact" },
+    { text: "Return Policy", textKey: "footer.returnPolicy", href: "/return-policy" },
+    { text: "Privacy Policy", textKey: "footer.privacyPolicy", href: "/privacy-policy" },
+    { text: "Terms & Conditions", textKey: "footer.termsConditions", href: "/terms-conditions" },
+    { text: "Online Shopping", textKey: "footer.onlineShopping", href: "/shop" }
   ],
   myAccount: [
-    { text: "My Account", href: "/dashboard" },
-    { text: "Order History", href: "/dashboard" },
-    { text: "Shopping Cart", href: "/cart" },
-    { text: "Wishlist", href: "/wishlist" },
-    { text: "Login", href: "/login" },
-    { text: "Sign Up", href: "/signup" }
+    { text: "My Account", textKey: "footer.myAccount", href: "/dashboard" },
+    { text: "Order History", textKey: "footer.orderHistory", href: "/dashboard" },
+    { text: "Shopping Cart", textKey: "footer.shoppingCart", href: "/cart" },
+    { text: "Wishlist", textKey: "footer.wishlist", href: "/wishlist" },
+    { text: "Login", textKey: "footer.login", href: "/login" },
+    { text: "Sign Up", textKey: "footer.signUp", href: "/signup" }
   ],
   policies: [
-    { text: "Privacy Policy", href: "/privacy-policy" },
-    { text: "Terms & Conditions", href: "/terms-conditions" },
-    { text: "Return Policy", href: "/return-policy" },
-    { text: "Vendor Policy", href: "/become-seller" }
+    { text: "Privacy Policy", textKey: "footer.privacyPolicy", href: "/privacy-policy" },
+    { text: "Terms & Conditions", textKey: "footer.termsConditions", href: "/terms-conditions" },
+    { text: "Return Policy", textKey: "footer.returnPolicy", href: "/return-policy" },
+    { text: "Vendor Policy", textKey: "footer.vendorPolicy", href: "/become-seller" }
   ],
   mobileApps: {
     title: "Shop on The Go",

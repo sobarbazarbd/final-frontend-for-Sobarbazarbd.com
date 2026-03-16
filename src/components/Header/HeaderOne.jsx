@@ -6,6 +6,8 @@ import query from "jquery";
 import { NavFooterContext } from "@/context/NavFooterProvider";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { useTranslation } from "react-i18next";
+import "@/context/i18nConfig";
 
 import { headerConfig } from "./data/headerConfig";
 import { navigation } from "./data/navigation";
@@ -18,7 +20,13 @@ const HeaderOne = () => {
   const { user, logout } = useAuth();
   let pathname = usePathname();
   const router = useRouter();
+  const { t, i18n } = useTranslation();
   const [scroll, setScroll] = useState(false);
+
+  const changeLanguage = (lang) => {
+    i18n.changeLanguage(lang);
+    try { localStorage.setItem("sobarbazar_language", lang); } catch (_) {}
+  };
 
   const navFooter = useContext(NavFooterContext);
   const ownerInfo = navFooter?.ownerInfo ?? null;
@@ -208,7 +216,7 @@ const HeaderOne = () => {
             <input
               type='text'
               className='form-control py-16 px-24 text-xl rounded-pill pe-64'
-              placeholder='Search for a product or brand'
+              placeholder={t("header.searchPlaceholder")}
               value={headerSearch}
               onChange={e => setHeaderSearch(e.target.value)}
             />
@@ -262,7 +270,7 @@ const HeaderOne = () => {
                     }}
                   >
                     <span className='nav-menu__link-content'>
-                      {item.title}
+                      {item.titleKey ? t(item.titleKey) : item.title}
                       {item.badge && <span className={`badge-notification-mobile bg-${item.badge.color}-600 text-white`}>{item.badge.text}</span>}
                     </span>
                   </Link>
@@ -317,7 +325,7 @@ const HeaderOne = () => {
             <ul className='header-top__right flex-align flex-wrap'>
               <li className='on-hover-item border-right-item border-right-item-sm-space has-submenu arrow-white'>
                 <Link href='#' className='text-white text-sm py-8'>
-                  Help Center
+                  {t("header.helpCenter")}
                 </Link>
                 <ul className='on-hover-dropdown common-dropdown common-dropdown--sm max-h-200 scroll-sm px-0 py-8'>
                   {headerConfig.helpCenter.map((item, index) => (
@@ -329,7 +337,7 @@ const HeaderOne = () => {
                         <span className='text-sm d-flex'>
                           <i className={item.icon} />
                         </span>
-                        {item.text}
+                        {item.icon === "ph ph-headset" ? t("header.callCenter") : t("header.liveChat")}
                       </Link>
                     </li>
                   ))}
@@ -344,7 +352,7 @@ const HeaderOne = () => {
                     <i className='ph-fill ph-storefront' />
                   </span>
                   <span className='hover-text-decoration-underline'>
-                    Become a Seller
+                    {t("header.becomeSeller")}
                   </span>
                 </Link>
               </li>
@@ -366,12 +374,12 @@ const HeaderOne = () => {
                     <ul className="dropdown-menu">
                       <li>
                         <Link className="dropdown-item" href="/dashboard">
-                          Dashboard
+                          {t("header.dashboard")}
                         </Link>
                       </li>
                       <li>
                         <button className="dropdown-item" onClick={logout}>
-                          Logout
+                          {t("header.logout")}
                         </button>
                       </li>
                     </ul>
@@ -385,10 +393,30 @@ const HeaderOne = () => {
                       <i className='ph ph-user-circle' />
                     </span>
                     <span className='hover-text-decoration-underline'>
-                      Login / Register
+                      {t("header.loginRegister")}
                     </span>
                   </Link>
                 )}
+              </li>
+              {/* Language Toggle */}
+              <li className='border-right-item'>
+                <div className='flex-align gap-4 py-8'>
+                  <button
+                    onClick={() => changeLanguage("en")}
+                    className={`text-sm px-6 py-2 rounded ${!i18n.language?.startsWith("bn") ? "text-white fw-bold" : "text-white opacity-75"}`}
+                    style={{ background: "none", border: !i18n.language?.startsWith("bn") ? "1px solid rgba(255,255,255,0.6)" : "none", cursor: "pointer", borderRadius: "4px" }}
+                  >
+                    {t("language.english")}
+                  </button>
+                  <span className='text-white opacity-50'>|</span>
+                  <button
+                    onClick={() => changeLanguage("bn")}
+                    className={`text-sm px-6 py-2 rounded ${i18n.language?.startsWith("bn") ? "text-white fw-bold" : "text-white opacity-75"}`}
+                    style={{ background: "none", border: i18n.language?.startsWith("bn") ? "1px solid rgba(255,255,255,0.6)" : "none", cursor: "pointer", borderRadius: "4px" }}
+                  >
+                    {t("language.bengali")}
+                  </button>
+                </div>
               </li>
             </ul>
           </div>
@@ -426,7 +454,7 @@ const HeaderOne = () => {
                   className='js-example-basic-single border border-gray-200 border-end-0'
                   name='state'
                 >
-                  <option value={1}>All Categories</option>
+                  <option value={1}>{t("header.allCategories")}</option>
                   {categoriesFromApi.map((cat) => (
                     <option key={cat.id} value={cat.id}>
                       {cat.name}
@@ -437,7 +465,7 @@ const HeaderOne = () => {
                   <input
                     type='text'
                     className='search-form__input common-input py-13 ps-16 pe-18 rounded-end-pill pe-44'
-                    placeholder='Search for a product or brand'
+                    placeholder={t("header.searchPlaceholder")}
                     value={headerSearch}
                     onChange={e => setHeaderSearch(e.target.value)}
                   />
@@ -454,7 +482,7 @@ const HeaderOne = () => {
                   <i className='ph ph-map-pin' />
                 </span>
                 <div className='line-height-1'>
-                  <span className='text-gray-600 text-xs'>Your Location</span>
+                  <span className='text-gray-600 text-xs'>{t("header.yourLocation")}</span>
                   <div className='line-height-1'>
                     <select
                       defaultValue={1}
@@ -471,7 +499,7 @@ const HeaderOne = () => {
                   <i className='ph ph-map-pin' />
                 </span>
                 <div className='line-height-1'>
-                  <span className='text-gray-600 text-xs'>Shop Location</span>
+                  <span className='text-gray-600 text-xs'>{t("header.shopLocation")}</span>
                   <div className='line-height-1'>
                     <select
                       defaultValue={1}
@@ -502,7 +530,7 @@ const HeaderOne = () => {
                     <i className='ph ph-heart' />
                   </span>
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                    Wishlist
+                    {t("header.wishlist")}
                   </span>
                 </Link>
                 <button type='button' onClick={openSidebar} className='flex-align gap-4 item-hover' style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
@@ -515,7 +543,7 @@ const HeaderOne = () => {
                     )}
                   </span>
                   <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                    Cart
+                    {t("header.cart")}
                   </span>
                 </button>
               </div>
@@ -553,29 +581,29 @@ const HeaderOne = () => {
                           href={item.path} 
                           className={`nav-menu__link ${isActivePath(item.path) && "activePage"}`}
                         >
-                          {item.title}
+                          {item.titleKey ? t(item.titleKey) : item.title}
                         </Link>
                         {hasMegaMenu && (
                           <div className='on-hover-dropdown common-dropdown mega-menu-dropdown'>
                             <div className='mega-menu-content'>
                               <div className='mega-menu-header'>
-                                <h3 className='mega-menu-title'>Our Stores</h3>
+                                <h3 className='mega-menu-title'>{t("header.ourStores")}</h3>
                                 <div className='mega-menu-search'>
                                   <input
                                     type='text'
                                     className='mega-menu-search-input'
-                                    placeholder='Search stores...'
+                                    placeholder={t("header.searchStores")}
                                     value={storeSearchQuery}
                                     onChange={(e) => setStoreSearchQuery(e.target.value)}
                                   />
                                   <i className='ph ph-magnifying-glass mega-menu-search-icon' />
                                 </div>
                                 <Link href='/vendor' className='view-all-link'>
-                                  View All Stores <i className='ph ph-arrow-right' />
+                                  {t("header.viewAllStores")} <i className='ph ph-arrow-right' />
                                 </Link>
                               </div>
                               {storesLoading ? (
-                                <div className='mega-menu-loading'>Loading stores...</div>
+                                <div className='mega-menu-loading'>{t("header.loadingStores")}</div>
                               ) : (
                                 <div className='mega-menu-stores'>
                                   {/* Rakamari Fake Store - Show if matches search or no search */}
@@ -595,7 +623,7 @@ const HeaderOne = () => {
                                       </div>
                                       <div className='store-info'>
                                         <h4 className='store-name'>RAKAMARI</h4>
-                                        <p className='store-location'>Exclusive Store</p>
+                                        <p className='store-location'>{t("header.exclusiveStore")}</p>
                                       </div>
                                     </Link>
                                   )}
@@ -633,7 +661,7 @@ const HeaderOne = () => {
                                    ) && (
                                     <div className='mega-menu-no-results'>
                                       <i className='ph ph-magnifying-glass' />
-                                      <p>No stores found matching "{storeSearchQuery}"</p>
+                                      <p>{t("header.noStoresFound")} "{storeSearchQuery}"</p>
                                     </div>
                                   )}
                                 </div>
@@ -673,7 +701,7 @@ const HeaderOne = () => {
                 className='become-seller-nav-btn d-lg-flex d-none'
               >
                 <i className='ph-fill ph-storefront' />
-                Become a Seller
+                {t("header.becomeSeller")}
               </Link>
               <a
                 href={ownerInfo?.phone ? `tel:${ownerInfo.phone}` : `tel:${fallbackPhone}`}
@@ -709,7 +737,7 @@ const HeaderOne = () => {
                       <i className='ph ph-heart' />
                     </span>
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                      Wishlist
+                      {t("header.wishlist")}
                     </span>
                   </Link>
                   <button type='button' onClick={openSidebar} className='flex-align gap-4 item-hover' style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
@@ -722,7 +750,7 @@ const HeaderOne = () => {
                       )}
                     </span>
                     <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                      Cart
+                      {t("header.cart")}
                     </span>
                   </button>
                 </div>
@@ -746,13 +774,14 @@ const HeaderOne = () => {
       <div className="mobile-bottom-nav d-lg-none">
         <div className="mobile-bottom-nav__inner">
           {[
-            { href: "/", icon: "ph-house", iconFill: "ph-fill ph-house", label: "Home" },
-            { href: "/shop", icon: "ph-storefront", iconFill: "ph-fill ph-storefront", label: "Shop" },
-            { href: null, icon: "ph-shopping-cart-simple", iconFill: "ph-fill ph-shopping-cart-simple", label: "Cart", isCart: true },
-            { href: "/wishlist", icon: "ph-heart", iconFill: "ph-fill ph-heart", label: "Wishlist" },
-            { href: "/dashboard", icon: "ph-user-circle", iconFill: "ph-fill ph-user-circle", label: "Account" },
+            { href: "/", icon: "ph-house", iconFill: "ph-fill ph-house", labelKey: "mobileNav.home" },
+            { href: "/shop", icon: "ph-storefront", iconFill: "ph-fill ph-storefront", labelKey: "mobileNav.shop" },
+            { href: null, icon: "ph-shopping-cart-simple", iconFill: "ph-fill ph-shopping-cart-simple", labelKey: "mobileNav.cart", isCart: true },
+            { href: "/wishlist", icon: "ph-heart", iconFill: "ph-fill ph-heart", labelKey: "mobileNav.wishlist" },
+            { href: "/dashboard", icon: "ph-user-circle", iconFill: "ph-fill ph-user-circle", labelKey: "mobileNav.account" },
           ].map((item) => {
             const isActive = item.href && pathname === item.href;
+            const label = t(item.labelKey);
 
             if (item.isCart) {
               return (
@@ -768,7 +797,7 @@ const HeaderOne = () => {
                       <span className="mobile-bottom-nav__cart-badge">{cartCount > 99 ? "99+" : cartCount}</span>
                     )}
                   </span>
-                  <span className="mobile-bottom-nav__label">{item.label}</span>
+                  <span className="mobile-bottom-nav__label">{label}</span>
                 </button>
               );
             }
@@ -783,7 +812,7 @@ const HeaderOne = () => {
                   <i className={`ph ${isActive ? item.iconFill : item.icon}`} />
                 </span>
                 {isActive && <span className="mobile-bottom-nav__dot" />}
-                <span className="mobile-bottom-nav__label">{item.label}</span>
+                <span className="mobile-bottom-nav__label">{label}</span>
               </Link>
             );
           })}

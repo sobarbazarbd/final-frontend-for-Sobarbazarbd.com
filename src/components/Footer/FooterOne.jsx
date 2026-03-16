@@ -3,8 +3,11 @@ import React, { useContext, useEffect, useState } from "react";
 import Link from "next/link";
 import { footerConfig } from "./data/footerConfig";
 import { NavFooterContext } from "@/context/NavFooterProvider";
+import { useTranslation } from "react-i18next";
+import "@/context/i18nConfig";
 
 const FooterOne = () => {
+  const { t } = useTranslation();
   const navFooter = useContext(NavFooterContext);
   const owner = navFooter?.ownerInfo ?? null;
 
@@ -99,7 +102,7 @@ const FooterOne = () => {
 
           {/* Information Links */}
           <div className='footer-item'>
-            <h6 className='footer-item__title'>Information</h6>
+            <h6 className='footer-item__title'>{t("footer.information")}</h6>
             <ul className='footer-menu'>
               {footerConfig.informationLinks.map((link, index) => (
                 <li key={index} className='mb-16'>
@@ -107,7 +110,7 @@ const FooterOne = () => {
                     href={link.href}
                     className='text-gray-600 hover-text-main-600'
                   >
-                    {link.text}
+                    {link.textKey ? t(link.textKey) : link.text}
                   </Link>
                 </li>
               ))}
@@ -116,7 +119,7 @@ const FooterOne = () => {
 
           {/* Customer Support */}
           <div className='footer-item'>
-            <h6 className='footer-item__title'>Customer Support</h6>
+            <h6 className='footer-item__title'>{t("footer.customerSupport")}</h6>
             <ul className='footer-menu'>
               {footerConfig.customerSupport.map((link, index) => (
                 <li key={index} className='mb-16'>
@@ -124,7 +127,7 @@ const FooterOne = () => {
                     href={link.href}
                     className='text-gray-600 hover-text-main-600'
                   >
-                    {link.text}
+                    {link.textKey ? t(link.textKey) : link.text}
                   </Link>
                 </li>
               ))}
@@ -133,7 +136,7 @@ const FooterOne = () => {
 
           {/* My Account */}
           <div className='footer-item'>
-            <h6 className='footer-item__title'>My Account</h6>
+            <h6 className='footer-item__title'>{t("footer.myAccount")}</h6>
             <ul className='footer-menu'>
               {footerConfig.myAccount.map((link, index) => (
                 <li key={index} className='mb-16'>
@@ -141,7 +144,7 @@ const FooterOne = () => {
                     href={link.href}
                     className='text-gray-600 hover-text-main-600'
                   >
-                    {link.text}
+                    {link.textKey ? t(link.textKey) : link.text}
                   </Link>
                 </li>
               ))}
@@ -150,7 +153,7 @@ const FooterOne = () => {
 
           {/* Policies */}
           <div className='footer-item'>
-            <h6 className='footer-item__title'>All Policies</h6>
+            <h6 className='footer-item__title'>{t("footer.allPolicies")}</h6>
             <ul className='footer-menu'>
               {footerConfig.policies.map((link, index) => (
                 <li key={index} className='mb-16'>
@@ -158,7 +161,7 @@ const FooterOne = () => {
                     href={link.href}
                     className='text-gray-600 hover-text-main-600'
                   >
-                    {link.text}
+                    {link.textKey ? t(link.textKey) : link.text}
                   </Link>
                 </li>
               ))}
@@ -167,8 +170,8 @@ const FooterOne = () => {
 
           {/* Mobile Apps & Social Links */}
           <div className='footer-item'>
-            <h6 className=''>{footerConfig.mobileApps.title}</h6>
-            <p className='mb-16'>{footerConfig.mobileApps.description}</p>
+            <h6 className=''>{t("footer.shopOnTheGo")}</h6>
+            <p className='mb-16'>{t("footer.appDescription")}</p>
             <div className='flex-align gap-8 my-32'>
               {footerConfig.mobileApps.appStores.map((app, index) => (
                 <Link key={index} href={app.href} className=''>

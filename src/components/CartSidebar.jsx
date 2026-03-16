@@ -2,6 +2,8 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
+import { useTranslation } from "react-i18next";
+import "@/context/i18nConfig";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
@@ -11,6 +13,7 @@ const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") =>
 };
 
 const CartSidebar = () => {
+  const { t } = useTranslation();
   const {
     cartItems,
     dropshippingItems,
@@ -85,7 +88,7 @@ const CartSidebar = () => {
           <div className="cart-sidebar__header-top">
             <div className="cart-sidebar__title">
               <i className="ph ph-shopping-cart-simple" />
-              <span>Shopping Cart</span>
+              <span>{t("cart.shoppingCart")}</span>
               <span className="cart-sidebar__badge">{cartCount}</span>
             </div>
             <button
@@ -122,13 +125,13 @@ const CartSidebar = () => {
           ) : !hasItems ? (
             <div className="cart-sidebar__empty">
               <i className="ph ph-shopping-cart-simple cart-sidebar__empty-icon" />
-              <p className="cart-sidebar__empty-text">Your cart is empty</p>
+              <p className="cart-sidebar__empty-text">{t("cart.emptyCart")}</p>
               <Link
                 href="/shop"
                 className="cart-sidebar__btn-shop"
                 onClick={closeSidebar}
               >
-                Browse Products
+                {t("cart.browseProducts")}
               </Link>
             </div>
           ) : (
@@ -239,14 +242,14 @@ const CartSidebar = () => {
                           alignSelf: "flex-start",
                           borderRadius: "4px"
                         }}>
-                          Exclusive
+                          {t("cart.exclusive")}
                         </span>
                         <Link
                           href={`/exclusive/${item.product || ""}`}
                           className="cart-sidebar__item-name"
                           onClick={closeSidebar}
                         >
-                          {item.product_name || "Exclusive Product"}
+                          {item.product_name || t("cart.exclusive")}
                         </Link>
                       </div>
                       <button
@@ -267,7 +270,7 @@ const CartSidebar = () => {
                     <div className="cart-sidebar__item-bottom">
                       <div style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
                         <span style={{ fontSize: "13px", color: "#666", whiteSpace: "nowrap" }}>
-                          Qty: {item.quantity}
+                          {t("cart.quantity")}: {item.quantity}
                         </span>
                       </div>
                       <div className="cart-sidebar__item-price">
@@ -291,10 +294,10 @@ const CartSidebar = () => {
               <input
                 type="text"
                 className="cart-sidebar__promo-input"
-                placeholder="Enter promo code"
+                placeholder={t("cart.enterPromoCode")}
               />
               <button type="button" className="cart-sidebar__promo-btn">
-                Apply
+                {t("cart.apply")}
               </button>
             </div>
 
@@ -302,28 +305,28 @@ const CartSidebar = () => {
             <div className="cart-sidebar__summary">
               {subtotal > 0 && (
                 <div className="cart-sidebar__summary-row">
-                  <span>Products</span>
+                  <span>{t("cart.products")}</span>
                   <span>৳{subtotal.toFixed(0)}</span>
                 </div>
               )}
               {exclusiveSubtotal > 0 && (
                 <div className="cart-sidebar__summary-row">
-                  <span>Exclusive</span>
+                  <span>{t("cart.exclusive")}</span>
                   <span>৳{exclusiveSubtotal.toFixed(0)}</span>
                 </div>
               )}
               {totalDiscount > 0 && (
                 <div className="cart-sidebar__summary-row cart-sidebar__summary-row--discount">
-                  <span>Discount</span>
+                  <span>{t("cart.discount")}</span>
                   <span>-৳{totalDiscount.toFixed(0)}</span>
                 </div>
               )}
               <div className="cart-sidebar__summary-row">
-                <span>Delivery</span>
+                <span>{t("cart.delivery")}</span>
                 <span>৳{shipping}</span>
               </div>
               <div className="cart-sidebar__summary-row cart-sidebar__summary-row--total">
-                <span>Total</span>
+                <span>{t("cart.total")}</span>
                 <span>৳{total.toFixed(0)}</span>
               </div>
             </div>
@@ -334,14 +337,14 @@ const CartSidebar = () => {
               className="cart-sidebar__checkout"
               onClick={closeSidebar}
             >
-              Proceed to Checkout &mdash; ৳{total.toFixed(0)}
+              {t("cart.checkout")} &mdash; ৳{total.toFixed(0)}
             </Link>
             <Link
               href="/cart"
               className="cart-sidebar__view-cart"
               onClick={closeSidebar}
             >
-              View Full Cart
+              {t("cart.viewFullCart")}
             </Link>
           </div>
         )}

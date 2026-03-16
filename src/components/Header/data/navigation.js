@@ -1,34 +1,41 @@
 export const navigation = [
   {
     title: "Home",
+    titleKey: "nav.home",
     path: "/",
   },
   {
     badge: { text: "Hot", color: "danger" },
     title: "Exclusive",
+    titleKey: "nav.exclusive",
     path: "/exclusive",
   },
   {
     badge: { text: "New", color: "tertiary" },
     title: "All Product",
+    titleKey: "nav.allProduct",
     path: "/shop",
   },
   {
     title: "Store",
+    titleKey: "nav.store",
     path: "/vendor",
-    hasMegaMenu: true, // Enable mega menu for stores
+    hasMegaMenu: true,
   },
   {
     title: "Sobarbazarbd",
+    titleKey: "nav.sobarbazarbd",
     path: "/shop?store=5",
   },
   {
     title: "Contact us",
+    titleKey: "nav.contactUs",
     path: "/contact",
   },
   {
     title: "Become Seller",
+    titleKey: "nav.becomeSeller",
     path: "/become-seller",
-    mobileOnly: true, // Only show in mobile menu
+    mobileOnly: true,
   },
 ];
