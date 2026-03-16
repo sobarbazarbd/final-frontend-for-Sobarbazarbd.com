@@ -126,7 +126,7 @@ const Preloader = ({ onComplete }) => {
               <i className="ph-fill ph-storefront"></i>
               <span className="btn-text">Become a Seller</span>
             </span>
-            <span className="btn-bangla-text">(উদ্যোক্তা হন)</span>
+            <span className="btn-bangla-text">(উদ্যোক্তা হউন)</span>
           </a>
         </div>
       </div>

@@ -109,6 +109,19 @@ $sidebar-expanded: 260px;
         transform: translateY(-1px);
         color: #14532d !important;
       }
+
+      animation: sellerTopBlink 1.2s ease-in-out infinite;
+
+      @keyframes sellerTopBlink {
+        0%, 100% {
+          box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+          opacity: 1;
+        }
+        50% {
+          box-shadow: 0 0 0 4px #fbbf24, 0 2px 8px #f59e0b;
+          opacity: 0.7;
+        }
+      }
     }
 
     // Dropdown items
@@ -645,6 +658,7 @@ $sidebar-expanded: 260px;
       white-space: nowrap;
       margin: 6px 0;
       align-self: center;
+      animation: sellerBtnBlink 1.4s ease-in-out infinite;
 
       i {
         font-size: 16px;
@@ -655,6 +669,18 @@ $sidebar-expanded: 260px;
         box-shadow: 0 4px 16px rgba(245, 158, 11, 0.5);
         transform: translateY(-1px);
         color: #ffffff !important;
+        animation: none;
+      }
+    }
+
+    @keyframes sellerBtnBlink {
+      0%, 100% {
+        box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+        opacity: 1;
+      }
+      50% {
+        box-shadow: 0 4px 20px rgba(245, 158, 11, 0.75), 0 0 0 4px rgba(245, 158, 11, 0.2);
+        opacity: 0.7;
       }
     }
   }
