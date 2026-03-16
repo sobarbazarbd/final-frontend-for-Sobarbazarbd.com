@@ -1,7 +1,18 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import "./preloader.css";
+
+const FAKE_STORES = [
+  { name: "রাকামারি দোকান", category: "ইলেক্ট্রনিক্স", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "১২০০+" },
+  { name: "ফ্যাশন হাব", category: "পোশাক", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৮৫০+" },
+  { name: "গ্রোসারি মার্ট", category: "মুদি সামগ্রী", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "২০০০+" },
+  { name: "হোম ডেকোর", category: "গৃহসজ্জা", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৬৫০+" },
+  { name: "বুক কর্নার", category: "বইপত্র", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৩২০০+" },
+  { name: "হেলথ প্লাস", category: "স্বাস্থ্য সেবা", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৪৮০+" },
+  { name: "কিডস ওয়ার্ল্ড", category: "শিশু পণ্য", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৯৫০+" },
+  { name: "টেক জোন", category: "মোবাইল ও গ্যাজেট", img: "/assets/images/logo/sobarbazarbd-logo.png", products: "৭৩০+" },
+];
 
 const Preloader = ({ onComplete }) => {
   const router = useRouter();
@@ -104,73 +115,78 @@ const Preloader = ({ onComplete }) => {
         </div>
       </div>
 
-      {/* Shop Selection Popup */}
+      {/* Shop Selection Popup - Full Width */}
       <div className={`shop-popup-overlay ${showPopup ? "show" : ""}`}>
-        <div className={`shop-popup ${showPopup ? "show" : ""}`}>
-          <div className="popup-header">
-            <h2>Choose Your Shopping Experience</h2>
-            <p>Select the type of shop that suits your needs</p>
+        <div className={`shop-popup-full ${showPopup ? "show" : ""}`}>
+          {/* Close / Back button */}
+          <button className="popup-back-btn" onClick={() => { setShowPopup(false); setStage("welcome"); }}>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            পেছনে যান
+          </button>
+
+          <div className="popup-full-header">
+            <h2>আপনার শপিং অভিজ্ঞতা বেছে নিন</h2>
+            <p>Choose Your Shopping Experience</p>
           </div>
 
-          <div className="popup-options">
-            {/* Retail Shop Option */}
+          {/* Two Buttons Side by Side */}
+          <div className="popup-shop-buttons">
             <button
-              className="shop-option retail"
+              className="popup-shop-card retail"
               onClick={() => handleShopSelect("retail")}
             >
-              <div className="option-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <div className="popup-card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                   <line x1="3" y1="6" x2="21" y2="6"></line>
                   <path d="M16 10a4 4 0 0 1-8 0"></path>
                 </svg>
               </div>
-              <div className="option-content">
-                <h3>Retail Shop</h3>
-                <p>Shop for personal use with competitive prices</p>
-                <ul className="option-features">
-                  <li>Individual purchases</li>
-                  <li>Regular discounts</li>
-                  <li>Easy returns</li>
-                </ul>
-              </div>
-              <div className="option-arrow">
-                <span className="enter-text">Enter</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </div>
+              <h3>Retail Shop</h3>
+              <span className="popup-card-bangla">(খুচরা বিক্রেতা)</span>
+              <span className="popup-card-enter">Enter →</span>
             </button>
 
-            {/* Wholesale Shop Option */}
             <button
-              className="shop-option wholesale"
+              className="popup-shop-card wholesale"
               onClick={() => handleShopSelect("wholesale")}
             >
-              <div className="option-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <div className="popup-card-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="1" y="3" width="15" height="13"></rect>
                   <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
                   <circle cx="5.5" cy="18.5" r="2.5"></circle>
                   <circle cx="18.5" cy="18.5" r="2.5"></circle>
                 </svg>
               </div>
-              <div className="option-content">
-                <h3>Wholesale Shop</h3>
-                <p>Bulk orders at wholesale prices for businesses</p>
-                <ul className="option-features">
-                  <li>Bulk discounts</li>
-                  <li>Business pricing</li>
-                  <li>Dedicated support</li>
-                </ul>
-              </div>
-              <div className="option-arrow">
-                <span className="enter-text">Enter</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </div>
+              <h3>Wholesale Shop</h3>
+              <span className="popup-card-bangla">(পাইকারি বিক্রেতা)</span>
+              <span className="popup-card-enter">Enter →</span>
             </button>
+          </div>
+
+          {/* Active Stores Slider */}
+          <div className="popup-stores-section">
+            <h4 className="stores-section-title">
+              <span className="stores-dot"></span>
+              আমাদের সক্রিয় দোকানসমূহ
+            </h4>
+            <div className="stores-slider-wrapper">
+              <div className="stores-slider-track">
+                {[...FAKE_STORES, ...FAKE_STORES].map((store, i) => (
+                  <div className="store-slide-card" key={i}>
+                    <div className="store-slide-img">
+                      <img src={store.img} alt={store.name} />
+                    </div>
+                    <div className="store-slide-info">
+                      <h5>{store.name}</h5>
+                      <span className="store-slide-cat">{store.category}</span>
+                      <span className="store-slide-products">{store.products} পণ্য</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
