@@ -86,7 +86,7 @@ const Preloader = ({ onComplete }) => {
             onClick={handleStartShopping}
           >
             <span className="btn-text">Start Shopping</span>
-            <i className="ph-bold ph-arrow-right"></i>
+            <span className="btn-bangla-text">(কেনাকাটা এইখানে)</span>
           </button>
           <a
             href="/become-seller"
@@ -95,8 +95,11 @@ const Preloader = ({ onComplete }) => {
               sessionStorage.setItem("sobarbazar_visited", "true");
             }}
           >
-            <i className="ph-fill ph-storefront"></i>
-            <span className="btn-text">Become a Seller</span>
+            <span className="btn-main-row">
+              <i className="ph-fill ph-storefront"></i>
+              <span className="btn-text">Become a Seller</span>
+            </span>
+            <span className="btn-bangla-text">(উদ্যোক্তা হন)</span>
           </a>
         </div>
       </div>

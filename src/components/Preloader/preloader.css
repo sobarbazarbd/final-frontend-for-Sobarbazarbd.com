@@ -681,11 +681,14 @@
   margin-top: 10px;
 }
 
+
+
 .start-shopping-btn {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 2px;
   padding: 18px 50px;
   min-width: 220px;
   font-size: 1.15rem;
@@ -715,9 +718,10 @@
 
 .become-seller-btn {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 2px;
   padding: 18px 40px;
   min-width: 220px;
   font-size: 1.15rem;
@@ -829,6 +833,23 @@
 .btn-text {
   position: relative;
   z-index: 1;
+}
+
+.btn-bangla-text {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.btn-main-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 @keyframes buttonBounce {
