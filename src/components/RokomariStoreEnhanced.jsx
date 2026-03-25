@@ -487,9 +487,9 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
                         min={0}
                         max={100000}
                         step={100}
-                        renderThumb={(props, state) => (
-                          <div {...props} className="price-range__thumb">
-                            <span className="price-tooltip">à§³{state.valueNow}</span>
+                        renderThumb={({ key, ...props }, state) => (
+                          <div key={key} {...props} className="price-range__thumb">
+                            <span className="price-tooltip">৳{state.valueNow}</span>
                           </div>
                         )}
                       />

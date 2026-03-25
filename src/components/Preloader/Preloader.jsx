@@ -7,6 +7,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl
 
 const Preloader = ({ onComplete }) => {
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
   const [stage, setStage] = useState("welcome"); // welcome, popup
   const [showWelcome, setShowWelcome] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
@@ -14,6 +15,7 @@ const Preloader = ({ onComplete }) => {
   const [activeStores, setActiveStores] = useState([]);
 
   useEffect(() => {
+    setMounted(true);
     // Check if user has already selected shop type in this session
     const hasVisited = sessionStorage.getItem("sobarbazar_visited");
     if (hasVisited) {
@@ -78,10 +80,9 @@ const Preloader = ({ onComplete }) => {
     }, 500);
   };
 
-  // If already visited, don't render
-  if (typeof window !== "undefined" && sessionStorage.getItem("sobarbazar_visited")) {
-    return null;
-  }
+  // Avoid hydration mismatch — render nothing until mounted on client
+  if (!mounted) return null;
+  if (sessionStorage.getItem("sobarbazar_visited")) return null;
 
   return (
     <div className={`preloader-container stage-${stage} no-door ${fadeOut ? "fade-out" : ""}`}>

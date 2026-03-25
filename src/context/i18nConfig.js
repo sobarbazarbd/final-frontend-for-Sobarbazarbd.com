@@ -66,7 +66,7 @@ const resources = {
         vendorPolicy: "Vendor Policy",
       },
       newsletter: {
-        heading: "Don't Miss Out on Grocery Deals",
+        heading: "Don't Miss Out on Daily Deals",
         subheading: "SIGN UP FOR THE UPDATE NEWSLETTER",
         placeholder: "Your email address...",
         subscribe: "Subscribe",

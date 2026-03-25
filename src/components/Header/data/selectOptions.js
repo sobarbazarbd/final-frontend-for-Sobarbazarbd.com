@@ -13,8 +13,8 @@ export const categoryOptions = [
 ];
 
 export const locationOptions = [
-  { value: 1, label: "Uttara" },
-  { value: 2, label: "Dhanmondi" },
-  { value: 3, label: "Framgate" },
-  { value: 4, label: "Mirpur" },
+  { value: 1, label: "Bangladesh" },
+  { value: 2, label: "Bangladesh" },
+  { value: 3, label: "Bangladesh" },
+  { value: 4, label: "Bangladesh" },
 ];
