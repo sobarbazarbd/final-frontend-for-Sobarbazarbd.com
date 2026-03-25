@@ -1,2 +1,1 @@
-became a seller added also blink
-language added
+fix some bugs
