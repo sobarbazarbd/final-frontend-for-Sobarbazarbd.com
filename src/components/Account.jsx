@@ -75,6 +75,29 @@ const Account = () => {
   const [apiError, setApiError] = useState("");
   const [showOptional, setShowOptional] = useState(false);
 
+  // Terms & Privacy modal
+  const [showTermsModal, setShowTermsModal] = useState(false);
+  const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+
+  const handleTermsScroll = (e) => {
+    const el = e.currentTarget;
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 20) {
+      setHasScrolledToBottom(true);
+    }
+  };
+
+  const openTermsModal = (e) => {
+    e.preventDefault();
+    setHasScrolledToBottom(false);
+    setShowTermsModal(true);
+  };
+
+  const handleTermsAccept = () => {
+    setAgreedToTerms(true);
+    setShowTermsModal(false);
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -579,17 +602,40 @@ const Account = () => {
                     type="checkbox"
                     id="terms"
                     required
-                    style={{ width: "18px", height: "18px", accentColor: "var(--main-600)" }}
+                    checked={agreedToTerms}
+                    onChange={() => {}}
+                    onClick={(e) => {
+                      if (!agreedToTerms) {
+                        e.preventDefault();
+                        openTermsModal(e);
+                      } else {
+                        setAgreedToTerms(false);
+                      }
+                    }}
+                    style={{ width: "18px", height: "18px", accentColor: "var(--main-600)", cursor: "pointer" }}
                   />
-                  <label htmlFor="terms" style={{ fontSize: "13px", lineHeight: 1.6, color: "#555" }}>
+                  <label
+                    htmlFor="terms"
+                    style={{ fontSize: "13px", lineHeight: 1.6, color: "#555", cursor: "pointer" }}
+                  >
                     I agree to the{" "}
-                    <Link href="/terms" className="text-main-600 fw-medium">
-                      Terms & Conditions
-                    </Link>{" "}
+                    <button
+                      type="button"
+                      onClick={openTermsModal}
+                      className="border-0 bg-transparent p-0 text-main-600 fw-medium"
+                      style={{ fontSize: "13px", textDecoration: "underline", cursor: "pointer" }}
+                    >
+                      Terms &amp; Conditions
+                    </button>{" "}
                     and{" "}
-                    <Link href="/privacy" className="text-main-600 fw-medium">
+                    <button
+                      type="button"
+                      onClick={openTermsModal}
+                      className="border-0 bg-transparent p-0 text-main-600 fw-medium"
+                      style={{ fontSize: "13px", textDecoration: "underline", cursor: "pointer" }}
+                    >
                       Privacy Policy
-                    </Link>{" "}
+                    </button>{" "}
                     of SobarbazarBD. I confirm that all information provided is accurate.
                   </label>
                 </div>
@@ -651,6 +697,249 @@ const Account = () => {
           </div>
         </div>
       </div>
+      {/* ──── Terms & Privacy Modal ──── */}
+      {showTermsModal && (
+        <div
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center"
+          style={{ background: "rgba(0,0,0,0.55)", zIndex: 9999 }}
+          onClick={(e) => { if (e.target === e.currentTarget) setShowTermsModal(false); }}
+        >
+          <div
+            className="bg-white rounded-20 d-flex flex-column"
+            style={{ width: "min(680px, 95vw)", maxHeight: "90vh", boxShadow: "0 8px 40px rgba(0,0,0,0.18)" }}
+          >
+            {/* Modal Header */}
+            <div
+              className="d-flex align-items-center justify-content-between px-28 py-20 flex-shrink-0"
+              style={{ borderBottom: "1px solid #e5e7eb" }}
+            >
+              <div className="d-flex align-items-center gap-12">
+                <div
+                  className="d-flex align-items-center justify-content-center rounded-12 flex-shrink-0"
+                  style={{ width: "40px", height: "40px", background: "rgba(41,158,96,0.1)" }}
+                >
+                  <i className="ph ph-file-text" style={{ fontSize: "20px", color: "var(--main-600)" }} />
+                </div>
+                <div>
+                  <h6 className="mb-0 fw-bold" style={{ fontSize: "16px" }}>Terms &amp; Conditions — Privacy Policy</h6>
+                  <span className="text-gray-400" style={{ fontSize: "11px" }}>SobarbazarBD Vendor Agreement</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTermsModal(false)}
+                className="border-0 bg-transparent d-flex align-items-center justify-content-center rounded-8"
+                style={{ width: "32px", height: "32px", cursor: "pointer", background: "#f3f4f6" }}
+              >
+                <i className="ph ph-x" style={{ fontSize: "16px", color: "#666" }} />
+              </button>
+            </div>
+
+            {/* Scroll notice */}
+            <div
+              className="px-28 py-10 flex-shrink-0 d-flex align-items-center gap-8"
+              style={{ background: hasScrolledToBottom ? "rgba(41,158,96,0.06)" : "rgba(255,193,7,0.08)", borderBottom: "1px solid #e5e7eb" }}
+            >
+              <i
+                className={hasScrolledToBottom ? "ph-fill ph-check-circle" : "ph ph-arrow-circle-down"}
+                style={{ fontSize: "16px", color: hasScrolledToBottom ? "var(--main-600)" : "#f59e0b" }}
+              />
+              <span style={{ fontSize: "12px", color: hasScrolledToBottom ? "var(--main-600)" : "#92400e", fontWeight: 500 }}>
+                {hasScrolledToBottom
+                  ? "You have read the full document. You may now accept."
+                  : "Please scroll to the bottom to read the full document before accepting."}
+              </span>
+            </div>
+
+            {/* Scrollable Content */}
+            <div
+              className="overflow-auto flex-grow-1 px-28 py-24"
+              style={{ overscrollBehavior: "contain" }}
+              onScroll={handleTermsScroll}
+            >
+              {/* ── TERMS & CONDITIONS ── */}
+              <div className="mb-36">
+                <div className="d-flex align-items-center gap-10 mb-20">
+                  <span
+                    className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                    style={{ width: "36px", height: "36px", background: "var(--main-600)", color: "#fff", fontSize: "14px", fontWeight: 700 }}
+                  >T</span>
+                  <h5 className="mb-0 fw-bold" style={{ fontSize: "18px" }}>Terms &amp; Conditions</h5>
+                </div>
+                <p className="text-gray-500 mb-20" style={{ fontSize: "12px" }}>Last updated: January 2025 · Applies to all registered vendors on SobarbazarBD</p>
+
+                <p className="text-gray-700 mb-16" style={{ fontSize: "13px", lineHeight: 1.8 }}>
+                  Welcome to SobarbazarBD. By registering as a vendor and using our platform, you agree to comply with and be bound by the following Terms &amp; Conditions. Please read them carefully.
+                </p>
+
+                {[
+                  {
+                    num: "1", title: "Acceptance of Terms",
+                    body: "By completing the vendor registration process, you confirm that you are at least 18 years old, legally authorized to conduct business, and that you accept these terms in full. Your continued use of the platform constitutes acceptance of any future changes we may make to these terms, which will be communicated via email or platform notification."
+                  },
+                  {
+                    num: "2", title: "Vendor Registration & Account",
+                    body: "You are responsible for providing accurate, complete, and up-to-date information during registration. Each vendor may maintain only one active store account. You must keep your login credentials secure and notify us immediately of any unauthorized access. SobarbazarBD reserves the right to suspend or terminate accounts that violate these terms."
+                  },
+                  {
+                    num: "3", title: "Product Listings & Quality",
+                    body: "Vendors are solely responsible for the accuracy of their product listings, including descriptions, images, pricing, and stock availability. All products must comply with Bangladeshi law and must not be counterfeit, hazardous, illegal, or otherwise prohibited. SobarbazarBD reserves the right to remove any listing that violates these guidelines without prior notice."
+                  },
+                  {
+                    num: "4", title: "Orders, Payments & Commission",
+                    body: "When a customer places an order, vendors are obligated to fulfill it within the specified timeframe. Payment for orders (minus platform commission and applicable fees) will be disbursed to vendors according to the current payout schedule. Commission rates are communicated separately and may be updated with 30 days notice. SobarbazarBD acts only as an intermediary and is not liable for vendor–customer disputes."
+                  },
+                  {
+                    num: "5", title: "Shipping & Delivery",
+                    body: "Vendors must ensure timely dispatch of orders and accurate shipping information. Failure to fulfill orders promptly may result in penalties, negative ratings, or account suspension. Vendors are responsible for properly packaging products to prevent damage in transit. SobarbazarBD may offer integrated logistics partners but does not guarantee delivery timelines."
+                  },
+                  {
+                    num: "6", title: "Returns & Refunds",
+                    body: "Vendors must honor SobarbazarBD's return and refund policy. Customers may request returns within the platform-specified return window for eligible products. Vendors are required to accept valid return requests and process refunds within 5 business days. Disputes regarding returns will be resolved by SobarbazarBD's support team, whose decision shall be final."
+                  },
+                  {
+                    num: "7", title: "Prohibited Activities",
+                    body: "Vendors may not engage in fraudulent transactions, price manipulation, fake reviews, or any deceptive practices. Vendors may not list counterfeit or infringing products, solicit customers to transact outside the platform, or attempt to circumvent the platform's payment system. Violation of these prohibitions will result in immediate account termination and potential legal action."
+                  },
+                  {
+                    num: "8", title: "Intellectual Property",
+                    body: "Vendors must own or have the rights to all content they upload, including product images, descriptions, and brand logos. By uploading content, you grant SobarbazarBD a non-exclusive, royalty-free license to display and promote that content on the platform and in marketing materials. SobarbazarBD respects intellectual property rights and will act on valid infringement notices."
+                  },
+                  {
+                    num: "9", title: "Limitation of Liability",
+                    body: "SobarbazarBD is not liable for indirect, incidental, or consequential damages arising from your use of the platform. Our total liability to any vendor shall not exceed the amount of fees paid by that vendor in the three months preceding the claim. We do not guarantee uninterrupted service and reserve the right to modify or discontinue features at any time."
+                  },
+                  {
+                    num: "10", title: "Governing Law",
+                    body: "These Terms & Conditions are governed by the laws of the People's Republic of Bangladesh. Any disputes shall be settled in the courts of Dhaka, Bangladesh. If any provision of these terms is found to be unenforceable, the remaining provisions shall continue in full effect."
+                  },
+                ].map((section) => (
+                  <div key={section.num} className="mb-24">
+                    <div className="d-flex align-items-center gap-10 mb-10">
+                      <span
+                        className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                        style={{ width: "26px", height: "26px", background: "var(--main-600)", color: "#fff", fontSize: "12px", fontWeight: 700 }}
+                      >{section.num}</span>
+                      <h6 className="mb-0 fw-semibold" style={{ fontSize: "14px" }}>{section.title}</h6>
+                    </div>
+                    <p className="text-gray-700 mb-0" style={{ fontSize: "13px", lineHeight: 1.8, paddingLeft: "36px" }}>
+                      {section.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Divider */}
+              <div
+                className="d-flex align-items-center gap-16 mb-36"
+              >
+                <div className="flex-grow-1" style={{ height: "2px", background: "linear-gradient(to right, transparent, #e5e7eb, transparent)" }} />
+                <i className="ph ph-shield-check" style={{ fontSize: "20px", color: "var(--main-600)" }} />
+                <div className="flex-grow-1" style={{ height: "2px", background: "linear-gradient(to right, transparent, #e5e7eb, transparent)" }} />
+              </div>
+
+              {/* ── PRIVACY POLICY ── */}
+              <div className="mb-20">
+                <div className="d-flex align-items-center gap-10 mb-20">
+                  <span
+                    className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                    style={{ width: "36px", height: "36px", background: "#3b82f6", color: "#fff", fontSize: "14px", fontWeight: 700 }}
+                  >P</span>
+                  <h5 className="mb-0 fw-bold" style={{ fontSize: "18px" }}>Privacy Policy</h5>
+                </div>
+                <p className="text-gray-500 mb-20" style={{ fontSize: "12px" }}>Last updated: January 2025 · Governs all vendor data collected by SobarbazarBD</p>
+
+                <p className="text-gray-700 mb-16" style={{ fontSize: "13px", lineHeight: 1.8 }}>
+                  SobarbazarBD is committed to protecting your personal and business information. This Privacy Policy explains how we collect, use, store, and share data when you register and operate as a vendor on our platform.
+                </p>
+
+                {[
+                  {
+                    num: "1", title: "Information We Collect",
+                    body: "We collect information you provide during registration (store name, owner name, email, phone, address, tax ID), transaction data, product listings, communication logs, and technical data such as IP address, browser type, and device information. We may also collect usage patterns on the platform to improve our services."
+                  },
+                  {
+                    num: "2", title: "How We Use Your Information",
+                    body: "Your information is used to operate and maintain your vendor account, process orders and payments, communicate platform updates and promotional offers, provide customer support, comply with legal obligations, and improve our platform. We do not sell your personal information to third parties."
+                  },
+                  {
+                    num: "3", title: "Data Sharing",
+                    body: "We may share your information with: (a) customers, limited to what is necessary for order fulfillment; (b) trusted service providers who assist in operating our platform under strict confidentiality agreements; (c) payment processors for transaction handling; (d) legal authorities when required by law. We require all third parties to respect your privacy."
+                  },
+                  {
+                    num: "4", title: "Data Security",
+                    body: "We implement industry-standard security measures including SSL encryption, secure password hashing, and access controls to protect your data. However, no method of transmission over the internet is 100% secure. You are responsible for keeping your account credentials confidential and for any activity under your account."
+                  },
+                  {
+                    num: "5", title: "Cookies & Tracking",
+                    body: "SobarbazarBD uses cookies and similar tracking technologies to enhance your experience, analyze platform usage, and deliver relevant content. You may control cookie settings through your browser, but disabling cookies may affect platform functionality."
+                  },
+                  {
+                    num: "6", title: "Data Retention",
+                    body: "We retain your vendor account data for as long as your account is active and for a reasonable period thereafter to comply with legal obligations. Transaction records are retained for a minimum of 5 years as required by Bangladeshi business law. You may request deletion of your personal data subject to legal retention requirements."
+                  },
+                  {
+                    num: "7", title: "Your Rights",
+                    body: "You have the right to access, correct, or request deletion of your personal data held by SobarbazarBD. You may also object to certain processing activities. To exercise these rights, contact us at privacy@sobarbazarbd.com. We will respond to your request within 30 days."
+                  },
+                  {
+                    num: "8", title: "Changes to This Policy",
+                    body: "We may update this Privacy Policy from time to time. We will notify you of significant changes via email or a prominent notice on the platform. Your continued use of the platform after the effective date of changes constitutes your acceptance of the updated policy."
+                  },
+                  {
+                    num: "9", title: "Contact Us",
+                    body: "If you have any questions about this Privacy Policy or how we handle your data, please contact us at: SobarbazarBD, Dhaka, Bangladesh. Email: support@sobarbazarbd.com | Phone: +880-1XXXXXXXXX"
+                  },
+                ].map((section) => (
+                  <div key={section.num} className="mb-24">
+                    <div className="d-flex align-items-center gap-10 mb-10">
+                      <span
+                        className="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+                        style={{ width: "26px", height: "26px", background: "#3b82f6", color: "#fff", fontSize: "12px", fontWeight: 700 }}
+                      >{section.num}</span>
+                      <h6 className="mb-0 fw-semibold" style={{ fontSize: "14px" }}>{section.title}</h6>
+                    </div>
+                    <p className="text-gray-700 mb-0" style={{ fontSize: "13px", lineHeight: 1.8, paddingLeft: "36px" }}>
+                      {section.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div
+              className="px-28 py-20 flex-shrink-0 d-flex align-items-center justify-content-between gap-16"
+              style={{ borderTop: "1px solid #e5e7eb", background: "#fafbfc" }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowTermsModal(false)}
+                className="border rounded-10 px-20 py-10 fw-medium bg-white"
+                style={{ fontSize: "13px", color: "#555", cursor: "pointer", borderColor: "#d1d5db" }}
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={handleTermsAccept}
+                disabled={!hasScrolledToBottom}
+                className="d-flex align-items-center gap-8 rounded-10 px-24 py-10 fw-semibold border-0"
+                style={{
+                  background: hasScrolledToBottom ? "var(--main-600)" : "#d1d5db",
+                  color: hasScrolledToBottom ? "#fff" : "#9ca3af",
+                  cursor: hasScrolledToBottom ? "pointer" : "not-allowed",
+                  fontSize: "13px",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <i className="ph ph-check-circle" style={{ fontSize: "16px" }} />
+                {hasScrolledToBottom ? "I Accept & Agree" : "Scroll to read first"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
