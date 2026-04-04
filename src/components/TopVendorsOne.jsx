@@ -47,16 +47,36 @@ const TopVendorsOne = ({ data }) => {
               <Link href={vendor.isExclusive ? '/rokomari' : `/shop?store=${vendor.id}`}>
                 <div className='vendor-card text-center px-16 pb-24 cursor-pointer'>
                   <div className='position-relative'>
-                    <img
-                      src={vendor.logo || '/assets/images/thumbs/vendor-logo2.png'}
-                      alt={vendor.name}
-                      className='vendor-card__logo m-12'
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = '/assets/images/thumbs/vendor-logo2.png';
+                    <div
+                      style={{
+                        width: 80,
+                        height: 80,
+                        borderRadius: '50%',
+                        overflow: 'hidden',
+                        border: '2px solid #f0f0f0',
+                        backgroundColor: '#fff',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        margin: '12px auto',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
                       }}
-                    />
-                    <h6 className='title mt-32'>
+                    >
+                      <img
+                        src={vendor.logo || '/assets/images/thumbs/vendor-logo2.png'}
+                        alt={vendor.name}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                        }}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = '/assets/images/thumbs/vendor-logo2.png';
+                        }}
+                      />
+                    </div>
+                    <h6 className='title mt-8'>
                       {vendor.name}
                       {vendor.isExclusive && (
                         <span className="badge bg-danger-600 text-white text-10 ms-8 rounded-pill px-8 py-2">
