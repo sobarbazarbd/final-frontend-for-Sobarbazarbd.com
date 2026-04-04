@@ -198,6 +198,29 @@ const FooterOne = () => {
         </div>
       </div>
 
+      {/* ── Bottom Copyright Bar ── */}
+      <div
+        style={{
+          borderTop: "1px solid rgba(255,255,255,0.08)",
+          marginTop: "48px",
+          paddingTop: "20px",
+          paddingBottom: "4px",
+        }}
+      >
+        <div className="container container-lg">
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-12">
+            <p className="text-gray-500 mb-0" style={{ fontSize: "13px" }}>
+              &copy; {new Date().getFullYear()}{" "}
+              <span className="fw-semibold text-gray-700">SobarbazarBD</span>. All rights reserved.
+            </p>
+            <p className="text-gray-500 mb-0" style={{ fontSize: "13px" }}>
+              Designed &amp; Developed by{" "}
+              <span className="fw-semibold text-main-600">SobarbazarBD Team</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
       <style jsx>{`
         .footer-responsive-grid {
           display: grid;

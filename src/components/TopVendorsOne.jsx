@@ -79,15 +79,16 @@ const TopVendorsOne = ({ data }) => {
                           "/assets/images/thumbs/rakamari/cat-6.png",
                           "/assets/images/thumbs/rakamari/cat-7.png",
                         ]
-                      : [
-                          "/assets/images/thumbs/vendor-img1.png",
-                          "/assets/images/thumbs/vendor-img2.png",
-                          "/assets/images/thumbs/vendor-img3.png",
-                          "/assets/images/thumbs/vendor-img4.png",
-                          "/assets/images/thumbs/vendor-img5.png",
-                          "/assets/images/thumbs/vendor-img5.png",
-                          "/assets/images/thumbs/vendor-img5.png",
-                        ]
+                      : (vendor.showcase_images && vendor.showcase_images.length > 0
+                          ? vendor.showcase_images.map((img) => img.image)
+                          : [
+                              "/assets/images/thumbs/vendor-img1.png",
+                              "/assets/images/thumbs/vendor-img2.png",
+                              "/assets/images/thumbs/vendor-img3.png",
+                              "/assets/images/thumbs/vendor-img4.png",
+                              "/assets/images/thumbs/vendor-img5.png",
+                            ]
+                        )
                     ).map((src, i) => (
                       <div key={i} className='vendor-card__item bg-white rounded-circle flex-center'>
                         <img src={src} alt='' />
