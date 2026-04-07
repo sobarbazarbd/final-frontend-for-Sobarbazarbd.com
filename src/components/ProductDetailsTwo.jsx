@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext"; // add this import
 import toast from "react-hot-toast"; // <-- add this import
 import ProductCompare from "./ProductCompare";
+import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const API_BASE_URL =
@@ -59,6 +60,16 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       setMainImage(selectedVariant.image);
     }
   }, [selectedVariantId, selectedVariant]);
+
+  // Track ViewContent for Facebook catalogue matching
+  useEffect(() => {
+    if (!product?.id) return;
+    trackViewContent({
+      contentId: product.id,
+      contentName: product.name,
+      value: selectedVariant?.price || 0,
+    });
+  }, [product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Parse attributes if present
   let attributes = {};
@@ -246,6 +257,13 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     setAddingToCart(false);
 
     if (result.success) {
+      // Track AddToCart for Facebook catalogue matching
+      trackAddToCart({
+        contentId: product.id,
+        contentName: product.name,
+        value: (selectedVariant?.price || 0) * quantity,
+        quantity,
+      });
       // Trigger fly-to-cart animation
       window.dispatchEvent(new CustomEvent("flyToCart", {
         detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY }

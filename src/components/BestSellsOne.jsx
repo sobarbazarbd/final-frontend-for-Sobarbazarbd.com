@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { trackAddToCart } from "@/lib/metaPixel";
 
 // Helper for countdown
 function getCountdownTo(startDate, endDate) {
@@ -93,6 +94,12 @@ const BestSellsOne = ({ section, data = [] }) => {
         }
 
         await addToCart(variantId, 1);
+        trackAddToCart({
+          contentId: product.id,
+          contentName: product.name,
+          value: product.default_variant?.final_price || product.default_variant?.price || 0,
+          quantity: 1,
+        });
         toast.success(`${product.name} added to cart!`);
       }
     } catch (error) {

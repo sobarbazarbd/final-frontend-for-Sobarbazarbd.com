@@ -6,6 +6,7 @@ import Slider from "react-slick";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { trackAddToCart } from "@/lib/metaPixel";
 
 // Arrow Components
 function SampleNextArrow(props) {
@@ -144,6 +145,12 @@ const NewArrivalOne = ({ data }) => {
                 const result = await addToCart(product.default_variant.id, 1);
                 setAddingId(null);
                 if (result.success) {
+                  trackAddToCart({
+                    contentId: product.id,
+                    contentName: product.name,
+                    value: product.default_variant?.final_price || product.default_variant?.price || price || 0,
+                    quantity: 1,
+                  });
                   refreshCart();
                   // Trigger fly-to-cart animation
                   window.dispatchEvent(new CustomEvent("flyToCart", {

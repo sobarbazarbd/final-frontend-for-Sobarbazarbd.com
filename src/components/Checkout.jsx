@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { trackPurchase } from "@/lib/metaPixel";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
@@ -175,6 +176,15 @@ const Checkout = () => {
         selectedDelivery
       );
       if (result.success) {
+        // Track Purchase for Facebook catalogue matching
+        const contentIds = cartItems
+          .map((item) => item.variant?.product_id || item.product?.id || item.variant?.id)
+          .filter(Boolean);
+        trackPurchase({
+          contentIds: contentIds.length ? contentIds : ["order"],
+          value: total,
+          numItems: totalItems,
+        });
         if (result?.order?.data?.GatewayPageURL) {
           toast.success("Redirecting to payment gateway...");
           window.location.href = result.order.data.GatewayPageURL;
