@@ -14,7 +14,7 @@ export const headerConfig = {
     { icon: "ph ph-chat-circle-dots", text: "Live Chat", href: "/contact" },
   ],
   contact: {
-    phone: "01713332003",
+    phone: "01348080750",
     icon: "ph ph-phone-call",
   },
 };

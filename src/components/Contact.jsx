@@ -115,11 +115,32 @@ const Contact = () => {
                 <span className='w-40 h-40 flex-center rounded-circle border border-gray-100 text-main-two-600 text-2xl flex-shrink-0'>
                   <i className='ph-fill ph-phone-call' />
                 </span>
+                <div className='flex-column'>
+                  <a
+                    href='tel:+8801713332003'
+                    className='text-md text-gray-900 hover-text-main-600'
+                  >
+                    +880 1713-332003
+                  </a>
+                  <a
+                    href='tel:+8801348080750'
+                    className='text-md text-gray-900 hover-text-main-600'
+                  >
+                    +880 1348-080750
+                  </a>
+                </div>
+              </div>
+              <div className='flex-align gap-16 mb-16'>
+                <span className='w-40 h-40 flex-center rounded-circle border border-gray-100 text-main-two-600 text-2xl flex-shrink-0'>
+                  <i className='ph-fill ph-whatsapp-logo' />
+                </span>
                 <a
-                  href='tel:+8801713332003'
+                  href='https://wa.me/8801348080750'
+                  target='_blank'
+                  rel='noopener noreferrer'
                   className='text-md text-gray-900 hover-text-main-600'
                 >
-                  +880 1713-332003
+                  +880 1348-080750
                 </a>
               </div>
               <div className='flex-align gap-16 mb-16'>

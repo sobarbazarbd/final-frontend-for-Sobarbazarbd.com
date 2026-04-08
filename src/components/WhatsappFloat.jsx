@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 const WhatsappFloat = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
-  const phoneNumber = "8801713332003"; // WhatsApp format (no + or spaces)
+  const phoneNumber = "8801348080750"; // WhatsApp format (no + or spaces)
   const message = "Hello! I have a question about your products.";
 
   useEffect(() => {

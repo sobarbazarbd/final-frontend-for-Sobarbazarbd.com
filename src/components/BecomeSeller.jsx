@@ -629,8 +629,8 @@ const ContactSection = () => (
                 <i className="ph ph-phone" style={{ fontSize: "22px", color: "var(--main-600)" }} />
               </div>
               <span className="text-gray-500 text-sm d-block mb-4">Phone</span>
-              <a href="tel:+8801713332003" className="fw-semibold text-heading text-sm">
-                +8801713-332003
+              <a href="tel:+8801348080750" className="fw-semibold text-heading text-sm">
+                +8801348-080750
               </a>
             </div>
           </div>

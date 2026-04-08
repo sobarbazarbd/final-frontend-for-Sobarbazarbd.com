@@ -98,6 +98,15 @@ const FooterOne = () => {
                 <Link href={footerConfig.companyInfo.email.href} className='text-md text-gray-900 hover-text-main-600'>{footerConfig.companyInfo.email.address}</Link>
               )}
             </div>
+
+            <div className='flex-align gap-16 mb-16'>
+              <span className='w-32 h-32 flex-center rounded-circle bg-main-600 text-white text-md flex-shrink-0'>
+                <i className='ph-fill ph-whatsapp-logo' />
+              </span>
+              <a href={footerConfig.companyInfo.whatsapp.href} target='_blank' rel='noopener noreferrer' className='text-md text-gray-900 hover-text-main-600'>
+                {footerConfig.companyInfo.whatsapp.number}
+              </a>
+            </div>
           </div>
 
           {/* Information Links */}
