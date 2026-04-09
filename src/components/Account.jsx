@@ -79,6 +79,7 @@ const Account = () => {
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState("");
 
   const handleTermsScroll = (e) => {
     const el = e.currentTarget;
@@ -125,6 +126,9 @@ const Account = () => {
     if (formData.password !== formData.confirm_password) {
       newErrors.confirm_password = "Passwords do not match";
     }
+    if (!selectedPlan) {
+      newErrors.payment_plan = "Please select a payment plan";
+    }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -135,7 +139,7 @@ const Account = () => {
     if (!validateForm()) return;
     setLoading(true);
     try {
-      const payload = { ...formData };
+      const payload = { ...formData, payment_plan: selectedPlan };
       delete payload.confirm_password;
       Object.keys(payload).forEach((key) => {
         if (payload[key] === "") delete payload[key];
@@ -591,6 +595,117 @@ const Account = () => {
                     </Field>
                   </div>
                 )}
+
+                {/* ── Payment Plan Selection ── */}
+                <div className="mb-28">
+                  <div className="d-flex align-items-center gap-12 mb-16">
+                    <div
+                      className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-12"
+                      style={{ width: "44px", height: "44px", background: "rgba(41, 158, 96, 0.1)" }}
+                    >
+                      <i className="ph ph-currency-circle-dollar" style={{ fontSize: "20px", color: "var(--main-600)" }} />
+                    </div>
+                    <div>
+                      <span className="text-gray-400 fw-medium d-block" style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                        মূল্য পরিকল্পনা
+                      </span>
+                      <h6 className="mb-0 fw-semibold" style={{ fontSize: "16px" }}>আপনার পছন্দের প্ল্যান বেছে নিন</h6>
+                    </div>
+                  </div>
+                  <div className="d-flex flex-column gap-12">
+                    {/* Plan 1 */}
+                    <div
+                      onClick={() => setSelectedPlan("annual")}
+                      className="d-flex align-items-start gap-14 p-20 rounded-16"
+                      style={{
+                        background: selectedPlan === "annual" ? "rgba(41, 158, 96, 0.07)" : "#fafbfc",
+                        border: selectedPlan === "annual" ? "2px solid var(--main-600)" : "2px solid #e8eceb",
+                        cursor: "pointer",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      <div
+                        className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle mt-2"
+                        style={{
+                          width: "22px", height: "22px",
+                          border: selectedPlan === "annual" ? "2px solid var(--main-600)" : "2px solid #c5cfc9",
+                          background: selectedPlan === "annual" ? "var(--main-600)" : "transparent",
+                          transition: "all 0.2s ease",
+                        }}
+                      >
+                        {selectedPlan === "annual" && (
+                          <i className="ph-fill ph-check" style={{ fontSize: "12px", color: "#fff" }} />
+                        )}
+                      </div>
+                      <div className="flex-grow-1">
+                        <div className="d-flex align-items-center gap-8 mb-6 flex-wrap">
+                          <span
+                            className="fw-bold"
+                            style={{ fontSize: "14px", color: selectedPlan === "annual" ? "var(--main-600)" : "#1a1a2e" }}
+                          >
+                            বার্ষিক নিবন্ধন প্ল্যান
+                          </span>
+                          <span
+                            className="px-8 py-2 rounded-8 fw-semibold"
+                            style={{ fontSize: "11px", background: "#fff3cd", color: "#856404" }}
+                          >
+                            🎉 এপ্রিল অফার — ৫০% ছাড়
+                          </span>
+                        </div>
+                        <p className="mb-0 text-gray-600" style={{ fontSize: "13px", lineHeight: 1.7 }}>
+                          এপ্রিল মাস জুড়ে বববর্ষ উপলক্ষে রেজিস্ট্রেশন ফি বাবদ ৫০% ছাড়। এখন বাৎসরিক এককালীন মাত্র{" "}
+                          <strong style={{ color: "var(--main-600)" }}>৫,০০০ টাকায়</strong> আপনি সবার বাজার প্ল্যাটফর্মের সকল সুবিধা উপভোগ করতে পারবেন।
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Plan 2 */}
+                    <div
+                      onClick={() => setSelectedPlan("commission")}
+                      className="d-flex align-items-start gap-14 p-20 rounded-16"
+                      style={{
+                        background: selectedPlan === "commission" ? "rgba(41, 158, 96, 0.07)" : "#fafbfc",
+                        border: selectedPlan === "commission" ? "2px solid var(--main-600)" : "2px solid #e8eceb",
+                        cursor: "pointer",
+                        transition: "all 0.2s ease",
+                      }}
+                    >
+                      <div
+                        className="flex-shrink-0 d-flex align-items-center justify-content-center rounded-circle mt-2"
+                        style={{
+                          width: "22px", height: "22px",
+                          border: selectedPlan === "commission" ? "2px solid var(--main-600)" : "2px solid #c5cfc9",
+                          background: selectedPlan === "commission" ? "var(--main-600)" : "transparent",
+                          transition: "all 0.2s ease",
+                        }}
+                      >
+                        {selectedPlan === "commission" && (
+                          <i className="ph-fill ph-check" style={{ fontSize: "12px", color: "#fff" }} />
+                        )}
+                      </div>
+                      <div className="flex-grow-1">
+                        <span
+                          className="fw-bold d-block mb-6"
+                          style={{ fontSize: "14px", color: selectedPlan === "commission" ? "var(--main-600)" : "#1a1a2e" }}
+                        >
+                          কমিশন-ভিত্তিক প্ল্যান
+                        </span>
+                        <p className="mb-0 text-gray-600" style={{ fontSize: "13px", lineHeight: 1.7 }}>
+                          এককালীন রেজিস্ট্রেশন ফি না দিতে চাইলে, সর্বমোট বিক্রির উপর{" "}
+                          <strong style={{ color: "var(--main-600)" }}>৫% কমিশন + ডেলিভারি চার্জ</strong> নেওয়া হবে।
+                          সেই ক্ষেত্রে প্রোডাক্ট বিক্রির টাকা আমরা গ্রহণ করবো এবং প্রতি{" "}
+                          <strong style={{ color: "var(--main-600)" }}>৩/৭ দিন</strong> অন্তর অন্তর সেলারের অ্যাকাউন্টে টাকা ট্রান্সফার করা হবে।
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  {errors.payment_plan && (
+                    <span className="d-block mt-8 text-danger" style={{ fontSize: "12px" }}>
+                      <i className="ph ph-warning-circle me-4" />
+                      {errors.payment_plan}
+                    </span>
+                  )}
+                </div>
 
                 {/* Terms */}
                 <div
