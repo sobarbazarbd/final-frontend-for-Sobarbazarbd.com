@@ -25,7 +25,7 @@ export const navigation = [
   {
     title: "Sobarbazarbd",
     titleKey: "nav.sobarbazarbd",
-    path: "/shop?store=5",
+    path: "/shop?store=23",
   },
   {
     title: "Contact us",
