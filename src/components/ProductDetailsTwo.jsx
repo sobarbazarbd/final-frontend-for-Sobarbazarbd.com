@@ -671,17 +671,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                   <span className="text-sm fw-semibold text-gray-900 d-block mb-10">Delivery To</span>
                   <div className="d-flex align-items-center gap-10 rounded-pill px-16" style={{ border: '1.5px solid #e2e6ea', height: '42px' }}>
                     <i className="ph ph-map-pin text-main-600 text-lg" />
-                    <select
-                      defaultValue={1}
-                      className="border-0 bg-transparent flex-grow-1 text-sm text-gray-700"
-                      style={{ outline: 'none', height: '100%' }}
-                      id="delivery"
-                    >
-                      <option value={1}>Mymensingh</option>
-                      <option value={2}>Khulna</option>
-                      <option value={3}>Rajshahi</option>
-                      <option value={4}>Rangpur</option>
-                    </select>
+                    <span className="text-sm text-gray-700">All Bangladesh</span>
                   </div>
                 </div>
 
