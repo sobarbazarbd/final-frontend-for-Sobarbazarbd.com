@@ -12,6 +12,7 @@ export const CartProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [deliveryZone, setDeliveryZone] = useState("IN");
 
   const openSidebar = () => setIsSidebarOpen(true);
   const closeSidebar = () => setIsSidebarOpen(false);
@@ -519,6 +520,8 @@ export const CartProvider = ({ children }) => {
         openSidebar,
         closeSidebar,
         toggleSidebar,
+        deliveryZone,
+        setDeliveryZone,
       }}
     >
       {children}

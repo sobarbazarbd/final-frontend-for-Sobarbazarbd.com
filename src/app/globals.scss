@@ -1334,6 +1334,72 @@ a, button, input, select, textarea,
     background: #fafafa;
   }
 
+  // Delivery Zone
+  &__delivery {
+    margin-bottom: 14px;
+  }
+
+  &__delivery-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8b948f;
+    margin-bottom: 8px;
+  }
+
+  &__delivery-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__zone-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #e0e0e0;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+
+    i {
+      font-size: 16px;
+      color: #aaa;
+    }
+
+    strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8aaa97;
+    }
+
+    &:hover {
+      border-color: var(--main-600);
+      background: #eef8f2;
+      color: #1e6a42;
+
+      i { color: var(--main-600); }
+      strong { color: #1e6a42; }
+    }
+
+    &.active {
+      border-color: var(--main-600);
+      background: linear-gradient(135deg, #e8f7ef 0%, #d4f0e2 100%);
+      color: #1a5c38;
+      box-shadow: 0 4px 10px rgba(41, 158, 96, 0.14);
+
+      i { color: var(--main-600); }
+      strong { color: #1a5c38; }
+    }
+  }
+
   // Promo
   &__promo {
     display: flex;

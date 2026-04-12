@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
@@ -56,7 +56,8 @@ const CartSection = () => {
     return sum + (originalPrice - discountedPrice);
   }, 0);
 
-  const shipping = 60;
+  const [deliveryZone, setDeliveryZone] = useState("dhaka");
+  const shipping = deliveryZone === "dhaka" ? 60 : 120;
   const total = subtotal + shipping;
 
   const regularCount = cartItems.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
@@ -372,6 +373,30 @@ const CartSection = () => {
                 <p className="mb-0">Final amount including delivery charge.</p>
               </div>
 
+              <div className="cart-redesign__delivery-zone">
+                <p className="cart-redesign__label-sm mb-10">Delivery Location</p>
+                <div className="cart-redesign__zone-toggle">
+                  <button
+                    type="button"
+                    className={`cart-redesign__zone-btn${deliveryZone === "dhaka" ? " active" : ""}`}
+                    onClick={() => setDeliveryZone("dhaka")}
+                  >
+                    <i className="ph ph-map-pin" />
+                    Inside Dhaka
+                    <span className="cart-redesign__zone-price">৳60</span>
+                  </button>
+                  <button
+                    type="button"
+                    className={`cart-redesign__zone-btn${deliveryZone === "outside" ? " active" : ""}`}
+                    onClick={() => setDeliveryZone("outside")}
+                  >
+                    <i className="ph ph-truck" />
+                    Outside Dhaka
+                    <span className="cart-redesign__zone-price">৳120</span>
+                  </button>
+                </div>
+              </div>
+
               <div className="cart-redesign__summary-list">
                 <div className="cart-redesign__summary-row">
                   <span>Subtotal</span>
@@ -384,7 +409,7 @@ const CartSection = () => {
                   </div>
                 )}
                 <div className="cart-redesign__summary-row">
-                  <span>Shipping</span>
+                  <span>Delivery ({deliveryZone === "dhaka" ? "Inside Dhaka" : "Outside Dhaka"})</span>
                   <strong>{formatPrice(shipping)}</strong>
                 </div>
               </div>
@@ -799,6 +824,56 @@ const CartSection = () => {
         .cart-redesign__trust-list i {
           color: #299e60;
           font-size: 18px;
+        }
+        .cart-redesign__delivery-zone {
+          padding: 14px 22px 0;
+        }
+        .cart-redesign__zone-toggle {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .cart-redesign__zone-btn {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 4px;
+          padding: 10px 8px;
+          border-radius: 12px;
+          border: 1.5px solid #d8e7dd;
+          background: #f8fdf9;
+          color: #506257;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
+        .cart-redesign__zone-btn i {
+          font-size: 18px;
+          color: #7aaa8e;
+        }
+        .cart-redesign__zone-btn:hover {
+          border-color: #299e60;
+          background: #eef8f2;
+          color: #1e6a42;
+        }
+        .cart-redesign__zone-btn.active {
+          border-color: #299e60;
+          background: linear-gradient(135deg, #e8f7ef 0%, #d4f0e2 100%);
+          color: #1a5c38;
+          box-shadow: 0 4px 12px rgba(41, 158, 96, 0.15);
+        }
+        .cart-redesign__zone-btn.active i {
+          color: #299e60;
+        }
+        .cart-redesign__zone-price {
+          font-size: 15px;
+          font-weight: 700;
+          color: #1a5c38;
+          margin-top: 2px;
+        }
+        .cart-redesign__zone-btn:not(.active) .cart-redesign__zone-price {
+          color: #8aaa97;
         }
         @media (max-width: 1399px) {
           .cart-redesign__line-grid {

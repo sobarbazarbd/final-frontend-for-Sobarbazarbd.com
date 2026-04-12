@@ -25,6 +25,8 @@ const CartSidebar = () => {
     refreshCart,
     isSidebarOpen,
     closeSidebar,
+    deliveryZone,
+    setDeliveryZone,
   } = useCart();
 
   useEffect(() => {
@@ -68,7 +70,7 @@ const CartSidebar = () => {
     return sum + (originalPrice - discountedPrice);
   }, 0);
 
-  const shipping = 60;
+  const shipping = deliveryZone === "IN" ? 60 : 120;
   const total = subtotal + exclusiveSubtotal + shipping;
 
   const hasItems = cartItems.length > 0 || dropshippingItems.length > 0;
@@ -289,6 +291,31 @@ const CartSidebar = () => {
         {/* Footer */}
         {hasItems && (
           <div className="cart-sidebar__footer">
+            {/* Delivery Zone */}
+            <div className="cart-sidebar__delivery">
+              <p className="cart-sidebar__delivery-label">{t("cart.delivery")}</p>
+              <div className="cart-sidebar__delivery-toggle">
+                <button
+                  type="button"
+                  className={`cart-sidebar__zone-btn${deliveryZone === "IN" ? " active" : ""}`}
+                  onClick={() => setDeliveryZone("IN")}
+                >
+                  <i className="ph ph-map-pin" />
+                  <span>Inside Dhaka</span>
+                  <strong>৳60</strong>
+                </button>
+                <button
+                  type="button"
+                  className={`cart-sidebar__zone-btn${deliveryZone === "OUT" ? " active" : ""}`}
+                  onClick={() => setDeliveryZone("OUT")}
+                >
+                  <i className="ph ph-truck" />
+                  <span>Outside Dhaka</span>
+                  <strong>৳120</strong>
+                </button>
+              </div>
+            </div>
+
             {/* Promo Code */}
             <div className="cart-sidebar__promo">
               <input

@@ -37,7 +37,7 @@ const Field = ({ label, required, children, hint }) => (
 
 const Checkout = () => {
   const router = useRouter();
-  const { cartItems, dropshippingItems, cartId, checkout, loading } = useCart();
+  const { cartItems, dropshippingItems, cartId, checkout, loading, deliveryZone, setDeliveryZone } = useCart();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userData, setUserData] = useState(null);
 
@@ -50,7 +50,6 @@ const Checkout = () => {
   });
 
   const [selectedPayment, setSelectedPayment] = useState("COD");
-  const [selectedArea, setSelectedArea] = useState("IN");
   const [selectedDelivery, setSelectedDelivery] = useState(null);
   const [availableMethods, setAvailableMethods] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -112,7 +111,7 @@ const Checkout = () => {
     const originalPrice = (item.variant?.price || 0) * item.quantity;
     return sum + (originalPrice - (item.discounted_price || 0));
   }, 0);
-  const shippingCharge = selectedArea === "IN" ? 60 : 120;
+  const shippingCharge = deliveryZone === "IN" ? 60 : 120;
   const total = subtotal + exclusiveSubtotal + shippingCharge;
   const totalItems = cartItems.length + dropshippingItems.length;
 
@@ -170,7 +169,7 @@ const Checkout = () => {
       const result = await checkout(
         cartId,
         paymentMethod,
-        selectedArea,
+        deliveryZone,
         formData.address,
         customerData,
         selectedDelivery
@@ -595,8 +594,8 @@ const Checkout = () => {
                   <div className="col-md-6">
                     <Field label="Delivery Area" required>
                       <select
-                        value={selectedArea}
-                        onChange={(e) => setSelectedArea(e.target.value)}
+                        value={deliveryZone}
+                        onChange={(e) => setDeliveryZone(e.target.value)}
                         className={inputClass}
                         required
                       >
