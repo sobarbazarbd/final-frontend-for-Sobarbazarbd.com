@@ -1,25 +1,26 @@
 "use client";
-import React, { useState } from "react";
-// import Preloader from "./Preloader"; // DISABLED
+import React, { useState, useEffect } from "react";
+import Preloader from "./Preloader";
 
 const PreloaderWrapper = ({ children }) => {
-  // Preloader disabled — children render directly
-  return <>{children}</>;
-
-  /* --- PRELOADER DISABLED (uncomment to re-enable) ---
   const [preloaderComplete, setPreloaderComplete] = useState(false);
+
+  useEffect(() => {
+    if (localStorage.getItem("sobarbazar_preloader_shown")) {
+      setPreloaderComplete(true);
+    }
+  }, []);
 
   return (
     <>
       {!preloaderComplete && (
         <Preloader onComplete={() => setPreloaderComplete(true)} />
       )}
-      <div style={{ display: preloaderComplete ? 'block' : 'none' }}>
+      <div style={{ display: preloaderComplete ? "block" : "none" }}>
         {children}
       </div>
     </>
   );
-  --- END PRELOADER --- */
 };
 
 export default PreloaderWrapper;
