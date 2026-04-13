@@ -2,6 +2,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { trackAddToCart } from "@/lib/metaPixel";
 import toast from "react-hot-toast";
 
 export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
@@ -87,6 +88,12 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
     setAddingId(null);
     if (result.success) {
       refreshCart();
+      trackAddToCart({
+        contentId: product.id,
+        contentName: name,
+        value: default_variant?.final_price ?? default_variant?.price ?? 0,
+        quantity: 1,
+      });
       // Trigger fly-to-cart animation
       window.dispatchEvent(new CustomEvent("flyToCart", {
         detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY }

@@ -93,6 +93,7 @@ export const CartProvider = ({ children }) => {
         for (const p of products) {
           const featureImg = p.images?.find((img) => img.is_feature) || p.images?.[0];
           const productInfo = {
+            id: p.id,
             name: p.name || "",
             slug: p.slug || "",
             image: featureImg?.image || null,
@@ -144,7 +145,9 @@ export const CartProvider = ({ children }) => {
 
         // Add product info if not present
         if (!enriched.product && productInfo) {
-          enriched.product = { name: productInfo.name, slug: productInfo.slug };
+          enriched.product = { id: productInfo.id, name: productInfo.name, slug: productInfo.slug };
+        } else if (enriched.product && !enriched.product.id && productInfo?.id) {
+          enriched.product = { ...enriched.product, id: productInfo.id };
         }
 
         // If variant has no image, use product feature image

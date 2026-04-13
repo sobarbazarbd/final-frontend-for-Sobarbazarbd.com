@@ -176,14 +176,17 @@ const Checkout = () => {
       );
       if (result.success) {
         // Track Purchase for Facebook catalogue matching
+        // content_ids must use the CustomerProduct.id (catalogue item ID), not variant ID
         const contentIds = cartItems
-          .map((item) => item.variant?.product_id || item.product?.id || item.variant?.id)
+          .map((item) => item.product?.id)
           .filter(Boolean);
-        trackPurchase({
-          contentIds: contentIds.length ? contentIds : ["order"],
-          value: total,
-          numItems: totalItems,
-        });
+        if (contentIds.length > 0) {
+          trackPurchase({
+            contentIds,
+            value: total,
+            numItems: totalItems,
+          });
+        }
         if (result?.order?.data?.GatewayPageURL) {
           toast.success("Redirecting to payment gateway...");
           window.location.href = result.order.data.GatewayPageURL;
