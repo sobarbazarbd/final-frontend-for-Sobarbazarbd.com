@@ -65,9 +65,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   useEffect(() => {
     if (!product?.id) return;
     trackViewContent({
-      contentId: product.id,
+      product,
+      variant: selectedVariant,
       contentName: product.name,
-      value: selectedVariant?.price || 0,
+      value: selectedVariant?.final_price || selectedVariant?.price || 0,
     });
   }, [product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -259,9 +260,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     if (result.success) {
       // Track AddToCart for Facebook catalogue matching
       trackAddToCart({
-        contentId: product.id,
+        product,
+        variant: selectedVariant,
         contentName: product.name,
-        value: (selectedVariant?.price || 0) * quantity,
+        value: (selectedVariant?.final_price || selectedVariant?.price || 0) * quantity,
         quantity,
       });
       // Trigger fly-to-cart animation
@@ -292,6 +294,13 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     const result = await addToCart(selectedVariant.id, quantity);
 
     if (result.success) {
+      trackAddToCart({
+        product,
+        variant: selectedVariant,
+        contentName: product.name,
+        value: (selectedVariant?.final_price || selectedVariant?.price || 0) * quantity,
+        quantity,
+      });
       router.push("/checkout");
     } else {
       toast.error(result.error || "Failed to add item to cart");

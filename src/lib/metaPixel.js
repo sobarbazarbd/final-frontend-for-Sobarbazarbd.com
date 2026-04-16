@@ -1,7 +1,9 @@
 /**
- * Meta Pixel event helpers
- * Call these after user interactions to enable catalogue matching.
- * content_ids must match the product IDs used in your Facebook catalogue.
+ * Meta Pixel event helpers.
+ *
+ * For catalogue matching, Meta compares `content_ids` / `contents[].id` with
+ * the catalogue item ID. In this project the visible product id can differ
+ * from the catalogue id, so prefer SKU/catalog fields and fall back to id.
  */
 
 const CURRENCY = "BDT";
@@ -12,55 +14,154 @@ function fbq(...args) {
   }
 }
 
-/**
- * Fire ViewContent – call when a product detail page loads.
- * @param {object} params
- * @param {string|number} params.contentId  – product ID (must match catalogue)
- * @param {string}        params.contentName – product name
- * @param {number}        params.value       – current price
- */
-export function trackViewContent({ contentId, contentName, value = 0 }) {
+function normalizeId(value) {
+  if (value === undefined || value === null) return null;
+  const id = String(value).trim();
+  return id || null;
+}
+
+export function getMetaContentId({ contentId, product, variant } = {}) {
+  const candidates = [
+    product?.meta_content_id,
+    product?.catalog_id,
+    product?.retailer_id,
+    product?.content_id,
+    variant?.sku,
+    product?.default_variant?.sku,
+    product?.sku,
+    contentId,
+    product?.id,
+  ];
+
+  for (const candidate of candidates) {
+    const id = normalizeId(candidate);
+    if (id) return id;
+  }
+
+  return null;
+}
+
+function toNumber(value, fallback = 0) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+function buildContent({ contentId, product, variant, quantity = 1, itemPrice }) {
+  const id = getMetaContentId({ contentId, product, variant });
+  if (!id) return null;
+
+  const qty = Math.max(1, toNumber(quantity, 1));
+  const content = { id, quantity: qty };
+  const price = toNumber(itemPrice, NaN);
+
+  if (Number.isFinite(price)) {
+    content.item_price = price;
+  }
+
+  return content;
+}
+
+function uniqueIds(contents) {
+  return Array.from(new Set(contents.map((item) => item.id).filter(Boolean)));
+}
+
+export function trackViewContent({
+  contentId,
+  contentName,
+  value = 0,
+  product,
+  variant,
+}) {
+  const price = toNumber(value, 0);
+  const content = buildContent({
+    contentId,
+    product,
+    variant,
+    quantity: 1,
+    itemPrice: price,
+  });
+
+  if (!content) return;
+
   fbq("track", "ViewContent", {
-    content_ids: [String(contentId)],
+    content_ids: [content.id],
+    contents: [content],
     content_type: "product",
-    content_name: contentName || "",
-    value: Number(value) || 0,
+    content_name: contentName || product?.name || "",
+    value: price,
     currency: CURRENCY,
   });
 }
 
-/**
- * Fire AddToCart – call immediately after a product is added to cart.
- * @param {object} params
- * @param {string|number} params.contentId  – product ID (must match catalogue)
- * @param {string}        params.contentName – product name
- * @param {number}        params.value       – price × quantity
- * @param {number}        params.quantity
- */
-export function trackAddToCart({ contentId, contentName, value = 0, quantity = 1 }) {
+export function trackAddToCart({
+  contentId,
+  contentName,
+  value = 0,
+  quantity = 1,
+  product,
+  variant,
+}) {
+  const qty = Math.max(1, toNumber(quantity, 1));
+  const totalValue = toNumber(value, 0);
+  const content = buildContent({
+    contentId,
+    product,
+    variant,
+    quantity: qty,
+    itemPrice: qty ? totalValue / qty : totalValue,
+  });
+
+  if (!content) return;
+
   fbq("track", "AddToCart", {
-    content_ids: [String(contentId)],
+    content_ids: [content.id],
+    contents: [content],
     content_type: "product",
-    content_name: contentName || "",
-    value: Number(value) || 0,
+    content_name: contentName || product?.name || "",
+    value: totalValue,
     currency: CURRENCY,
-    num_items: quantity,
+    num_items: qty,
   });
 }
 
-/**
- * Fire Purchase – call after a successful order placement.
- * @param {object} params
- * @param {string[]} params.contentIds – array of product IDs in the order
- * @param {number}   params.value      – total order value
- * @param {number}   params.numItems   – total number of items
- */
-export function trackPurchase({ contentIds, value = 0, numItems = 1 }) {
+export function trackPurchase({
+  contentIds = [],
+  contents = [],
+  value = 0,
+  numItems,
+}) {
+  const normalizedContents = contents
+    .map((item) =>
+      buildContent({
+        contentId: item.contentId ?? item.id,
+        product: item.product,
+        variant: item.variant,
+        quantity: item.quantity,
+        itemPrice: item.itemPrice,
+      })
+    )
+    .filter(Boolean);
+
+  const fallbackContents = contentIds
+    .map((id) => buildContent({ contentId: id, quantity: 1 }))
+    .filter(Boolean);
+
+  const purchaseContents = normalizedContents.length
+    ? normalizedContents
+    : fallbackContents;
+
+  if (!purchaseContents.length) return;
+
+  const itemCount =
+    numItems ??
+    purchaseContents.reduce((sum, item) => sum + toNumber(item.quantity, 1), 0);
+
   fbq("track", "Purchase", {
-    content_ids: contentIds.map(String),
+    content_ids: uniqueIds(purchaseContents),
+    contents: purchaseContents,
     content_type: "product",
-    value: Number(value) || 0,
+    value: toNumber(value, 0),
     currency: CURRENCY,
-    num_items: numItems,
+    num_items: itemCount,
   });
 }

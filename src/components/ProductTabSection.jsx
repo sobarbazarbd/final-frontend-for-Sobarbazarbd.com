@@ -89,7 +89,8 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
     if (result.success) {
       refreshCart();
       trackAddToCart({
-        contentId: product.id,
+        product,
+        variant: default_variant,
         contentName: name,
         value: default_variant?.final_price ?? default_variant?.price ?? 0,
         quantity: 1,

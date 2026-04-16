@@ -95,7 +95,8 @@ const BestSellsOne = ({ section, data = [] }) => {
 
         await addToCart(variantId, 1);
         trackAddToCart({
-          contentId: product.id,
+          product,
+          variant: product.default_variant,
           contentName: product.name,
           value: product.default_variant?.final_price || product.default_variant?.price || 0,
           quantity: 1,

@@ -176,15 +176,28 @@ const Checkout = () => {
       );
       if (result.success) {
         // Track Purchase for Facebook catalogue matching
-        // content_ids must use the CustomerProduct.id (catalogue item ID), not variant ID
-        const contentIds = cartItems
-          .map((item) => item.product?.id)
-          .filter(Boolean);
-        if (contentIds.length > 0) {
+        const purchaseContents = cartItems
+          .map((item) => {
+            const quantity = item.quantity || 1;
+            const lineTotal = Number(item.discounted_price || item.total_price || 0);
+
+            return {
+              product: item.product,
+              variant: item.variant,
+              quantity,
+              itemPrice: quantity ? lineTotal / quantity : lineTotal,
+            };
+          })
+          .filter((item) => item.product || item.variant);
+
+        if (purchaseContents.length > 0) {
           trackPurchase({
-            contentIds,
+            contents: purchaseContents,
             value: total,
-            numItems: totalItems,
+            numItems: purchaseContents.reduce(
+              (sum, item) => sum + (Number(item.quantity) || 1),
+              0
+            ),
           });
         }
         if (result?.order?.data?.GatewayPageURL) {
