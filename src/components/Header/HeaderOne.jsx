@@ -191,7 +191,7 @@ const HeaderOne = () => {
 
   return (
     <>
-    <TextSlider></TextSlider>
+    {/* <TextSlider /> */}
       <div className='overlay' />
       <div
         className={`side-overlay ${(menuActive || activeCategory) && "show"}`}
