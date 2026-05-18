@@ -1,3 +1,25 @@
 User-agent: *
 Allow: /
-Sitemap: https://sobarbazarbd.com/sitemap.xml
+
+# Block admin/private areas from indexing
+Disallow: /dashboard
+Disallow: /account
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /order-success
+Disallow: /order-failed
+Disallow: /wishlist
+Disallow: /api/
+
+# Slow down aggressive bots
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+Sitemap: https://www.sobarbazarbd.com/sitemap.xml

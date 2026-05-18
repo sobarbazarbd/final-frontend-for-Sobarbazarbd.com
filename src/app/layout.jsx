@@ -38,7 +38,7 @@ const quicksand = Quicksand({
   variable: "--font-quicksand",
 });
 
-const SITE_URL = "https://sobarbazarbd.com";
+const SITE_URL = "https://www.sobarbazarbd.com";
 const SITE_NAME = "SobarbazarBD";
 const SITE_DESCRIPTION =
   "SobarbazarBD - Bangladesh's trusted online shopping marketplace. Shop fashion, electronics, exclusive products, home & kitchen, and more with fast delivery across Bangladesh.";

@@ -7,7 +7,7 @@ type SitemapItem = {
   updatedAt?: string | Date;
 };
 
-const BASE_URL = 'https://sobarbazarbd.com';
+const BASE_URL = 'https://www.sobarbazarbd.com';
 const API_BASE_URL = 'https://api.hetdcl.com';
 
 /**

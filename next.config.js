@@ -77,6 +77,23 @@ const nextConfig = {
       },
     ];
   },
+
+  // SEO: 301 permanent redirect from non-www → www (canonical host)
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "sobarbazarbd.com",
+          },
+        ],
+        destination: "https://www.sobarbazarbd.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
