@@ -129,9 +129,9 @@ const FeatureOne = ({
       { breakpoint: 1199, settings: { slidesToShow: 5, arrows: showArrows } },
       { breakpoint: 992, settings: { slidesToShow: 4, arrows: false } },
       { breakpoint: 768, settings: { slidesToShow: 3, arrows: false } },
-      { breakpoint: 576, settings: { slidesToShow: 2, arrows: false } },
-      { breakpoint: 424, settings: { slidesToShow: 2, arrows: false } },
-      { breakpoint: 359, settings: { slidesToShow: 1, arrows: false } },
+      { breakpoint: 576, settings: { slidesToShow: 3, arrows: false } },
+      { breakpoint: 424, settings: { slidesToShow: 3, arrows: false } },
+      { breakpoint: 359, settings: { slidesToShow: 3, arrows: false } },
     ],
   };
 

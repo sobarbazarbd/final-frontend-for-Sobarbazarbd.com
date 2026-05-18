@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
+import { trackAddToCart } from "@/lib/metaPixel";
 
 const ExclusiveSection = ({ productsData, currentPage, search, categories = [] }) => {
   const router = useRouter();
@@ -126,18 +127,29 @@ const ExclusiveSection = ({ productsData, currentPage, search, categories = [] }
       return;
     }
 
+    const unitPrice = Number(
+      product.display_price || product.selling_price || product.regular_price || 0
+    );
+
     setAddingId(product.id);
     const result = await addDropshippingToCart({
       productId: product.id,
       droplooImageId: null,
       size: "",
       color: "",
-      unitPrice: product.display_price || product.selling_price || product.regular_price,
+      unitPrice,
       quantity: 1,
     });
     setAddingId(null);
 
     if (result.success) {
+      trackAddToCart({
+        contentId: product.id,
+        contentName: product.name,
+        value: unitPrice,
+        quantity: 1,
+        product,
+      });
       toast.success("Added to cart!");
     } else {
       toast.error(result.error || "Failed to add to cart");
@@ -210,7 +222,26 @@ const ExclusiveSection = ({ productsData, currentPage, search, categories = [] }
                               onClick={() => handleCategoryClick(cat.droploo_id)}
                               className={`d-flex align-items-center gap-8 text-sm border-0 bg-transparent p-0 flex-grow-1 text-start ${isCatActive && !subcategoryParam ? "text-main-600 fw-semibold" : "text-gray-700 hover-text-main-600"}`}
                             >
-                              <i className="ph ph-tag" /> {cat.name}
+                              {cat.image_url ? (
+                                <img
+                                  src={cat.image_url}
+                                  alt={cat.name}
+                                  loading="lazy"
+                                  style={{
+                                    width: 28,
+                                    height: 28,
+                                    objectFit: "cover",
+                                    borderRadius: "50%",
+                                  }}
+                                  onError={(e) => {
+                                    e.currentTarget.outerHTML =
+                                      '<i class="ph ph-tag"></i>';
+                                  }}
+                                />
+                              ) : (
+                                <i className="ph ph-tag" />
+                              )}{" "}
+                              {cat.name}
                             </button>
                             {cat.subcategories?.length > 0 && (
                               <button

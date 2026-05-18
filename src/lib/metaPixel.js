@@ -124,6 +124,39 @@ export function trackAddToCart({
   });
 }
 
+export function trackInitiateCheckout({
+  contents = [],
+  value = 0,
+  numItems,
+}) {
+  const normalizedContents = contents
+    .map((item) =>
+      buildContent({
+        contentId: item.contentId ?? item.id,
+        product: item.product,
+        variant: item.variant,
+        quantity: item.quantity,
+        itemPrice: item.itemPrice,
+      })
+    )
+    .filter(Boolean);
+
+  if (!normalizedContents.length) return;
+
+  const itemCount =
+    numItems ??
+    normalizedContents.reduce((sum, item) => sum + toNumber(item.quantity, 1), 0);
+
+  fbq("track", "InitiateCheckout", {
+    content_ids: uniqueIds(normalizedContents),
+    contents: normalizedContents,
+    content_type: "product",
+    value: toNumber(value, 0),
+    currency: CURRENCY,
+    num_items: itemCount,
+  });
+}
+
 export function trackPurchase({
   contentIds = [],
   contents = [],

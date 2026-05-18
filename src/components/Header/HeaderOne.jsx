@@ -35,7 +35,7 @@ const HeaderOne = () => {
 
   // Stores for mega menu
   const [stores, setStores] = useState([]);
-  const [storesLoading, setStoresLoading] = useState(true);
+  const [storesLoading, setStoresLoading] = useState(false);
   const [storeSearchQuery, setStoreSearchQuery] = useState("");
 
   const [showFallback, setShowFallback] = useState(false);
@@ -219,6 +219,7 @@ const HeaderOne = () => {
               placeholder={t("header.searchPlaceholder")}
               value={headerSearch}
               onChange={e => setHeaderSearch(e.target.value)}
+              suppressHydrationWarning
             />
             <button
               type='submit'
@@ -270,7 +271,7 @@ const HeaderOne = () => {
                     }}
                   >
                     <span className='nav-menu__link-content'>
-                      {item.titleKey ? t(item.titleKey) : item.title}
+                      {item.titleKey ? t(item.titleKey, { defaultValue: item.title }) : item.title}
                       {item.badge && <span className={`badge-notification-mobile bg-${item.badge.color}-600 text-white`}>{item.badge.text}</span>}
                     </span>
                   </Link>
@@ -447,12 +448,14 @@ const HeaderOne = () => {
             <form
               onSubmit={handleHeaderSearchSubmit}
               className='flex-align flex-wrap form-location-wrapper'
+              suppressHydrationWarning
             >
               <div className='search-category d-flex h-48 select-border-end-0 radius-end-0 search-form d-sm-flex d-none'>
                 <select
                   defaultValue={1}
                   className='js-example-basic-single border border-gray-200 border-end-0'
                   name='state'
+                  suppressHydrationWarning
                 >
                   <option value={1}>{t("header.allCategories")}</option>
                   {categoriesFromApi.map((cat) => (
@@ -468,6 +471,7 @@ const HeaderOne = () => {
                     placeholder={t("header.searchPlaceholder")}
                     value={headerSearch}
                     onChange={e => setHeaderSearch(e.target.value)}
+                    suppressHydrationWarning
                   />
                   <button
                     type='submit'
@@ -488,6 +492,7 @@ const HeaderOne = () => {
                       defaultValue={1}
                       className='js-example-basic-single border border-gray-200 border-end-0'
                       name='state'
+                      suppressHydrationWarning
                     >
                       {renderSelectOptions(locationOptions)}
                     </select>
@@ -505,6 +510,7 @@ const HeaderOne = () => {
                       defaultValue={1}
                       className='js-example-basic-single border border-gray-200 border-end-0'
                       name='state'
+                      suppressHydrationWarning
                     >
                       {renderSelectOptions(locationOptions)}
                     </select>
@@ -581,7 +587,7 @@ const HeaderOne = () => {
                           href={item.path} 
                           className={`nav-menu__link ${isActivePath(item.path) && "activePage"}`}
                         >
-                          {item.titleKey ? t(item.titleKey) : item.title}
+                          {item.titleKey ? t(item.titleKey, { defaultValue: item.title }) : item.title}
                         </Link>
                         {hasMegaMenu && (
                           <div className='on-hover-dropdown common-dropdown mega-menu-dropdown'>
@@ -595,6 +601,7 @@ const HeaderOne = () => {
                                     placeholder={t("header.searchStores")}
                                     value={storeSearchQuery}
                                     onChange={(e) => setStoreSearchQuery(e.target.value)}
+                                    suppressHydrationWarning
                                   />
                                   <i className='ph ph-magnifying-glass mega-menu-search-icon' />
                                 </div>

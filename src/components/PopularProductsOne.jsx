@@ -116,36 +116,47 @@ const PopularProductsOne = ({ section, categories = [] }) => {
           </div>
 
           {/* Dynamic Category Grid */}
-          <div className="row gy-4">
+          <div className="row gy-4 popular-cat-grid">
             {limitedCategories.map((category) => (
-              <div key={category.id} className="col-xxl-3 col-xl-4 col-sm-6 col-xs-6">
-                <div className="product-card h-100 d-flex gap-16 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
-                  <div className="product-card__thumb flex-center h-unset rounded-8 bg-gray-50 position-relative w-unset flex-shrink-0 p-24">
+              <div key={category.id} className="col-12 col-sm-6 col-xl-4 col-xxl-3">
+                <div className="popular-cat-card h-100 d-flex gap-12 p-12 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
+                  <div className="popular-cat-card__thumb flex-center rounded-8 bg-gray-50 flex-shrink-0">
                     <img
                       src={category.image || "/assets/images/thumbs/brand-three-img9.png"}
                       alt={category.name}
-                      className="w-auto max-w-unset h-64 object-contain"
+                      loading="lazy"
+                      className="object-contain"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/assets/images/thumbs/brand-three-img9.png";
+                      }}
                     />
                   </div>
-                  <div className="product-card__content flex-grow-1">
-                    <h6 className="title text-lg fw-semibold mb-12">
-                      <Link href={`/shop?category=${category.id}`} className="link text-line-2">
+                  <div className="popular-cat-card__content flex-grow-1" style={{ minWidth: 0 }}>
+                    <h6 className="title fw-semibold mb-8 text-truncate">
+                      <Link href={`/shop?category=${category.id}`} className="link text-gray-900 hover-text-main-600">
                         {category.name}
                       </Link>
                     </h6>
 
                     {/* Subcategories */}
-                    <ul className="text-gray-600 text-sm mb-4">
+                    <ul className="list-unstyled text-gray-600 mb-8 popular-cat-card__sublist">
                       {category.subcategories.map((sub) => (
-                        <li key={sub.id} className="mb-3">
-                          <Link href={`/shop?supplier_product__subcategories=${sub.id}`} className="hover-text-main-600">
-                     <span className=" text-gray-600">  {sub.name}</span>     
+                        <li key={sub.id} className="mb-2 text-truncate">
+                          <Link
+                            href={`/shop?supplier_product__subcategories=${sub.id}`}
+                            className="hover-text-main-600 text-gray-600"
+                          >
+                            {sub.name}
                           </Link>
                         </li>
                       ))}
                     </ul>
 
-                    <Link href={`/shop?category=${category.id}`} className="text-tertiary-600 flex-align gap-8 mt-24">
+                    <Link
+                      href={`/shop?category=${category.id}`}
+                      className="text-tertiary-600 d-inline-flex align-items-center gap-4 mt-4 fw-medium popular-cat-card__viewall"
+                    >
                       View All <i className="ph ph-arrow-right d-flex" />
                     </Link>
                   </div>
@@ -153,6 +164,50 @@ const PopularProductsOne = ({ section, categories = [] }) => {
               </div>
             ))}
           </div>
+
+          <style jsx>{`
+            .popular-cat-card__thumb {
+              width: 96px;
+              height: 96px;
+              padding: 10px;
+            }
+            .popular-cat-card__thumb img {
+              width: 100%;
+              height: 100%;
+              object-fit: contain;
+            }
+            .popular-cat-card__sublist {
+              font-size: 13px;
+              line-height: 1.6;
+            }
+            .popular-cat-card__sublist li {
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              max-width: 100%;
+            }
+            .popular-cat-card .title {
+              font-size: 15px;
+              line-height: 1.3;
+            }
+            .popular-cat-card__viewall {
+              font-size: 13px;
+            }
+            @media (max-width: 575.98px) {
+              .popular-cat-card__thumb {
+                width: 84px;
+                height: 84px;
+                padding: 8px;
+              }
+              .popular-cat-card__sublist {
+                font-size: 12.5px;
+                line-height: 1.55;
+              }
+              .popular-cat-card .title {
+                font-size: 14.5px;
+              }
+            }
+          `}</style>
         </div>
       </div>
     </section>

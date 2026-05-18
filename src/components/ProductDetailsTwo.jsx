@@ -360,9 +360,9 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     <section className="product-details py-80">
       <div className="container container-lg">
         <div className="row gy-4">
-          <div className="col-xl-9">
+          <div className="col-lg-9">
             <div className="row gy-4">
-              <div className="col-xl-6">
+              <div className="col-md-6">
                 <div className="product-details__left">
                   <div className="product-details__thumb-slider border border-gray-100 rounded-16">
                     <div className="">
@@ -392,7 +392,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                   </div>
                 </div>
               </div>
-              <div className="col-xl-6">
+              <div className="col-md-6">
                 <div className="product-details__content">
                   <div className="flex-center mb-24 flex-wrap gap-16 bg-color-one rounded-8 py-16 px-24 position-relative z-1">
                     <img
@@ -451,7 +451,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                                   ? 'border-main-600 bg-main-50 shadow-sm'
                                   : 'border-gray-200 hover:border-main-400'
                               }`}
-                              style={{ minWidth: '140px', cursor: 'pointer' }}
+                              style={{ minWidth: 'clamp(110px, 30vw, 140px)', cursor: 'pointer' }}
                             >
                               {/* Variant Image */}
                               {variant.image && (
@@ -592,7 +592,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               </div>
             </div>
           </div>
-          <div className="col-xl-3">
+          <div className="col-lg-3">
             <div className="product-details__sidebar rounded-16" style={{ border: '1px solid #e8ecf1', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.06)' }}>
               {/* Price Header */}
               <div style={{ background: 'linear-gradient(135deg, var(--main-600) 0%, var(--main-700) 100%)', padding: '22px 24px' }}>

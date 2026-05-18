@@ -2781,7 +2781,7 @@ a, button, input, select, textarea,
   .header-top {
     padding: 0 !important;
     margin-bottom: 0 !important;
-    
+
     .container {
       padding-top: 0 !important;
       padding-bottom: 0 !important;
@@ -2791,7 +2791,7 @@ a, button, input, select, textarea,
   .header-middle {
     padding: 8px 0 4px 0 !important;
     margin-bottom: 0 !important;
-    
+
     .logo img {
       max-width: 140px;
     }
@@ -2800,20 +2800,209 @@ a, button, input, select, textarea,
   .header {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
-    
+
     .header-inner {
       padding: 6px 0 4px 0 !important;
       min-height: auto !important;
     }
-    
+
     .container {
       padding-bottom: 0 !important;
     }
   }
-  
+
   // Remove spacing after fixed header
   body {
     padding-top: 0 !important;
+  }
+}
+
+// ==================== Mobile Bottom Nav Page Padding ====================
+// Ensure page content isn't hidden behind the fixed mobile bottom navbar
+@media (max-width: 991px) {
+  .page-wrapper-with-sidebar {
+    padding-bottom: 72px;
+  }
+
+  // Product details needs more bottom padding
+  .product-details {
+    padding-bottom: 100px !important;
+  }
+
+  // Reduce excessive padding on mobile for product detail sections
+  .product-details__sidebar {
+    margin-top: 8px;
+  }
+
+  // Product detail tab section better on mobile
+  .product-dContent__header {
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+
+    .nav.common-tab {
+      width: 100%;
+    }
+
+    // Satisfaction link - smaller on mobile
+    > a {
+      font-size: 12px !important;
+      padding: 8px 12px !important;
+    }
+  }
+
+  // Variant card responsive
+  .product-details__content {
+    .d-flex.flex-wrap.jus.gap-12 {
+      gap: 8px !important;
+    }
+  }
+}
+
+// ==================== Mobile Product Details ====================
+@media (max-width: 767px) {
+  // Product content padding
+  .product-dContent__box,
+  .product-dContent__header {
+    padding: 14px 16px !important;
+  }
+
+  .product-dContent__box {
+    padding-top: 20px !important;
+    padding-bottom: 24px !important;
+  }
+
+  // Thumb slider inner padding too large on mobile
+  .product-details__thumb-slider {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  // Product main image height
+  .product-details__thumb-slider {
+    max-height: 300px;
+
+    img {
+      max-height: 280px;
+      object-fit: contain;
+    }
+  }
+
+  // Hero section - taller on small mobile for better visibility
+  .hero2__slider-inner {
+    max-height: 260px !important;
+  }
+
+  // Section padding reduction on very small screens
+  .py-80 {
+    padding-block-start: 40px !important;
+    padding-block-end: 40px !important;
+  }
+
+  // Countdown items in product detail
+  .countdown-list {
+    gap: 4px !important;
+  }
+
+  // Product details countdown bar
+  .product-details__content {
+    .flex-center.mb-24.flex-wrap.gap-16 {
+      padding: 12px 14px !important;
+      gap: 8px !important;
+    }
+  }
+
+  // Review section on mobile
+  .product-dContent__box {
+    padding: 12px !important;
+  }
+}
+
+// ==================== General Mobile Improvements ====================
+@media (max-width: 767px) {
+  // Ensure images don't overflow containers
+  img {
+    max-width: 100%;
+  }
+
+  // Related products grid - 2 column on mobile
+  .product-details .row .col-sm-6.col-lg-4.col-xl-3 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  // Better font sizing for product title on mobile
+  .product-details__content h5 {
+    font-size: 16px !important;
+    line-height: 1.4;
+  }
+
+  // Price display on mobile
+  .product-details__sidebar [style*="font-size: 28px"] {
+    font-size: 22px !important;
+  }
+}
+
+// ==================== Mobile Product Tab Section ====================
+@media (max-width: 767px) {
+  .trending-productss,
+  .best-sells,
+  .organic-products,
+  .hot-deals,
+  .deals-section,
+  .new-arrival,
+  .recommended,
+  .popular-products {
+    .border.border-gray-100.p-24.rounded-16 {
+      padding: 14px !important;
+    }
+
+    .section-heading {
+      .flex-between.flex-wrap {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px !important;
+      }
+
+      // Category tabs: scrollable on mobile
+      .nav.common-tab,
+      .nav.nav-pills {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+        padding-bottom: 2px;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .nav-item {
+          flex-shrink: 0;
+        }
+      }
+    }
+  }
+
+  // Product card touch improvements
+  .product-card {
+    padding: 10px !important;
+
+    &__thumb {
+      height: 160px !important;
+    }
+
+    &__cart {
+      padding: 8px 12px !important;
+      font-size: 12px !important;
+    }
+
+    .title.text-lg {
+      font-size: 13px !important;
+    }
   }
 }
 

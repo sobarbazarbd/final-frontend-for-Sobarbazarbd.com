@@ -28,6 +28,11 @@ export const navigation = [
     path: "/shop?store=23",
   },
   {
+    title: "Blog",
+    titleKey: "nav.blog",
+    path: "/blog",
+  },
+  {
     title: "Contact us",
     titleKey: "nav.contactUs",
     path: "/contact",

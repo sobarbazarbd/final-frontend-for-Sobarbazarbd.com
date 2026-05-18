@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { trackAddToCart, trackViewContent } from "@/lib/metaPixel";
 
 /* ── helpers ─────────────────────────────────────────── */
 
@@ -71,6 +72,18 @@ const ExclusiveProductDetail = ({ product }) => {
     product.image_url ||
     "/assets/images/thumbs/product-two-img1.png";
 
+  useEffect(() => {
+    if (!product?.id) return;
+    trackViewContent({
+      contentId: product.id,
+      contentName: product.name,
+      value: Number(
+        product.display_price || product.selling_price || product.regular_price || 0
+      ),
+      product,
+    });
+  }, [product?.id]);
+
   const handleAddToCart = async () => {
     if (hasVariants && !selectedVariant) {
       toast.error("Please select a variant before adding to cart.");
@@ -89,6 +102,19 @@ const ExclusiveProductDetail = ({ product }) => {
     setAdding(false);
 
     if (result.success) {
+      trackAddToCart({
+        contentId: product.id,
+        contentName: product.name,
+        value: Number(currentPrice) * Number(quantity || 1),
+        quantity,
+        product,
+        variant: selectedVariant
+          ? {
+              sku: selectedVariant.sku || String(selectedVariant.id),
+              ...selectedVariant,
+            }
+          : undefined,
+      });
       toast.success("Added to cart!");
     } else {
       toast.error(result.error || "Failed to add to cart");

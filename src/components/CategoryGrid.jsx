@@ -60,6 +60,7 @@ const CategoryGrid = ({ title = "Shop by Categories", categories = [] }) => {
                 : `/rokomari?category=${category.slug}`;
               const icon = isApi ? getIconForCategory(name) : category.icon;
               const itemCount = isApi ? null : category.itemCount;
+              const imageUrl = isApi ? category.image_url : null;
 
               return (
                 <div key={id} className="col-xl-2 col-lg-3 col-md-4 col-sm-6 col-6">
@@ -73,9 +74,33 @@ const CategoryGrid = ({ title = "Shop by Categories", categories = [] }) => {
 
                       {/* Content */}
                       <div className="position-relative z-2">
-                        <div className="category-card__icon-wrapper mb-3 position-relative">
+                        <div
+                          className="category-card__icon-wrapper mb-3 position-relative d-flex align-items-center justify-content-center mx-auto"
+                          style={{ width: 90, height: 90 }}
+                        >
                           <div className="category-card__icon-bg position-absolute inset-0 rounded-circle"></div>
-                          <i className={`${icon} category-card__icon position-relative z-1`}></i>
+                          {imageUrl ? (
+                            <img
+                              src={imageUrl}
+                              alt={name}
+                              loading="lazy"
+                              className="position-relative z-1 rounded-circle"
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                              }}
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                                const fallback = e.currentTarget.nextElementSibling;
+                                if (fallback) fallback.style.display = "inline-block";
+                              }}
+                            />
+                          ) : null}
+                          <i
+                            className={`${icon} category-card__icon position-relative z-1`}
+                            style={{ display: imageUrl ? "none" : "inline-block" }}
+                          ></i>
                         </div>
 
                         <h6 className="category-card__title text-heading mb-2 fw-semibold">

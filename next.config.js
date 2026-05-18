@@ -21,6 +21,16 @@ const nextConfig = {
         hostname: "api.hetdcl.com",
         pathname: "/media/**",
       },
+      {
+        protocol: "https",
+        hostname: "backend.droploo.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "sobarbazarbd.com",
+        pathname: "/**",
+      },
     ],
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 86400,

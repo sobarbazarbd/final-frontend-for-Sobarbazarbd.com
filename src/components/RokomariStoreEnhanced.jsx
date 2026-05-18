@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
+import { trackAddToCart } from "@/lib/metaPixel";
 
 const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categories = [], category: categoryProp, subcategory: subcategoryProp }) => {
   const router = useRouter();
@@ -122,18 +123,29 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
       return;
     }
 
+    const unitPrice = Number(
+      product.display_price || product.selling_price || product.regular_price || 0
+    );
+
     setAddingId(product.id);
     const result = await addDropshippingToCart({
       productId: product.id,
       droplooImageId: null,
       size: "",
       color: "",
-      unitPrice: product.display_price || product.selling_price || product.regular_price,
+      unitPrice,
       quantity: 1,
     });
     setAddingId(null);
 
     if (result.success) {
+      trackAddToCart({
+        contentId: product.id,
+        contentName: product.name,
+        value: unitPrice,
+        quantity: 1,
+        product,
+      });
       toast.success("Added to cart!");
     } else {
       toast.error(result.error || "Failed to add to cart");
@@ -203,11 +215,23 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
           </span>
         )}
 
-        <Link href={detailUrl} className="product-card__thumb flex-center">
+        <Link
+          href={detailUrl}
+          className="product-card__thumb flex-center d-block position-relative overflow-hidden rounded-8 bg-gray-50"
+          style={{ height: 220 }}
+        >
           <img
             src={imageSrc}
             alt={product.name}
+            loading="lazy"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              padding: "8px",
+            }}
             onError={(e) => {
+              e.currentTarget.onerror = null;
               e.currentTarget.src = "/assets/images/thumbs/product-img1.png";
             }}
           />

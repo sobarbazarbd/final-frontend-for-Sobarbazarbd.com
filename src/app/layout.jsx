@@ -38,9 +38,126 @@ const quicksand = Quicksand({
   variable: "--font-quicksand",
 });
 
+const SITE_URL = "https://sobarbazarbd.com";
+const SITE_NAME = "SobarbazarBD";
+const SITE_DESCRIPTION =
+  "SobarbazarBD - Bangladesh's trusted online shopping marketplace. Shop fashion, electronics, exclusive products, home & kitchen, and more with fast delivery across Bangladesh.";
+
 export const metadata = {
-  title: "SobazarBd - Online Shopping Complex",
-  description: "SobazarBd - Online Shopping Complex",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} - Online Shopping Marketplace in Bangladesh`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "online shopping bangladesh",
+    "sobarbazar",
+    "sobarbazarbd",
+    "ecommerce bangladesh",
+    "rakamari",
+    "exclusive products bd",
+    "fashion bd",
+    "electronics bd",
+    "home delivery bangladesh",
+  ],
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} - Online Shopping Marketplace in Bangladesh`,
+    description: SITE_DESCRIPTION,
+    locale: "en_BD",
+    images: [
+      {
+        url: "/assets/images/logo/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: SITE_NAME,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} - Online Shopping Marketplace in Bangladesh`,
+    description: SITE_DESCRIPTION,
+    images: ["/assets/images/logo/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: ["Sobarbazar BD", "Sobarbazar"],
+  url: SITE_URL,
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${SITE_URL}/shop?search={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  name: SITE_NAME,
+  legalName: "SobarbazarBD",
+  url: SITE_URL,
+  logo: `${SITE_URL}/assets/images/logo/logo.png`,
+  description: SITE_DESCRIPTION,
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "BD",
+  },
+  sameAs: [
+    "https://www.facebook.com/sobarbazarbd",
+    "https://www.instagram.com/sobarbazarbd",
+  ],
+};
+
+const siteNavigationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  itemListElement: [
+    { "@type": "SiteNavigationElement", position: 1, name: "Home", url: `${SITE_URL}/` },
+    { "@type": "SiteNavigationElement", position: 2, name: "Exclusive", url: `${SITE_URL}/exclusive` },
+    { "@type": "SiteNavigationElement", position: 3, name: "Shop", url: `${SITE_URL}/shop` },
+    { "@type": "SiteNavigationElement", position: 4, name: "Store", url: `${SITE_URL}/vendor` },
+    { "@type": "SiteNavigationElement", position: 5, name: "RAKAMARI", url: `${SITE_URL}/rokomari` },
+    { "@type": "SiteNavigationElement", position: 6, name: "Blog", url: `${SITE_URL}/blog` },
+    { "@type": "SiteNavigationElement", position: 7, name: "About Us", url: `${SITE_URL}/about-us` },
+    { "@type": "SiteNavigationElement", position: 8, name: "Contact Us", url: `${SITE_URL}/contact` },
+    { "@type": "SiteNavigationElement", position: 9, name: "Become a Seller", url: `${SITE_URL}/become-seller` },
+  ],
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 const API_BASE = "https://api.hetdcl.com/api/v1.0";
@@ -98,8 +215,29 @@ export default async function RootLayout({ children }) {
   }
 
   return (
-    <html lang="en" className={`${inter.variable} ${quicksand.variable}`}>
+    <html lang="en" className={`${inter.variable} ${quicksand.variable}`} suppressHydrationWarning>
       <head>
+        {/* Remove browser-extension injected attributes before React hydration */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var a=document.querySelectorAll('[bis_skin_checked]');for(var i=0;i<a.length;i++){a[i].removeAttribute('bis_skin_checked');}}catch(e){}})();`,
+          }}
+        />
+        {/* JSON-LD structured data: helps Google understand the site, enables sitelinks search box, sitelinks */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationJsonLd) }}
+        />
+        {/* Google Search Console verification — replace VERIFICATION_CODE with your actual code */}
+        {/* <meta name="google-site-verification" content="VERIFICATION_CODE" /> */}
         {/* Google Tag Manager (Stape) */}
         <Script
           id="gtm-stape-script"

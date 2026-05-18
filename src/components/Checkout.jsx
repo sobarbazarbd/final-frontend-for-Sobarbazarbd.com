@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
-import { trackPurchase } from "@/lib/metaPixel";
+import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
@@ -115,6 +115,60 @@ const Checkout = () => {
   const total = subtotal + exclusiveSubtotal + shippingCharge;
   const totalItems = cartItems.length + dropshippingItems.length;
 
+  /* ─── Build Pixel content list (covers both regular + dropshipping) ─── */
+  const buildPixelContents = () => {
+    const regular = cartItems
+      .map((item) => {
+        const quantity = Number(item.quantity) || 1;
+        const lineTotal = Number(item.discounted_price || item.total_price || 0);
+        return {
+          product: item.product,
+          variant: item.variant,
+          quantity,
+          itemPrice: quantity ? lineTotal / quantity : lineTotal,
+        };
+      })
+      .filter((entry) => entry.product || entry.variant);
+
+    const exclusive = dropshippingItems
+      .map((item) => {
+        const quantity = Number(item.quantity) || 1;
+        const lineTotal = parseFloat(item.subtotal) || 0;
+        const productId = item.product_id || item.product?.id || item.id;
+        return {
+          contentId: productId ? String(productId) : null,
+          product: item.product || {
+            id: productId,
+            name: item.product_name,
+            sku: item.product_code,
+          },
+          variant: item.droploo_image_id
+            ? { sku: `droploo-${item.droploo_image_id}` }
+            : undefined,
+          quantity,
+          itemPrice: quantity ? lineTotal / quantity : lineTotal,
+        };
+      })
+      .filter((entry) => entry.contentId || entry.product);
+
+    return [...regular, ...exclusive];
+  };
+
+  /* ─── Fire InitiateCheckout once when checkout page loads with items ─── */
+  const [icFired, setIcFired] = useState(false);
+  useEffect(() => {
+    if (icFired) return;
+    if (totalItems === 0) return;
+    const contents = buildPixelContents();
+    if (!contents.length) return;
+    trackInitiateCheckout({
+      contents,
+      value: total,
+      numItems: contents.reduce((sum, c) => sum + (Number(c.quantity) || 1), 0),
+    });
+    setIcFired(true);
+  }, [totalItems, total, icFired]);
+
   const handleInputChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -175,20 +229,8 @@ const Checkout = () => {
         selectedDelivery
       );
       if (result.success) {
-        // Track Purchase for Facebook catalogue matching
-        const purchaseContents = cartItems
-          .map((item) => {
-            const quantity = item.quantity || 1;
-            const lineTotal = Number(item.discounted_price || item.total_price || 0);
-
-            return {
-              product: item.product,
-              variant: item.variant,
-              quantity,
-              itemPrice: quantity ? lineTotal / quantity : lineTotal,
-            };
-          })
-          .filter((item) => item.product || item.variant);
+        // Track Purchase for Facebook catalogue matching (covers both regular + dropshipping)
+        const purchaseContents = buildPixelContents();
 
         if (purchaseContents.length > 0) {
           trackPurchase({
