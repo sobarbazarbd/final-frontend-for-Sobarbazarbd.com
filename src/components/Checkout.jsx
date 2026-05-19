@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
+import { pushBeginCheckout } from "@/lib/dataLayer";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
@@ -154,6 +155,33 @@ const Checkout = () => {
     return [...regular, ...exclusive];
   };
 
+  /* ─── Build GTM dataLayer items (covers both regular + dropshipping) ─── */
+  const buildDataLayerItems = () => {
+    const regular = cartItems.map((item) => {
+      const qty = Number(item.quantity) || 1;
+      const lineTotal = Number(item.discounted_price || item.total_price || 0);
+      return {
+        id: item.product?.id ?? item.id,
+        name: item.product?.name || "",
+        price: qty ? lineTotal / qty : lineTotal,
+        quantity: qty,
+        category: item.product?.category?.name || item.product?.short_description || "",
+      };
+    });
+    const exclusive = dropshippingItems.map((item) => {
+      const qty = Number(item.quantity) || 1;
+      const lineTotal = parseFloat(item.subtotal) || 0;
+      return {
+        id: item.product_id || item.product?.id || item.id,
+        name: item.product_name || item.product?.name || "",
+        price: qty ? lineTotal / qty : lineTotal,
+        quantity: qty,
+        category: item.size || item.color || "",
+      };
+    });
+    return [...regular, ...exclusive].filter((i) => i.id != null);
+  };
+
   /* ─── Fire InitiateCheckout once when checkout page loads with items ─── */
   const [icFired, setIcFired] = useState(false);
   useEffect(() => {
@@ -165,6 +193,10 @@ const Checkout = () => {
       contents,
       value: total,
       numItems: contents.reduce((sum, c) => sum + (Number(c.quantity) || 1), 0),
+    });
+    pushBeginCheckout({
+      items: buildDataLayerItems(),
+      value: subtotal + exclusiveSubtotal,
     });
     setIcFired(true);
   }, [totalItems, total, icFired]);
@@ -242,6 +274,43 @@ const Checkout = () => {
             ),
           });
         }
+
+        // Stash GTM purchase payload for order-success page to fire `purchase` dataLayer event
+        try {
+          const orderObj = result.order || {};
+          const txId =
+            orderObj.transaction_id ||
+            orderObj.order_id ||
+            orderObj.id ||
+            orderObj.data?.id ||
+            orderObj.data?.order_id ||
+            orderObj.data?.transaction_id ||
+            orderObj.order?.id ||
+            "";
+          const payload = {
+            transactionId: String(txId || Date.now()),
+            items: buildDataLayerItems(),
+            value: total,
+            shipping: shippingCharge,
+            tax: 0,
+            newCustomer: !isAuthenticated,
+            userData: {
+              first_name:
+                (isAuthenticated ? userData?.customer?.name : formData.name)?.split(" ")?.[0] || "",
+              email:
+                (isAuthenticated ? userData?.customer?.email || userData?.email : formData.email) || "",
+              street: formData.address || "",
+              city: "",
+              region: deliveryZone === "IN" ? "BD-13" : "",
+              postal_code: "",
+              country: "BD",
+            },
+          };
+          sessionStorage.setItem("dl_purchase", JSON.stringify(payload));
+        } catch {
+          /* ignore */
+        }
+
         if (result?.order?.data?.GatewayPageURL) {
           toast.success("Redirecting to payment gateway...");
           window.location.href = result.order.data.GatewayPageURL;

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart, trackViewContent } from "@/lib/metaPixel";
+import { pushAddToCart, pushViewItem } from "@/lib/dataLayer";
 
 /* ── helpers ─────────────────────────────────────────── */
 
@@ -74,13 +75,20 @@ const ExclusiveProductDetail = ({ product }) => {
 
   useEffect(() => {
     if (!product?.id) return;
+    const viewPrice = Number(
+      product.display_price || product.selling_price || product.regular_price || 0
+    );
     trackViewContent({
       contentId: product.id,
       contentName: product.name,
-      value: Number(
-        product.display_price || product.selling_price || product.regular_price || 0
-      ),
+      value: viewPrice,
       product,
+    });
+    pushViewItem({
+      id: product.id,
+      name: product.name,
+      price: viewPrice,
+      category: product?.short_description || "",
     });
   }, [product?.id]);
 
@@ -114,6 +122,13 @@ const ExclusiveProductDetail = ({ product }) => {
               ...selectedVariant,
             }
           : undefined,
+      });
+      pushAddToCart({
+        id: product.id,
+        name: product.name,
+        price: Number(currentPrice),
+        quantity,
+        category: product?.short_description || "",
       });
       toast.success("Added to cart!");
     } else {

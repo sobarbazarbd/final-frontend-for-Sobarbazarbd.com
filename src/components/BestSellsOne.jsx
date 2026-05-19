@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
+import { pushAddToCart } from "@/lib/dataLayer";
 
 // Helper for countdown
 function getCountdownTo(startDate, endDate) {
@@ -100,6 +101,13 @@ const BestSellsOne = ({ section, data = [] }) => {
           contentName: product.name,
           value: product.default_variant?.final_price || product.default_variant?.price || 0,
           quantity: 1,
+        });
+        pushAddToCart({
+          id: product.id,
+          name: product.name,
+          price: product.default_variant?.final_price || product.default_variant?.price || 0,
+          quantity: 1,
+          category: product?.category?.name || "",
         });
         toast.success(`${product.name} added to cart!`);
       }

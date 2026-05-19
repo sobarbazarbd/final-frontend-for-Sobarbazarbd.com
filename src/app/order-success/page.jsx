@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GTMPurchaseTracker from "@/components/GTMPurchaseTracker";
 
 export const metadata = {
   title: "Order Success - SobazarBd",
@@ -8,6 +9,7 @@ export const metadata = {
 const OrderSuccessPage = () => {
   return (
     <section className="py-80">
+      <GTMPurchaseTracker />
       <div className="container container-lg">
         <div className="row justify-content-center">
           <div className="col-lg-6 text-center">

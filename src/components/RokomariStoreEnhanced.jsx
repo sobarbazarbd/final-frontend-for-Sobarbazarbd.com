@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
+import { pushAddToCart } from "@/lib/dataLayer";
 
 const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categories = [], category: categoryProp, subcategory: subcategoryProp }) => {
   const router = useRouter();
@@ -145,6 +146,13 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
         value: unitPrice,
         quantity: 1,
         product,
+      });
+      pushAddToCart({
+        id: product.id,
+        name: product.name,
+        price: unitPrice,
+        quantity: 1,
+        category: product?.short_description || "",
       });
       toast.success("Added to cart!");
     } else {

@@ -10,6 +10,7 @@ import { useAuth } from "@/context/AuthContext"; // add this import
 import toast from "react-hot-toast"; // <-- add this import
 import ProductCompare from "./ProductCompare";
 import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
+import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const API_BASE_URL =
@@ -64,11 +65,18 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   // Track ViewContent for Facebook catalogue matching
   useEffect(() => {
     if (!product?.id) return;
+    const price = selectedVariant?.final_price || selectedVariant?.price || 0;
     trackViewContent({
       product,
       variant: selectedVariant,
       contentName: product.name,
-      value: selectedVariant?.final_price || selectedVariant?.price || 0,
+      value: price,
+    });
+    pushViewItem({
+      id: product.id,
+      name: product.name,
+      price,
+      category: product?.category?.name || product?.short_description || "",
     });
   }, [product?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -258,13 +266,21 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     setAddingToCart(false);
 
     if (result.success) {
+      const unitPrice = selectedVariant?.final_price || selectedVariant?.price || 0;
       // Track AddToCart for Facebook catalogue matching
       trackAddToCart({
         product,
         variant: selectedVariant,
         contentName: product.name,
-        value: (selectedVariant?.final_price || selectedVariant?.price || 0) * quantity,
+        value: unitPrice * quantity,
         quantity,
+      });
+      pushAddToCart({
+        id: product.id,
+        name: product.name,
+        price: unitPrice,
+        quantity,
+        category: product?.category?.name || product?.short_description || "",
       });
       // Trigger fly-to-cart animation
       window.dispatchEvent(new CustomEvent("flyToCart", {
@@ -294,12 +310,20 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     const result = await addToCart(selectedVariant.id, quantity);
 
     if (result.success) {
+      const unitPrice = selectedVariant?.final_price || selectedVariant?.price || 0;
       trackAddToCart({
         product,
         variant: selectedVariant,
         contentName: product.name,
-        value: (selectedVariant?.final_price || selectedVariant?.price || 0) * quantity,
+        value: unitPrice * quantity,
         quantity,
+      });
+      pushAddToCart({
+        id: product.id,
+        name: product.name,
+        price: unitPrice,
+        quantity,
+        category: product?.category?.name || product?.short_description || "",
       });
       router.push("/checkout");
     } else {

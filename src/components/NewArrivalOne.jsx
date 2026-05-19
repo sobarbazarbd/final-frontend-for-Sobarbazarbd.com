@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
+import { pushAddToCart } from "@/lib/dataLayer";
 
 // Arrow Components
 function SampleNextArrow(props) {
@@ -151,6 +152,13 @@ const NewArrivalOne = ({ data }) => {
                     contentName: product.name,
                     value: product.default_variant?.final_price || product.default_variant?.price || price || 0,
                     quantity: 1,
+                  });
+                  pushAddToCart({
+                    id: product.id,
+                    name: product.name,
+                    price: product.default_variant?.final_price || product.default_variant?.price || price || 0,
+                    quantity: 1,
+                    category: product?.category?.name || "",
                   });
                   refreshCart();
                   // Trigger fly-to-cart animation
