@@ -1,4 +1,3 @@
-import Script from "next/script";
 import BootstrapInit from "@/helper/BootstrapInit";
 import RouteScrollToTop from "@/helper/RouteScrollToTop";
 import "./font.css";
@@ -238,37 +237,23 @@ export default async function RootLayout({ children }) {
         {/* Google Search Console verification — replace VERIFICATION_CODE with your actual code */}
         {/* <meta name="google-site-verification" content="VERIFICATION_CODE" /> */}
         {/* Google Tag Manager (Stape) */}
-        <Script
-          id="gtm-stape-script"
-          strategy="afterInteractive"
+        <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://boztcmtf.usb.stape.io/5boztcmtf.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','7=DxBQJCA3QjYhNy5QOEIkRBBJX01F');`,
           }}
         />
         {/* End Google Tag Manager (Stape) */}
-        {/* Google Tag Manager */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
+        {/* Google Tag Manager (GTM-TGCC3L8K) */}
+        <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TGCC3L8K');`,
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TGCC3L8K');`,
           }}
         />
-        {/* End Google Tag Manager */}
+        {/* End Google Tag Manager (GTM-TGCC3L8K) */}
         {/* Google Tag Manager (GTM-T93X9VNP) */}
-        <Script
-          id="gtm-t93x9vnp-script"
-          strategy="afterInteractive"
+        <script
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T93X9VNP');`,
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-T93X9VNP');`,
           }}
         />
         {/* End Google Tag Manager (GTM-T93X9VNP) */}

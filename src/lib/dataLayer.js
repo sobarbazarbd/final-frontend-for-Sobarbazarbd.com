@@ -113,6 +113,7 @@ export function pushPurchase({
     user_data: {
       first_name: userData.first_name || "",
       email: userData.email || "",
+      phone: userData.phone || "",
       street: userData.street || "",
       city: userData.city || "",
       region: userData.region || "",

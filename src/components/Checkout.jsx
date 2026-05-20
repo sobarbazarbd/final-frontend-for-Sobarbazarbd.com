@@ -299,6 +299,8 @@ const Checkout = () => {
                 (isAuthenticated ? userData?.customer?.name : formData.name)?.split(" ")?.[0] || "",
               email:
                 (isAuthenticated ? userData?.customer?.email || userData?.email : formData.email) || "",
+              phone:
+                (isAuthenticated ? userData?.customer?.phone : formData.phone) || "",
               street: formData.address || "",
               city: "",
               region: deliveryZone === "IN" ? "BD-13" : "",
