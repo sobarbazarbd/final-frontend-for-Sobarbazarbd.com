@@ -5,7 +5,6 @@ import "./font.css";
 import "./globals.scss";
 import PhosphorIconInit from "@/helper/PhosphorIconInit";
 import { Suspense } from "react";
-import MetaPixel from "@/components/MetaPixel";
 import HeaderOne from "@/components/Header/HeaderOne";
 import NewsletterOne from "@/components/NewsletterOne";
 import ShippingOne from "@/components/ShippingOne";
@@ -305,9 +304,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           />
         </noscript>
         {/* End Google Tag Manager (noscript) - GTM-T93X9VNP */}
-        <Suspense fallback={null}>
-          <MetaPixel />
-        </Suspense>
         <BootstrapInit />
         <Toaster position="top-right" />
         <PhosphorIconInit />
