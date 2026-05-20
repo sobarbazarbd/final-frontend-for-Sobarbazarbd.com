@@ -161,17 +161,15 @@ export const viewport = {
 const API_BASE = "https://api.hetdcl.com/api/v1.0";
 
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
+  const timeout = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("timeout")), timeoutMs)
+  );
   try {
-    const res = await fetch(url, { ...options, signal: controller.signal });
+    const res = await Promise.race([fetch(url, options), timeout]);
     if (!res.ok) return null;
     return await res.json();
   } catch {
     return null;
-  } finally {
-    clearTimeout(timer);
   }
 }
 
