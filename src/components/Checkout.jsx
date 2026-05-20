@@ -160,12 +160,17 @@ const Checkout = () => {
     const regular = cartItems.map((item) => {
       const qty = Number(item.quantity) || 1;
       const lineTotal = Number(item.discounted_price || item.total_price || 0);
+      const name =
+        item.product?.name ||
+        item.variant?.product_name ||
+        item.product_name ||
+        "";
       return {
-        id: item.product?.id ?? item.id,
-        name: item.product?.name || "",
+        id: item.product?.id ?? item.variant?.product ?? item.id,
+        name,
         price: qty ? lineTotal / qty : lineTotal,
         quantity: qty,
-        category: item.product?.category?.name || item.product?.short_description || "",
+        category: item.product?.category?.name || "",
       };
     });
     const exclusive = dropshippingItems.map((item) => {

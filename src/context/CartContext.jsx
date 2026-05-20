@@ -87,6 +87,7 @@ export const CartProvider = ({ children }) => {
       // Build variant_id → product map from products API
       let variantProductMap = {};
       let productNameMap = {};
+      let productIdMap = {};
       if (productsResponse.ok) {
         const productsResult = await productsResponse.json();
         const products = productsResult.data?.results || productsResult.results || [];
@@ -98,6 +99,10 @@ export const CartProvider = ({ children }) => {
             slug: p.slug || "",
             image: featureImg?.image || null,
           };
+          // Map by product id for direct lookup
+          if (p.id) {
+            productIdMap[p.id] = productInfo;
+          }
           // Map each variant id to this product (from detail API's variants array)
           if (p.variants && Array.isArray(p.variants)) {
             for (const v of p.variants) {
@@ -130,6 +135,11 @@ export const CartProvider = ({ children }) => {
         const variantId = item.variant?.id;
         let productInfo = variantProductMap[variantId];
 
+        // Fallback: look up by product id
+        if (!productInfo && item.product?.id) {
+          productInfo = productIdMap[item.product.id];
+        }
+
         // Fallback: try matching by variant name (variant name often contains product name)
         if (!productInfo && item.variant?.name) {
           const variantName = item.variant.name.toLowerCase();
@@ -143,11 +153,13 @@ export const CartProvider = ({ children }) => {
 
         const enriched = { ...item };
 
-        // Add product info if not present
+        // Add or fill missing product info
         if (!enriched.product && productInfo) {
           enriched.product = { id: productInfo.id, name: productInfo.name, slug: productInfo.slug };
-        } else if (enriched.product && !enriched.product.id && productInfo?.id) {
-          enriched.product = { ...enriched.product, id: productInfo.id };
+        } else if (enriched.product && productInfo) {
+          if (!enriched.product.id) enriched.product = { ...enriched.product, id: productInfo.id };
+          if (!enriched.product.name) enriched.product = { ...enriched.product, name: productInfo.name };
+          if (!enriched.product.slug) enriched.product = { ...enriched.product, slug: productInfo.slug };
         }
 
         // If variant has no image, use product feature image
