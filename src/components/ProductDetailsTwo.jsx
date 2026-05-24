@@ -6,42 +6,25 @@ import { useRouter } from "next/navigation";
 import { ProductCard } from "./ProductTabSection";
 import dynamic from "next/dynamic";
 import { useCart } from "@/context/CartContext";
-import { useAuth } from "@/context/AuthContext"; // add this import
-import toast from "react-hot-toast"; // <-- add this import
+import { useAuth } from "@/context/AuthContext";
+import toast from "react-hot-toast";
 import ProductCompare from "./ProductCompare";
 import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
 import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com/api/v1.0";
 
+// WhatsApp / Call number used in the buy-bar
+const WA_NUMBER = "8801348080750";
+const CALL_NUMBER = "01348080750";
+
 const ProductDetailsTwo = ({ product, discountText }) => {
-  const [timeLeft, setTimeLeft] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-
-  useEffect(() => {
-    const loadCountdown = async () => {
-      const { getCountdown } = await import("../helper/Countdown");
-      setTimeLeft(getCountdown());
-    };
-    loadCountdown();
-    const interval = setInterval(() => {
-      loadCountdown();
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-  // Images
+  // ---------- variant + image state ----------
   const productImages = product?.images?.length
     ? product.images.map((img) => img.image)
     : ["/assets/images/thumbs/product-details-two-thumb1.png"];
 
-  // Variant selection state
   const [selectedVariantId, setSelectedVariantId] = useState(
     product?.variants?.find((v) => v.is_default)?.id ||
       product?.variants?.[0]?.id
@@ -50,19 +33,30 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     (v) => v.id === selectedVariantId
   );
 
-  // Main image state - update when variant changes
   const [mainImage, setMainImage] = useState(
     selectedVariant?.image || productImages[0]
   );
 
-  // Update main image when variant changes
   useEffect(() => {
     if (selectedVariant?.image) {
       setMainImage(selectedVariant.image);
     }
   }, [selectedVariantId, selectedVariant]);
 
-  // Track ViewContent for Facebook catalogue matching
+  // Inject Bengali + display fonts once
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (!document.getElementById("pdv2-fonts")) {
+      const link = document.createElement("link");
+      link.id = "pdv2-fonts";
+      link.rel = "stylesheet";
+      link.href =
+        "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap";
+      document.head.appendChild(link);
+    }
+  }, []);
+
+  // ---------- Pixel/GA tracking ----------
   useEffect(() => {
     if (!product?.id) return;
     const price = selectedVariant?.final_price || selectedVariant?.price || 0;
@@ -90,15 +84,6 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     }
   }
 
-  const settingsThumbs = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 4,
-    slidesToScroll: 1,
-    focusOnSelect: true,
-  };
-
   const router = useRouter();
   const { addToCart, loading: cartLoading } = useCart();
   const { user } = useAuth();
@@ -106,7 +91,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   const [addingToCart, setAddingToCart] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
 
-  // Reviews state
+  // ---------- Reviews ----------
   const [reviews, setReviews] = useState([]);
   const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState({
@@ -114,17 +99,12 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     total: 0,
     distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
   });
-  const [reviewForm, setReviewForm] = useState({
-    rating: 5,
-    comment: "",
-  });
+  const [reviewForm, setReviewForm] = useState({ rating: 5, comment: "" });
   const [submittingReview, setSubmittingReview] = useState(false);
 
-  // Fetch reviews
   useEffect(() => {
     const fetchReviews = async () => {
       if (!product?.id) return;
-
       try {
         const res = await fetch(
           `${API_BASE_URL}/api/v1.0/customers/products/${product.id}/reviews/`
@@ -133,8 +113,6 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           const data = await res.json();
           const reviewsList = Array.isArray(data) ? data : data.data || [];
           setReviews(reviewsList);
-
-          // Calculate stats
           if (reviewsList.length > 0) {
             const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
             let totalRating = 0;
@@ -155,22 +133,19 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         setReviewsLoading(false);
       }
     };
-
     fetchReviews();
   }, [product?.id]);
 
-  // Submit review handler
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!user) {
-      toast.error("Please login to submit a review");
+      toast.error("রিভিউ দিতে অনুগ্রহ করে লগইন করুন");
       return;
     }
     if (!reviewForm.comment.trim()) {
-      toast.error("Please write a review comment");
+      toast.error("রিভিউ লিখুন");
       return;
     }
-
     setSubmittingReview(true);
     try {
       const token = localStorage.getItem("access_token");
@@ -185,73 +160,73 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           body: JSON.stringify({
             rating: reviewForm.rating,
             comment: reviewForm.comment,
-            orderitem_id: 0, // This needs a valid order item ID - see note below
+            orderitem_id: 0,
           }),
         }
       );
-
       if (res.ok) {
         const newReview = await res.json();
         setReviews((prev) => [newReview, ...prev]);
         setReviewForm({ rating: 5, comment: "" });
-        toast.success("Review submitted successfully!");
+        toast.success("রিভিউ সফলভাবে যুক্ত হয়েছে!");
       } else {
         const errorData = await res.json();
         toast.error(
           errorData?.detail ||
             errorData?.non_field_errors?.[0] ||
-            "You can only review products you have purchased and received"
+            "আপনি যে পণ্য কিনেছেন এবং পেয়েছেন কেবল সেটিরই রিভিউ দিতে পারবেন"
         );
       }
     } catch (err) {
-      console.error("Error submitting review:", err);
-      toast.error("Failed to submit review");
+      toast.error("রিভিউ জমা দেওয়া যায়নি");
     } finally {
       setSubmittingReview(false);
     }
   };
 
-  // Helper to render stars
-  const renderStars = (rating, size = "text-15") => {
+  // ---------- Star helper ----------
+  const renderStars = (rating, sizePx = 16) => {
+    const r = Number(rating) || 0;
     return Array(5)
       .fill(0)
       .map((_, i) => (
         <span
           key={i}
-          className={`${size} fw-medium ${
-            i < rating ? "text-warning-600" : "text-gray-400"
-          } d-flex`}
+          style={{
+            color: i < Math.round(r) ? "#F59E0B" : "#E5D9C5",
+            fontSize: `${sizePx}px`,
+            display: "inline-flex",
+          }}
         >
           <i className="ph-fill ph-star" />
         </span>
       ));
   };
 
-  // Helper to format date
   const formatDate = (dateStr) => {
+    if (!dateStr) return "";
     const date = new Date(dateStr);
     const now = new Date();
     const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return "Today";
-    if (diffDays === 1) return "Yesterday";
-    if (diffDays < 7) return `${diffDays} days ago`;
+    if (diffDays === 0) return "আজ";
+    if (diffDays === 1) return "গতকাল";
+    if (diffDays < 7) return `${diffDays} দিন আগে`;
     return date.toLocaleDateString();
   };
 
+  // ---------- Cart / Buy handlers ----------
   const handleAddToCart = async (e) => {
     if (!selectedVariant) {
-      toast.error("Please select a variant");
+      toast.error("একটি ভেরিয়েন্ট নির্বাচন করুন");
       return;
     }
-
     if (quantity > selectedVariant.available_stock) {
       toast.error(
-        `Only ${selectedVariant.available_stock} items available in stock`
+        `স্টকে শুধু ${selectedVariant.available_stock} পিস আছে`
       );
       return;
     }
 
-    // Capture position before async call
     let flyStartX = window.innerWidth - 40;
     let flyStartY = window.innerHeight / 2;
     if (e?.currentTarget) {
@@ -259,15 +234,17 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       flyStartX = btnRect.left + btnRect.width / 2;
       flyStartY = btnRect.top;
     }
-    const flyImage = product?.images?.[0]?.image || "/assets/images/thumbs/product-two-img1.png";
+    const flyImage =
+      product?.images?.[0]?.image ||
+      "/assets/images/thumbs/product-two-img1.png";
 
     setAddingToCart(true);
     const result = await addToCart(selectedVariant.id, quantity);
     setAddingToCart(false);
 
     if (result.success) {
-      const unitPrice = selectedVariant?.final_price || selectedVariant?.price || 0;
-      // Track AddToCart for Facebook catalogue matching
+      const unitPrice =
+        selectedVariant?.final_price || selectedVariant?.price || 0;
       trackAddToCart({
         product,
         variant: selectedVariant,
@@ -282,35 +259,34 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         quantity,
         category: product?.category?.name || product?.short_description || "",
       });
-      // Trigger fly-to-cart animation
-      window.dispatchEvent(new CustomEvent("flyToCart", {
-        detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY }
-      }));
-      toast.success("Item added to cart successfully!");
+      window.dispatchEvent(
+        new CustomEvent("flyToCart", {
+          detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY },
+        })
+      );
+      toast.success("কার্টে যুক্ত হয়েছে!");
       setQuantity(1);
     } else {
-      toast.error(result.error || "Failed to add item to cart");
+      toast.error(result.error || "কার্টে যুক্ত করা যায়নি");
     }
   };
 
   const handleBuyNow = async () => {
     if (!selectedVariant) {
-      toast.error("Please select a variant");
+      toast.error("একটি ভেরিয়েন্ট নির্বাচন করুন");
       return;
     }
-
     if (quantity > selectedVariant.available_stock) {
       toast.error(
-        `Only ${selectedVariant.available_stock} items available in stock`
+        `স্টকে শুধু ${selectedVariant.available_stock} পিস আছে`
       );
       return;
     }
-
     setBuyingNow(true);
     const result = await addToCart(selectedVariant.id, quantity);
-
     if (result.success) {
-      const unitPrice = selectedVariant?.final_price || selectedVariant?.price || 0;
+      const unitPrice =
+        selectedVariant?.final_price || selectedVariant?.price || 0;
       trackAddToCart({
         product,
         variant: selectedVariant,
@@ -327,44 +303,8 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       });
       router.push("/checkout");
     } else {
-      toast.error(result.error || "Failed to add item to cart");
+      toast.error(result.error || "কার্টে যুক্ত করা যায়নি");
       setBuyingNow(false);
-    }
-  };
-
-  // Add to wishlist handler
-  const handleAddToWishlist = async () => {
-    if (!user) {
-      toast.error("Please login to add to wishlist");
-      return;
-    }
-    if (!product?.id) {
-      toast.error("Invalid product");
-      return;
-    }
-    try {
-      const token = localStorage.getItem("access_token");
-      const res = await fetch(`${API_BASE_URL}/api/v1.0/customers/favorite-products/`, {
-        method: "POST",
-        headers: {
-          Authorization: `JWT ${token}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          product: product.id,
-          is_favorite: true,
-        }),
-      });
-      if (res.ok) {
-        toast.success("Added to wishlist!");
-      } else {
-        const data = await res.json();
-        toast.error(
-          data?.product?.[0] || data?.detail || "Already in wishlist or failed"
-        );
-      }
-    } catch (err) {
-      toast.error("Failed to add to wishlist");
     }
   };
 
@@ -373,716 +313,1398 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       setQuantity(quantity + 1);
     }
   };
-
   const decrementQuantity = () => {
-    if (quantity > 1) {
-      setQuantity(quantity - 1);
-    }
+    if (quantity > 1) setQuantity(quantity - 1);
   };
 
+  // ---------- Derived display values ----------
+  const finalPrice = selectedVariant?.final_price ?? selectedVariant?.price ?? 0;
+  const regularPrice = selectedVariant?.price ?? 0;
+  const hasDiscount =
+    regularPrice && finalPrice && Number(regularPrice) > Number(finalPrice);
+  const saveAmount = hasDiscount ? Number(regularPrice) - Number(finalPrice) : 0;
+  const discountPct = hasDiscount
+    ? Math.round((saveAmount / Number(regularPrice)) * 100)
+    : 0;
+
+  const stockLeft = selectedVariant?.available_stock ?? 0;
+  const lowStock = stockLeft > 0 && stockLeft <= 50;
+  const soldCount =
+    product?.sold_count ??
+    product?.total_orders ??
+    product?.orders_count ??
+    null;
+
+  const categoryName =
+    product?.category?.name || product?.category_name || "Product";
+
+  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    `আসসালামু আলাইকুম, আমি "${product?.name || ""}" সম্পর্কে জানতে চাই।`
+  )}`;
+
   return (
-    <section className="product-details py-80">
-      <div className="container container-lg">
-        <div className="row gy-4">
-          <div className="col-lg-9">
-            <div className="row gy-4">
-              <div className="col-md-6">
-                <div className="product-details__left">
-                  <div className="product-details__thumb-slider border border-gray-100 rounded-16">
-                    <div className="">
-                      <div className="product-details__thumb flex-center h-100">
-                        <img src={mainImage} alt="Main Product" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-24">
-                    <div className="product-details__images-slider">
-                      <Slider {...settingsThumbs}>
-                        {productImages.map((image, index) => (
-                          <div
-                            className="center max-w-120 max-h-120 h-100 flex-center border border-gray-100 rounded-16 p-8"
-                            key={index}
-                            onClick={() => setMainImage(image)}
-                          >
-                            <img
-                              className="thum"
-                              src={image}
-                              alt={`Thumbnail ${index}`}
-                            />
-                          </div>
-                        ))}
-                      </Slider>
-                    </div>
-                  </div>
-                </div>
+    <section className="pdv2">
+      <div className="pdv2-wrap">
+        {/* Inline breadcrumb */}
+        <div className="pdv2-crumb">
+          <Link href="/">Home</Link> ›{" "}
+          {product?.category?.slug ? (
+            <Link href={`/category/${product.category.slug}`}>
+              {categoryName}
+            </Link>
+          ) : (
+            <span>{categoryName}</span>
+          )}{" "}
+          › <b>{product?.name}</b>
+        </div>
+
+        {/* ====== MAIN GRID ====== */}
+        <div className="pdv2-grid">
+          {/* ---------- GALLERY ---------- */}
+          <div className="pdv2-gallery">
+            <div className="pdv2-mainimg">
+              {hasDiscount && (
+                <span className="pdv2-badge-off">−{discountPct}%</span>
+              )}
+              <span className="pdv2-badge-cod">ক্যাশ অন ডেলিভারি ✓</span>
+              <img src={mainImage} alt={product?.name || "product"} />
+            </div>
+
+            {productImages.length > 1 && (
+              <div className="pdv2-thumbs">
+                {productImages.slice(0, 5).map((image, index) => (
+                  <button
+                    type="button"
+                    key={index}
+                    onClick={() => setMainImage(image)}
+                    className={`pdv2-thumb ${mainImage === image ? "active" : ""}`}
+                    aria-label={`thumbnail ${index + 1}`}
+                  >
+                    <img src={image} alt={`thumb-${index}`} />
+                  </button>
+                ))}
               </div>
-              <div className="col-md-6">
-                <div className="product-details__content">
-                  <div className="flex-center mb-24 flex-wrap gap-16 bg-color-one rounded-8 py-16 px-24 position-relative z-1">
-                    <img
-                      src="/assets/images/bg/details-offer-bg.png"
-                      alt=""
-                      className="position-absolute inset-block-start-0 inset-inline-start-0 w-100 h-100 z-n1"
-                    />
-                    <div className="flex-align gap-16">
-                      <span className="text-white text-sm">Special Offer:</span>
-                    </div>
-                    <div className="countdown" id="countdown11">
-                      <ul className="countdown-list flex-align flex-wrap">
-                        <li className="countdown-list__item text-heading flex-align gap-4 text-xs fw-medium w-28 h-28 rounded-4 border border-main-600 p-0 flex-center">
-                          {timeLeft.days}
-                          <span className="days" />
-                        </li>
-                        <li className="countdown-list__item text-heading flex-align gap-4 text-xs fw-medium w-28 h-28 rounded-4 border border-main-600 p-0 flex-center">
-                          {timeLeft.hours}
-                          <span className="hours" />
-                        </li>
-                        <li className="countdown-list__item text-heading flex-align gap-4 text-xs fw-medium w-28 h-28 rounded-4 border border-main-600 p-0 flex-center">
-                          {timeLeft.minutes}
-                          <span className="minutes" />
-                        </li>
-                        <li className="countdown-list__item text-heading flex-align gap-4 text-xs fw-medium w-28 h-28 rounded-4 border border-main-600 p-0 flex-center">
-                          {timeLeft.seconds}
-                          <span className="seconds" />
-                        </li>
-                      </ul>
-                    </div>
-                    <span className="text-white text-xs">
-                      Remains untill the end of the offer
-                    </span>
-                  </div>
-                  <h5 className="mb-12">{product?.name}</h5>
-                  {/* Variant Selector - Enhanced */}
-                  {product?.variants?.length > 0 && (
-                    <div className="mb-24">
-                      <label className="fw-semibold mb-12 d-block text-lg">
-                        Select Variant:
-                      </label>
-                      <div className="d-flex flex-wrap jus gap-12">
-                        {product.variants.map((variant) => {
-                          const isSelected = selectedVariantId === variant.id;
-                          let variantAttrs = {};
-                          try {
-                            variantAttrs = JSON.parse(variant.attributes.replace(/'/g, '"'));
-                          } catch {}
+            )}
+          </div>
 
-                          return (
-                            <div
-                              key={variant.id}
-                              onClick={() => setSelectedVariantId(variant.id)}
-                              className={`border rounded-12 p-12 cursor-pointer transition-all ${
-                                isSelected
-                                  ? 'border-main-600 bg-main-50 shadow-sm'
-                                  : 'border-gray-200 hover:border-main-400'
-                              }`}
-                              style={{ minWidth: 'clamp(110px, 30vw, 140px)', cursor: 'pointer' }}
-                            >
-                              {/* Variant Image */}
-                              {variant.image && (
-                                <div className="mb-8 text-center">
-                                  <img
-                                    src={variant.image}
-                                    alt={variant.name}
-                                    className="rounded-8"
-                                    style={{
-                                      width: '60px',
-                                      height: '60px',
-                                      objectFit: 'cover',
-                                      border: isSelected ? '2px solid #299E60' : '1px solid #e5e7eb'
-                                    }}
-                                  />
-                                </div>
-                              )}
+          {/* ---------- INFO ---------- */}
+          <div className="pdv2-info">
+            <span className="pdv2-pill">
+              <i className="ph-fill ph-shield-check" />
+              {categoryName} • ১০০% অরিজিনাল
+            </span>
 
-                              {/* Variant Name */}
-                              <div className={`fw-semibold mb-4 text-sm ${isSelected ? 'text-main-600' : 'text-gray-900'}`}>
-                                {variant.name}
-                              </div>
+            <h1 className="pdv2-title">{product?.name}</h1>
 
-                              {/* Attributes */}
-                              {Object.keys(variantAttrs).length > 0 && (
-                                <div className="text-xs text-gray-600 mb-6">
-                                  {Object.entries(variantAttrs).map(([k, v], idx) => (
-                                    <div key={idx}>
-                                      <span className="fw-medium">{k}:</span> {v}
-                                    </div>
-                                  ))}
-                                </div>
-                              )}
+            <div className="pdv2-ratingrow">
+              <span className="pdv2-stars">
+                {renderStars(product?.rating || 0)}
+              </span>
+              <span className="pdv2-rv">
+                {product?.rating ? Number(product.rating).toFixed(1) : "0.0"} (
+                {product?.review_count || reviewStats.total || 0} রিভিউ)
+              </span>
+              {soldCount ? (
+                <span className="pdv2-sold">🔥 {soldCount}+ বিক্রি হয়েছে</span>
+              ) : null}
+            </div>
 
-                              {/* Price */}
-                              <div className={`fw-bold text-sm ${isSelected ? 'text-main-600' : 'text-gray-700'}`}>
-                                ৳{variant.final_price || variant.price}
-                              </div>
+            {product?.short_description ? (
+              <div className="pdv2-tagline">{product.short_description}</div>
+            ) : null}
 
-                              {/* Stock indicator */}
-                              <div className={`text-xs mt-4 ${variant.available_stock > 0 ? 'text-success-600' : 'text-danger-600'}`}>
-                                {variant.available_stock > 0 ? `${variant.available_stock} in stock` : 'Out of stock'}
-                              </div>
+            {/* Price */}
+            <div className="pdv2-pricebox">
+              <span className="pdv2-price-now">৳{finalPrice}</span>
+              {hasDiscount && (
+                <>
+                  <span className="pdv2-price-old">৳{regularPrice}</span>
+                  <span className="pdv2-price-save">
+                    ৳{saveAmount} সাশ্রয়
+                  </span>
+                </>
+              )}
+            </div>
 
-                              {/* Selected indicator */}
-                              {isSelected && (
-                                <div className="mt-8 text-center">
-                                  <i className="ph-fill ph-check-circle text-main-600" style={{fontSize: '18px'}}></i>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                  <div className="flex-align flex-wrap gap-12">
-                    <div className="flex-align gap-12 flex-wrap">
-                      <div className="flex-align gap-8">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <span
-                            key={star}
-                            className={`text-15 fw-medium d-flex ${
-                              star <= Math.floor(product.rating || 0)
-                                ? 'text-warning-600'
-                                : 'text-gray-300'
-                            }`}
-                          >
-                            <i className="ph-fill ph-star" />
-                          </span>
-                        ))}
-                      </div>
-                      <span className="text-sm fw-medium text-neutral-600">
-                        {product.rating ? product.rating.toFixed(1) : '0.0'} Star Rating
-                      </span>
-                      <span className="text-sm fw-medium text-gray-500">
-                        ({product.review_count >= 1000
-                          ? `${(product.review_count / 1000).toFixed(1)}k`
-                          : product.review_count || 0})
-                      </span>
-                    </div>
-                    <span className="text-sm fw-medium text-gray-500">|</span>
-                    <span className="text-gray-900">
-                      <span className="text-gray-400">SKU:</span>{" "}
-                      {selectedVariant?.sku || ""}
-                    </span>
-                  </div>
-                  <span className="mt-32 pt-32 text-gray-700 border-top border-gray-100 d-block" />
-                  <p className="text-gray-700">{product?.short_description}</p>
-                  {/* Show attributes if present */}
-                  {Object.keys(attributes).length > 0 && (
-                    <div className="mb-12">
-                      <span className="fw-semibold">Attributes:</span>{" "}
-                      {Object.entries(attributes).map(([k, v]) => (
-                        <span key={k} className="badge bg-light text-dark me-2">
-                          {k}: {v}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div className="my-32 flex-align gap-16 flex-wrap">
-                    <div className="flex-align gap-8">
-                      {/* Fix: Render discountText instead of object */}
-                      {discountText && (
-                        <div className="flex-align gap-8 text-main-two-600">
-                          <i className="ph-fill ph-seal-percent text-xl" />
-                          {discountText}
+            {/* Variants */}
+            {product?.variants?.length > 1 && (
+              <>
+                <div className="pdv2-label">
+                  📦 ভেরিয়েন্ট বেছে নিন
+                </div>
+                <div className="pdv2-variants">
+                  {product.variants.map((variant) => {
+                    let vAttrs = {};
+                    try {
+                      vAttrs = JSON.parse(
+                        (variant.attributes || "{}").replace(/'/g, '"')
+                      );
+                    } catch {}
+                    const isSel = selectedVariantId === variant.id;
+                    return (
+                      <button
+                        type="button"
+                        key={variant.id}
+                        className={`pdv2-var ${isSel ? "sel" : ""}`}
+                        onClick={() => setSelectedVariantId(variant.id)}
+                      >
+                        <div className="vt">{variant.name}</div>
+                        <div className="vp">
+                          ৳{variant.final_price ?? variant.price}
                         </div>
-                      )}
-                      <h6 className="mb-0">৳{selectedVariant?.final_price}</h6>
-                    </div>
-                    <div className="flex-align gap-8">
-                      <span className="text-gray-700">Regular Price</span>
-                      <h6 className="text-xl text-gray-400 mb-0 fw-medium">
-                        {selectedVariant?.price
-                          ? `৳${selectedVariant.price}`
-                          : ""}
-                      </h6>
-                    </div>
-                  </div>
-                  {/* Stock info */}
-                  <div className="mb-8 text-sm text-gray-700">
-                    <span className="fw-medium">
-                      Stock: {selectedVariant?.stock} /{" "}
-                      {selectedVariant?.available_stock}
-                    </span>
-                  </div>
-                  <div className="my-32 flex-align gap-16 flex-wrap">
-                    <Link
-                      href="#"
-                      className="px-12 py-8 text-sm rounded-8 flex-align gap-8 text-gray-900 border border-gray-200 hover-border-main-600 hover-text-main-600"
-                    >
-                      Security &amp; Privacy
-                      <i className="ph ph-caret-right" />
-                    </Link>
-                  </div>
+                        {Object.keys(vAttrs).length > 0 && (
+                          <div className="vsub">
+                            {Object.entries(vAttrs)
+                              .map(([k, v]) => `${v}`)
+                              .join(" • ")}
+                          </div>
+                        )}
+                        {variant.available_stock === 0 && (
+                          <div className="vsub vout">স্টক নেই</div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+
+            {/* Quantity + Stock left */}
+            <div className="pdv2-qtyrow">
+              <div className="pdv2-qty">
+                <button
+                  type="button"
+                  onClick={decrementQuantity}
+                  disabled={quantity <= 1}
+                  aria-label="decrease"
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  value={quantity}
+                  min={1}
+                  max={stockLeft || 1}
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value) || 1;
+                    if (val >= 1 && val <= stockLeft) setQuantity(val);
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={incrementQuantity}
+                  disabled={quantity >= stockLeft}
+                  aria-label="increase"
+                >
+                  +
+                </button>
+              </div>
+              {stockLeft > 0 ? (
+                lowStock ? (
+                  <span className="pdv2-stockleft">
+                    ⚡ স্টকে আছে মাত্র <b>{stockLeft} পিস</b> — তাড়াতাড়ি অর্ডার করুন!
+                  </span>
+                ) : (
+                  <span className="pdv2-stockleft">
+                    ✅ স্টকে আছে: <b>{stockLeft}+ পিস</b>
+                  </span>
+                )
+              ) : (
+                <span className="pdv2-stockleft pdv2-stockleft-out">
+                  স্টক নেই
+                </span>
+              )}
+            </div>
+
+            {/* COD bar */}
+            <div className="pdv2-codbar">
+              <div className="ic">💵</div>
+              <div>
+                <div className="ct">
+                  ক্যাশ অন ডেলিভারি — হাতে পেয়ে টাকা দিন
+                </div>
+                <div className="cs">
+                  ডেলিভারি চার্জ: ঢাকায় ৳৬০ • ঢাকার বাইরে ৳১২০ • ২–৫ দিনে পৌঁছাবে
                 </div>
               </div>
             </div>
-          </div>
-          <div className="col-lg-3">
-            <div className="product-details__sidebar rounded-16" style={{ border: '1px solid #e8ecf1', overflow: 'hidden', boxShadow: '0 2px 16px rgba(0,0,0,0.06)' }}>
-              {/* Price Header */}
-              <div style={{ background: 'linear-gradient(135deg, var(--main-600) 0%, var(--main-700) 100%)', padding: '22px 24px' }}>
-                <div className="d-flex align-items-end gap-10 flex-wrap">
-                  <h4 className="mb-0 text-white fw-bold" style={{ fontSize: '28px' }}>৳{selectedVariant?.final_price ?? ""}</h4>
-                  {selectedVariant?.price && selectedVariant.price !== selectedVariant.final_price && (
-                    <span className="text-white text-sm mb-4" style={{ opacity: 0.65, textDecoration: 'line-through' }}>
-                      ৳{selectedVariant.price}
-                    </span>
-                  )}
-                  {selectedVariant?.price && selectedVariant.price !== selectedVariant.final_price && (
-                    <span className="mb-4 rounded-pill fw-semibold" style={{ fontSize: '11px', background: '#fff3', color: '#fff', padding: '2px 10px' }}>
-                      {Math.round(((selectedVariant.price - selectedVariant.final_price) / selectedVariant.price) * 100)}% OFF
-                    </span>
-                  )}
-                </div>
-                {selectedVariant?.available_stock > 0 ? (
-                  <div className="d-flex align-items-center gap-6 mt-10">
-                    <span className="d-inline-block rounded-circle" style={{ width: '7px', height: '7px', background: '#6fff9e', boxShadow: '0 0 6px #6fff9e' }} />
-                    <span className="text-white" style={{ opacity: 0.9, fontSize: '12px' }}>In Stock — {selectedVariant.available_stock} available</span>
-                  </div>
+
+            {/* CTA buttons */}
+            <div className="pdv2-cta">
+              <button
+                type="button"
+                className="pdv2-btn pdv2-btn-buy"
+                onClick={handleBuyNow}
+                disabled={
+                  buyingNow ||
+                  cartLoading ||
+                  !selectedVariant ||
+                  stockLeft === 0
+                }
+              >
+                {buyingNow ? (
+                  <>
+                    <span
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    />
+                    প্রসেসিং...
+                  </>
                 ) : (
-                  <div className="d-flex align-items-center gap-6 mt-10">
-                    <span className="d-inline-block rounded-circle" style={{ width: '7px', height: '7px', background: '#ff6b6b', boxShadow: '0 0 6px #ff6b6b' }} />
-                    <span className="text-white" style={{ opacity: 0.9, fontSize: '12px' }}>Out of Stock</span>
-                  </div>
+                  <>⚡ এখনই অর্ডার করুন</>
+                )}
+              </button>
+              <button
+                type="button"
+                className="pdv2-btn pdv2-btn-cart"
+                onClick={handleAddToCart}
+                disabled={
+                  addingToCart ||
+                  cartLoading ||
+                  !selectedVariant ||
+                  stockLeft === 0
+                }
+              >
+                {addingToCart ? (
+                  <>
+                    <span
+                      className="spinner-border spinner-border-sm"
+                      role="status"
+                    />
+                    যুক্ত হচ্ছে...
+                  </>
+                ) : (
+                  <>🛒 কার্টে যুক্ত করুন</>
+                )}
+              </button>
+            </div>
+
+            <a
+              className="pdv2-ordernow"
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 WhatsApp-এ অর্ডার / প্রশ্ন করুন — {CALL_NUMBER}
+            </a>
+
+            {/* Trust badges */}
+            <div className="pdv2-trust">
+              <div className="ti">
+                <div className="tic">🚚</div>
+                <div className="tt">দ্রুত ডেলিভারি</div>
+                <div className="ts">২–৫ দিন</div>
+              </div>
+              <div className="ti">
+                <div className="tic">🔁</div>
+                <div className="tt">৭ দিন রিটার্ন</div>
+                <div className="ts">সহজ শর্তে</div>
+              </div>
+              <div className="ti">
+                <div className="tic">✅</div>
+                <div className="tt">১০০% অরিজিনাল</div>
+                <div className="ts">গ্যারান্টি</div>
+              </div>
+              <div className="ti">
+                <div className="tic">🔒</div>
+                <div className="tt">নিরাপদ পেমেন্ট</div>
+                <div className="ts">bKash/Nagad/COD</div>
+              </div>
+            </div>
+
+            {/* Sold-by */}
+            {product?.store?.name && (
+              <Link
+                href={
+                  product?.store?.slug
+                    ? `/vendor-details/${product.store.slug}`
+                    : "/vendor"
+                }
+                className="pdv2-soldby"
+              >
+                <span className="ic">
+                  <i className="ph-fill ph-storefront" />
+                </span>
+                <div>
+                  <div className="lbl">বিক্রেতা</div>
+                  <div className="nm">{product.store.name}</div>
+                </div>
+                <i className="ph ph-caret-right" />
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* ====== DESCRIPTION ====== */}
+        <div className="pdv2-section pdv2-desc">
+          <h2>📋 প্রোডাক্ট বিবরণ</h2>
+          {product?.description ? (
+            <div
+              className="pdv2-desc-body"
+              dangerouslySetInnerHTML={{ __html: product.description }}
+            />
+          ) : (
+            <p>{product?.short_description}</p>
+          )}
+
+          {Object.keys(attributes).length > 0 && (
+            <>
+              <h3>✨ মূল বৈশিষ্ট্য</h3>
+              <ul>
+                {Object.entries(attributes).map(([k, v]) => (
+                  <li key={k}>
+                    <b>{k}:</b> {v}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+
+        {/* ====== REVIEWS ====== */}
+        <div className="pdv2-section pdv2-reviews">
+          <h2>⭐ ক্রেতাদের রিভিউ</h2>
+
+          <div className="revtop">
+            <div className="revtop-left">
+              <div className="bignum">
+                {reviewStats.total > 0
+                  ? reviewStats.average
+                  : product?.rating
+                  ? Number(product.rating).toFixed(1)
+                  : "0.0"}
+              </div>
+              <div className="stars">
+                {renderStars(
+                  reviewStats.total > 0
+                    ? reviewStats.average
+                    : product?.rating || 0,
+                  18
                 )}
               </div>
+              <div className="rcount">
+                {reviewStats.total > 0
+                  ? `${reviewStats.total} রিভিউ`
+                  : "এখনো কোনো রিভিউ নেই"}
+              </div>
+            </div>
 
-              <div style={{ padding: '22px 24px 24px' }}>
-                {/* Quantity + Subtotal Row */}
-                <div className="mb-20">
-                  <div className="d-flex align-items-center justify-content-between mb-10">
-                    <span className="text-sm fw-semibold text-gray-900">Quantity</span>
-                    <span className="text-xs text-gray-500">{selectedVariant?.available_stock || 0} available</span>
+            <div className="bars">
+              {[5, 4, 3, 2, 1].map((star) => {
+                const count = reviewStats.distribution[star] || 0;
+                const pct =
+                  reviewStats.total > 0
+                    ? Math.round((count / reviewStats.total) * 100)
+                    : 0;
+                return (
+                  <div key={star} className="barrow">
+                    <span>{star}★</span>
+                    <div className="bartrack">
+                      <div className="barfill" style={{ width: `${pct}%` }} />
+                    </div>
+                    <span>{pct}%</span>
                   </div>
-                  <div className="d-flex align-items-center gap-12">
-                    <div className="d-flex rounded-pill overflow-hidden" style={{ border: '1.5px solid #e2e6ea' }}>
-                      <button
-                        onClick={decrementQuantity}
-                        type="button"
-                        disabled={quantity <= 1}
-                        className="flex-shrink-0 flex-center border-0 bg-transparent text-gray-700"
-                        style={{ width: '40px', height: '40px', cursor: quantity <= 1 ? 'not-allowed' : 'pointer', opacity: quantity <= 1 ? 0.4 : 1 }}
-                      >
-                        <i className="ph ph-minus fw-bold" />
-                      </button>
-                      <input
-                        type="number"
-                        className="border-0 text-center fw-semibold"
-                        style={{ width: '48px', height: '40px', outline: 'none', background: 'transparent' }}
-                        id="stock"
-                        value={quantity}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value) || 1;
-                          if (val >= 1 && val <= (selectedVariant?.available_stock || 0)) {
-                            setQuantity(val);
-                          }
-                        }}
-                        min={1}
-                        max={selectedVariant?.available_stock || 0}
+                );
+              })}
+            </div>
+          </div>
+
+          {reviewsLoading ? (
+            <div style={{ textAlign: "center", padding: "30px 0" }}>
+              <div className="spinner-border" role="status" />
+            </div>
+          ) : reviews.length === 0 ? (
+            <p style={{ color: "#6B5B4D", padding: "12px 0" }}>
+              এখনো কোনো রিভিউ নেই — প্রথম রিভিউটি আপনিই দিন!
+            </p>
+          ) : (
+            reviews.slice(0, 6).map((review) => {
+              const name = review.customer?.name || "Customer";
+              const initial = name.trim().charAt(0).toUpperCase();
+              return (
+                <div className="review" key={review.id}>
+                  <div className="av">
+                    {review.customer?.profile_image ? (
+                      <img src={review.customer.profile_image} alt={name} />
+                    ) : (
+                      initial
+                    )}
+                  </div>
+                  <div>
+                    <div className="rname">
+                      {name}{" "}
+                      <span className="verified">✓ ভেরিফায়েড অর্ডার</span>
+                    </div>
+                    <div className="rstars">{renderStars(review.rating, 13)}</div>
+                    <div className="rtext">{review.comment}</div>
+                    {review.image && (
+                      <img
+                        src={review.image}
+                        alt="review"
+                        className="rimg"
                       />
+                    )}
+                    <div className="rdate">{formatDate(review.created_at)}</div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+
+          {/* Write a review */}
+          <div className="pdv2-write">
+            <h3>📝 রিভিউ লিখুন</h3>
+            {!user ? (
+              <p>
+                রিভিউ দিতে অনুগ্রহ করে{" "}
+                <Link href="/login" style={{ color: "#0F6E5E", fontWeight: 700 }}>
+                  লগইন
+                </Link>{" "}
+                করুন।
+              </p>
+            ) : (
+              <form onSubmit={handleSubmitReview}>
+                <div className="pdv2-write-row">
+                  <span style={{ fontWeight: 600 }}>আপনার রেটিং:</span>
+                  <div className="pdv2-write-stars">
+                    {[1, 2, 3, 4, 5].map((star) => (
                       <button
-                        onClick={incrementQuantity}
                         type="button"
-                        disabled={quantity >= (selectedVariant?.available_stock || 0)}
-                        className="flex-shrink-0 flex-center border-0 bg-transparent text-gray-700"
-                        style={{ width: '40px', height: '40px', cursor: quantity >= (selectedVariant?.available_stock || 0) ? 'not-allowed' : 'pointer', opacity: quantity >= (selectedVariant?.available_stock || 0) ? 0.4 : 1 }}
+                        key={star}
+                        onClick={() =>
+                          setReviewForm((prev) => ({ ...prev, rating: star }))
+                        }
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer",
+                          color:
+                            star <= reviewForm.rating ? "#F59E0B" : "#E5D9C5",
+                          fontSize: "22px",
+                          padding: 0,
+                        }}
                       >
-                        <i className="ph ph-plus fw-bold" />
+                        <i className="ph-fill ph-star" />
                       </button>
-                    </div>
-                  </div>
-                  {/* Subtotal */}
-                  {quantity > 1 && selectedVariant?.final_price && (
-                    <div className="d-flex align-items-center justify-content-between mt-12 rounded-8 px-14 py-8" style={{ background: '#f8faf9' }}>
-                      <span className="text-xs text-gray-500">Subtotal</span>
-                      <span className="text-sm fw-bold text-main-600">৳{(quantity * selectedVariant.final_price).toLocaleString()}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Delivery */}
-                <div className="mb-22">
-                  <span className="text-sm fw-semibold text-gray-900 d-block mb-10">Delivery To</span>
-                  <div className="d-flex align-items-center gap-10 rounded-pill px-16" style={{ border: '1.5px solid #e2e6ea', height: '42px' }}>
-                    <i className="ph ph-map-pin text-main-600 text-lg" />
-                    <span className="text-sm text-gray-700">All Bangladesh</span>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="d-flex flex-column gap-10">
-                  <button
-                    onClick={handleAddToCart}
-                    disabled={addingToCart || cartLoading || !selectedVariant || selectedVariant.available_stock === 0}
-                    className="btn btn-main flex-center gap-8 rounded-pill py-14 fw-semibold w-100"
-                    style={{ fontSize: '14px', letterSpacing: '0.3px' }}
-                  >
-                    {addingToCart ? (
-                      <>
-                        <span className="spinner-border spinner-border-sm" role="status" />
-                        Adding...
-                      </>
-                    ) : (
-                      <>
-                        <i className="ph ph-shopping-cart-simple text-lg" />
-                        Add To Cart
-                      </>
-                    )}
-                  </button>
-                  <button
-                    onClick={handleBuyNow}
-                    disabled={buyingNow || cartLoading || !selectedVariant || selectedVariant.available_stock === 0}
-                    className="btn flex-center gap-8 rounded-pill py-14 fw-semibold w-100"
-                    style={{ fontSize: '14px', letterSpacing: '0.3px', background: 'var(--main-700)', border: 'none', color: '#fff' }}
-                  >
-                    {buyingNow ? (
-                      <>
-                        <span className="spinner-border spinner-border-sm" role="status" />
-                        Processing...
-                      </>
-                    ) : (
-                      <>
-                        <i className="ph ph-lightning text-lg" />
-                        Buy Now
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {/* Divider */}
-                <hr style={{ border: 'none', borderTop: '1px solid #eef0f3', margin: '20px 0' }} />
-
-                {/* Sold By Card */}
-                <div className="d-flex align-items-center gap-12 rounded-12 px-16 py-14" style={{ background: '#f7faf8', border: '1px solid #e8f5ec' }}>
-                  <span className="flex-center rounded-circle flex-shrink-0" style={{ width: '40px', height: '40px', background: '#fff', boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}>
-                    <i className="ph-fill ph-storefront text-main-600" style={{ fontSize: '18px' }} />
-                  </span>
-                  <div className="flex-grow-1">
-                    <span className="text-xs text-gray-500 d-block" style={{ lineHeight: 1.2 }}>Sold by</span>
-                    <span className="text-sm fw-semibold text-gray-900">{product?.store?.name ?? "SobarBazarBD"}</span>
-                  </div>
-                  <i className="ph ph-caret-right text-gray-400" />
-                </div>
-
-                {/* Service Guarantees */}
-                <div className="mt-20 rounded-12 overflow-hidden" style={{ border: '1px solid #eef0f3' }}>
-                  {[
-                    { icon: "ph-fill ph-truck", title: "Fast Delivery", desc: "2-5 business days" },
-                    { icon: "ph-fill ph-shield-check", title: "100% Genuine", desc: "Authentic products only" },
-                    { icon: "ph-fill ph-arrows-counter-clockwise", title: "Easy Returns", desc: "7-day return policy" },
-                    { icon: "ph-fill ph-credit-card", title: "Secure Payment", desc: "bKash, Nagad, COD" },
-                  ].map((item, idx, arr) => (
-                    <div
-                      key={idx}
-                      className="d-flex align-items-center gap-12 px-16 py-12"
-                      style={{ borderBottom: idx < arr.length - 1 ? '1px solid #eef0f3' : 'none' }}
-                    >
-                      <span className="flex-center flex-shrink-0 rounded-8" style={{ width: '34px', height: '34px', background: '#f0f7f2' }}>
-                        <i className={`${item.icon} text-main-600`} style={{ fontSize: '16px' }} />
-                      </span>
-                      <div>
-                        <span className="text-xs fw-semibold text-gray-900 d-block" style={{ lineHeight: 1.3 }}>{item.title}</span>
-                        <span className="text-xs text-gray-500" style={{ lineHeight: 1.2 }}>{item.desc}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Share Row */}
-                <div className="d-flex align-items-center justify-content-between mt-20">
-                  <span className="text-xs text-gray-500 fw-medium">Share this product:</span>
-                  <div className="d-flex gap-6">
-                    {[
-                      { icon: "ph-fill ph-facebook-logo", href: "#" },
-                      { icon: "ph-fill ph-twitter-logo", href: "#" },
-                      { icon: "ph-fill ph-instagram-logo", href: "#" },
-                      { icon: "ph-fill ph-linkedin-logo", href: "#" },
-                    ].map((social, idx) => (
-                      <Link
-                        key={idx}
-                        href={social.href}
-                        className="flex-center rounded-circle text-main-600 hover-bg-main-600 hover-text-white"
-                        style={{ width: '30px', height: '30px', background: '#f0f7f2', fontSize: '13px', transition: 'all 0.2s ease' }}
-                      >
-                        <i className={social.icon} />
-                      </Link>
                     ))}
                   </div>
                 </div>
-              </div>
-            </div>
+                <textarea
+                  className="pdv2-textarea"
+                  rows={4}
+                  placeholder="পণ্য সম্পর্কে আপনার অভিজ্ঞতা শেয়ার করুন..."
+                  value={reviewForm.comment}
+                  onChange={(e) =>
+                    setReviewForm((prev) => ({
+                      ...prev,
+                      comment: e.target.value,
+                    }))
+                  }
+                  required
+                />
+                <p style={{ fontSize: 12, color: "#6B5B4D", margin: "8px 0" }}>
+                  শুধু সেই পণ্যের রিভিউ দিতে পারবেন যেটি কিনে আপনি পেয়েছেন।
+                </p>
+                <button
+                  type="submit"
+                  disabled={submittingReview}
+                  className="pdv2-btn pdv2-btn-buy"
+                  style={{ width: "auto", padding: "12px 28px" }}
+                >
+                  {submittingReview ? "জমা হচ্ছে..." : "রিভিউ সাবমিট করুন"}
+                </button>
+              </form>
+            )}
           </div>
         </div>
-        <div className="pt-12">
-          <div className="product-dContent border rounded-24">
-            <div className="product-dContent__header border-bottom border-gray-100 flex-between flex-wrap gap-16">
-              <ul
-                className="nav common-tab nav-pills mb-3"
-                id="pills-tab"
-                role="tablist"
-              >
-                <li className="nav-item" role="presentation">
-                  <button
-                    className="nav-link active"
-                    id="pills-description-tab"
-                    data-bs-toggle="pill"
-                    data-bs-target="#pills-description"
-                    type="button"
-                    role="tab"
-                    aria-controls="pills-description"
-                    aria-selected="true"
-                  >
-                    Description
-                  </button>
-                </li>
-                <li className="nav-item" role="presentation">
-                  <button
-                    className="nav-link"
-                    id="pills-reviews-tab"
-                    data-bs-toggle="pill"
-                    data-bs-target="#pills-reviews"
-                    type="button"
-                    role="tab"
-                    aria-controls="pills-reviews"
-                    aria-selected="false"
-                  >
-                    Reviews
-                  </button>
-                </li>
-              </ul>
-              <Link
-                href="#"
-                className="btn bg-color-one rounded-16 flex-align gap-8 text-main-600 hover-bg-main-600 hover-text-white"
-              >
-                <img src="/assets/images/icon/satisfaction-icon.png" alt="" />
-                100% Satisfaction Guaranteed
-              </Link>
-            </div>
-            <div className="product-dContent__box">
-              <div className="tab-content" id="pills-tabContent">
-                <div
-                  className="tab-pane fade show active"
-                  id="pills-description"
-                  role="tabpanel"
-                  aria-labelledby="pills-description-tab"
-                  tabIndex={0}
-                >
-                  <div className="mb-40">
-                    <h6 className="mb-24">Product Description</h6>
-                    <p
-                      className="text-gray-700"
-                      dangerouslySetInnerHTML={{ __html: product.description }}
-                    />
-                  </div>
-                </div>
-                <div
-                  className="tab-pane fade"
-                  id="pills-reviews"
-                  role="tabpanel"
-                  aria-labelledby="pills-reviews-tab"
-                  tabIndex={0}
-                >
-                  <div className="row g-4">
-                    <div className="col-lg-6">
-                      <h6 className="mb-24">Customer Reviews ({reviewStats.total})</h6>
 
-                      {reviewsLoading ? (
-                        <div className="text-center py-4">
-                          <div className="spinner-border text-main-600" role="status">
-                            <span className="visually-hidden">Loading...</span>
-                          </div>
-                        </div>
-                      ) : reviews.length === 0 ? (
-                        <p className="text-gray-500">No reviews yet. Be the first to review this product!</p>
-                      ) : (
-                        reviews.map((review, index) => (
-                          <div
-                            key={review.id}
-                            className={`d-flex align-items-start gap-24 ${
-                              index < reviews.length - 1 ? "pb-44 border-bottom border-gray-100 mb-44" : ""
-                            }`}
-                          >
-                            <img
-                              src={review.customer?.profile_image || "/assets/images/thumbs/comment-img1.png"}
-                              alt={review.customer?.name || "User"}
-                              className="w-52 h-52 object-fit-cover rounded-circle flex-shrink-0"
-                            />
-                            <div className="flex-grow-1">
-                              <div className="flex-between align-items-start gap-8">
-                                <div>
-                                  <h6 className="mb-12 text-md">
-                                    {review.customer?.name || "Anonymous"}
-                                  </h6>
-                                  <div className="flex-align gap-8">
-                                    {renderStars(review.rating)}
-                                  </div>
-                                </div>
-                                <span className="text-gray-800 text-xs">
-                                  {formatDate(review.created_at)}
-                                </span>
-                              </div>
-                              <p className="text-gray-700 mt-16">{review.comment}</p>
-                              {review.image && (
-                                <img
-                                  src={review.image}
-                                  alt="Review"
-                                  className="mt-12 rounded-8"
-                                  style={{ maxWidth: "200px", maxHeight: "150px", objectFit: "cover" }}
-                                />
-                              )}
-                            </div>
-                          </div>
-                        ))
-                      )}
-
-                      <div className="mt-56">
-                        <div>
-                          <h6 className="mb-24">Write a Review</h6>
-                          {!user ? (
-                            <p className="text-gray-500">
-                              Please <Link href="/login" className="text-main-600">login</Link> to write a review
-                            </p>
-                          ) : (
-                            <>
-                              <span className="text-heading mb-8 d-block">
-                                How would you rate this product?
-                              </span>
-                              <div className="flex-align gap-8 mb-24">
-                                {[1, 2, 3, 4, 5].map((star) => (
-                                  <button
-                                    key={star}
-                                    type="button"
-                                    onClick={() => setReviewForm((prev) => ({ ...prev, rating: star }))}
-                                    className={`text-xl fw-medium ${
-                                      star <= reviewForm.rating ? "text-warning-600" : "text-gray-400"
-                                    } d-flex border-0 bg-transparent cursor-pointer`}
-                                  >
-                                    <i className="ph-fill ph-star" />
-                                  </button>
-                                ))}
-                              </div>
-                            </>
-                          )}
-                        </div>
-                        {user && (
-                          <div className="mt-32">
-                            <form onSubmit={handleSubmitReview}>
-                              <div className="mb-32">
-                                <label htmlFor="review-content" className="text-neutral-600 mb-8">
-                                  Your Review
-                                </label>
-                                <textarea
-                                  className="common-input rounded-8"
-                                  id="review-content"
-                                  rows={4}
-                                  placeholder="Share your experience with this product..."
-                                  value={reviewForm.comment}
-                                  onChange={(e) =>
-                                    setReviewForm((prev) => ({ ...prev, comment: e.target.value }))
-                                  }
-                                  required
-                                />
-                              </div>
-                              <p className="text-gray-500 text-sm mb-16">
-                                Note: You can only review products you have purchased and received.
-                              </p>
-                              <button
-                                type="submit"
-                                disabled={submittingReview}
-                                className="btn btn-main rounded-pill"
-                              >
-                                {submittingReview ? (
-                                  <>
-                                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-                                    Submitting...
-                                  </>
-                                ) : (
-                                  "Submit Review"
-                                )}
-                              </button>
-                            </form>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="ms-xxl-5">
-                        <h6 className="mb-24">Customers Feedback</h6>
-                        <div className="d-flex flex-wrap gap-44">
-                          <div className="border border-gray-100 rounded-8 px-40 py-52 flex-center flex-column flex-shrink-0 text-center">
-                            <h2 className="mb-6 text-main-600">
-                              {reviewStats.total > 0 ? reviewStats.average : "N/A"}
-                            </h2>
-                            <div className="flex-center gap-8">
-                              {renderStars(Math.round(reviewStats.average))}
-                            </div>
-                            <span className="mt-16 text-gray-500">
-                              {reviewStats.total > 0
-                                ? `Based on ${reviewStats.total} review${reviewStats.total > 1 ? "s" : ""}`
-                                : "No reviews yet"}
-                            </span>
-                          </div>
-                          <div className="border border-gray-100 rounded-8 px-24 py-40 flex-grow-1">
-                            {[5, 4, 3, 2, 1].map((star) => {
-                              const count = reviewStats.distribution[star] || 0;
-                              const percentage = reviewStats.total > 0
-                                ? Math.round((count / reviewStats.total) * 100)
-                                : 0;
-                              return (
-                                <div
-                                  key={star}
-                                  className={`flex-align gap-8 ${star > 1 ? "mb-20" : "mb-0"}`}
-                                >
-                                  <span className="text-gray-900 flex-shrink-0">{star}</span>
-                                  <div
-                                    className="progress w-100 bg-gray-100 rounded-pill h-8"
-                                    role="progressbar"
-                                    aria-valuenow={percentage}
-                                    aria-valuemin={0}
-                                    aria-valuemax={100}
-                                  >
-                                    <div
-                                      className="progress-bar bg-main-600 rounded-pill"
-                                      style={{ width: `${percentage}%` }}
-                                    />
-                                  </div>
-                                  <div className="flex-align gap-4">
-                                    {renderStars(star, "text-xs")}
-                                  </div>
-                                  <span className="text-gray-900 flex-shrink-0" style={{ minWidth: "30px" }}>
-                                    {count}
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* ====== FAQ ====== */}
+        <div className="pdv2-section pdv2-faq">
+          <h2>❓ সাধারণ প্রশ্ন (FAQ)</h2>
+          <details open>
+            <summary>ক্যাশ অন ডেলিভারি (COD) আছে কি?</summary>
+            <p>
+              হ্যাঁ! পুরো বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। পণ্য হাতে পেয়ে দেখে তারপর টাকা দিন।
+            </p>
+          </details>
+          <details>
+            <summary>ডেলিভারি চার্জ কত এবং কতদিনে পাব?</summary>
+            <p>
+              ঢাকার ভেতরে ৳৬০, ঢাকার বাইরে ৳১২০। সাধারণত ২–৫ কর্মদিবসে পৌঁছে যায়।
+            </p>
+          </details>
+          <details>
+            <summary>পছন্দ না হলে ফেরত দেওয়া যাবে?</summary>
+            <p>
+              হ্যাঁ, ৭ দিনের রিটার্ন পলিসি আছে। পণ্য অক্ষত থাকলে ফেরত / বদল করা যাবে।
+            </p>
+          </details>
+          <details>
+            <summary>কিভাবে অর্ডার করব?</summary>
+            <p>
+              "এখনই অর্ডার করুন" বাটনে চাপুন, অথবা সরাসরি WhatsApp / ফোনে {CALL_NUMBER} নম্বরে অর্ডার দিন।
+            </p>
+          </details>
         </div>
+
+        {/* ====== Compare + Related ====== */}
         <ProductCompare
           currentProduct={product}
           relatedProducts={product?.related_products}
         />
-        <div className="pt-12">
-          <h6 className="mb-32">Related Products</h6>
-          <div className="row g-4">
-            {product.related_products && product.related_products.length > 0 ? (
-              product.related_products.map((relatedProduct) => (
-                <div className="col-sm-6 col-lg-4 col-xl-3" key={relatedProduct.id}>
+
+        {product?.related_products?.length > 0 && (
+          <div className="pdv2-section">
+            <h2>🔗 সম্পর্কিত পণ্য</h2>
+            <div className="row g-4">
+              {product.related_products.map((relatedProduct) => (
+                <div
+                  className="col-sm-6 col-lg-4 col-xl-3"
+                  key={relatedProduct.id}
+                >
                   <ProductCard product={relatedProduct} />
                 </div>
-              ))
-            ) : (
-              <p>No related products found.</p>
-            )}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </div>
+
+      {/* ===== Sticky mobile buy bar ===== */}
+      <div className="pdv2-mobilebuy">
+        <span className="mp">৳{finalPrice}</span>
+        <button
+          type="button"
+          className="mbtn"
+          onClick={handleBuyNow}
+          disabled={
+            buyingNow || cartLoading || !selectedVariant || stockLeft === 0
+          }
+        >
+          ⚡ এখনই অর্ডার করুন
+        </button>
+      </div>
+
+      <style jsx global>{`
+        .pdv2 {
+          /* Brand colors — Green primary + Orange accent */
+          --pdv2-bg: #f7faf8;
+          --pdv2-card: #ffffff;
+          --pdv2-ink: #1f2937;
+          --pdv2-ink-soft: #6b7280;
+          --pdv2-line: #e5e7eb;
+          --pdv2-buy: #299e60;         /* Brand green - primary CTA */
+          --pdv2-buy-dark: #1f7a4a;
+          --pdv2-cod: #15803d;          /* Slightly darker green for COD */
+          --pdv2-cod-soft: #e6f4ea;
+          --pdv2-gold: #f59e0b;         /* Stars (universal) */
+          --pdv2-accent: #fa7800;       /* Brand orange - sale / discount */
+          --pdv2-accent-soft: #fff1e0;
+          --pdv2-shadow: 0 10px 30px -12px rgba(40, 80, 60, 0.18);
+
+          background: var(--pdv2-bg);
+          background-image: radial-gradient(
+              circle at 12% 8%,
+              rgba(41, 158, 96, 0.04),
+              transparent 35%
+            ),
+            radial-gradient(
+              circle at 90% 30%,
+              rgba(250, 120, 0, 0.04),
+              transparent 40%
+            );
+          color: var(--pdv2-ink);
+          font-family: "Hind Siliguri", "Quicksand", -apple-system,
+            BlinkMacSystemFont, sans-serif;
+          line-height: 1.6;
+          padding: 24px 0 120px;
+        }
+        @media (min-width: 880px) {
+          .pdv2 {
+            padding-bottom: 60px;
+          }
+        }
+        .pdv2 *,
+        .pdv2 *:before,
+        .pdv2 *:after {
+          box-sizing: border-box;
+        }
+        .pdv2 a {
+          color: inherit;
+          text-decoration: none;
+        }
+        .pdv2-wrap {
+          max-width: 1180px;
+          margin: 0 auto;
+          padding: 0 16px;
+        }
+        .pdv2-crumb {
+          font-size: 13px;
+          color: var(--pdv2-ink-soft);
+          padding: 4px 0 14px;
+        }
+        .pdv2-crumb b {
+          color: var(--pdv2-ink);
+        }
+        .pdv2-crumb a:hover {
+          color: var(--pdv2-buy);
+        }
+
+        .pdv2-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 22px;
+          padding: 8px 0 30px;
+          align-items: start;
+        }
+        @media (min-width: 768px) {
+          .pdv2-grid {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: 36px;
+            align-items: start;
+          }
+        }
+
+        /* ---- Gallery (sticky on desktop) ---- */
+        .pdv2-gallery {
+          align-self: start;
+        }
+        @media (min-width: 768px) {
+          .pdv2-gallery {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 90px;
+            align-self: start;
+            max-height: calc(100vh - 110px);
+            overflow-y: auto;
+            scrollbar-width: thin;
+          }
+          .pdv2-gallery::-webkit-scrollbar {
+            width: 4px;
+          }
+          .pdv2-gallery::-webkit-scrollbar-thumb {
+            background: var(--pdv2-line);
+            border-radius: 4px;
+          }
+        }
+        .pdv2-mainimg {
+          position: relative;
+          aspect-ratio: 1;
+          border-radius: 20px;
+          overflow: hidden;
+          background: #fff;
+          border: 1px solid var(--pdv2-line);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: var(--pdv2-shadow);
+        }
+        .pdv2-mainimg img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+        .pdv2-badge-off {
+          position: absolute;
+          top: 14px;
+          left: 14px;
+          background: var(--pdv2-accent);
+          color: #fff;
+          font-weight: 700;
+          font-size: 13px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-family: "Bricolage Grotesque", sans-serif;
+          z-index: 2;
+        }
+        .pdv2-badge-cod {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+          background: var(--pdv2-cod);
+          color: #fff;
+          font-weight: 600;
+          font-size: 12px;
+          padding: 5px 11px;
+          border-radius: 999px;
+          z-index: 2;
+        }
+        .pdv2-thumbs {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          gap: 8px;
+          margin-top: 10px;
+        }
+        .pdv2-thumb {
+          aspect-ratio: 1;
+          border-radius: 12px;
+          border: 1.5px solid var(--pdv2-line);
+          background: #fff;
+          padding: 4px;
+          cursor: pointer;
+          transition: 0.18s;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .pdv2-thumb img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+        .pdv2-thumb.active,
+        .pdv2-thumb:hover {
+          border-color: var(--pdv2-buy);
+        }
+
+        /* ---- Info ---- */
+        .pdv2-info {
+          display: flex;
+          flex-direction: column;
+        }
+        .pdv2-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: var(--pdv2-cod-soft);
+          color: var(--pdv2-cod);
+          font-weight: 600;
+          font-size: 12.5px;
+          padding: 5px 11px;
+          border-radius: 999px;
+          align-self: flex-start;
+          margin-bottom: 12px;
+        }
+        .pdv2-title {
+          font-size: 23px;
+          line-height: 1.35;
+          font-weight: 700;
+          letter-spacing: -0.2px;
+          margin: 0 0 8px;
+          color: var(--pdv2-ink);
+        }
+        @media (min-width: 880px) {
+          .pdv2-title {
+            font-size: 26px;
+          }
+        }
+        .pdv2-ratingrow {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin: 6px 0;
+          flex-wrap: wrap;
+        }
+        .pdv2-stars {
+          display: inline-flex;
+          gap: 1px;
+        }
+        .pdv2-rv {
+          font-size: 13.5px;
+          color: var(--pdv2-ink-soft);
+        }
+        .pdv2-sold {
+          font-size: 13px;
+          color: var(--pdv2-cod);
+          font-weight: 600;
+        }
+        .pdv2-tagline {
+          background: #fff6e9;
+          border-left: 4px solid var(--pdv2-gold);
+          padding: 11px 14px;
+          border-radius: 0 12px 12px 0;
+          font-weight: 600;
+          font-size: 15px;
+          margin: 14px 0 18px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-pricebox {
+          display: flex;
+          align-items: baseline;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
+        .pdv2-price-now {
+          font-family: "Bricolage Grotesque", sans-serif;
+          font-weight: 800;
+          font-size: 38px;
+          color: var(--pdv2-buy);
+          line-height: 1;
+        }
+        .pdv2-price-old {
+          font-size: 19px;
+          color: var(--pdv2-ink-soft);
+          text-decoration: line-through;
+        }
+        .pdv2-price-save {
+          background: var(--pdv2-accent-soft);
+          color: var(--pdv2-accent);
+          font-weight: 700;
+          font-size: 13px;
+          padding: 3px 10px;
+          border-radius: 8px;
+        }
+
+        .pdv2-label {
+          font-weight: 700;
+          font-size: 14px;
+          margin: 20px 0 10px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-variants {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+          gap: 9px;
+        }
+        .pdv2-var {
+          border: 1.5px solid var(--pdv2-line);
+          background: #fff;
+          border-radius: 14px;
+          padding: 12px 8px;
+          text-align: center;
+          cursor: pointer;
+          transition: 0.18s;
+          font-family: inherit;
+        }
+        .pdv2-var .vt {
+          font-weight: 700;
+          font-size: 14px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-var .vp {
+          font-family: "Bricolage Grotesque", sans-serif;
+          font-weight: 700;
+          font-size: 16px;
+          color: var(--pdv2-ink);
+          margin-top: 3px;
+        }
+        .pdv2-var .vsub {
+          font-size: 11px;
+          color: var(--pdv2-cod);
+          margin-top: 2px;
+          font-weight: 600;
+        }
+        .pdv2-var .vout {
+          color: var(--pdv2-buy);
+        }
+        .pdv2-var.sel {
+          border-color: var(--pdv2-buy);
+          background: #ecf8f1;
+          box-shadow: 0 0 0 3px rgba(41, 158, 96, 0.15);
+        }
+        .pdv2-var:hover {
+          border-color: var(--pdv2-buy);
+        }
+
+        .pdv2-qtyrow {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin: 18px 0;
+          flex-wrap: wrap;
+        }
+        .pdv2-qty {
+          display: flex;
+          align-items: center;
+          border: 1.5px solid var(--pdv2-line);
+          border-radius: 12px;
+          overflow: hidden;
+          background: #fff;
+        }
+        .pdv2-qty button {
+          width: 42px;
+          height: 42px;
+          border: none;
+          background: #fff;
+          font-size: 20px;
+          cursor: pointer;
+          color: var(--pdv2-ink);
+          font-family: "Bricolage Grotesque", sans-serif;
+        }
+        .pdv2-qty button:hover:not(:disabled) {
+          background: var(--pdv2-bg);
+        }
+        .pdv2-qty button:disabled {
+          opacity: 0.35;
+          cursor: not-allowed;
+        }
+        .pdv2-qty input {
+          width: 50px;
+          height: 42px;
+          border: none;
+          text-align: center;
+          font-size: 16px;
+          font-weight: 700;
+          font-family: "Bricolage Grotesque", sans-serif;
+          outline: none;
+          -moz-appearance: textfield;
+        }
+        .pdv2-qty input::-webkit-outer-spin-button,
+        .pdv2-qty input::-webkit-inner-spin-button {
+          -webkit-appearance: none;
+        }
+        .pdv2-stockleft {
+          font-size: 13px;
+          color: var(--pdv2-ink-soft);
+        }
+        .pdv2-stockleft b {
+          color: var(--pdv2-buy);
+        }
+        .pdv2-stockleft-out {
+          color: var(--pdv2-buy);
+          font-weight: 700;
+        }
+
+        .pdv2-codbar {
+          display: flex;
+          gap: 12px;
+          background: var(--pdv2-cod-soft);
+          border: 1px solid #c5e6cf;
+          border-radius: 14px;
+          padding: 14px 16px;
+          margin: 8px 0 18px;
+        }
+        .pdv2-codbar .ic {
+          font-size: 26px;
+        }
+        .pdv2-codbar .ct {
+          font-weight: 700;
+          font-size: 15px;
+          color: var(--pdv2-cod);
+        }
+        .pdv2-codbar .cs {
+          font-size: 13px;
+          color: #2e5a3c;
+        }
+
+        .pdv2-cta {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        @media (max-width: 480px) {
+          .pdv2-cta {
+            grid-template-columns: 1fr;
+          }
+        }
+        .pdv2-btn {
+          border: none;
+          border-radius: 14px;
+          padding: 16px;
+          font-family: "Hind Siliguri", sans-serif;
+          font-weight: 700;
+          font-size: 16px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          transition: 0.18s;
+        }
+        .pdv2-btn:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+        .pdv2-btn-buy {
+          background: var(--pdv2-buy);
+          color: #fff;
+          box-shadow: 0 8px 20px -6px rgba(41, 158, 96, 0.5);
+        }
+        .pdv2-btn-buy:hover:not(:disabled) {
+          background: var(--pdv2-buy-dark);
+          transform: translateY(-1px);
+        }
+        .pdv2-btn-cart {
+          background: #fff;
+          color: var(--pdv2-ink);
+          border: 1.5px solid var(--pdv2-line);
+        }
+        .pdv2-btn-cart:hover:not(:disabled) {
+          border-color: var(--pdv2-ink);
+        }
+        .pdv2-ordernow {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 9px;
+          margin-top: 12px;
+          background: #fff;
+          border: 1.5px solid #d6f0df;
+          border-radius: 14px;
+          padding: 13px;
+          color: var(--pdv2-cod) !important;
+          font-weight: 700;
+          font-size: 14.5px;
+        }
+        .pdv2-ordernow:hover {
+          background: #f2fbf5;
+        }
+
+        .pdv2-trust {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          margin-top: 20px;
+        }
+        @media (min-width: 520px) {
+          .pdv2-trust {
+            grid-template-columns: repeat(4, 1fr);
+          }
+        }
+        .pdv2-trust .ti {
+          background: #fff;
+          border: 1px solid var(--pdv2-line);
+          border-radius: 12px;
+          padding: 12px;
+          text-align: center;
+        }
+        .pdv2-trust .tic {
+          font-size: 22px;
+        }
+        .pdv2-trust .tt {
+          font-weight: 700;
+          font-size: 12.5px;
+          margin-top: 4px;
+        }
+        .pdv2-trust .ts {
+          font-size: 11px;
+          color: var(--pdv2-ink-soft);
+        }
+
+        .pdv2-soldby {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: #f7faf8;
+          border: 1px solid #e8f5ec;
+          border-radius: 12px;
+          padding: 12px 16px;
+          margin-top: 18px;
+          color: var(--pdv2-ink) !important;
+        }
+        .pdv2-soldby:hover {
+          background: #eef7f0;
+        }
+        .pdv2-soldby .ic {
+          width: 38px;
+          height: 38px;
+          background: #fff;
+          color: var(--pdv2-accent);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 18px;
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+          flex-shrink: 0;
+        }
+        .pdv2-soldby .lbl {
+          font-size: 11.5px;
+          color: var(--pdv2-ink-soft);
+          line-height: 1.2;
+        }
+        .pdv2-soldby .nm {
+          font-size: 14px;
+          font-weight: 700;
+        }
+        .pdv2-soldby > i {
+          margin-left: auto;
+          color: var(--pdv2-ink-soft);
+        }
+
+        /* ---- Sections ---- */
+        .pdv2-section {
+          background: var(--pdv2-card);
+          border: 1px solid var(--pdv2-line);
+          border-radius: 20px;
+          padding: 24px;
+          margin-bottom: 20px;
+          box-shadow: 0 4px 18px -14px rgba(60, 40, 20, 0.3);
+        }
+        @media (min-width: 880px) {
+          .pdv2-section {
+            padding: 28px;
+          }
+        }
+        .pdv2-section h2 {
+          font-size: 20px;
+          font-weight: 700;
+          margin: 0 0 16px;
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-section h3 {
+          font-size: 16px;
+          margin: 18px 0 8px;
+          color: var(--pdv2-accent);
+        }
+        .pdv2-desc-body,
+        .pdv2-desc p {
+          font-size: 15px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-desc-body img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 12px;
+          margin: 8px 0;
+        }
+        .pdv2-desc ul {
+          list-style: none;
+          padding: 0;
+          margin: 6px 0;
+          display: grid;
+          gap: 8px;
+        }
+        .pdv2-desc ul li {
+          padding-left: 26px;
+          position: relative;
+          font-size: 15px;
+        }
+        .pdv2-desc ul li:before {
+          content: "✓";
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: var(--pdv2-cod);
+          font-weight: 800;
+        }
+
+        /* ---- Reviews ---- */
+        .pdv2-reviews .revtop {
+          display: flex;
+          gap: 24px;
+          align-items: center;
+          flex-wrap: wrap;
+          padding-bottom: 18px;
+          border-bottom: 1px solid var(--pdv2-line);
+          margin-bottom: 18px;
+        }
+        .pdv2-reviews .revtop-left {
+          text-align: center;
+        }
+        .pdv2-reviews .bignum {
+          font-family: "Bricolage Grotesque", sans-serif;
+          font-weight: 800;
+          font-size: 52px;
+          color: var(--pdv2-ink);
+          line-height: 1;
+        }
+        .pdv2-reviews .rcount {
+          font-size: 12px;
+          color: var(--pdv2-ink-soft);
+          margin-top: 4px;
+        }
+        .pdv2-reviews .bars {
+          flex: 1;
+          min-width: 200px;
+          display: grid;
+          gap: 6px;
+        }
+        .pdv2-reviews .barrow {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 12px;
+          color: var(--pdv2-ink-soft);
+        }
+        .pdv2-reviews .bartrack {
+          flex: 1;
+          height: 7px;
+          background: #f0e6d7;
+          border-radius: 99px;
+          overflow: hidden;
+        }
+        .pdv2-reviews .barfill {
+          height: 100%;
+          background: var(--pdv2-gold);
+          border-radius: 99px;
+        }
+        .pdv2-reviews .review {
+          display: flex;
+          gap: 12px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--pdv2-line);
+        }
+        .pdv2-reviews .review:last-of-type {
+          border-bottom: none;
+        }
+        .pdv2-reviews .av {
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          background: var(--pdv2-accent);
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 700;
+          font-family: "Bricolage Grotesque", sans-serif;
+          flex-shrink: 0;
+          overflow: hidden;
+        }
+        .pdv2-reviews .av img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .pdv2-reviews .rname {
+          font-weight: 700;
+          font-size: 14.5px;
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+        .pdv2-reviews .verified {
+          font-size: 10.5px;
+          background: var(--pdv2-cod-soft);
+          color: var(--pdv2-cod);
+          font-weight: 700;
+          padding: 1px 7px;
+          border-radius: 99px;
+        }
+        .pdv2-reviews .rstars {
+          display: inline-flex;
+          gap: 1px;
+          margin-top: 3px;
+        }
+        .pdv2-reviews .rtext {
+          font-size: 14px;
+          margin-top: 4px;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-reviews .rimg {
+          margin-top: 8px;
+          max-width: 160px;
+          max-height: 120px;
+          object-fit: cover;
+          border-radius: 8px;
+        }
+        .pdv2-reviews .rdate {
+          font-size: 11.5px;
+          color: var(--pdv2-ink-soft);
+          margin-top: 6px;
+        }
+
+        .pdv2-write {
+          margin-top: 28px;
+          padding-top: 22px;
+          border-top: 1px dashed var(--pdv2-line);
+        }
+        .pdv2-write-row {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-bottom: 10px;
+          flex-wrap: wrap;
+        }
+        .pdv2-write-stars {
+          display: inline-flex;
+          gap: 4px;
+        }
+        .pdv2-textarea {
+          width: 100%;
+          border: 1.5px solid var(--pdv2-line);
+          border-radius: 12px;
+          padding: 12px 14px;
+          font-family: "Hind Siliguri", sans-serif;
+          font-size: 14px;
+          background: #fff;
+          color: var(--pdv2-ink);
+          outline: none;
+          resize: vertical;
+        }
+        .pdv2-textarea:focus {
+          border-color: var(--pdv2-buy);
+        }
+
+        /* ---- FAQ ---- */
+        .pdv2-faq details {
+          border: 1px solid var(--pdv2-line);
+          border-radius: 12px;
+          padding: 2px 16px;
+          margin-bottom: 10px;
+          background: #fff;
+        }
+        .pdv2-faq summary {
+          font-weight: 700;
+          font-size: 15px;
+          padding: 13px 0;
+          cursor: pointer;
+          list-style: none;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          color: var(--pdv2-ink);
+        }
+        .pdv2-faq summary::-webkit-details-marker {
+          display: none;
+        }
+        .pdv2-faq summary:after {
+          content: "+";
+          font-size: 22px;
+          color: var(--pdv2-buy);
+          font-family: "Bricolage Grotesque", sans-serif;
+        }
+        .pdv2-faq details[open] summary:after {
+          content: "−";
+        }
+        .pdv2-faq p {
+          padding: 0 0 14px;
+          font-size: 14px;
+          color: var(--pdv2-ink-soft);
+          margin: 0;
+        }
+
+        /* ---- Sticky mobile buy bar ---- */
+        .pdv2-mobilebuy {
+          position: fixed;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          z-index: 55;
+          background: #fff;
+          border-top: 1px solid var(--pdv2-line);
+          padding: 10px 14px;
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          box-shadow: 0 -6px 20px -10px rgba(0, 0, 0, 0.2);
+        }
+        .pdv2-mobilebuy .mp {
+          font-family: "Bricolage Grotesque", sans-serif;
+          font-weight: 800;
+          font-size: 20px;
+          color: var(--pdv2-buy);
+          white-space: nowrap;
+        }
+        .pdv2-mobilebuy .mbtn {
+          flex: 1;
+          background: var(--pdv2-buy);
+          color: #fff;
+          border: none;
+          border-radius: 12px;
+          padding: 14px;
+          font-family: "Hind Siliguri", sans-serif;
+          font-weight: 700;
+          font-size: 15px;
+          cursor: pointer;
+        }
+        .pdv2-mobilebuy .mbtn:disabled {
+          opacity: 0.6;
+        }
+        @media (min-width: 880px) {
+          .pdv2-mobilebuy {
+            display: none;
+          }
+        }
+      `}</style>
     </section>
   );
 };

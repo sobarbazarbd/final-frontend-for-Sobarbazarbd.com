@@ -1,6 +1,5 @@
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
-import Breadcrumb from "@/components/Breadcrumb";
 import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 
 const BASE_URL = "https://api.hetdcl.com";
@@ -36,8 +35,7 @@ const ProductDetailPage = async ({ params }) => {
   return (
     <>
       <ColorInit color={false} />
-      <ScrollToTopInit color='#299E60' />
-      <Breadcrumb title={product.name} />
+      <ScrollToTopInit color='#E0392B' />
       {/* Pass discountText as a prop if needed */}
       <ProductDetailsTwo product={product} discountText={discountText} />
     </>
