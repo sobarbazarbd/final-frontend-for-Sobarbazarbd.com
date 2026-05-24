@@ -90,6 +90,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   const [quantity, setQuantity] = useState(1);
   const [addingToCart, setAddingToCart] = useState(false);
   const [buyingNow, setBuyingNow] = useState(false);
+  const [activeTab, setActiveTab] = useState("description");
 
   // ---------- Reviews ----------
   const [reviews, setReviews] = useState([]);
@@ -139,11 +140,11 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!user) {
-      toast.error("রিভিউ দিতে অনুগ্রহ করে লগইন করুন");
+      toast.error("Please login to write a review");
       return;
     }
     if (!reviewForm.comment.trim()) {
-      toast.error("রিভিউ লিখুন");
+      toast.error("Please write a review comment");
       return;
     }
     setSubmittingReview(true);
@@ -168,17 +169,17 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         const newReview = await res.json();
         setReviews((prev) => [newReview, ...prev]);
         setReviewForm({ rating: 5, comment: "" });
-        toast.success("রিভিউ সফলভাবে যুক্ত হয়েছে!");
+        toast.success("Review submitted successfully!");
       } else {
         const errorData = await res.json();
         toast.error(
           errorData?.detail ||
             errorData?.non_field_errors?.[0] ||
-            "আপনি যে পণ্য কিনেছেন এবং পেয়েছেন কেবল সেটিরই রিভিউ দিতে পারবেন"
+            "You can only review products you have purchased and received"
         );
       }
     } catch (err) {
-      toast.error("রিভিউ জমা দেওয়া যায়নি");
+      toast.error("Failed to submit review");
     } finally {
       setSubmittingReview(false);
     }
@@ -208,21 +209,21 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     const date = new Date(dateStr);
     const now = new Date();
     const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
-    if (diffDays === 0) return "আজ";
-    if (diffDays === 1) return "গতকাল";
-    if (diffDays < 7) return `${diffDays} দিন আগে`;
+    if (diffDays === 0) return "Today";
+    if (diffDays === 1) return "Yesterday";
+    if (diffDays < 7) return `${diffDays} days ago`;
     return date.toLocaleDateString();
   };
 
   // ---------- Cart / Buy handlers ----------
   const handleAddToCart = async (e) => {
     if (!selectedVariant) {
-      toast.error("একটি ভেরিয়েন্ট নির্বাচন করুন");
+      toast.error("Please select a variant");
       return;
     }
     if (quantity > selectedVariant.available_stock) {
       toast.error(
-        `স্টকে শুধু ${selectedVariant.available_stock} পিস আছে`
+        `Only ${selectedVariant.available_stock} items available in stock`
       );
       return;
     }
@@ -264,21 +265,21 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           detail: { imageUrl: flyImage, startX: flyStartX, startY: flyStartY },
         })
       );
-      toast.success("কার্টে যুক্ত হয়েছে!");
+      toast.success("Item added to cart successfully!");
       setQuantity(1);
     } else {
-      toast.error(result.error || "কার্টে যুক্ত করা যায়নি");
+      toast.error(result.error || "Failed to add item to cart");
     }
   };
 
   const handleBuyNow = async () => {
     if (!selectedVariant) {
-      toast.error("একটি ভেরিয়েন্ট নির্বাচন করুন");
+      toast.error("Please select a variant");
       return;
     }
     if (quantity > selectedVariant.available_stock) {
       toast.error(
-        `স্টকে শুধু ${selectedVariant.available_stock} পিস আছে`
+        `Only ${selectedVariant.available_stock} items available in stock`
       );
       return;
     }
@@ -303,7 +304,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       });
       router.push("/checkout");
     } else {
-      toast.error(result.error || "কার্টে যুক্ত করা যায়নি");
+      toast.error(result.error || "Failed to add item to cart");
       setBuyingNow(false);
     }
   };
@@ -339,7 +340,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     product?.category?.name || product?.category_name || "Product";
 
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম, আমি "${product?.name || ""}" সম্পর্কে জানতে চাই।`
+    `Hello, I'd like to know more about "${product?.name || ""}".`
   )}`;
 
   return (
@@ -366,7 +367,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               {hasDiscount && (
                 <span className="pdv2-badge-off">−{discountPct}%</span>
               )}
-              <span className="pdv2-badge-cod">ক্যাশ অন ডেলিভারি ✓</span>
+              <span className="pdv2-badge-cod">Cash on Delivery ✓</span>
               <img src={mainImage} alt={product?.name || "product"} />
             </div>
 
@@ -391,7 +392,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           <div className="pdv2-info">
             <span className="pdv2-pill">
               <i className="ph-fill ph-shield-check" />
-              {categoryName} • ১০০% অরিজিনাল
+              {categoryName} • 100% Original
             </span>
 
             <h1 className="pdv2-title">{product?.name}</h1>
@@ -402,10 +403,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               </span>
               <span className="pdv2-rv">
                 {product?.rating ? Number(product.rating).toFixed(1) : "0.0"} (
-                {product?.review_count || reviewStats.total || 0} রিভিউ)
+                {product?.review_count || reviewStats.total || 0} reviews)
               </span>
               {soldCount ? (
-                <span className="pdv2-sold">🔥 {soldCount}+ বিক্রি হয়েছে</span>
+                <span className="pdv2-sold">🔥 {soldCount}+ sold</span>
               ) : null}
             </div>
 
@@ -420,7 +421,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                 <>
                   <span className="pdv2-price-old">৳{regularPrice}</span>
                   <span className="pdv2-price-save">
-                    ৳{saveAmount} সাশ্রয়
+                    Save ৳{saveAmount}
                   </span>
                 </>
               )}
@@ -430,7 +431,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
             {product?.variants?.length > 1 && (
               <>
                 <div className="pdv2-label">
-                  📦 ভেরিয়েন্ট বেছে নিন
+                  📦 Choose Variant
                 </div>
                 <div className="pdv2-variants">
                   {product.variants.map((variant) => {
@@ -460,7 +461,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                           </div>
                         )}
                         {variant.available_stock === 0 && (
-                          <div className="vsub vout">স্টক নেই</div>
+                          <div className="vsub vout">Out of Stock</div>
                         )}
                       </button>
                     );
@@ -502,16 +503,16 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               {stockLeft > 0 ? (
                 lowStock ? (
                   <span className="pdv2-stockleft">
-                    ⚡ স্টকে আছে মাত্র <b>{stockLeft} পিস</b> — তাড়াতাড়ি অর্ডার করুন!
+                    ⚡ Only <b>{stockLeft} pcs</b> left — order now!
                   </span>
                 ) : (
                   <span className="pdv2-stockleft">
-                    ✅ স্টকে আছে: <b>{stockLeft}+ পিস</b>
+                    ✅ In Stock: <b>{stockLeft}+ pcs</b>
                   </span>
                 )
               ) : (
                 <span className="pdv2-stockleft pdv2-stockleft-out">
-                  স্টক নেই
+                  Out of Stock
                 </span>
               )}
             </div>
@@ -521,10 +522,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               <div className="ic">💵</div>
               <div>
                 <div className="ct">
-                  ক্যাশ অন ডেলিভারি — হাতে পেয়ে টাকা দিন
+                  Cash on Delivery — Pay when you receive
                 </div>
                 <div className="cs">
-                  ডেলিভারি চার্জ: ঢাকায় ৳৬০ • ঢাকার বাইরে ৳১২০ • ২–৫ দিনে পৌঁছাবে
+                  Delivery Charge: Inside Dhaka ৳60 • Outside Dhaka ৳120 • Arrives in 2–5 days
                 </div>
               </div>
             </div>
@@ -548,10 +549,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                       className="spinner-border spinner-border-sm"
                       role="status"
                     />
-                    প্রসেসিং...
+                    Processing...
                   </>
                 ) : (
-                  <>⚡ এখনই অর্ডার করুন</>
+                  <>⚡ Order Now</>
                 )}
               </button>
               <button
@@ -571,10 +572,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                       className="spinner-border spinner-border-sm"
                       role="status"
                     />
-                    যুক্ত হচ্ছে...
+                    Adding...
                   </>
                 ) : (
-                  <>🛒 কার্টে যুক্ত করুন</>
+                  <>🛒 Add to Cart</>
                 )}
               </button>
             </div>
@@ -585,86 +586,118 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              💬 WhatsApp-এ অর্ডার / প্রশ্ন করুন — {CALL_NUMBER}
+              💬 Order / Ask via WhatsApp — {CALL_NUMBER}
             </a>
 
             {/* Trust badges */}
             <div className="pdv2-trust">
               <div className="ti">
                 <div className="tic">🚚</div>
-                <div className="tt">দ্রুত ডেলিভারি</div>
-                <div className="ts">২–৫ দিন</div>
+                <div className="tt">Fast Delivery</div>
+                <div className="ts">2–5 Days</div>
               </div>
               <div className="ti">
                 <div className="tic">🔁</div>
-                <div className="tt">৭ দিন রিটার্ন</div>
-                <div className="ts">সহজ শর্তে</div>
+                <div className="tt">7-Day Returns</div>
+                <div className="ts">Easy Terms</div>
               </div>
               <div className="ti">
                 <div className="tic">✅</div>
-                <div className="tt">১০০% অরিজিনাল</div>
-                <div className="ts">গ্যারান্টি</div>
+                <div className="tt">100% Original</div>
+                <div className="ts">Guaranteed</div>
               </div>
               <div className="ti">
                 <div className="tic">🔒</div>
-                <div className="tt">নিরাপদ পেমেন্ট</div>
+                <div className="tt">Secure Payment</div>
                 <div className="ts">bKash/Nagad/COD</div>
               </div>
             </div>
 
-            {/* Sold-by */}
+            {/* Sold-by — store card */}
             {product?.store?.name && (
               <Link
                 href={
-                  product?.store?.slug
-                    ? `/vendor-details/${product.store.slug}`
+                  product?.store?.id
+                    ? `/shop?store=${product.store.id}`
                     : "/vendor"
                 }
                 className="pdv2-soldby"
               >
-                <span className="ic">
-                  <i className="ph-fill ph-storefront" />
+                <span className="logo">
+                  {product.store.logo ? (
+                    <img
+                      src={product.store.logo}
+                      alt={product.store.name}
+                    />
+                  ) : (
+                    <i className="ph-fill ph-storefront" />
+                  )}
                 </span>
-                <div>
-                  <div className="lbl">বিক্রেতা</div>
+                <div className="info">
+                  <div className="lbl">Sold by</div>
                   <div className="nm">{product.store.name}</div>
                 </div>
-                <i className="ph ph-caret-right" />
+                <span className="visit">
+                  Visit Store <i className="ph ph-arrow-right" />
+                </span>
               </Link>
             )}
           </div>
         </div>
 
-        {/* ====== DESCRIPTION ====== */}
-        <div className="pdv2-section pdv2-desc">
-          <h2>📋 প্রোডাক্ট বিবরণ</h2>
-          {product?.description ? (
-            <div
-              className="pdv2-desc-body"
-              dangerouslySetInnerHTML={{ __html: product.description }}
-            />
-          ) : (
-            <p>{product?.short_description}</p>
+        {/* ====== DESCRIPTION + REVIEWS TABS ====== */}
+        <div className="pdv2-section pdv2-tabsection">
+          <div className="pdv2-tabbar" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "description"}
+              className={`pdv2-tab ${activeTab === "description" ? "active" : ""}`}
+              onClick={() => setActiveTab("description")}
+            >
+              <i className="ph ph-info" />
+              <span>DESCRIPTION</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "reviews"}
+              className={`pdv2-tab ${activeTab === "reviews" ? "active" : ""}`}
+              onClick={() => setActiveTab("reviews")}
+            >
+              <i className="ph-fill ph-star" />
+              <span>REVIEWS{reviewStats.total ? ` (${reviewStats.total})` : ""}</span>
+            </button>
+          </div>
+
+          {activeTab === "description" && (
+            <div className="pdv2-desc">
+              {product?.description ? (
+                <div
+                  className="pdv2-desc-body"
+                  dangerouslySetInnerHTML={{ __html: product.description }}
+                />
+              ) : (
+                <p>{product?.short_description}</p>
+              )}
+
+              {Object.keys(attributes).length > 0 && (
+                <>
+                  <h3>✨ Key Features</h3>
+                  <ul>
+                    {Object.entries(attributes).map(([k, v]) => (
+                      <li key={k}>
+                        <b>{k}:</b> {v}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
           )}
 
-          {Object.keys(attributes).length > 0 && (
-            <>
-              <h3>✨ মূল বৈশিষ্ট্য</h3>
-              <ul>
-                {Object.entries(attributes).map(([k, v]) => (
-                  <li key={k}>
-                    <b>{k}:</b> {v}
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </div>
-
-        {/* ====== REVIEWS ====== */}
-        <div className="pdv2-section pdv2-reviews">
-          <h2>⭐ ক্রেতাদের রিভিউ</h2>
-
+          {activeTab === "reviews" && (
+          <div className="pdv2-reviews">
           <div className="revtop">
             <div className="revtop-left">
               <div className="bignum">
@@ -684,8 +717,8 @@ const ProductDetailsTwo = ({ product, discountText }) => {
               </div>
               <div className="rcount">
                 {reviewStats.total > 0
-                  ? `${reviewStats.total} রিভিউ`
-                  : "এখনো কোনো রিভিউ নেই"}
+                  ? `${reviewStats.total} reviews`
+                  : "No reviews yet"}
               </div>
             </div>
 
@@ -715,7 +748,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
             </div>
           ) : reviews.length === 0 ? (
             <p style={{ color: "#6B5B4D", padding: "12px 0" }}>
-              এখনো কোনো রিভিউ নেই — প্রথম রিভিউটি আপনিই দিন!
+              No reviews yet — be the first to review this product!
             </p>
           ) : (
             reviews.slice(0, 6).map((review) => {
@@ -733,7 +766,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                   <div>
                     <div className="rname">
                       {name}{" "}
-                      <span className="verified">✓ ভেরিফায়েড অর্ডার</span>
+                      <span className="verified">✓ Verified Order</span>
                     </div>
                     <div className="rstars">{renderStars(review.rating, 13)}</div>
                     <div className="rtext">{review.comment}</div>
@@ -753,19 +786,19 @@ const ProductDetailsTwo = ({ product, discountText }) => {
 
           {/* Write a review */}
           <div className="pdv2-write">
-            <h3>📝 রিভিউ লিখুন</h3>
+            <h3>📝 Write a Review</h3>
             {!user ? (
               <p>
-                রিভিউ দিতে অনুগ্রহ করে{" "}
-                <Link href="/login" style={{ color: "#0F6E5E", fontWeight: 700 }}>
-                  লগইন
+                Please{" "}
+                <Link href="/login" style={{ color: "#299e60", fontWeight: 700 }}>
+                  login
                 </Link>{" "}
-                করুন।
+                to write a review.
               </p>
             ) : (
               <form onSubmit={handleSubmitReview}>
                 <div className="pdv2-write-row">
-                  <span style={{ fontWeight: 600 }}>আপনার রেটিং:</span>
+                  <span style={{ fontWeight: 600 }}>Your Rating:</span>
                   <div className="pdv2-write-stars">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
@@ -792,7 +825,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                 <textarea
                   className="pdv2-textarea"
                   rows={4}
-                  placeholder="পণ্য সম্পর্কে আপনার অভিজ্ঞতা শেয়ার করুন..."
+                  placeholder="Share your experience with this product..."
                   value={reviewForm.comment}
                   onChange={(e) =>
                     setReviewForm((prev) => ({
@@ -803,7 +836,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                   required
                 />
                 <p style={{ fontSize: 12, color: "#6B5B4D", margin: "8px 0" }}>
-                  শুধু সেই পণ্যের রিভিউ দিতে পারবেন যেটি কিনে আপনি পেয়েছেন।
+                  You can only review products you have purchased and received.
                 </p>
                 <button
                   type="submit"
@@ -811,38 +844,40 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                   className="pdv2-btn pdv2-btn-buy"
                   style={{ width: "auto", padding: "12px 28px" }}
                 >
-                  {submittingReview ? "জমা হচ্ছে..." : "রিভিউ সাবমিট করুন"}
+                  {submittingReview ? "Submitting..." : "Submit Review"}
                 </button>
               </form>
             )}
           </div>
+          </div>
+          )}
         </div>
 
         {/* ====== FAQ ====== */}
         <div className="pdv2-section pdv2-faq">
-          <h2>❓ সাধারণ প্রশ্ন (FAQ)</h2>
+          <h2>❓ Frequently Asked Questions</h2>
           <details open>
-            <summary>ক্যাশ অন ডেলিভারি (COD) আছে কি?</summary>
+            <summary>Is Cash on Delivery (COD) available?</summary>
             <p>
-              হ্যাঁ! পুরো বাংলাদেশে ক্যাশ অন ডেলিভারি আছে। পণ্য হাতে পেয়ে দেখে তারপর টাকা দিন।
+              Yes! Cash on Delivery is available across all of Bangladesh. Inspect the product on arrival, then pay.
             </p>
           </details>
           <details>
-            <summary>ডেলিভারি চার্জ কত এবং কতদিনে পাব?</summary>
+            <summary>What is the delivery charge and how long will it take?</summary>
             <p>
-              ঢাকার ভেতরে ৳৬০, ঢাকার বাইরে ৳১২০। সাধারণত ২–৫ কর্মদিবসে পৌঁছে যায়।
+              Inside Dhaka ৳60, outside Dhaka ৳120. Orders usually arrive within 2–5 working days.
             </p>
           </details>
           <details>
-            <summary>পছন্দ না হলে ফেরত দেওয়া যাবে?</summary>
+            <summary>Can I return the product if I don't like it?</summary>
             <p>
-              হ্যাঁ, ৭ দিনের রিটার্ন পলিসি আছে। পণ্য অক্ষত থাকলে ফেরত / বদল করা যাবে।
+              Yes, we offer a 7-day return policy. If the product is in original condition, it can be returned or exchanged.
             </p>
           </details>
           <details>
-            <summary>কিভাবে অর্ডার করব?</summary>
+            <summary>How do I place an order?</summary>
             <p>
-              "এখনই অর্ডার করুন" বাটনে চাপুন, অথবা সরাসরি WhatsApp / ফোনে {CALL_NUMBER} নম্বরে অর্ডার দিন।
+              Click the "Order Now" button, or place your order directly via WhatsApp / phone at {CALL_NUMBER}.
             </p>
           </details>
         </div>
@@ -855,7 +890,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
 
         {product?.related_products?.length > 0 && (
           <div className="pdv2-section">
-            <h2>🔗 সম্পর্কিত পণ্য</h2>
+            <h2>🔗 Related Products</h2>
             <div className="row g-4">
               {product.related_products.map((relatedProduct) => (
                 <div
@@ -881,7 +916,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
             buyingNow || cartLoading || !selectedVariant || stockLeft === 0
           }
         >
-          ⚡ এখনই অর্ডার করুন
+          ⚡ Order Now
         </button>
       </div>
 
@@ -934,9 +969,25 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           text-decoration: none;
         }
         .pdv2-wrap {
-          max-width: 1180px;
+          max-width: 1440px;
           margin: 0 auto;
           padding: 0 16px;
+        }
+        @media (min-width: 768px) {
+          .pdv2-wrap {
+            padding: 0 32px;
+          }
+        }
+        @media (min-width: 1280px) {
+          .pdv2-wrap {
+            padding: 0 48px;
+          }
+        }
+        @media (min-width: 1600px) {
+          .pdv2-wrap {
+            max-width: 1560px;
+            padding: 0 56px;
+          }
         }
         .pdv2-crumb {
           font-size: 13px;
@@ -960,8 +1011,20 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         @media (min-width: 768px) {
           .pdv2-grid {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-            gap: 36px;
+            gap: 40px;
             align-items: start;
+          }
+        }
+        @media (min-width: 1200px) {
+          .pdv2-grid {
+            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+            gap: 56px;
+          }
+        }
+        @media (min-width: 1440px) {
+          .pdv2-grid {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+            gap: 72px;
           }
         }
 
@@ -1088,6 +1151,12 @@ const ProductDetailsTwo = ({ product, discountText }) => {
             font-size: 26px;
           }
         }
+        @media (min-width: 1280px) {
+          .pdv2-title {
+            font-size: 30px;
+            line-height: 1.3;
+          }
+        }
         .pdv2-ratingrow {
           display: flex;
           align-items: center;
@@ -1130,6 +1199,11 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           font-size: 38px;
           color: var(--pdv2-buy);
           line-height: 1;
+        }
+        @media (min-width: 1280px) {
+          .pdv2-price-now {
+            font-size: 44px;
+          }
         }
         .pdv2-price-old {
           font-size: 19px;
@@ -1377,42 +1451,154 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         .pdv2-soldby {
           display: flex;
           align-items: center;
-          gap: 12px;
-          background: #f7faf8;
-          border: 1px solid #e8f5ec;
-          border-radius: 12px;
-          padding: 12px 16px;
+          gap: 14px;
+          background: #fff;
+          border: 1px solid var(--pdv2-line);
+          border-radius: 14px;
+          padding: 14px 18px;
           margin-top: 18px;
           color: var(--pdv2-ink) !important;
+          transition: 0.18s;
+          text-decoration: none;
         }
         .pdv2-soldby:hover {
-          background: #eef7f0;
+          border-color: var(--pdv2-buy);
+          box-shadow: 0 6px 18px -10px rgba(41, 158, 96, 0.35);
+          transform: translateY(-1px);
         }
-        .pdv2-soldby .ic {
-          width: 38px;
-          height: 38px;
+        .pdv2-soldby .logo {
+          width: 54px;
+          height: 54px;
           background: #fff;
-          color: var(--pdv2-accent);
-          border-radius: 50%;
+          color: var(--pdv2-buy);
+          border-radius: 12px;
+          border: 1px solid var(--pdv2-line);
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 18px;
-          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+          font-size: 22px;
+          overflow: hidden;
           flex-shrink: 0;
+        }
+        .pdv2-soldby .logo img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .pdv2-soldby .info {
+          flex: 1;
+          min-width: 0;
         }
         .pdv2-soldby .lbl {
           font-size: 11.5px;
           color: var(--pdv2-ink-soft);
           line-height: 1.2;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+          font-weight: 600;
         }
         .pdv2-soldby .nm {
-          font-size: 14px;
+          font-size: 15px;
           font-weight: 700;
+          color: var(--pdv2-ink);
+          margin-top: 2px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
         }
-        .pdv2-soldby > i {
-          margin-left: auto;
+        .pdv2-soldby .visit {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 12.5px;
+          font-weight: 700;
+          color: var(--pdv2-buy);
+          background: #ecf8f1;
+          padding: 7px 12px;
+          border-radius: 999px;
+          flex-shrink: 0;
+          transition: 0.18s;
+        }
+        .pdv2-soldby:hover .visit {
+          background: var(--pdv2-buy);
+          color: #fff;
+        }
+        .pdv2-soldby .visit i {
+          font-size: 13px;
+          transition: 0.18s transform;
+        }
+        .pdv2-soldby:hover .visit i {
+          transform: translateX(2px);
+        }
+        @media (max-width: 480px) {
+          .pdv2-soldby .visit span {
+            display: none;
+          }
+        }
+
+        /* ---- Tab bar (Description / Reviews) ---- */
+        .pdv2-tabsection {
+          padding: 0 !important;
+          overflow: hidden;
+        }
+        .pdv2-tabbar {
+          display: flex;
+          gap: 8px;
+          border-bottom: 1px solid var(--pdv2-line);
+          padding: 0 18px;
+          background: #faf7f2;
+        }
+        @media (min-width: 768px) {
+          .pdv2-tabbar {
+            gap: 32px;
+            padding: 0 36px;
+          }
+        }
+        .pdv2-tab {
+          background: none;
+          border: none;
+          padding: 18px 6px;
+          font-family: inherit;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
           color: var(--pdv2-ink-soft);
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          position: relative;
+          border-bottom: 2px solid transparent;
+          margin-bottom: -1px;
+          transition: 0.18s color, 0.18s border-color;
+          outline: none;
+        }
+        .pdv2-tab i {
+          font-size: 17px;
+        }
+        .pdv2-tab:hover {
+          color: var(--pdv2-ink);
+        }
+        .pdv2-tab.active {
+          color: var(--pdv2-ink);
+          border-bottom-color: var(--pdv2-gold);
+        }
+        .pdv2-tabsection > .pdv2-desc,
+        .pdv2-tabsection > .pdv2-reviews {
+          padding: 24px;
+        }
+        @media (min-width: 880px) {
+          .pdv2-tabsection > .pdv2-desc,
+          .pdv2-tabsection > .pdv2-reviews {
+            padding: 32px 36px;
+          }
+        }
+        @media (min-width: 1280px) {
+          .pdv2-tabsection > .pdv2-desc,
+          .pdv2-tabsection > .pdv2-reviews {
+            padding: 40px 48px;
+          }
         }
 
         /* ---- Sections ---- */
@@ -1426,7 +1612,13 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         }
         @media (min-width: 880px) {
           .pdv2-section {
-            padding: 28px;
+            padding: 32px 36px;
+          }
+        }
+        @media (min-width: 1280px) {
+          .pdv2-section {
+            padding: 40px 48px;
+            border-radius: 24px;
           }
         }
         .pdv2-section h2 {
