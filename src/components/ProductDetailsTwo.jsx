@@ -391,8 +391,8 @@ const ProductDetailsTwo = ({ product, discountText }) => {
           {/* ---------- INFO ---------- */}
           <div className="pdv2-info">
             <span className="pdv2-pill">
-              <i className="ph-fill ph-shield-check" />
-              {categoryName} • 100% Original
+              <i className="ph-fill ph-fire" />
+              Best Selling Product
             </span>
 
             <h1 className="pdv2-title">{product?.name}</h1>
@@ -883,10 +883,10 @@ const ProductDetailsTwo = ({ product, discountText }) => {
         </div>
 
         {/* ====== Compare + Related ====== */}
-        <ProductCompare
+        {/* <ProductCompare
           currentProduct={product}
           relatedProducts={product?.related_products}
-        />
+        /> */}
 
         {product?.related_products?.length > 0 && (
           <div className="pdv2-section">
