@@ -24,7 +24,7 @@ async function fetchAllPaginatedItems(url: string): Promise<SitemapItem[]> {
 
   while (nextPageUrl && page < 100) { // Safety break at 100 pages (10,000 items)
     try {
-      const res = await fetch(nextPageUrl, { next: { revalidate: 3600 } }); // Revalidate every hour
+      const res = await fetch(nextPageUrl, { next: { revalidate: 86400 } }); // Revalidate once per day
       if (!res.ok) {
         // If an error occurs, break the loop and return what we have.
         console.error(`Failed to fetch sitemap data from ${nextPageUrl}. Status: ${res.status}`);

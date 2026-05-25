@@ -178,10 +178,10 @@ export default async function RootLayout({ children }) {
   try {
     const [navJson, exclusiveJson] = await Promise.all([
       fetchJsonWithTimeout(`${API_BASE}/base/navbar-data/`, {
-        next: { revalidate: 900 },
+        next: { revalidate: 3600 },
       }),
       fetchJsonWithTimeout(`${API_BASE}/customers/exclusive/categories/`, {
-        next: { revalidate: 3600 },
+        next: { revalidate: 86400 },
       }),
     ]);
 
@@ -193,7 +193,7 @@ export default async function RootLayout({ children }) {
     if (!Array.isArray(categories) || categories.length === 0) {
       const categoryJson = await fetchJsonWithTimeout(
         `${API_BASE}/stores/categories/?pagination=0`,
-        { next: { revalidate: 1800 } }
+        { next: { revalidate: 86400 } }
       );
       categories = categoryJson?.data ?? [];
     }

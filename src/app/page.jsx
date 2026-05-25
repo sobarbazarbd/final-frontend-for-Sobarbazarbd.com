@@ -25,7 +25,7 @@ export const metadata = {
 // ISR: cache rendered page for 60 seconds so repeated visits are instant.
 // The fetch response is too large (>2 MB) for Next.js fetch-level cache, but
 // the rendered HTML output IS cached at the page/ISR level.
-export const revalidate = 60;
+export const revalidate = 600;
 
 // Fetch data on the server side
 const getHomePageData = async () => {
@@ -36,7 +36,7 @@ const getHomePageData = async () => {
     const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
-      { next: { revalidate: 60 }, signal: controller.signal }
+      { next: { revalidate: 600 }, signal: controller.signal }
     );
     clearTimeout(timer);
     if (!res.ok) {
@@ -56,7 +56,7 @@ const getRakamariProducts = async () => {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
-        next: { revalidate: 300 },
+        next: { revalidate: 1800 },
       }
     );
     if (!res.ok) {
@@ -75,7 +75,7 @@ const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 86400 } }
     );
     if (!res.ok) return [];
     const json = await res.json();
