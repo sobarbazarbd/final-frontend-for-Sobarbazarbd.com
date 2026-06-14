@@ -20,7 +20,6 @@ import Animation from "@/helper/Animation";
 import FloatingCart from "@/components/FloatingCart";
 import CategorySidebar from "@/components/CategorySidebar";
 import WhatsappFloat from "@/components/WhatsappFloat";
-import CookieConsent from "@/components/CookieConsent";
 import I18nProvider from "@/components/I18nProvider";
 import { Inter, Quicksand } from "next/font/google";
 
@@ -309,7 +308,6 @@ export default async function RootLayout({ children }) {
                   </div>
                   <FloatingCart />
                   <WhatsappFloat />
-                  <CookieConsent />
                 </CartProvider>
                 </GeolocationProvider>
               </AuthProvider>

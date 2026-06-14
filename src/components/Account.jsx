@@ -117,6 +117,7 @@ const Account = () => {
     }
     if (!formData.phone_number.trim())
       newErrors.phone_number = "Phone number is required";
+    if (!formData.city.trim()) newErrors.city = "City is required";
     if (!formData.username.trim()) newErrors.username = "Username is required";
     if (!formData.password) {
       newErrors.password = "Password is required";
@@ -164,12 +165,23 @@ const Account = () => {
           tax_id: "", return_policy: "", business_type: "",
         });
       } else {
-        if (data.username) {
-          setErrors((prev) => ({ ...prev, username: data.username[0] }));
-          toast.error(data.username[0]);
-        }
-        setApiError(data.error || "Registration failed. Please try again.");
-        toast.error(data.error || "Registration failed. Please try again.");
+        const fieldErrors =
+          data.message && typeof data.message === "object" ? data.message : {};
+        const normalizedErrors = Object.fromEntries(
+          Object.entries(fieldErrors).map(([field, messages]) => [
+            field,
+            Array.isArray(messages) ? messages[0] : String(messages),
+          ])
+        );
+        const errorMessage =
+          Object.values(normalizedErrors)[0] ||
+          (typeof data.message === "string" ? data.message : "") ||
+          data.error ||
+          "Registration failed. Please try again.";
+
+        setErrors((prev) => ({ ...prev, ...normalizedErrors }));
+        setApiError(errorMessage);
+        toast.error(errorMessage);
       }
     } catch {
       setApiError("Network error. Please check your connection and try again.");
@@ -443,10 +455,10 @@ const Account = () => {
                       </Field>
                     </div>
                     <div className="col-md-4">
-                      <Field label="City">
+                      <Field label="City" required error={errors.city}>
                         <input
                           type="text"
-                          className="common-input rounded-8"
+                          className={inputClass("city")}
                           name="city"
                           value={formData.city}
                           onChange={handleChange}
