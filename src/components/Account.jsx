@@ -155,15 +155,8 @@ const Account = () => {
       );
       const data = await response.json();
       if (response.ok) {
-        setSuccess(true);
         toast.success("Store registered successfully!");
-        setFormData({
-          name: "", contact_email: "", phone_number: "", address: "", city: "",
-          username: "", password: "", confirm_password: "", store_type: "Enterprise",
-          founder: "", description: "", website_url: "", facebook_url: "",
-          twitter_url: "", linkedin_url: "", latitude: "", longitude: "",
-          tax_id: "", return_policy: "", business_type: "",
-        });
+        window.location.assign("https://vendor.sobarbazarbd.com/login");
       } else {
         const fieldErrors =
           data.message && typeof data.message === "object" ? data.message : {};
