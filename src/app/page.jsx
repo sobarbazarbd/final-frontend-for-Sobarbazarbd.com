@@ -85,6 +85,29 @@ const getExclusiveCategories = async () => {
   }
 };
 
+const getPublicStores = async () => {
+  try {
+    const res = await fetch(
+      "https://api.hetdcl.com/api/v1.0/stores/public/",
+      { next: { revalidate: 600 } }
+    );
+    if (!res.ok) return [];
+
+    const json = await res.json();
+    const stores = Array.isArray(json) ? json : json?.data;
+    if (!Array.isArray(stores)) return [];
+
+    return [...stores].sort((a, b) => {
+      const dateA = Date.parse(a?.created_at || "") || 0;
+      const dateB = Date.parse(b?.created_at || "") || 0;
+      if (dateA !== dateB) return dateB - dateA;
+      return Number(b?.id || 0) - Number(a?.id || 0);
+    });
+  } catch {
+    return [];
+  }
+};
+
 const toNumber = (value, fallback = 0) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
@@ -189,10 +212,11 @@ const pickFromSeeded = (seeded = [], start = 0, limit = 0) => {
 };
 
 const Page = async () => {
-  const [homeData, rakamariProducts, exclusiveCategories] = await Promise.all([
+  const [homeData, rakamariProducts, exclusiveCategories, publicStores] = await Promise.all([
     getHomePageData(),
     getRakamariProducts(),
     getExclusiveCategories(),
+    getPublicStores(),
   ]);
 
   let bannerMap = {};
@@ -208,18 +232,23 @@ const Page = async () => {
   const newlyArrivedProducts = homeData?.data?.newly_arrived_products || [];
   const mappedExclusiveForHome = (rakamariProducts || []).map(mapExclusiveToHomeProduct);
   const productPool = dedupeProducts([
+    ...newlyArrivedProducts,
     ...recommendedProducts,
+    ...mappedExclusiveForHome,
+  ]);
+  const recentThenRakamariProducts = dedupeProducts([
     ...newlyArrivedProducts,
     ...mappedExclusiveForHome,
+    ...recommendedProducts,
   ]);
 
   const seededHomePool = buildSeededOrder(productPool, "home-pool");
   const seededRakamari = buildSeededOrder(rakamariProducts || [], "rakamari-home");
 
   const rakamariHomeProducts = pickFromSeeded(seededRakamari, 0, 12);
-  const recommendedHomeProducts = pickFromSeeded(seededHomePool, 0, 24);
+  const recommendedHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const hotDealsHomeProducts = pickFromSeeded(seededHomePool, 24, 18);
-  const trendingHomeProducts = pickFromSeeded(seededHomePool, 42, 24);
+  const trendingHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const dealsHomeProducts = pickFromSeeded(seededHomePool, 66, 18);
   const bestSellsHomeProducts = pickFromSeeded(seededHomePool, 84, 8);
   const organicHomeProducts = pickFromSeeded(seededHomePool, 92, 18);
@@ -232,7 +261,7 @@ const Page = async () => {
       <HeroSection2 section={bannerMap?.HeroBanner} />
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
-       <TopVendorsOne data={homeData?.data?.stores}/>
+       <TopVendorsOne data={publicStores.length > 0 ? publicStores : homeData?.data?.stores}/>
       <RakamariProductsHome products={rakamariHomeProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />

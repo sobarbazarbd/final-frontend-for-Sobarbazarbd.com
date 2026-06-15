@@ -1,6 +1,33 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import Slider from "react-slick";
+
+function NextArrow({ className, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`${className} slick-next slick-arrow flex-center rounded-circle border border-gray-100 hover-border-main-600 text-xl hover-bg-main-600 hover-text-white transition-1`}
+      aria-label="Next shops"
+    >
+      <i className="ph ph-caret-right" />
+    </button>
+  );
+}
+
+function PrevArrow({ className, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`${className} slick-prev slick-arrow flex-center rounded-circle border border-gray-100 hover-border-main-600 text-xl hover-bg-main-600 hover-text-white transition-1`}
+      aria-label="Previous shops"
+    >
+      <i className="ph ph-caret-left" />
+    </button>
+  );
+}
 
 const TopVendorsOne = ({ data }) => {
   const rokomariStore = {
@@ -25,6 +52,25 @@ const TopVendorsOne = ({ data }) => {
         rokomariStore,
         ...apiVendors.slice(middleIndex),
       ];
+
+  const sliderSettings = {
+    dots: false,
+    arrows: vendors.length > 4,
+    infinite: vendors.length > 4,
+    speed: 650,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplay: vendors.length > 4,
+    autoplaySpeed: 3500,
+    pauseOnHover: true,
+    nextArrow: <NextArrow />,
+    prevArrow: <PrevArrow />,
+    responsive: [
+      { breakpoint: 1399, settings: { slidesToShow: 3 } },
+      { breakpoint: 991, settings: { slidesToShow: 2 } },
+      { breakpoint: 575, settings: { slidesToShow: 1 } },
+    ],
+  };
 
   return (
     <section className="top-vendors py-80">
@@ -180,13 +226,14 @@ const TopVendorsOne = ({ data }) => {
 
         {/* ===== DESKTOP LAYOUT (>= 576px) — unchanged ===== */}
         <div className="d-none d-sm-block">
-          <div className="row gy-4 vendor-card-wrapper">
+          <div className="top-vendors-slider arrow-style-two">
+            <Slider {...sliderSettings}>
             {vendors.map((vendor) => (
-              <div key={vendor.id} className="col-xxl-3 col-lg-4 col-sm-6">
+              <div key={vendor.id} className="px-8 pb-8">
                 <Link
                   href={vendor.isExclusive ? "/rokomari" : `/shop?store=${vendor.id}`}
                 >
-                  <div className="vendor-card text-center px-16 pb-24 cursor-pointer">
+                  <div className="vendor-card text-center px-16 pb-24 cursor-pointer h-100">
                     <div className="position-relative">
                       <div
                         style={{
@@ -262,6 +309,7 @@ const TopVendorsOne = ({ data }) => {
                 </Link>
               </div>
             ))}
+            </Slider>
           </div>
         </div>
       </div>

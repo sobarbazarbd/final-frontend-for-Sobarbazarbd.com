@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart, trackViewContent } from "@/lib/metaPixel";
@@ -55,11 +55,28 @@ function VideoEmbed({ link }) {
 
 /* ── main component ───────────────────────────────────── */
 
+function repairMojibake(value) {
+  if (!value || typeof value !== "string" || !/[ÃÂàðâ]/.test(value)) {
+    return value;
+  }
+
+  try {
+    const bytes = Uint8Array.from(value, (character) => character.charCodeAt(0));
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return value;
+  }
+}
+
 const ExclusiveProductDetail = ({ product }) => {
   const { addDropshippingToCart } = useCart();
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
+  const description = useMemo(
+    () => repairMojibake(product.description),
+    [product.description]
+  );
 
   const productImages = product.product_images || [];
   const hasVariants = product.is_variable && productImages.length > 0;
@@ -137,20 +154,19 @@ const ExclusiveProductDetail = ({ product }) => {
   };
 
   return (
-    <section className="product-details py-80">
+    <section className="product-details exclusive-product-detail py-60">
       <div className="container container-lg">
-        <div className="row gy-4">
-          <div className="col-lg-9">
-            <div className="row gy-4">
+        <div className="exclusive-product-detail__layout">
+          <div className="exclusive-product-detail__main">
+            <div className="exclusive-product-detail__product-grid">
               {/* ── Left: Images ── */}
-              <div className="col-xl-6">
+              <div className="exclusive-product-detail__gallery">
                 <div className="product-details__left">
                   <div className="product-details__thumb-slider border border-gray-100 rounded-16">
-                    <div className="product-details__thumb flex-center h-100 bg-color-one" style={{ minHeight: 450 }}>
+                    <div className="product-details__thumb exclusive-product-detail__hero-image flex-center bg-color-one">
                       <img
                         src={currentImage}
                         alt={product.name}
-                        style={{ maxWidth: "100%", maxHeight: 450, objectFit: "contain" }}
                         onError={(e) => {
                           e.target.onerror = null;
                           e.target.src = "/assets/images/thumbs/product-two-img1.png";
@@ -161,27 +177,27 @@ const ExclusiveProductDetail = ({ product }) => {
 
                   {/* Variant thumbnails */}
                   {hasVariants && (
-                    <div className="mt-24">
-                      <div className="d-flex flex-wrap gap-8">
+                    <div className="exclusive-product-detail__thumbs mt-16">
+                      <div className="exclusive-product-detail__thumb-list">
                         {productImages.map((variant) => (
-                          <div
+                          <button
+                            type="button"
                             key={variant.id}
-                            className={`center max-w-120 max-h-120 h-100 flex-center border rounded-16 p-8 cursor-pointer ${
+                            className={`exclusive-product-detail__thumb-button flex-center border rounded-12 p-6 ${
                               selectedVariant?.id === variant.id ? "border-main-600 border-2" : "border-gray-100"
                             }`}
                             onClick={() => setSelectedVariant(variant)}
-                            style={{ cursor: "pointer", transition: "all 0.2s" }}
+                            aria-label={`Select ${variant.color || variant.size || "variant"}`}
                           >
                             <img
                               src={variant.imageUrl}
                               alt={variant.color || variant.size || "Variant"}
-                              style={{ width: "100%", height: "100%", objectFit: "contain" }}
                               onError={(e) => {
                                 e.target.onerror = null;
                                 e.target.src = "/assets/images/thumbs/product-two-img1.png";
                               }}
                             />
-                          </div>
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -190,7 +206,7 @@ const ExclusiveProductDetail = ({ product }) => {
               </div>
 
               {/* ── Right: Details ── */}
-              <div className="col-xl-6">
+              <div className="exclusive-product-detail__info">
                 <div className="product-details__content">
                   {/* Badges */}
                   <div className="flex-align flex-wrap gap-8 mb-12">
@@ -205,7 +221,7 @@ const ExclusiveProductDetail = ({ product }) => {
                     )}
                   </div>
 
-                  <h5 className="mb-12">{product.name}</h5>
+                  <h1 className="exclusive-product-detail__title mb-12">{product.name}</h1>
 
                   {/* Product code + Rating */}
                   <div className="flex-align flex-wrap gap-12 mb-16">
@@ -299,6 +315,7 @@ const ExclusiveProductDetail = ({ product }) => {
                             .join(" / ") || `Variant #${variant.id}`;
                           return (
                             <button
+                              type="button"
                               key={variant.id}
                               onClick={() => setSelectedVariant(variant)}
                               className={`border rounded-8 px-16 py-8 text-sm fw-medium ${
@@ -330,9 +347,8 @@ const ExclusiveProductDetail = ({ product }) => {
                   <span className="text-gray-900 d-block mb-8">Quantity:</span>
 
                   {/* Quantity + Add to Cart */}
-                  <div className="flex-between gap-16 flex-wrap mb-32">
-                    <div className="flex-align flex-wrap gap-16">
-                      <div className="border border-gray-100 rounded-pill py-9 px-16 flex-align">
+                  <div className="exclusive-product-detail__actions mb-32">
+                    <div className="exclusive-product-detail__quantity border border-gray-100 rounded-pill py-9 px-16 flex-align">
                         <button
                           onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                           type="button"
@@ -353,25 +369,25 @@ const ExclusiveProductDetail = ({ product }) => {
                         >
                           <i className="ph ph-plus" />
                         </button>
-                      </div>
-                      <button
-                        onClick={handleAddToCart}
-                        disabled={adding || (hasVariants && !selectedVariant)}
-                        className="btn btn-main rounded-pill flex-align d-inline-flex gap-8 px-48"
-                      >
-                        {adding ? (
-                          <>
-                            <span className="spinner-border spinner-border-sm" />
-                            Adding...
-                          </>
-                        ) : (
-                          <>
-                            <i className="ph ph-shopping-cart" />
-                            Add to Cart
-                          </>
-                        )}
-                      </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={handleAddToCart}
+                      disabled={adding || (hasVariants && !selectedVariant)}
+                      className="btn btn-main rounded-pill exclusive-product-detail__cart-button flex-center gap-8"
+                    >
+                      {adding ? (
+                        <>
+                          <span className="spinner-border spinner-border-sm" />
+                          Adding...
+                        </>
+                      ) : (
+                        <>
+                          <i className="ph ph-shopping-cart" />
+                          Add to Cart
+                        </>
+                      )}
+                    </button>
                   </div>
 
                   {/* Video */}
@@ -390,9 +406,9 @@ const ExclusiveProductDetail = ({ product }) => {
           </div>
 
           {/* ── Sidebar ── */}
-          <div className="col-lg-3">
+          <aside className="exclusive-product-detail__aside">
             <div className="product-details__sidebar border border-gray-100 rounded-16 overflow-hidden">
-              <div className="p-24 bg-color-one d-flex align-items-start gap-24 border-bottom border-gray-100">
+              <div className="exclusive-product-detail__benefit p-20 bg-color-one d-flex align-items-start gap-16 border-bottom border-gray-100">
                 <span className="w-44 h-44 bg-white text-main-600 rounded-circle flex-center text-2xl flex-shrink-0">
                   <i className="ph-fill ph-truck" />
                 </span>
@@ -401,7 +417,7 @@ const ExclusiveProductDetail = ({ product }) => {
                   <p className="text-gray-700 mb-0">Lightning-fast shipping, guaranteed.</p>
                 </div>
               </div>
-              <div className="p-24 bg-color-one d-flex align-items-start gap-24 border-bottom border-gray-100">
+              <div className="exclusive-product-detail__benefit p-20 bg-color-one d-flex align-items-start gap-16 border-bottom border-gray-100">
                 <span className="w-44 h-44 bg-white text-main-600 rounded-circle flex-center text-2xl flex-shrink-0">
                   <i className="ph-fill ph-arrow-u-up-left" />
                 </span>
@@ -410,7 +426,7 @@ const ExclusiveProductDetail = ({ product }) => {
                   <p className="text-gray-700 mb-0">Shop risk-free with easy returns.</p>
                 </div>
               </div>
-              <div className="p-24 bg-color-one d-flex align-items-start gap-24 border-bottom border-gray-100">
+              <div className="exclusive-product-detail__benefit p-20 bg-color-one d-flex align-items-start gap-16 border-bottom border-gray-100">
                 <span className="w-44 h-44 bg-white text-main-600 rounded-circle flex-center text-2xl flex-shrink-0">
                   <i className="ph-fill ph-shield-check" />
                 </span>
@@ -419,7 +435,7 @@ const ExclusiveProductDetail = ({ product }) => {
                   <p className="text-gray-700 mb-0">100% secure payment methods.</p>
                 </div>
               </div>
-              <div className="p-24 bg-color-one d-flex align-items-start gap-24">
+              <div className="exclusive-product-detail__benefit p-20 bg-color-one d-flex align-items-start gap-16">
                 <span className="w-44 h-44 bg-white text-main-600 rounded-circle flex-center text-2xl flex-shrink-0">
                   <i className="ph-fill ph-headset" />
                 </span>
@@ -429,28 +445,261 @@ const ExclusiveProductDetail = ({ product }) => {
                 </div>
               </div>
             </div>
-          </div>
+          </aside>
         </div>
 
         {/* ── Description Section ── */}
-        {product.description && (
+        {description && (
           <div className="row mt-40">
             <div className="col-12">
-              <div className="bg-white border border-gray-100 rounded-16 p-32">
+              <div className="exclusive-product-detail__description bg-white border border-gray-100 rounded-16 p-32">
                 <h5 className="mb-24">
                   <i className="ph ph-info me-8" />
                   Product Description
                 </h5>
                 <div
-                  className="text-gray-700"
-                  style={{ lineHeight: 1.8 }}
-                  dangerouslySetInnerHTML={{ __html: product.description }}
+                  className="exclusive-product-detail__rich-text text-gray-700"
+                  dangerouslySetInnerHTML={{ __html: description }}
                 />
               </div>
             </div>
           </div>
         )}
       </div>
+      <style jsx>{`
+        .exclusive-product-detail,
+        .exclusive-product-detail * {
+          min-width: 0;
+        }
+
+        .exclusive-product-detail__layout {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 280px;
+          gap: 24px;
+          align-items: start;
+        }
+
+        .exclusive-product-detail__main {
+          padding: 24px;
+          border: 1px solid #e8eceb;
+          border-radius: 16px;
+          background: #fff;
+        }
+
+        .exclusive-product-detail__product-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px;
+          align-items: start;
+        }
+
+        .exclusive-product-detail :global(.product-details__thumb-slider) {
+          padding: 20px !important;
+          overflow: hidden;
+        }
+
+        .exclusive-product-detail__hero-image {
+          width: 100%;
+          min-height: 0;
+          aspect-ratio: 1 / 1;
+          padding: 12px;
+        }
+
+        .exclusive-product-detail__hero-image img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .exclusive-product-detail__thumb-list {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(56px, 1fr));
+          gap: 8px;
+        }
+
+        .exclusive-product-detail__thumb-button {
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          background: #fff;
+          cursor: pointer;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .exclusive-product-detail__thumb-button:hover {
+          border-color: #299e60 !important;
+          transform: translateY(-2px);
+        }
+
+        .exclusive-product-detail__thumb-button img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        .exclusive-product-detail__title {
+          overflow-wrap: anywhere;
+          font-size: clamp(22px, 2.2vw, 32px);
+          line-height: 1.3;
+          font-weight: 700;
+        }
+
+        .exclusive-product-detail__actions {
+          display: grid;
+          grid-template-columns: auto minmax(160px, 1fr);
+          gap: 12px;
+          align-items: center;
+        }
+
+        .exclusive-product-detail__quantity {
+          justify-content: center;
+          white-space: nowrap;
+        }
+
+        .exclusive-product-detail__cart-button {
+          width: 100%;
+          min-height: 48px;
+          padding-inline: 24px;
+          white-space: nowrap;
+        }
+
+        .exclusive-product-detail__aside {
+          position: sticky;
+          top: 104px;
+        }
+
+        .exclusive-product-detail__benefit p {
+          font-size: 13px;
+          line-height: 1.55;
+        }
+
+        .exclusive-product-detail__description {
+          overflow: hidden;
+        }
+
+        .exclusive-product-detail__rich-text {
+          line-height: 1.8;
+          overflow-wrap: anywhere;
+          word-break: normal;
+        }
+
+        .exclusive-product-detail__rich-text :global(img),
+        .exclusive-product-detail__rich-text :global(video),
+        .exclusive-product-detail__rich-text :global(iframe),
+        .exclusive-product-detail__rich-text :global(table) {
+          max-width: 100% !important;
+        }
+
+        .exclusive-product-detail__rich-text :global(table) {
+          display: block;
+          overflow-x: auto;
+        }
+
+        .exclusive-product-detail__rich-text :global(h1),
+        .exclusive-product-detail__rich-text :global(h2),
+        .exclusive-product-detail__rich-text :global(h3) {
+          line-height: 1.4;
+          margin-bottom: 16px;
+        }
+
+        @media (max-width: 1199px) {
+          .exclusive-product-detail__layout {
+            grid-template-columns: 1fr;
+          }
+
+          .exclusive-product-detail__aside {
+            position: static;
+          }
+
+          .exclusive-product-detail :global(.product-details__sidebar) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+
+          .exclusive-product-detail__benefit {
+            border: 0 !important;
+            border-bottom: 1px solid #e8eceb !important;
+          }
+        }
+
+        @media (max-width: 991px) {
+          .exclusive-product-detail__product-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .exclusive-product-detail__hero-image {
+            max-height: 520px;
+          }
+        }
+
+        @media (max-width: 575px) {
+          .exclusive-product-detail {
+            padding-top: 24px !important;
+          }
+
+          .exclusive-product-detail :global(.container) {
+            padding-inline: 12px;
+          }
+
+          .exclusive-product-detail__main {
+            padding: 14px;
+            border-radius: 12px;
+          }
+
+          .exclusive-product-detail__product-grid {
+            gap: 24px;
+          }
+
+          .exclusive-product-detail :global(.product-details__thumb-slider) {
+            padding: 10px !important;
+            max-height: none !important;
+          }
+
+          .exclusive-product-detail__hero-image {
+            max-height: none;
+            padding: 6px;
+          }
+
+          .exclusive-product-detail__thumb-list {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 8px;
+            scroll-snap-type: x proximity;
+          }
+
+          .exclusive-product-detail__thumb-button {
+            flex: 0 0 72px;
+            width: 72px;
+            scroll-snap-align: start;
+          }
+
+          .exclusive-product-detail__actions {
+            grid-template-columns: 1fr;
+          }
+
+          .exclusive-product-detail__quantity {
+            width: 100%;
+          }
+
+          .exclusive-product-detail :global(.product-details__sidebar) {
+            grid-template-columns: 1fr;
+          }
+
+          .exclusive-product-detail__description {
+            padding: 18px !important;
+          }
+
+          .exclusive-product-detail__rich-text {
+            font-size: 14px;
+            line-height: 1.7;
+          }
+
+          .exclusive-product-detail__rich-text :global(h3) {
+            font-size: 18px;
+          }
+        }
+      `}</style>
     </section>
   );
 };
