@@ -556,7 +556,7 @@ const ShopSection = ({
       return (
         <div 
           key={product.id} 
-          className={`${grid ? 'col-12' : 'col-xxl-3 col-lg-4 col-sm-6 col-12'}`}
+          className={`${grid ? 'col-12' : 'col-xxl-3 col-lg-4 col-sm-6 col-6'}`}
         >
           <div className='product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 hover-shadow-lg overflow-hidden'>
             {/* Product badges */}
@@ -1105,7 +1105,7 @@ const ShopSection = ({
 
             {/* Products Grid */}
             <div className={grid ? "list-view" : ""}>
-              <div className="row g-30">
+              <div className="row g-30 shop-products-grid">
                 {renderProducts()}
               </div>
             </div>
@@ -1119,13 +1119,13 @@ const ShopSection = ({
                     View All
                   </Link>
                 </div>
-                <div className='row g-30'>
+                <div className='row g-30 shop-products-grid'>
                   {exclusiveProducts.map((product) => {
                     const currentPrice =
                       product.display_price || product.selling_price || product.regular_price || 0;
                     const cardId = `exclusive-${product.id}`;
                     return (
-                      <div key={cardId} className='col-xxl-3 col-lg-4 col-sm-6 col-12'>
+                      <div key={cardId} className='col-xxl-3 col-lg-4 col-sm-6 col-6'>
                         <div className='product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 hover-shadow-lg overflow-hidden'>
                           <div className="position-absolute top-0 start-0 m-12 z-2">
                             <span className='badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
@@ -1335,6 +1335,123 @@ const ShopSection = ({
 
         /* Shop top bar responsive */
         @media (max-width: 576px) {
+          .shop-products-grid {
+            --bs-gutter-x: 10px;
+            --bs-gutter-y: 12px;
+          }
+
+          .shop-products-grid .product-card {
+            padding: 8px !important;
+            border-radius: 12px !important;
+            border-color: #d9efe4 !important;
+            box-shadow: 0 6px 18px rgba(12, 36, 24, 0.07) !important;
+          }
+
+          .shop-products-grid .product-card:hover {
+            transform: none;
+          }
+
+          .shop-products-grid .product-card__thumb {
+            height: 132px !important;
+            border-radius: 10px !important;
+            background: #f6f8f7 !important;
+          }
+
+          .shop-products-grid .product-card__thumb > div {
+            padding: 8px !important;
+          }
+
+          .shop-products-grid .product-card__thumb .position-absolute {
+            margin: 6px !important;
+          }
+
+          .shop-products-grid .product-card__thumb .rounded-pill {
+            padding: 4px 8px !important;
+            max-width: 118px;
+          }
+
+          .shop-products-grid .product-card__thumb .rounded-pill img {
+            width: 16px !important;
+            height: 16px !important;
+            margin-right: 5px !important;
+          }
+
+          .shop-products-grid .product-card__thumb .rounded-pill span {
+            max-width: 82px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 10px !important;
+          }
+
+          .shop-products-grid .position-absolute.top-0.start-0 {
+            margin: 7px !important;
+          }
+
+          .shop-products-grid .badge {
+            max-width: 128px;
+            padding: 4px 8px !important;
+            font-size: 10px !important;
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .shop-products-grid .product-card__content {
+            margin-top: 10px !important;
+          }
+
+          .shop-products-grid .title {
+            margin-bottom: 8px !important;
+            min-height: 36px;
+          }
+
+          .shop-products-grid .title .link {
+            font-size: 12px !important;
+            line-height: 1.45 !important;
+            font-weight: 700;
+          }
+
+          .shop-products-grid .product-card__content .text-sm {
+            font-size: 11px !important;
+            margin-bottom: 8px !important;
+          }
+
+          .shop-products-grid .flex-align.mb-16 {
+            margin-bottom: 9px !important;
+            gap: 3px !important;
+            flex-wrap: wrap;
+          }
+
+          .shop-products-grid .text-15 {
+            font-size: 12px !important;
+          }
+
+          .shop-products-grid .mt-8.mb-16 {
+            display: none !important;
+          }
+
+          .shop-products-grid .product-card__price {
+            margin: 10px 0 12px !important;
+          }
+
+          .shop-products-grid .product-card__price .text-md {
+            font-size: 13px !important;
+          }
+
+          .shop-products-grid .product-card__price .text-gray-500 {
+            font-size: 10px !important;
+          }
+
+          .shop-products-grid .btn-main {
+            min-height: 38px;
+            padding: 9px 8px !important;
+            border-radius: 9px !important;
+            font-size: 12px !important;
+            line-height: 1.2;
+          }
+
           .w-sm-100 {
             width: 100% !important;
           }
