@@ -64,6 +64,35 @@ const TopVendorsOne = ({ data }) => {
         ...orderedApiVendors.slice(middleIndex),
       ];
 
+  const getVendorImages = (vendor, limit = 5) => {
+    const fallbackImages = vendor.isExclusive
+      ? [
+          "/assets/images/thumbs/rakamari/cat-1.png",
+          "/assets/images/thumbs/rakamari/cat-2.png",
+          "/assets/images/thumbs/rakamari/cat-3.png",
+          "/assets/images/thumbs/rakamari/cat-4.png",
+          "/assets/images/thumbs/rakamari/cat-5.png",
+          "/assets/images/thumbs/rakamari/cat-6.png",
+          "/assets/images/thumbs/rakamari/cat-7.png",
+        ]
+      : [
+          "/assets/images/thumbs/vendor-img1.png",
+          "/assets/images/thumbs/vendor-img2.png",
+          "/assets/images/thumbs/vendor-img3.png",
+          "/assets/images/thumbs/vendor-img4.png",
+          "/assets/images/thumbs/vendor-img5.png",
+        ];
+
+    const showcaseImages =
+      !vendor.isExclusive &&
+      Array.isArray(vendor.showcase_images) &&
+      vendor.showcase_images.length > 0
+        ? vendor.showcase_images.map((img) => img.image).filter(Boolean)
+        : fallbackImages;
+
+    return showcaseImages.slice(0, limit);
+  };
+
   const sliderSettings = {
     dots: false,
     arrows: vendors.length > 4,
@@ -81,6 +110,19 @@ const TopVendorsOne = ({ data }) => {
       { breakpoint: 991, settings: { slidesToShow: 2 } },
       { breakpoint: 575, settings: { slidesToShow: 1 } },
     ],
+  };
+
+  const mobileSliderSettings = {
+    dots: false,
+    arrows: false,
+    infinite: vendors.length > 3,
+    speed: 550,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    swipeToSlide: true,
+    autoplay: vendors.length > 3,
+    autoplaySpeed: 3800,
+    pauseOnHover: true,
   };
 
   return (
@@ -101,92 +143,144 @@ const TopVendorsOne = ({ data }) => {
 
         {/* ===== MOBILE LAYOUT (< 576px) ===== */}
         <div className="d-sm-none top-vendors-mobile">
-          <div className="top-vendors-mobile__scroll">
+          <Slider className="top-vendors-mobile-slider" {...mobileSliderSettings}>
             {vendors.map((vendor) => (
-              <Link
-                key={vendor.id}
-                href={vendor.isExclusive ? "/rokomari" : `/shop?store=${vendor.id}`}
-                className="top-vendors-mobile__card"
-              >
-                {/* Logo */}
-                <div
-                  className={`top-vendors-mobile__logo-wrap ${vendor.isExclusive ? "top-vendors-mobile__logo-wrap--exclusive" : ""}`}
+              <div key={vendor.id} className="top-vendors-mobile__slide">
+                <Link
+                  href={vendor.isExclusive ? "/rokomari" : `/shop?store=${vendor.id}`}
+                  className="top-vendors-mobile__card"
                 >
-                  <img
-                    src={vendor.logo || "/assets/images/thumbs/vendor-logo2.png"}
-                    alt={vendor.name}
-                    className="top-vendors-mobile__logo-img"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "/assets/images/thumbs/vendor-logo2.png";
-                    }}
-                  />
-                </div>
+                  <div className="top-vendors-mobile__media">
+                    <div className="top-vendors-mobile__media-grid">
+                      {getVendorImages(vendor, 3).map((src, i) => (
+                        <span key={i} className="top-vendors-mobile__media-item">
+                          <img src={src} alt="" />
+                        </span>
+                      ))}
+                    </div>
+                    <span
+                      className={`top-vendors-mobile__logo-wrap ${vendor.isExclusive ? "top-vendors-mobile__logo-wrap--exclusive" : ""}`}
+                    >
+                      <img
+                        src={vendor.logo || "/assets/images/thumbs/vendor-logo2.png"}
+                        alt={vendor.name}
+                        className="top-vendors-mobile__logo-img"
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = "/assets/images/thumbs/vendor-logo2.png";
+                        }}
+                      />
+                    </span>
+                  </div>
 
-                {/* Name */}
-                <p className="top-vendors-mobile__name">{vendor.name}</p>
-
-                {/* Badge */}
-                {vendor.isExclusive ? (
-                  <span className="top-vendors-mobile__badge top-vendors-mobile__badge--exclusive">
-                    Exclusive
-                  </span>
-                ) : (
-                  <span className="top-vendors-mobile__badge top-vendors-mobile__badge--regular">
-                    Top Shop
-                  </span>
-                )}
-              </Link>
+                  <div className="top-vendors-mobile__body">
+                    <p className="top-vendors-mobile__name">{vendor.name}</p>
+                    <span className="top-vendors-mobile__cta">
+                      {vendor.isExclusive ? "Exclusive" : "Visit Store"}
+                      <i className="ph ph-arrow-right" />
+                    </span>
+                  </div>
+                </Link>
+              </div>
             ))}
-          </div>
+          </Slider>
 
           <style jsx>{`
-            .top-vendors-mobile__scroll {
-              display: flex;
-              gap: 10px;
-              overflow-x: auto;
-              overflow-y: hidden;
-              -webkit-overflow-scrolling: touch;
-              scrollbar-width: none;
-              padding: 8px 4px 16px;
+            .top-vendors-mobile {
               margin: 0 -4px;
             }
-            .top-vendors-mobile__scroll::-webkit-scrollbar {
-              display: none;
+
+            :global(.top-vendors-mobile-slider .slick-list) {
+              padding: 8px 0 18px;
+              overflow: hidden;
+            }
+
+            :global(.top-vendors-mobile-slider .slick-track) {
+              display: flex !important;
+              align-items: stretch;
+            }
+
+            :global(.top-vendors-mobile-slider .slick-slide) {
+              height: auto;
+            }
+
+            :global(.top-vendors-mobile-slider .slick-slide > div) {
+              height: 100%;
+            }
+
+            .top-vendors-mobile__slide {
+              height: 100%;
+              padding: 0 4px;
             }
 
             .top-vendors-mobile__card {
-              display: flex;
-              flex-direction: column;
-              align-items: center;
-              flex-shrink: 0;
-              width: 88px;
+              display: block;
+              height: 172px;
               text-decoration: none !important;
-              padding: 14px 8px 12px;
-              background: #fff;
-              border-radius: 18px;
-              border: 1.5px solid #f0f2f5;
-              box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+              padding: 6px;
+              background: #f7faec;
+              border-radius: 16px;
+              border: 1px solid #e1edcf;
+              box-shadow: 0 8px 22px rgba(20, 38, 24, 0.09);
               transition: transform 0.2s ease, box-shadow 0.2s ease;
               -webkit-tap-highlight-color: transparent;
+              overflow: hidden;
             }
             .top-vendors-mobile__card:active {
-              transform: scale(0.95);
-              box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+              transform: scale(0.97);
+              box-shadow: 0 2px 8px rgba(20, 38, 24, 0.1);
+            }
+
+            .top-vendors-mobile__media {
+              position: relative;
+              height: 76px;
+              border-radius: 12px;
+              overflow: visible;
+              background: #eef5df;
+            }
+
+            .top-vendors-mobile__media-grid {
+              display: grid;
+              grid-template-columns: 1.35fr 1fr;
+              grid-template-rows: repeat(2, 1fr);
+              gap: 3px;
+              height: 100%;
+              overflow: hidden;
+              border-radius: 12px;
+            }
+
+            .top-vendors-mobile__media-item {
+              display: block;
+              min-width: 0;
+              overflow: hidden;
+              background: #fff;
+            }
+
+            .top-vendors-mobile__media-item:first-child {
+              grid-row: 1 / 3;
+            }
+
+            .top-vendors-mobile__media-item img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              display: block;
             }
 
             .top-vendors-mobile__logo-wrap {
-              width: 58px;
-              height: 58px;
+              position: absolute;
+              left: 7px;
+              bottom: -16px;
+              width: 40px;
+              height: 40px;
               border-radius: 50%;
               overflow: hidden;
-              background: #f8faf9;
-              border: 2.5px solid #e8f0ea;
-              box-shadow: 0 2px 8px rgba(41, 158, 96, 0.1);
+              background: #fff;
+              border: 2px solid #fff;
+              box-shadow: 0 5px 14px rgba(10, 33, 18, 0.18);
               display: flex;
               align-items: center;
               justify-content: center;
-              margin-bottom: 9px;
               flex-shrink: 0;
             }
             .top-vendors-mobile__logo-wrap--exclusive {
@@ -201,36 +295,59 @@ const TopVendorsOne = ({ data }) => {
               object-fit: cover;
             }
 
+            .top-vendors-mobile__body {
+              padding: 19px 2px 0;
+            }
+
             .top-vendors-mobile__name {
-              font-size: 11px;
-              font-weight: 700;
-              color: #1f2937;
-              text-align: center;
-              line-height: 1.3;
-              margin: 0 0 6px;
+              font-size: 12px;
+              font-weight: 800;
+              color: #101532;
+              text-align: left;
+              line-height: 1.25;
+              margin: 0 0 8px;
               display: -webkit-box;
               -webkit-line-clamp: 2;
               -webkit-box-orient: vertical;
               overflow: hidden;
               width: 100%;
+              min-height: 30px;
             }
 
-            .top-vendors-mobile__badge {
-              font-size: 9px;
-              font-weight: 700;
-              border-radius: 20px;
-              padding: 2px 8px;
-              letter-spacing: 0.2px;
+            .top-vendors-mobile__cta {
+              display: inline-flex;
+              align-items: center;
+              justify-content: space-between;
+              width: 100%;
+              min-height: 28px;
+              padding: 6px 8px;
+              border-radius: 999px;
+              background: #eaf9ef;
+              color: #12904d;
+              border: 1px solid #b7ecc9;
+              font-size: 10px;
+              font-weight: 800;
+              line-height: 1;
               white-space: nowrap;
             }
-            .top-vendors-mobile__badge--exclusive {
-              background: linear-gradient(135deg, #f59e0b, #d97706);
-              color: #fff;
-            }
-            .top-vendors-mobile__badge--regular {
-              background: #f0fdf4;
-              color: #16a34a;
-              border: 1px solid #bbf7d0;
+
+            @media (max-width: 360px) {
+              .top-vendors-mobile__card {
+                padding-left: 5px;
+                padding-right: 5px;
+                height: 166px;
+              }
+              .top-vendors-mobile__media {
+                height: 72px;
+              }
+              .top-vendors-mobile__name {
+                font-size: 11px;
+              }
+              .top-vendors-mobile__cta {
+                padding-left: 7px;
+                padding-right: 7px;
+                font-size: 9px;
+              }
             }
           `}</style>
         </div>
@@ -243,6 +360,7 @@ const TopVendorsOne = ({ data }) => {
               <div key={vendor.id} className="px-8 pb-8">
                 <Link
                   href={vendor.isExclusive ? "/rokomari" : `/shop?store=${vendor.id}`}
+                  className="vendor-card-link h-100"
                 >
                   <div className="vendor-card text-center px-16 pb-24 cursor-pointer h-100">
                     <div className="position-relative">
@@ -288,26 +406,7 @@ const TopVendorsOne = ({ data }) => {
                       </span>
                     </div>
                     <div className="vendor-card__list mt-22 flex-center flex-wrap gap-8">
-                      {(vendor.isExclusive
-                        ? [
-                            "/assets/images/thumbs/rakamari/cat-1.png",
-                            "/assets/images/thumbs/rakamari/cat-2.png",
-                            "/assets/images/thumbs/rakamari/cat-3.png",
-                            "/assets/images/thumbs/rakamari/cat-4.png",
-                            "/assets/images/thumbs/rakamari/cat-5.png",
-                            "/assets/images/thumbs/rakamari/cat-6.png",
-                            "/assets/images/thumbs/rakamari/cat-7.png",
-                          ]
-                        : vendor.showcase_images && vendor.showcase_images.length > 0
-                        ? vendor.showcase_images.map((img) => img.image)
-                        : [
-                            "/assets/images/thumbs/vendor-img1.png",
-                            "/assets/images/thumbs/vendor-img2.png",
-                            "/assets/images/thumbs/vendor-img3.png",
-                            "/assets/images/thumbs/vendor-img4.png",
-                            "/assets/images/thumbs/vendor-img5.png",
-                          ]
-                      ).map((src, i) => (
+                      {getVendorImages(vendor, vendor.isExclusive ? 7 : 5).map((src, i) => (
                         <div
                           key={i}
                           className="vendor-card__item bg-white rounded-circle flex-center"
@@ -323,6 +422,7 @@ const TopVendorsOne = ({ data }) => {
             </Slider>
           </div>
         </div>
+
       </div>
     </section>
   );

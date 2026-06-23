@@ -108,6 +108,63 @@ const getPublicStores = async () => {
   }
 };
 
+const getStoreProductShowcaseImages = async (storeId, limit = 5) => {
+  try {
+    const res = await fetch(
+      `https://api.hetdcl.com/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
+      { next: { revalidate: 600 } }
+    );
+    if (!res.ok) return [];
+
+    const json = await res.json();
+    const products = json?.data?.results || json?.results || [];
+    if (!Array.isArray(products)) return [];
+
+    return products
+      .map((product, index) => {
+        const image =
+          product?.images?.find((item) => item?.is_feature)?.image ||
+          product?.images?.[0]?.image ||
+          product?.image;
+
+        return image
+          ? {
+              id: `store-${storeId}-product-${product?.id || index}`,
+              image,
+              order: index,
+            }
+          : null;
+      })
+      .filter(Boolean);
+  } catch {
+    return [];
+  }
+};
+
+const mergeStoresWithShowcaseImages = (stores = [], storesWithImages = []) => {
+  if (!Array.isArray(stores) || stores.length === 0) return storesWithImages || [];
+  if (!Array.isArray(storesWithImages) || storesWithImages.length === 0) return stores;
+
+  const imageMap = new Map(
+    storesWithImages.map((store) => [String(store?.id || ""), store])
+  );
+
+  return stores.map((store) => {
+    const imageStore = imageMap.get(String(store?.id || ""));
+    const hasShowcaseImages =
+      Array.isArray(store?.showcase_images) && store.showcase_images.length > 0;
+
+    if (!imageStore || hasShowcaseImages) return store;
+
+    return {
+      ...store,
+      showcase_images: Array.isArray(imageStore?.showcase_images)
+        ? imageStore.showcase_images
+        : store.showcase_images,
+    };
+  });
+};
+
 const toNumber = (value, fallback = 0) => {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : fallback;
@@ -212,11 +269,18 @@ const pickFromSeeded = (seeded = [], start = 0, limit = 0) => {
 };
 
 const Page = async () => {
-  const [homeData, rakamariProducts, exclusiveCategories, publicStores] = await Promise.all([
+  const [
+    homeData,
+    rakamariProducts,
+    exclusiveCategories,
+    publicStores,
+    sobarbazarbdShowcaseImages,
+  ] = await Promise.all([
     getHomePageData(),
     getRakamariProducts(),
     getExclusiveCategories(),
     getPublicStores(),
+    getStoreProductShowcaseImages(23),
   ]);
 
   let bannerMap = {};
@@ -253,6 +317,23 @@ const Page = async () => {
   const bestSellsHomeProducts = pickFromSeeded(seededHomePool, 84, 8);
   const organicHomeProducts = pickFromSeeded(seededHomePool, 92, 18);
   const newArrivalHomeProducts = pickFromSeeded(seededHomePool, 110, 18);
+  const topVendorStores = mergeStoresWithShowcaseImages(
+    publicStores.length > 0 ? publicStores : homeData?.data?.stores,
+    homeData?.data?.stores
+  ).map((store) => {
+    const isSobarbazarbd = String(store?.id || "") === "23";
+    const hasShowcaseImages =
+      Array.isArray(store?.showcase_images) && store.showcase_images.length > 0;
+
+    if (!isSobarbazarbd || hasShowcaseImages || sobarbazarbdShowcaseImages.length === 0) {
+      return store;
+    }
+
+    return {
+      ...store,
+      showcase_images: sobarbazarbdShowcaseImages,
+    };
+  });
 
   return (
     <>
@@ -261,7 +342,7 @@ const Page = async () => {
       <HeroSection2 section={bannerMap?.HeroBanner} />
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
-       <TopVendorsOne data={publicStores.length > 0 ? publicStores : homeData?.data?.stores}/>
+       <TopVendorsOne data={topVendorStores}/>
       <RakamariProductsHome products={rakamariHomeProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
