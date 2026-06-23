@@ -38,19 +38,30 @@ const TopVendorsOne = ({ data }) => {
   };
 
   const apiVendors = Array.isArray(data) ? data : [];
-  const hasRakamariFromApi = apiVendors.some(
+  const pinnedStoreId = "23";
+  const pinnedVendor = apiVendors.find(
+    (vendor) => String(vendor?.id || "") === pinnedStoreId
+  );
+  const orderedApiVendors = pinnedVendor
+    ? [
+        pinnedVendor,
+        ...apiVendors.filter((vendor) => String(vendor?.id || "") !== pinnedStoreId),
+      ]
+    : apiVendors;
+
+  const hasRakamariFromApi = orderedApiVendors.some(
     (vendor) =>
       String(vendor?.id || "").toLowerCase() === "rokomari" ||
       String(vendor?.name || "").trim().toLowerCase() === "rakamari"
   );
 
-  const middleIndex = Math.floor(apiVendors.length / 2);
+  const middleIndex = Math.floor(orderedApiVendors.length / 2);
   const vendors = hasRakamariFromApi
-    ? apiVendors
+    ? orderedApiVendors
     : [
-        ...apiVendors.slice(0, middleIndex),
+        ...orderedApiVendors.slice(0, middleIndex),
         rokomariStore,
-        ...apiVendors.slice(middleIndex),
+        ...orderedApiVendors.slice(middleIndex),
       ];
 
   const sliderSettings = {
