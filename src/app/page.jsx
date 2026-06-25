@@ -11,6 +11,7 @@ import OrganicOne from "@/components/OrganicOne";
 import PopularProductsOne from "@/components/PopularProductsOne";
 import PromotionalThree from "@/components/PromotionalThree";
 import RecommendedOne from "@/components/RecommendedOne";
+import SobarbazarFlashSale from "@/components/SobarbazarFlashSale";
 import TopVendorsOne from "@/components/TopVendorsOne";
 import Trending from "@/components/Trending";
 import RakamariProductsHome from "@/components/RakamariProductsHome";
@@ -308,8 +309,18 @@ const Page = async () => {
 
   const seededHomePool = buildSeededOrder(productPool, "home-pool");
   const seededRakamari = buildSeededOrder(rakamariProducts || [], "rakamari-home");
+  const marketplaceFlashProducts = dedupeProducts([
+    ...newlyArrivedProducts,
+    ...recommendedProducts,
+  ]);
+  const mixedFlashProducts = dedupeProducts([
+    ...pickFromSeeded(buildSeededOrder(marketplaceFlashProducts, "flash-marketplace"), 0, 10),
+    ...pickFromSeeded(buildSeededOrder(mappedExclusiveForHome, "flash-rakamari"), 0, 4),
+    ...seededHomePool,
+  ]);
 
   const rakamariHomeProducts = pickFromSeeded(seededRakamari, 0, 12);
+  const flashSaleShowcaseProducts = mixedFlashProducts.slice(0, 30);
   const recommendedHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const hotDealsHomeProducts = pickFromSeeded(seededHomePool, 24, 18);
   const trendingHomeProducts = recentThenRakamariProducts.slice(0, 24);
@@ -344,6 +355,7 @@ const Page = async () => {
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={topVendorStores}/>
       <RakamariProductsHome products={rakamariHomeProducts} />
+      <SobarbazarFlashSale products={flashSaleShowcaseProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
       <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories} exclusiveCategories={exclusiveCategories} exclusiveProducts={mappedExclusiveForHome} />
