@@ -275,38 +275,79 @@
 // Mobile
 @media (max-width: 575px) {
   .hero2 {
-    padding: 0 0 16px;
+    padding: 8px 0 18px;
+
+    .container,
+    .container-lg {
+      width: 100%;
+      max-width: 100%;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    &__wrapper {
+      gap: 10px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    &__slider {
+      max-width: 100%;
+      overflow: hidden;
+    }
 
     &__slider-inner {
+      width: 100%;
+      max-width: 100%;
       border-radius: 12px;
-      height: clamp(210px, 56vw, 260px);
-      max-height: 280px;
+      height: auto;
+      aspect-ratio: 2.08 / 1;
+      max-height: none;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+
+      .hero2__slide-img {
+        object-fit: contain !important;
+        background: #f7f8f6;
+      }
     }
 
     // Keep 2-column grid on mobile
     &__promos {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
     &__promo-card {
+      min-width: 0;
       border-radius: 10px;
       aspect-ratio: 16 / 10;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    &__promo-img {
+      width: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      background: #ffffff;
     }
 
     &__arrow {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       font-size: 16px;
       opacity: 1;
       visibility: visible;
 
       &--prev {
-        left: 10px !important;
+        left: 8px !important;
       }
 
       &--next {
-        right: 10px !important;
+        right: 8px !important;
       }
     }
 
@@ -330,8 +371,7 @@
 @media (max-width: 375px) {
   .hero2 {
     &__slider-inner {
-      height: 220px;
-      max-height: 220px;
+      aspect-ratio: 2 / 1;
     }
 
     &__promos {
