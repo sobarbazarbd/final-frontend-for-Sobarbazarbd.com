@@ -23,10 +23,8 @@ export const metadata = {
   description: "User-friendly online marketplace..",
 };
 
-// ISR: cache rendered page for 60 seconds so repeated visits are instant.
-// The fetch response is too large (>2 MB) for Next.js fetch-level cache, but
-// the rendered HTML output IS cached at the page/ISR level.
-export const revalidate = 600;
+// ISR: revalidate every 30 seconds so newly uploaded images appear quickly.
+export const revalidate = 30;
 
 // Fetch data on the server side
 const getHomePageData = async () => {
@@ -37,7 +35,7 @@ const getHomePageData = async () => {
     const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
-      { next: { revalidate: 600 }, signal: controller.signal }
+      { next: { revalidate: 30 }, signal: controller.signal }
     );
     clearTimeout(timer);
     if (!res.ok) {
@@ -57,7 +55,7 @@ const getRakamariProducts = async () => {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
-        next: { revalidate: 1800 },
+        next: { revalidate: 30 },
       }
     );
     if (!res.ok) {
@@ -76,7 +74,7 @@ const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
-      { next: { revalidate: 86400 } }
+      { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];
     const json = await res.json();
@@ -90,7 +88,7 @@ const getPublicStores = async () => {
   try {
     const res = await fetch(
       "https://api.hetdcl.com/api/v1.0/stores/public/",
-      { next: { revalidate: 600 } }
+      { next: { revalidate: 30 } }
     );
     if (!res.ok) return [];
 
@@ -113,7 +111,7 @@ const getStoreProductShowcaseImages = async (storeId, limit = 5) => {
   try {
     const res = await fetch(
       `https://api.hetdcl.com/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
-      { next: { revalidate: 600 } }
+      { next: { revalidate: 30 } }
     );
     if (!res.ok) return [];
 
