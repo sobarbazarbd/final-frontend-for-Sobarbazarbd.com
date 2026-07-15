@@ -358,19 +358,10 @@ const Page = async () => {
     <>
       <ScrollToTopInit color="#299E60" />
       <ColorInit color={false} />
+      <h1 className="visually-hidden">
+        SobarbazarBD - Online Shopping Marketplace in Bangladesh
+      </h1>
       <HeroSection2 section={bannerMap?.HeroBanner} />
-
-      <section className="py-24 bg-white" aria-labelledby="homepage-heading">
-        <div className="container container-lg text-center">
-          <h1 id="homepage-heading" className="mb-8 text-heading">
-            SobarbazarBD - Online Shopping Marketplace in Bangladesh
-          </h1>
-          <p className="mb-0 text-gray-600">
-            Sobar Bazar BD brings fashion, electronics, home essentials and
-            exclusive products from trusted sellers to shoppers across Bangladesh.
-          </p>
-        </div>
-      </section>
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={topVendorStores}/>
