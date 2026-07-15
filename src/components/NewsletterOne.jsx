@@ -17,9 +17,9 @@ const NewsletterOne = () => {
                     <div className="row align-items-center">
                         <div className="col-xl-6">
                             <div className="">
-                                <h1 className="text-white mb-12">
+                                <h2 className="text-white mb-12">
                                     {t("newsletter.heading")}
-                                </h1>
+                                </h2>
                                 <p className="text-white h5 mb-0">
                                     {t("newsletter.subheading")}
                                 </p>

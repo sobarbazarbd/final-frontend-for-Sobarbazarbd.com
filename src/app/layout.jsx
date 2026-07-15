@@ -96,17 +96,31 @@ export const metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon-48x48.png",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
   name: SITE_NAME,
-  alternateName: ["Sobarbazar BD", "Sobarbazar"],
+  alternateName: [
+    "Sobarbazar BD",
+    "Sobar Bazar BD",
+    "Sobarbazar",
+    "সবার বাজার বিডি",
+    "সবারবাজারবিডি",
+  ],
   url: SITE_URL,
+  publisher: { "@id": `${SITE_URL}/#organization` },
   potentialAction: {
     "@type": "SearchAction",
     target: {
@@ -120,7 +134,9 @@ const websiteJsonLd = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "OnlineStore",
+  "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
+  alternateName: ["Sobarbazar BD", "Sobar Bazar BD", "সবার বাজার বিডি"],
   legalName: "SobarbazarBD",
   url: SITE_URL,
   logo: `${SITE_URL}/assets/images/logo/logo.png`,

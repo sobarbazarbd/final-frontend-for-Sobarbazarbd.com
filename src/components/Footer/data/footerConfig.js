@@ -4,7 +4,7 @@ export const footerConfig = {
       src: "/assets/images/logo/logo.png",
       alt: "Sobarbazar BD"
     },
-    description: "We're Sobarbazar Bd, an innovative team of food suppliers.",
+    description: "SobarbazarBD is an online shopping marketplace connecting customers with trusted sellers across Bangladesh.",
     address: {
       icon: "ph-fill ph-map-pin",
       text: "Uttara 12 No Sector, Dhaka"
@@ -51,7 +51,7 @@ export const footerConfig = {
   ],
   mobileApps: {
     title: "Shop on The Go",
-    description: "Sobarbazar Bd App is available. Get it now",
+    description: "The SobarbazarBD app is available. Get it now",
     appStores: [
       {
         name: "Apple Store",

@@ -19,11 +19,17 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Online Shopping in Bangladesh",
+  title: "SobarbazarBD - Online Shopping in Bangladesh",
   description:
-    "Shop fashion, electronics, home and kitchen products, and more from trusted sellers with delivery across Bangladesh.",
+    "SobarbazarBD (Sobar Bazar BD) is an online shopping marketplace for fashion, electronics, home and kitchen products with delivery across Bangladesh.",
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: "SobarbazarBD - Online Shopping in Bangladesh",
+    description:
+      "Shop fashion, electronics, home and kitchen products from trusted sellers on SobarbazarBD, with delivery across Bangladesh.",
+    url: "/",
   },
 };
 
@@ -353,6 +359,18 @@ const Page = async () => {
       <ScrollToTopInit color="#299E60" />
       <ColorInit color={false} />
       <HeroSection2 section={bannerMap?.HeroBanner} />
+
+      <section className="py-24 bg-white" aria-labelledby="homepage-heading">
+        <div className="container container-lg text-center">
+          <h1 id="homepage-heading" className="mb-8 text-heading">
+            SobarbazarBD - Online Shopping Marketplace in Bangladesh
+          </h1>
+          <p className="mb-0 text-gray-600">
+            Sobar Bazar BD brings fashion, electronics, home essentials and
+            exclusive products from trusted sellers to shoppers across Bangladesh.
+          </p>
+        </div>
+      </section>
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={topVendorStores}/>

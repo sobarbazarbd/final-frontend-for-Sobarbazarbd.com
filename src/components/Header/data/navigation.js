@@ -23,7 +23,7 @@ export const navigation = [
     hasMegaMenu: true,
   },
   {
-    title: "Sobarbazarbd",
+    title: "SobarbazarBD",
     titleKey: "nav.sobarbazarbd",
     path: "/shop?store=23",
   },
