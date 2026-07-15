@@ -4,8 +4,12 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "SobazarBd - Online Shopping Complex",
-  description: "hello",
+  title: "Shop Online in Bangladesh",
+  description:
+    "Browse products from trusted sellers and shop online with delivery across Bangladesh.",
+  alternates: {
+    canonical: "/shop",
+  },
 };
 
 const BASE_URL = "https://api.hetdcl.com";

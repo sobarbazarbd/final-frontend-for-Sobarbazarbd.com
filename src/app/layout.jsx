@@ -62,9 +62,6 @@ export const metadata = {
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     type: "website",
     url: SITE_URL,

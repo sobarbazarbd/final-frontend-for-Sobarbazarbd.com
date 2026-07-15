@@ -19,8 +19,12 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "SobazarBd - Online Shopping Complex",
-  description: "User-friendly online marketplace..",
+  title: "Online Shopping in Bangladesh",
+  description:
+    "Shop fashion, electronics, home and kitchen products, and more from trusted sellers with delivery across Bangladesh.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 // ISR: revalidate every 30 seconds so newly uploaded images appear quickly.
