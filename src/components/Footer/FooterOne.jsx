@@ -255,8 +255,12 @@ const FooterOne = () => {
         }
         @media (max-width: 479px) {
           .footer-responsive-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
+          }
+          .footer-item--company,
+          .footer-item:last-child {
+            grid-column: 1 / -1;
           }
         }
       `}</style>

@@ -112,15 +112,16 @@ const FeatureOne = ({
   // 🔹 Slider settings - Fixed for your template
   const defaultSliderSettings = {
     dots: false,
-    infinite: categories.length > 10,
-    speed: 500,
+    infinite: categories.length > 3,
+    speed: 4200,
     slidesToShow: 10,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 3000,
+    autoplaySpeed: 0,
     arrows: showArrows,
     cssEase: "linear",
-    pauseOnHover: true,
+    pauseOnHover: false,
+    pauseOnFocus: false,
     swipeToSlide: true,
     responsive: [
       { breakpoint: 1699, settings: { slidesToShow: 9, arrows: showArrows } },
@@ -232,10 +233,10 @@ const FeatureOne = ({
                         </Link>
                       </div>
                       <div className="feature-item__content mt-3">
-                        <h6 className="text-base md:text-lg font-medium mb-2 line-clamp-1">
+                        <h6 className="feature-item__title text-base md:text-lg font-medium mb-2 line-clamp-1">
                           <Link
                             href={item.href || `/shop?subcategories=${item.id}`}
-                            className="text-inherit text-xl hover:text-main-600 transition-colors"
+                            className="feature-item__title-link text-inherit text-xl hover:text-main-600 transition-colors"
                           >
                             {item.title}
                           </Link>

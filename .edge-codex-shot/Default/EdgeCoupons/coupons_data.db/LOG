@@ -1,0 +1,6 @@
+2026/07/28-14:38:11.263 7b78 Reusing MANIFEST D:\Sobarbazar main file\frontend\.edge-codex-shot\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/07/28-14:38:11.265 7b78 Recovering log #4
+2026/07/28-14:38:11.265 7b78 Reusing old log D:\Sobarbazar main file\frontend\.edge-codex-shot\Default\EdgeCoupons/coupons_data.db/000004.log 
+2026/07/28-14:38:11.323 6bb0 Level-0 table #8: started
+2026/07/28-14:38:11.328 6bb0 Level-0 table #8: 683144 bytes OK
+2026/07/28-14:38:11.331 6bb0 Delete type=0 #4

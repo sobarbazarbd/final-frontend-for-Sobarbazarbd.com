@@ -112,6 +112,7 @@ const HeroSection2 = ({
     slidesToScroll: 1,
     autoplay: true,
     autoplaySpeed: slideDuration,
+    adaptiveHeight: true,
     pauseOnHover: true,
     pauseOnFocus: true,
     fade: true,

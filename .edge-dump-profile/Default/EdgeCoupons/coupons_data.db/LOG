@@ -1,0 +1,5 @@
+2026/07/27-12:11:55.431 305c Creating DB D:\Sobarbazar main file\frontend\.edge-dump-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/07/27-12:11:55.475 305c Reusing MANIFEST D:\Sobarbazar main file\frontend\.edge-dump-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/07/27-12:11:55.649 7518 Level-0 table #5: started
+2026/07/27-12:11:55.654 7518 Level-0 table #5: 683041 bytes OK
+2026/07/27-12:11:55.658 7518 Delete type=0 #3

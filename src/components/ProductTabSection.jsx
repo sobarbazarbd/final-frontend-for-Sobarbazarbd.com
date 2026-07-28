@@ -150,7 +150,7 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
   return (
     <div className="product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
       <div
-        className="product-card__thumb flex-center rounded-8 bg-gray-50 position-relative cursor-pointer"
+        className="product-card__thumb flex-center rounded-8 bg-gray-50 position-relative cursor-pointer overflow-hidden"
         onClick={handleProductClick}
         style={{ cursor: "pointer", height: "200px" }}
       >
@@ -164,8 +164,16 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
         <img
           src={imageUrl}
           alt={name}
-          className="w-auto max-w-unset"
-          style={{ maxHeight: "150px", objectFit: "contain" }}
+          className="product-card__image"
+          style={{
+            width: "100%",
+            height: "100%",
+            maxWidth: "100%",
+            maxHeight: "100%",
+            objectFit: "contain",
+            objectPosition: "center",
+            display: "block",
+          }}
         />
       </div>
       <div className="product-card__content mt-16">

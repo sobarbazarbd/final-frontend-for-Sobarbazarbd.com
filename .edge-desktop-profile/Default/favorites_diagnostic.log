@@ -1,0 +1,9 @@
+2026-07-27 06:06:55.285: [INFO] OnDoneLoading sync enabled: 0
+2026-07-27 06:06:55.344: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-07-27 06:06:55.493: [INFO] VisibilityChanged: 0
+2026-07-27 06:06:55.794: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-07-27 06:06:55.796: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-07-27 06:06:55.799: [INFO] Primary account changed.
+2026-07-27 06:06:55.799: [INFO] OnPrimaryAccountChanged PrimaryAccountChangeEvent::Type::kSet
+2026-07-27 06:06:55.802: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-07-27 06:06:55.803: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
