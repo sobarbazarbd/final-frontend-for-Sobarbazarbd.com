@@ -535,18 +535,25 @@ const ShopSection = ({
         const discount = product.default_variant.discount;
         // If discount is an object, show value and type
         if (typeof discount === "object" && discount !== null) {
+          const discountLabel = `-${discount.value}${discount.is_percentage ? "%" : ""} Off`;
           discountBadge = (
-            <span className='badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
-              -{discount.value}
-              {discount.is_percentage ? "%" : ""} {discount.type ? discount.type : ""}
+            <span className='product-card__discount-badge badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
+              {discountLabel}
             </span>
           );
           discountValue = discount.value;
         } else {
           // If discount is a number or string
+          const rawDiscountText = String(discount).trim();
+          const discountText = rawDiscountText.toLowerCase().includes("off")
+            ? rawDiscountText
+            : `${rawDiscountText} Off`;
+          const discountLabel = discountText.startsWith("-")
+            ? discountText
+            : `-${discountText}`;
           discountBadge = (
-            <span className='badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
-              -{discount}
+            <span className='product-card__discount-badge badge bg-danger-600 text-white px-12 py-4 rounded-pill'>
+              {discountLabel}
             </span>
           );
           discountValue = discount;
@@ -559,38 +566,27 @@ const ShopSection = ({
           className={`${grid ? 'col-12' : 'col-xxl-3 col-lg-4 col-sm-6 col-6'}`}
         >
           <div className='product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 hover-shadow-lg overflow-hidden'>
-            {/* Product badges */}
-            {discountBadge && (
-              <div className="position-absolute top-0 start-0 m-12 z-2">
-                {discountBadge}
-              </div>
-            )}
-            {product.is_new && (
-              <div className="position-absolute top-0 end-0 m-12 z-2">
-                <span className='badge bg-warning-600 text-white px-12 py-4 rounded-pill'>
-                  New
-                </span>
-              </div>
-            )}
-
             {/* Product image - ফিক্সড */}
             <Link
               href={`/shop/${product.id}`}
-              className='product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8'
+              className='product-card__thumb product-card__thumb--clean d-block bg-gray-50 position-relative overflow-hidden rounded-8'
               style={{ height: grid ? '280px' : '220px' }}
             >
-              <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
+              <div className="product-card__image-frame w-100 h-100 d-flex align-items-center justify-content-center">
                 <img
                   src={
                     product.images?.[0]?.image ||
                     "/assets/images/thumbs/product-two-img1.png"
                   }
                   alt={product.images?.[0]?.alt_text || product.name}
-                  className="img-fluid max-h-100 object-fit-contain"
+                  className="product-card__product-img"
                   style={{ 
+                    width: '100%',
+                    height: '100%',
                     maxWidth: '100%',
                     maxHeight: '100%',
-                    objectFit: 'contain'
+                    objectFit: 'contain',
+                    objectPosition: 'center'
                   }}
                   onError={(e) => {
                     e.target.onerror = null;
@@ -598,24 +594,14 @@ const ShopSection = ({
                   }}
                 />
               </div>
-              {/* Store Badge */}
-              {product.store && (
-                <div className="position-absolute bottom-0 start-0 m-12">
-                  <div className="d-flex align-items-center bg-white rounded-pill shadow-sm px-12 py-6">
-                    {product.store.logo ? (
-                      <img
-                        src={product.store.logo}
-                        alt={product.store.name}
-                        className="rounded-circle me-8"
-                        style={{ width: 20, height: 20, objectFit: 'cover' }}
-                      />
-                    ) : (
-                      <i className="ph ph-storefront text-main-600 me-8" style={{fontSize: '12px'}}></i>
-                    )}
-                    <span className="text-xs fw-medium text-gray-700">
-                      {product.store.name}
+              {(discountBadge || product.is_new) && (
+                <div className="product-card__badge-layer">
+                  {discountBadge}
+                  {product.is_new && (
+                    <span className='product-card__new-badge badge bg-warning-600 text-white px-10 py-4 rounded-pill'>
+                      New
                     </span>
-                  </div>
+                  )}
                 </div>
               )}
             </Link>
@@ -632,6 +618,25 @@ const ShopSection = ({
                   {product.name}
                 </Link>
               </h6>
+
+              {/* Store info */}
+              {product.store && (
+                <div className="product-card__store-line d-flex align-items-center gap-6 mb-10">
+                  {product.store.logo ? (
+                    <img
+                      src={product.store.logo}
+                      alt={product.store.name}
+                      className="rounded-circle flex-shrink-0"
+                      style={{ width: 18, height: 18, objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <i className="ph ph-storefront text-main-600 flex-shrink-0" style={{ fontSize: '14px' }}></i>
+                  )}
+                  <span className="text-xs fw-medium text-gray-600 text-line-1">
+                    {product.store.name}
+                  </span>
+                </div>
+              )}
 
               {/* Variant info */}
               {product.default_variant && (
@@ -1134,10 +1139,10 @@ const ShopSection = ({
                           </div>
                           <Link
                             href={`/exclusive/${product.id}`}
-                            className='product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8'
+                            className='product-card__thumb product-card__thumb--clean d-block bg-gray-50 position-relative overflow-hidden rounded-8'
                             style={{ height: '220px' }}
                           >
-                            <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
+                            <div className="product-card__image-frame w-100 h-100 d-flex align-items-center justify-content-center">
                               <img
                                 src={product.image_url || "/assets/images/thumbs/product-two-img1.png"}
                                 alt={product.name}
@@ -1255,16 +1260,62 @@ const ShopSection = ({
       </div>
       
       {/* Custom CSS for image fix */}
-      <style jsx>{`
+      <style jsx global>{`
         .product-card__thumb {
           position: relative;
           overflow: hidden;
+          display: block;
+        }
+
+        .product-card__image-frame {
+          padding: 2px;
+        }
+
+        .product-card__badge-layer {
+          position: absolute;
+          top: 8px;
+          left: 8px;
+          right: 8px;
+          z-index: 3;
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 6px;
+          pointer-events: none;
+        }
+
+        .product-card__discount-badge,
+        .product-card__new-badge {
+          display: inline-flex !important;
+          align-items: center;
+          justify-content: center;
+          min-height: 24px;
+          border-radius: 999px !important;
+          font-size: 12px !important;
+          font-weight: 800 !important;
+          line-height: 1 !important;
+          letter-spacing: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          box-shadow: 0 6px 14px rgba(24, 24, 27, 0.16);
+        }
+
+        .product-card__discount-badge {
+          max-width: calc(100% - 48px);
+          background: #d92d20 !important;
+          color: #fff !important;
+          padding: 6px 10px !important;
         }
         
-        .product-card__thumb img {
+        .product-card__thumb img,
+        .product-card__product-img {
           width: 100%;
           height: 100%;
-          object-fit: contain;
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain !important;
+          object-position: center !important;
           transition: transform 0.3s ease;
         }
         
@@ -1274,7 +1325,8 @@ const ShopSection = ({
         
         .img-fluid.max-h-100 {
           max-height: 100% !important;
-          width: auto !important;
+          width: 100% !important;
+          height: 100% !important;
           max-width: 100% !important;
           display: block;
           margin: 0 auto;
@@ -1338,13 +1390,37 @@ const ShopSection = ({
           .shop-products-grid {
             --bs-gutter-x: 10px;
             --bs-gutter-y: 12px;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 10px;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            width: calc(100vw - 24px) !important;
+            max-width: calc(100vw - 24px) !important;
+          }
+
+          .shop-products-grid > [class*="col-"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
           }
 
           .shop-products-grid .product-card {
+            width: 100% !important;
             padding: 8px !important;
             border-radius: 12px !important;
             border-color: #d9efe4 !important;
             box-shadow: 0 6px 18px rgba(12, 36, 24, 0.07) !important;
+            min-width: 0 !important;
+          }
+
+          .shop-products-grid .product-card__content,
+          .shop-products-grid .product-card__store-line,
+          .shop-products-grid .title,
+          .shop-products-grid .title .link {
+            min-width: 0 !important;
           }
 
           .shop-products-grid .product-card:hover {
@@ -1352,50 +1428,42 @@ const ShopSection = ({
           }
 
           .shop-products-grid .product-card__thumb {
-            height: 132px !important;
+            height: 168px !important;
             border-radius: 10px !important;
             background: #f6f8f7 !important;
           }
 
-          .shop-products-grid .product-card__thumb > div {
-            padding: 8px !important;
+          .shop-products-grid .product-card__image-frame {
+            padding: 2px !important;
           }
 
-          .shop-products-grid .product-card__thumb .position-absolute {
-            margin: 6px !important;
-          }
-
-          .shop-products-grid .product-card__thumb .rounded-pill {
-            padding: 4px 8px !important;
-            max-width: 118px;
-          }
-
-          .shop-products-grid .product-card__thumb .rounded-pill img {
-            width: 16px !important;
-            height: 16px !important;
-            margin-right: 5px !important;
-          }
-
-          .shop-products-grid .product-card__thumb .rounded-pill span {
-            max-width: 82px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-size: 10px !important;
+          .shop-products-grid .product-card__store-line {
+            margin-bottom: 8px !important;
           }
 
           .shop-products-grid .position-absolute.top-0.start-0 {
             margin: 7px !important;
           }
 
-          .shop-products-grid .badge {
-            max-width: 128px;
-            padding: 4px 8px !important;
+          .shop-products-grid .product-card__badge-layer {
+            top: 7px;
+            left: 7px;
+            right: 7px;
+          }
+
+          .shop-products-grid .product-card__discount-badge,
+          .shop-products-grid .product-card__new-badge {
+            min-height: 22px;
+            padding: 5px 8px !important;
             font-size: 10px !important;
             line-height: 1.1;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+          }
+
+          .shop-products-grid .product-card__discount-badge {
+            max-width: calc(100% - 42px);
           }
 
           .shop-products-grid .product-card__content {

@@ -248,8 +248,10 @@ const SobarbazarFlashSale = ({ products = [] }) => {
         }
 
         .sobarbazar-flash-sale :global(.product-card__thumb img) {
-          max-width: 150px;
-          max-height: 160px;
+          width: 100%;
+          height: 100%;
+          max-width: 100%;
+          max-height: 100%;
           object-fit: contain !important;
         }
 

@@ -152,7 +152,11 @@ const BestSellsOne = ({ section, data = [] }) => {
                   const rating = product.rating ?? 4.8;
                   const reviews = product.reviews ?? "17k";
                   const storeName = product.store?.name || "Lucky Supermarket";
-                  const badgeText = product.badge || "Sale 50%";
+                  const discountPercent =
+                    originalPrice > price && originalPrice > 0
+                      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+                      : 50;
+                  const badgeText = product.badge || `-${discountPercent}% Off`;
                   const badgeClass = "bg-danger-600";
                   const sold = product.sold ?? "18/35";
                   const progress = product.progress ?? 35;
@@ -172,7 +176,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                       <div className='product-card style-two h-100 p-8 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 flex-align gap-16'>
                         <div>
                           <span
-                            className={`product-card__badge ${badgeClass} px-8 py-4 text-sm text-white`}
+                            className={`product-card__badge product-card__discount-badge ${badgeClass} px-8 py-4 text-sm text-white`}
                           >
                             {badgeText}
                           </span>

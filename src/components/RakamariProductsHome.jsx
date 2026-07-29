@@ -81,6 +81,13 @@ const RakamariProductsHome = ({ products = [] }) => {
                 product.selling_price &&
                 product.regular_price &&
                 Number(product.selling_price) < Number(product.regular_price);
+              const discountPercent = hasDiscount
+                ? Math.round(
+                    ((Number(product.regular_price) - Number(product.selling_price)) /
+                      Number(product.regular_price)) *
+                      100
+                  )
+                : 0;
 
               return (
                 <div key={product.id} className="px-8">
@@ -90,14 +97,26 @@ const RakamariProductsHome = ({ products = [] }) => {
                       className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
                       style={{ height: "170px" }}
                     >
-                      <div className="w-100 h-100 d-flex align-items-center justify-content-center p-16">
+                      <div className="product-card__image-frame w-100 h-100 d-flex align-items-center justify-content-center">
                         <img
                           src={product.image_url || "/assets/images/thumbs/product-two-img1.png"}
                           alt={product.name}
-                          className="img-fluid max-h-100 object-fit-contain"
-                          style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+                          className="product-card__product-img"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            maxWidth: "100%",
+                            maxHeight: "100%",
+                            objectFit: "contain",
+                            objectPosition: "center",
+                          }}
                         />
                       </div>
+                      {discountPercent > 0 && (
+                        <span className="product-card__badge product-card__discount-badge bg-danger-600 px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0">
+                          -{discountPercent}% Off
+                        </span>
+                      )}
                     </Link>
 
                     <div className="product-card__content mt-16">

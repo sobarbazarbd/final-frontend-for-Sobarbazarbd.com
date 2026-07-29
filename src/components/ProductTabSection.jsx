@@ -132,20 +132,34 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
     }
   };
 
+  const variantPrice = Number(default_variant?.price);
+  const variantFinalPrice = Number(default_variant?.final_price);
+
+  // Price display logic
+  const hasDiscount =
+    default_variant &&
+    Number.isFinite(variantPrice) &&
+    Number.isFinite(variantFinalPrice) &&
+    variantFinalPrice < variantPrice;
+
   // Badge color logic
-  let badgeText = badge || product.badgeText;
+  const computedDiscountPercent =
+    hasDiscount && variantPrice > 0
+      ? Math.round(
+          ((variantPrice - variantFinalPrice) /
+            variantPrice) *
+            100
+        )
+      : 0;
+  let badgeText =
+    computedDiscountPercent > 0
+      ? `-${computedDiscountPercent}% Off`
+      : badge || product.badgeText;
   let badgeClass =
     badgeColors?.[badgeText] ||
     badgeColors?.[badgeText?.toLowerCase()] ||
     badgeColors?.Default ||
     "bg-main-600";
-
-  // Price display logic
-  const hasDiscount =
-    default_variant &&
-    typeof default_variant.price === "number" &&
-    typeof default_variant.final_price === "number" &&
-    default_variant.final_price < default_variant.price;
 
   return (
     <div className="product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2">
@@ -156,7 +170,9 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
       >
         {badgeText && (
           <span
-            className={`product-card__badge ${badgeClass} px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0`}
+            className={`product-card__badge ${
+              computedDiscountPercent > 0 ? "product-card__discount-badge bg-danger-600" : badgeClass
+            } px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0`}
           >
             {badgeText}
           </span>

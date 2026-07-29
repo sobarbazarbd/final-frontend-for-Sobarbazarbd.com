@@ -85,11 +85,15 @@ const NewArrivalOne = ({ data }) => {
               const image =
                 product.images?.[0]?.image ||
                 "/assets/images/default-product.png";
-              const price = product.default_variant?.final_price || 0;
+              const price = Number(product.default_variant?.final_price || product.default_variant?.price || 0);
               const storeName = product.store?.name || "SobarBazarBD";
-              const oldPrice = product.default_variant?.discount
-                ? price + product.default_variant.discount
-                : null;
+              const regularPrice = Number(product.default_variant?.price || 0);
+              const oldPrice = regularPrice > price ? regularPrice : null;
+              const discountPercent =
+                oldPrice && oldPrice > 0
+                  ? Math.round(((oldPrice - price) / oldPrice) * 100)
+                  : 0;
+              const discountLabel = discountPercent > 0 ? `-${discountPercent}% Off` : "";
               const isExclusive = Boolean(product?.is_exclusive);
               const exclusiveId = Number(
                 product?.exclusive_id ??
@@ -196,9 +200,14 @@ const NewArrivalOne = ({ data }) => {
                     {/* Product Image */}
                     <Link
                       href={detailUrl}
-                      className="product-card__thumb flex-center"
+                      className="product-card__thumb flex-center position-relative overflow-hidden rounded-8 bg-gray-50"
                     >
                       <img src={image} alt={product.name} />
+                      {discountLabel && (
+                        <span className="product-card__badge product-card__discount-badge bg-danger-600 px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0">
+                          {discountLabel}
+                        </span>
+                      )}
                     </Link>
 
                     {/* Product Content */}
