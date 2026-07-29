@@ -51,6 +51,12 @@ const defaultPromos = [
   },
 ];
 
+const sideAd = {
+  image: "/assets/images/thumbs/hero-side-new-arrival.png",
+  link: "/shop",
+  alt: "New Arrival",
+};
+
 const HeroSection2 = ({ section, slideDuration = 5000 }) => {
   const slides = useMemo(
     () =>
@@ -133,20 +139,30 @@ const HeroSection2 = ({ section, slideDuration = 5000 }) => {
             </div>
           </div>
 
-          <div className="hero2__promos">
-            {promos.slice(0, 4).map((promo) => (
-              <Link
-                key={promo.id}
-                href={promo.link}
-                className="hero2__promo-card"
-              >
-                <img
-                  src={promo.image}
-                  alt={promo.alt}
-                  className="hero2__promo-img"
-                />
-              </Link>
-            ))}
+          <div className="hero2__side">
+            <div className="hero2__promos">
+              {promos.slice(0, 4).map((promo) => (
+                <Link
+                  key={promo.id}
+                  href={promo.link}
+                  className="hero2__promo-card"
+                >
+                  <img
+                    src={promo.image}
+                    alt={promo.alt}
+                    className="hero2__promo-img"
+                  />
+                </Link>
+              ))}
+            </div>
+
+            <Link href={sideAd.link} className="hero2__side-ad">
+              <img
+                src={sideAd.image}
+                alt={sideAd.alt}
+                className="hero2__side-ad-img"
+              />
+            </Link>
           </div>
         </div>
       </div>
