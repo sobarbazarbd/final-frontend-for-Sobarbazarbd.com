@@ -1,278 +1,161 @@
 // ==================== HeroSection2 ====================
 
 .hero2 {
-  padding: 20px 0 24px;
+  padding: 18px 0 24px;
+  background: #ffffff;
 
-  // Wrapper — horizontal split, full width
   &__wrapper {
-    display: flex;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 14px;
     align-items: stretch;
     width: 100%;
+    max-width: 100%;
+    overflow: visible;
   }
 
-  // ---- Left: Main Slider ----
   &__slider {
-    flex: 1;
+    width: auto;
+    max-width: 100%;
     min-width: 0;
+    margin: 0;
+    overflow: visible;
   }
 
   &__slider-inner {
     position: relative;
-    border-radius: 16px;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 1920 / 900;
     overflow: hidden;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-    background: #ffffff;
-
-    .slick-slider,
-    .slick-list {
-      width: 100%;
-    }
-
-    .slick-slide {
-      & > div {
-        width: 100%;
-      }
-    }
-
-    .hero2__slide-img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      background: #ffffff;
-    }
-
-    // Show arrows on hover
-    &:hover .hero2__arrow {
-      opacity: 1;
-      visibility: visible;
-    }
+    border-radius: 6px;
+    background: #f3f4f6;
+    box-shadow: none;
   }
 
   &__slide {
-    width: 100%;
-  }
-
-  &__slide-link {
+    position: absolute;
+    inset: 0;
     display: block;
-    line-height: 0;
     width: 100%;
     height: 100%;
+    line-height: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.015);
+    transition: opacity 0.55s ease, transform 1.1s ease;
+    z-index: 1;
+
+    &.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 2;
+    }
   }
 
   &__slide-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center center;
-    background: #ffffff;
     display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    background: transparent;
   }
 
-  // Custom arrows — explicit positioning so slick defaults don't interfere
-  &__arrow {
+  &__dots {
     position: absolute !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92) !important;
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    left: 50% !important;
+    bottom: 16px !important;
+    z-index: 4;
     display: flex !important;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
-    color: var(--main-600);
-    cursor: pointer;
-    z-index: 3;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-    transition: all 0.25s ease;
-    opacity: 0;
-    visibility: hidden;
-
-    &:hover {
-      background: var(--main-600) !important;
-      color: #fff;
-      transform: translateY(-50%) scale(1.08) !important;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    &::before {
-      display: none !important; // remove default slick arrow icon
-    }
-
-    &--prev {
-      left: 16px !important;
-      right: auto !important;
-    }
-
-    &--next {
-      right: 16px !important;
-      left: auto !important;
-    }
-  }
-
-  // Dots
-  &__dots {
-    position: absolute !important;
-    bottom: 18px !important;
-    left: 50% !important;
-    transform: translateX(-50%);
-    display: flex !important;
     gap: 8px;
-    padding: 6px 14px !important;
+    width: auto;
+    padding: 0 !important;
     margin: 0 !important;
+    transform: translateX(-50%);
     list-style: none;
-    z-index: 2;
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(8px);
-    border-radius: 20px;
+  }
 
-    li {
-      margin: 0 !important;
-      padding: 0;
-      line-height: 0;
-      width: auto !important;
-      height: auto !important;
+  &__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 5px rgba(15, 23, 42, 0.2);
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
 
-      button {
-        width: 10px !important;
-        height: 10px !important;
-        border-radius: 50%;
-        border: none;
-        padding: 0;
-        background: rgba(255, 255, 255, 0.5) !important;
-        font-size: 0;
-        cursor: pointer;
-        transition: background 0.3s ease, width 0.3s ease, border-radius 0.3s ease;
-
-        &::before {
-          display: none !important;
-        }
-      }
-
-      &.slick-active button {
-        width: 28px !important;
-        border-radius: 5px;
-        background: #fff !important;
-      }
+    &.is-active {
+      width: 20px;
+      background: #26aee4;
     }
   }
 
-  // ---- Right: Promo Grid ----
   &__promos {
-    flex: 0 0 480px;
-    width: 480px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 12px;
+    width: auto;
+    min-width: 0;
   }
 
   &__promo-card {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
-    background: #f5f5f5;
     display: block;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #ffffff;
     line-height: 0;
-    transition: box-shadow 0.3s ease;
+    box-shadow: none;
+  }
 
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0);
-      transition: background 0.3s ease;
-      border-radius: 14px;
-    }
-
-    &:hover {
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    &:hover::after {
-      background: rgba(0, 0, 0, 0.03);
-    }
-
-    &:hover .hero2__promo-img {
-      transform: none;
-    }
+  &__promo-card::after {
+    display: none;
   }
 
   &__promo-img {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: center center;
+    object-fit: cover;
+    object-position: center;
     background: #ffffff;
-    display: block;
-    transition: transform 0.4s ease;
   }
 }
 
-// ==================== Responsive ====================
-
-// Tablet landscape & small desktop
 @media (max-width: 1199px) {
   .hero2 {
-    padding-top: 12px;
-
     &__wrapper {
+      grid-template-columns: minmax(0, 1fr) 340px;
       gap: 12px;
-    }
-
-    &__promos {
-      flex: 0 0 340px;
-      width: 340px;
-      gap: 10px;
     }
   }
 }
 
-// Tablet portrait
 @media (max-width: 991px) {
   .hero2 {
-    padding-top: 8px;
+    padding-top: 10px;
 
     &__wrapper {
-      flex-direction: column;
-    }
-
-    &__slider {
-      flex: none;
-      width: 100%;
-    }
-
-    &__slider-inner {
-      height: auto;
-      max-height: none;
+      grid-template-columns: 1fr;
     }
 
     &__promos {
-      flex: none;
-      width: 100%;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto;
+      grid-template-rows: none;
     }
 
     &__promo-card {
       aspect-ratio: 16 / 9;
     }
-
-    // Always show arrows on touch devices
-    &__arrow {
-      opacity: 1;
-      visibility: visible;
-    }
   }
 }
 
-// Mobile
 @media (max-width: 575px) {
   .hero2 {
     padding: 8px 0 18px;
@@ -287,103 +170,41 @@
 
     &__wrapper {
       gap: 10px;
-      max-width: 100%;
-      overflow: hidden;
+      padding: 0;
+      overflow: visible;
     }
 
     &__slider {
+      width: auto;
       max-width: 100%;
-      overflow: hidden;
+      margin: 0;
     }
 
     &__slider-inner {
-      width: 100%;
-      max-width: 100%;
-      border-radius: 12px;
-      aspect-ratio: 16 / 8.6;
-      height: auto;
-      max-height: none;
-      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+      border-radius: 4px !important;
+    }
 
-      .hero2__slide-img {
-        object-fit: contain !important;
-        object-position: center center !important;
-        background: #ffffff;
-      }
+    &__dots {
+      bottom: 8px !important;
+      gap: 6px;
+    }
 
-      .slick-slider,
-      .slick-list,
-      .slick-track,
-      .slick-slide,
-      .slick-slide > div,
-      .hero2__slide {
-        height: 100%;
+    &__dot {
+      width: 6px;
+      height: 6px;
+
+      &.is-active {
+        width: 16px;
       }
     }
 
-    // Keep 2-column grid on mobile
     &__promos {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
     &__promo-card {
-      min-width: 0;
-      border-radius: 10px;
-      aspect-ratio: 16 / 12;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    &__promo-img {
-      width: 100%;
-      max-width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center center;
-      background: #ffffff;
-    }
-
-    &__arrow {
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
-      opacity: 1;
-      visibility: visible;
-
-      &--prev {
-        left: 8px !important;
-      }
-
-      &--next {
-        right: 8px !important;
-      }
-    }
-
-    &__dots {
-      bottom: 10px !important;
-      padding: 4px 10px !important;
-
-      li button {
-        width: 8px !important;
-        height: 8px !important;
-      }
-
-      li.slick-active button {
-        width: 22px !important;
-      }
-    }
-  }
-}
-
-// Extra small screens (320px phones)
-@media (max-width: 375px) {
-  .hero2 {
-    &__promos {
-      gap: 6px;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
     }
   }
 }

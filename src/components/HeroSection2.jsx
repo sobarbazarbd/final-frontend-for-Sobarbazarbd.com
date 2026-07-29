@@ -1,10 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const defaultSlides = [
   {
@@ -54,98 +51,88 @@ const defaultPromos = [
   },
 ];
 
-const HeroSection2 = ({
-  section,
-  slideDuration = 5000,
-  transitionSpeed = 800,
-}) => {
-  // Map API data to slider slides
-  const slides =
-    section?.banner_items?.length > 0
-      ? section.banner_items.map((item) => ({
-          id: item.id,
-          image: item.image,
-          link: item.link_url || "/shop",
-          alt: item.title || "Banner",
-        }))
-      : defaultSlides;
-
-  // Use API promo items or fallback
-  const promos =
-    section?.promo_items?.length > 0
-      ? section.promo_items.slice(0, 4).map((item) => ({
-          id: `promo-${item.id}`,
-          image: item.image,
-          link: item.link_url || "/shop",
-          alt: item.title || "Promo",
-        }))
-      : defaultPromos;
-
-  const NextArrow = ({ className = "", onClick }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`${className} slick-next slick-arrow hero2__arrow hero2__arrow--next`}
-      aria-label="Next slide"
-    >
-      <i className="ph ph-caret-right" />
-    </button>
+const HeroSection2 = ({ section, slideDuration = 5000 }) => {
+  const slides = useMemo(
+    () =>
+      section?.banner_items?.length > 0
+        ? section.banner_items.slice(0, 3).map((item) => ({
+            id: item.id,
+            image: item.image,
+            link: "/shop",
+            alt: item.title || "Banner",
+          }))
+        : defaultSlides.map((slide) => ({ ...slide, link: "/shop" })),
+    [section]
   );
 
-  const PrevArrow = ({ className = "", onClick }) => (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`${className} slick-prev slick-arrow hero2__arrow hero2__arrow--prev`}
-      aria-label="Previous slide"
-    >
-      <i className="ph ph-caret-left" />
-    </button>
+  const promos = useMemo(
+    () =>
+      section?.promo_items?.length > 0
+        ? section.promo_items.slice(0, 4).map((item) => ({
+            id: `promo-${item.id}`,
+            image: item.image,
+            link: item.link_url || "/shop",
+            alt: item.title || "Promo",
+          }))
+        : defaultPromos,
+    [section]
   );
 
-  const settings = {
-    dots: false,
-    arrows: true,
-    infinite: true,
-    speed: transitionSpeed,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: slideDuration,
-    adaptiveHeight: true,
-    pauseOnHover: true,
-    pauseOnFocus: true,
-    fade: true,
-    cssEase: "ease-in-out",
-    nextArrow: <NextArrow />,
-    prevArrow: <PrevArrow />,
-    dotsClass: "slick-dots hero2__dots",
-  };
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (slides.length <= 1) return undefined;
+
+    const timer = setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, Math.max(slideDuration, 3500));
+
+    return () => clearInterval(timer);
+  }, [slideDuration, slides.length]);
 
   return (
     <section className="hero2">
       <div className="container container-lg">
         <div className="hero2__wrapper">
-          {/* Left — Main Carousel */}
           <div className="hero2__slider">
             <div className="hero2__slider-inner">
-              <Slider {...settings}>
-                {slides.map((slide) => (
-                  <div key={slide.id} className="hero2__slide">
-                    <Link href={slide.link} className="hero2__slide-link">
-                      <img
-                        src={slide.image}
-                        alt={slide.alt}
-                        className="hero2__slide-img"
-                      />
-                    </Link>
-                  </div>
-                ))}
-              </Slider>
+              {slides.map((slide, index) => (
+                <Link
+                  key={slide.id}
+                  href={slide.link}
+                  className={`hero2__slide ${
+                    index === activeIndex ? "is-active" : ""
+                  }`}
+                  aria-hidden={index !== activeIndex}
+                  tabIndex={index === activeIndex ? 0 : -1}
+                >
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className="hero2__slide-img"
+                  />
+                </Link>
+              ))}
+
+              {slides.length > 1 && (
+                <div className="hero2__dots" aria-label="Banner slider">
+                  {slides.map((slide, index) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      className={`hero2__dot ${
+                        index === activeIndex ? "is-active" : ""
+                      }`}
+                      aria-label={`Show banner ${index + 1}`}
+                      aria-current={index === activeIndex ? "true" : undefined}
+                      onClick={() => setActiveIndex(index)}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Right — 2×2 Promo Grid */}
           <div className="hero2__promos">
             {promos.slice(0, 4).map((promo) => (
               <Link

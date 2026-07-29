@@ -3083,30 +3083,6 @@ a, button, input, select, textarea,
 }
 
 @media (max-width: 767px) {
-  .hero2 {
-    .container,
-    .container-lg {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-    }
-
-    &__wrapper {
-      padding-left: 10px;
-      padding-right: 10px;
-    }
-
-    &__slider {
-      margin-left: -10px;
-      margin-right: -10px;
-      width: calc(100% + 20px);
-      max-width: calc(100% + 20px);
-    }
-
-    &__slider-inner {
-      border-radius: 0 !important;
-    }
-  }
-
   .feature-item-wrapper {
     .slick-slide {
       margin-left: 4px !important;
