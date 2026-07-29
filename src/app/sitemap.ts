@@ -8,6 +8,7 @@ type ApiItem = {
   slug?: string;
   updated_at?: string;
   created_at?: string;
+  subcategories?: ApiItem[];
 };
 
 type PaginatedResponse = {
@@ -54,6 +55,15 @@ function validDate(value?: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
+function uniqueRoutes(routes: MetadataRoute.Sitemap): MetadataRoute.Sitemap {
+  const seen = new Set<string>();
+  return routes.filter((route) => {
+    if (seen.has(route.url)) return false;
+    seen.add(route.url);
+    return true;
+  });
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRouteDefinitions = [
     { path: "/", priority: 1, changeFrequency: "daily" },
@@ -75,10 +85,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ({ path, ...entry }) => ({ url: `${SITE_URL}${path}`, ...entry })
   );
 
-  const [products, categories, exclusiveProducts] = await Promise.all([
+  const [products, categories, exclusiveProducts, stores] = await Promise.all([
     fetchAll(`${API_URL}/customers/products/?pagination=1&page_size=100`),
     fetchAll(`${API_URL}/stores/categories/?pagination=1&page_size=100`),
     fetchAll(`${API_URL}/customers/exclusive/?page_size=100`),
+    fetchAll(`${API_URL}/stores/public/`),
   ]);
 
   const productRoutes: MetadataRoute.Sitemap = products
@@ -99,6 +110,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }));
 
+  const subcategoryRoutes: MetadataRoute.Sitemap = categories.flatMap((category) =>
+    (category.subcategories ?? [])
+      .filter((subcategory) => category.id != null && subcategory.id != null)
+      .map((subcategory) => ({
+        url: `${SITE_URL}/category/${category.id}?subcategory=${subcategory.id}`,
+        lastModified: validDate(
+          subcategory.updated_at ??
+            subcategory.created_at ??
+            category.updated_at ??
+            category.created_at
+        ),
+        changeFrequency: "weekly",
+        priority: 0.65,
+      }))
+  );
+
   const exclusiveRoutes: MetadataRoute.Sitemap = exclusiveProducts
     .filter((item) => item.id != null)
     .map((item) => ({
@@ -108,5 +135,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-  return [...staticRoutes, ...productRoutes, ...categoryRoutes, ...exclusiveRoutes];
+  const storeRoutes: MetadataRoute.Sitemap = stores
+    .filter((item) => item.id != null)
+    .map((item) => ({
+      url: `${SITE_URL}/shop?store=${item.id}`,
+      lastModified: validDate(item.updated_at ?? item.created_at),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    }));
+
+  return uniqueRoutes([
+    ...staticRoutes,
+    ...productRoutes,
+    ...categoryRoutes,
+    ...subcategoryRoutes,
+    ...exclusiveRoutes,
+    ...storeRoutes,
+  ]);
 }

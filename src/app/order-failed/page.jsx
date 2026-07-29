@@ -3,6 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Payment Failed - SobazarBd",
   description: "Payment failed",
+  robots: { index: false, follow: false },
 };
 
 const OrderFailedPage = () => {

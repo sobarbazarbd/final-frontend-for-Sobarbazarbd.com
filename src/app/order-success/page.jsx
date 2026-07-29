@@ -4,6 +4,7 @@ import GTMPurchaseTracker from "@/components/GTMPurchaseTracker";
 export const metadata = {
   title: "Order Success - SobazarBd",
   description: "Your order has been placed successfully",
+  robots: { index: false, follow: false },
 };
 
 const OrderSuccessPage = () => {

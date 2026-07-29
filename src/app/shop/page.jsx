@@ -1,18 +1,12 @@
 import Breadcrumb from "@/components/Breadcrumb";
 import ShopSection from "@/components/ShopSection";
+import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
-export const metadata = {
-  title: "Shop Online in Bangladesh",
-  description:
-    "Browse products from trusted sellers and shop online with delivery across Bangladesh.",
-  alternates: {
-    canonical: "/shop",
-  },
-};
-
 const BASE_URL = "https://api.hetdcl.com";
+
+const getFirstParam = (value) => (Array.isArray(value) ? value[0] : value);
 
 async function parseJsonSafely(res, fallback = null) {
   try {
@@ -89,6 +83,79 @@ async function getStoreById(storeId) {
     console.error("Error fetching store:", e);
     return null;
   }
+}
+
+async function getCategoryContext(categoryId, subcategoryId) {
+  const categories = await getCategories();
+  const activeCategory =
+    categories.find((category) => String(category.id) === String(categoryId)) ||
+    categories.find((category) =>
+      category.subcategories?.some(
+        (subcategory) => String(subcategory.id) === String(subcategoryId)
+      )
+    );
+  const activeSubcategory = activeCategory?.subcategories?.find(
+    (subcategory) => String(subcategory.id) === String(subcategoryId)
+  );
+
+  return {
+    activeCategory,
+    activeSubcategory,
+  };
+}
+
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const selectedCategory = getFirstParam(params?.category);
+  const subCategory = getFirstParam(params?.supplier_product__subcategories);
+  const selectedStore = getFirstParam(params?.store);
+  const search = getFirstParam(params?.search);
+  const hasCategoryListing = Boolean(selectedCategory || subCategory);
+
+  if (hasCategoryListing) {
+    const { activeCategory, activeSubcategory } = await getCategoryContext(
+      selectedCategory,
+      subCategory
+    );
+    const title = activeSubcategory?.name || activeCategory?.name || "Category";
+    const canonical = activeSubcategory
+      ? `/category/${activeCategory?.id}?subcategory=${activeSubcategory.id}`
+      : activeCategory
+      ? `/category/${activeCategory.id}`
+      : "/shop";
+
+    return {
+      title: `${title} - Shop Online in Bangladesh`,
+      description: `Browse ${title} products online at SobarbazarBD with delivery across Bangladesh.`,
+      alternates: { canonical },
+    };
+  }
+
+  if (selectedStore) {
+    const store = await getStoreById(selectedStore);
+    const title = store?.name || "Store";
+
+    return {
+      title: `${title} - SobarbazarBD Store`,
+      description: `Shop products from ${title} on SobarbazarBD.`,
+      alternates: { canonical: `/shop?store=${selectedStore}` },
+    };
+  }
+
+  return {
+    title: search ? `Search results for ${search}` : "Shop Online in Bangladesh",
+    description:
+      "Browse products from trusted sellers and shop online with delivery across Bangladesh.",
+    alternates: {
+      canonical: "/shop",
+    },
+    robots: search
+      ? {
+          index: false,
+          follow: true,
+        }
+      : undefined,
+  };
 }
 
 async function getProducts({
@@ -174,19 +241,21 @@ async function getExclusiveProducts({
 const Page = async ({ searchParams }) => {
   // Await the searchParams promise
   const params = await searchParams;
-  const selectedCategory = params?.category || null;
-  const subCategory = params?.supplier_product__subcategories || null;
-  const selectedBrand = params?.brand || null;
-  const selectedStore = params?.store || null;
-  const currentPage = params?.page ? parseInt(params.page) : 1;
-  const pageSize = 20;
-  const search = params?.search || "";
-  const minPrice = params?.min_price || null;
-  const maxPrice = params?.max_price || null;
-  const minRating = params?.min_rating || null;
-  const ordering = params?.ordering || null;
-  const lat = params?.lat || null;
-  const lng = params?.lng || null;
+  const selectedCategory = getFirstParam(params?.category) || null;
+  const subCategory = getFirstParam(params?.supplier_product__subcategories) || null;
+  const selectedBrand = getFirstParam(params?.brand) || null;
+  const selectedStore = getFirstParam(params?.store) || null;
+  const pageParam = getFirstParam(params?.page);
+  const currentPage = pageParam ? parseInt(pageParam, 10) : 1;
+  const isCategoryListing = Boolean(selectedCategory || subCategory);
+  const pageSize = isCategoryListing ? 40 : 20;
+  const search = getFirstParam(params?.search) || "";
+  const minPrice = getFirstParam(params?.min_price) || null;
+  const maxPrice = getFirstParam(params?.max_price) || null;
+  const minRating = getFirstParam(params?.min_rating) || null;
+  const ordering = getFirstParam(params?.ordering) || null;
+  const lat = getFirstParam(params?.lat) || null;
+  const lng = getFirstParam(params?.lng) || null;
 
   const shouldIncludeExclusive =
     !selectedCategory && !subCategory && !selectedBrand && !selectedStore;
@@ -228,6 +297,17 @@ const Page = async ({ searchParams }) => {
   const extraExclusiveProducts = shouldIncludeExclusive
     ? (exclusiveProductsData?.results || [])
     : [];
+  const activeCategory =
+    categories.find((category) => String(category.id) === String(selectedCategory)) ||
+    categories.find((category) =>
+      category.subcategories?.some(
+        (subcategory) => String(subcategory.id) === String(subCategory)
+      )
+    );
+  const activeSubcategory = activeCategory?.subcategories?.find(
+    (subcategory) => String(subcategory.id) === String(subCategory)
+  );
+  const categoryTitle = activeSubcategory?.name || activeCategory?.name || "Category";
 
   // SSR loading/error handling
   if (!safeProductsData) {
@@ -242,22 +322,35 @@ const Page = async ({ searchParams }) => {
       <ScrollToTopInit color='#FA6400' />
 
       {/* Breadcrumb */}
-      <Breadcrumb title={"Shop"} />
+      <Breadcrumb title={isCategoryListing ? categoryTitle : "Shop"} />
 
-      {/* ShopSection */}
-      <ShopSection
-        categories={categories}
-        brands={brands}
-        productsData={safeProductsData}
-        exclusiveProducts={extraExclusiveProducts}
-        selectedCategory={selectedCategory}
-        selectedBrand={selectedBrand}
-        selectedStore={selectedStore}
-        storeData={storeData}
-        currentPage={currentPage}
-        pageSize={pageSize}
-        hasLocation={!!(lat && lng)}
-      />
+      {isCategoryListing ? (
+        <CategoryOthobaSection
+          productsData={safeProductsData}
+          categoryId={activeCategory?.id || selectedCategory || ""}
+          categoryName={categoryTitle}
+          subcategories={activeCategory?.subcategories || []}
+          currentPage={currentPage}
+          pageSize={pageSize}
+          selectedSubcategory={subCategory}
+          selectedOrdering={ordering || ""}
+          routeMode="shop"
+        />
+      ) : (
+        <ShopSection
+          categories={categories}
+          brands={brands}
+          productsData={safeProductsData}
+          exclusiveProducts={extraExclusiveProducts}
+          selectedCategory={selectedCategory}
+          selectedBrand={selectedBrand}
+          selectedStore={selectedStore}
+          storeData={storeData}
+          currentPage={currentPage}
+          pageSize={pageSize}
+          hasLocation={!!(lat && lng)}
+        />
+      )}
     </>
   );
 };

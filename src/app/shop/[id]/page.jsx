@@ -4,6 +4,7 @@ import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 import { notFound } from "next/navigation";
 
 const BASE_URL = "https://api.hetdcl.com";
+const SITE_URL = "https://www.sobarbazarbd.com";
 
 export const revalidate = 30;
 
@@ -24,6 +25,14 @@ function plainText(value = "") {
   return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+function absoluteAssetUrl(value) {
+  if (!value) return undefined;
+  if (/^https?:\/\//i.test(value)) return value;
+  if (value.startsWith("/media/")) return `${BASE_URL}${value}`;
+  if (value.startsWith("/")) return `${SITE_URL}${value}`;
+  return value;
+}
+
 export async function generateMetadata({ params }) {
   const { id } = await params;
   const product = await getProductDetail(id);
@@ -38,7 +47,7 @@ export async function generateMetadata({ params }) {
   const description =
     plainText(product.short_description || product.description).slice(0, 160) ||
     `Buy ${product.name} online from SobarbazarBD with delivery across Bangladesh.`;
-  const image = product.images?.[0]?.image || product.image;
+  const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
 
   return {
     title: product.name,
@@ -67,6 +76,43 @@ const ProductDetailPage = async ({ params }) => {
   if (!product) notFound();
 
   const defaultVariant = product.variants?.find(v => v.is_default) || product.variants?.[0];
+  const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
+  const description = plainText(product.short_description || product.description);
+  const currentPrice = defaultVariant?.final_price ?? defaultVariant?.price;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: image ? [image] : undefined,
+    description,
+    sku: defaultVariant?.sku || String(product.id),
+    brand: product.brand?.name
+      ? {
+          "@type": "Brand",
+          name: product.brand.name,
+        }
+      : undefined,
+    offers: currentPrice
+      ? {
+          "@type": "Offer",
+          url: `${SITE_URL}/shop/${id}`,
+          priceCurrency: "BDT",
+          price: String(currentPrice),
+          availability:
+            (defaultVariant?.available_stock ?? defaultVariant?.stock ?? 0) > 0
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+          itemCondition: "https://schema.org/NewCondition",
+        }
+      : undefined,
+    aggregateRating: product.rating
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: product.rating,
+          reviewCount: product.review_count || 1,
+        }
+      : undefined,
+  };
 
   // Example: Prepare discount display string if needed
   let discountText = "";
@@ -83,6 +129,10 @@ const ProductDetailPage = async ({ params }) => {
     <>
       <ColorInit color={false} />
       <ScrollToTopInit color='#E0392B' />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       {/* Pass discountText as a prop if needed */}
       <ProductDetailsTwo product={product} discountText={discountText} />
     </>

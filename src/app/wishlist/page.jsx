@@ -6,6 +6,7 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 export const metadata = {
   title: "Wishlist - SobazarBd",
   description: "Your favorite products",
+  robots: { index: false, follow: false },
 };
 
 const page = () => {

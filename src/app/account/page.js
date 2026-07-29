@@ -5,6 +5,7 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 export const metadata = {
   title: "Seller Registration - SobarbazarBD",
   description: "Create your SobarbazarBD seller account and start selling online.",
+  robots: { index: false, follow: false },
 };
 
 export default function AccountPage() {

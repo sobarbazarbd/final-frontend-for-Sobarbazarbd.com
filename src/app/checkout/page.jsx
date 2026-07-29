@@ -6,6 +6,7 @@ export const metadata = {
   title: "SobazarBd - Oniline Shopping Complex",
   description:
     "SobazarBd - Oniline Shopping Complex",
+  robots: { index: false, follow: false },
 };
 
 const page = () => {
