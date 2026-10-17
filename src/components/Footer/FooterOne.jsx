@@ -24,14 +24,7 @@ const FooterOne = () => {
   const addressText = owner?.business_address ?? footerConfig.companyInfo.address.text;
   const phones = owner ? [{ number: owner.phone, href: `tel:${owner.phone}` }] : footerConfig.companyInfo.phones;
   const email = owner ? { address: owner.support_email, href: `mailto:${owner.support_email}` } : footerConfig.companyInfo.email;
-  const socialLinks = owner
-    ? [
-        { href: owner.facebook, icon: "ph-fill ph-facebook-logo" },
-        { href: owner.twitter, icon: "ph-fill ph-twitter-logo" },
-        { href: owner.instagram, icon: "ph-fill ph-instagram-logo" },
-        { href: owner.linkedin, icon: "ph-fill ph-linkedin-logo" },
-      ].filter(s => s.href)
-    : footerConfig.socialLinks;
+  const socialLinks = footerConfig.socialLinks;
 
   return (
     <footer className='footer py-120'>

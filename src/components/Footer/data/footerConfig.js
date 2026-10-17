@@ -68,23 +68,13 @@ export const footerConfig = {
   socialLinks: [
     {
       platform: "Facebook",
-      href: "https://www.facebook.com",
+      href: "https://www.facebook.com/profile.php?id=61586641418255",
       icon: "ph-fill ph-facebook-logo"
     },
     {
-      platform: "Twitter",
-      href: "https://www.twitter.com",
-      icon: "ph-fill ph-twitter-logo"
-    },
-    {
       platform: "Instagram",
-      href: "https://www.instagram.com",
+      href: "https://www.instagram.com/sobarbazarbd/",
       icon: "ph-fill ph-instagram-logo"
-    },
-    {
-      platform: "LinkedIn",
-      href: "https://www.linkedin.com",
-      icon: "ph-fill ph-linkedin-logo"
     }
   ],
   backgroundImage: "/assets/images/bg/body-bottom-bg.png"
