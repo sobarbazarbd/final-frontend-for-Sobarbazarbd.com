@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { useAuth } from "@/context/AuthContext";
 import toast from "react-hot-toast";
 import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
 import { pushBeginCheckout } from "@/lib/dataLayer";
@@ -39,6 +40,7 @@ const Field = ({ label, required, children, hint }) => (
 const Checkout = () => {
   const router = useRouter();
   const { cartItems, dropshippingItems, cartId, checkout, loading, deliveryZone, setDeliveryZone } = useCart();
+  const { user: authUser, checkAuth } = useAuth();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [userData, setUserData] = useState(null);
 
@@ -56,12 +58,33 @@ const Checkout = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    const token = localStorage.getItem("access_token");
-    if (token) {
+    const token = localStorage.getItem("access_token") || localStorage.getItem("access");
+    const rawGp = localStorage.getItem("google_profile");
+    let gp = null;
+    try {
+      gp = rawGp ? JSON.parse(rawGp) : null;
+    } catch {
+      gp = null;
+    }
+
+    if (token || authUser || gp) {
       setIsAuthenticated(true);
+    }
+
+    if (authUser || gp) {
+      setFormData((prev) => ({
+        ...prev,
+        name: prev.name || authUser?.name || authUser?.customer?.name || gp?.name || "",
+        email: prev.email || authUser?.email || authUser?.customer?.email || gp?.email || "",
+        phone: prev.phone || (authUser?.customer?.phone || gp?.phone || "").trim(),
+        address: prev.address || authUser?.customer?.shipping_address || gp?.shipping_address || "",
+      }));
+    }
+
+    if (token) {
       fetchUserData();
     }
-  }, []);
+  }, [authUser]);
 
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/v1.0/stores/delivery/available-methods/`)
@@ -77,22 +100,30 @@ const Checkout = () => {
 
   const fetchUserData = async () => {
     try {
-      const token = localStorage.getItem("access_token");
+      const token = localStorage.getItem("access_token") || localStorage.getItem("access");
+      if (!token) return;
       const response = await fetch(`${API_BASE_URL}/auth/users/me/`, {
         headers: { Authorization: `JWT ${token}` },
       });
       if (response.ok) {
-        const data = await response.json();
+        const raw = await response.json();
+        const data = raw?.data ?? raw;
         setUserData(data);
-        if (data.customer) {
-          setFormData({
-            name: data.customer.name || "",
-            email: data.customer.email || "",
-            phone: data.customer.phone || "",
-            address: data.customer.shipping_address || "",
-            notes: "",
-          });
+        let gp = null;
+        try {
+          const rawGp = localStorage.getItem("google_profile");
+          gp = rawGp ? JSON.parse(rawGp) : null;
+        } catch {
+          gp = null;
         }
+        const cust = data?.customer || {};
+        setFormData((prev) => ({
+          ...prev,
+          name: prev.name || gp?.name || cust.name || data?.name || data?.username || "",
+          email: prev.email || gp?.email || cust.email || data?.email || "",
+          phone: prev.phone || (cust.phone || gp?.phone || "").trim(),
+          address: prev.address || cust.shipping_address || gp?.shipping_address || "",
+        }));
       }
     } catch (error) {
       console.error("Error fetching user data:", error);
@@ -210,29 +241,34 @@ const Checkout = () => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const validateForm = () => {
-    if (isAuthenticated) {
-      if (!formData.address?.trim()) {
-        toast.error("Please provide a shipping address");
-        return false;
-      }
-      return true;
+  const normalizeBdPhone = (phoneStr) => {
+    const digits = (phoneStr || "").replace(/\D/g, "");
+    if (digits.startsWith("880") && digits.length === 13) {
+      return digits.slice(2);
     }
+    if (digits.length === 10 && digits.startsWith("1")) {
+      return "0" + digits;
+    }
+    return digits;
+  };
+
+  const validateForm = () => {
     const required = ["name", "email", "phone", "address"];
     for (const field of required) {
-      if (!formData[field]) {
+      if (!formData[field] || !String(formData[field]).trim()) {
         toast.error(
           `Please fill in ${field.replace(/([A-Z])/g, " $1").toLowerCase()}`
         );
         return false;
       }
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       toast.error("Please enter a valid email address");
       return false;
     }
-    if (!/^01[3-9]\d{8}$/.test(formData.phone)) {
-      toast.error("Please enter a valid Bangladesh phone number");
+    const normalizedPhone = normalizeBdPhone(formData.phone);
+    if (!/^01[3-9]\d{8}$/.test(normalizedPhone)) {
+      toast.error("Please enter a valid Bangladesh phone number (01XXXXXXXXX)");
       return false;
     }
     return true;
@@ -249,22 +285,23 @@ const Checkout = () => {
     try {
       const paymentMethodMap = { COD: "COD", payment2: "OP", payment3: "OP" };
       const paymentMethod = paymentMethodMap[selectedPayment] || "COD";
-      let customerData = null;
-      if (!isAuthenticated) {
-        customerData = {
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-        };
-      }
+      const normalizedPhone = normalizeBdPhone(formData.phone);
+      const customerData = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: normalizedPhone,
+      };
       const result = await checkout(
         cartId,
         paymentMethod,
         deliveryZone,
-        formData.address,
+        formData.address.trim(),
         customerData,
         selectedDelivery
       );
+      if (result.success && checkAuth) {
+        checkAuth();
+      }
       if (result.success) {
         // Track Purchase for Facebook catalogue matching (covers both regular + dropshipping)
         const purchaseContents = buildPixelContents();
@@ -301,11 +338,11 @@ const Checkout = () => {
             newCustomer: !isAuthenticated,
             userData: {
               first_name:
-                (isAuthenticated ? userData?.customer?.name : formData.name)?.split(" ")?.[0] || "",
+                (formData.name || userData?.customer?.name || "")?.split(" ")?.[0] || "",
               email:
-                (isAuthenticated ? userData?.customer?.email || userData?.email : formData.email) || "",
+                (formData.email || userData?.customer?.email || userData?.email || "") || "",
               phone:
-                (isAuthenticated ? userData?.customer?.phone : formData.phone) || "",
+                (normalizedPhone || userData?.customer?.phone || "") || "",
               street: formData.address || "",
               city: "",
               region: deliveryZone === "IN" ? "BD-13" : "",
@@ -642,7 +679,7 @@ const Checkout = () => {
                 </div>
 
                 {/* Authenticated user info */}
-                {isAuthenticated && userData?.customer && (
+                {isAuthenticated && (formData.name || formData.email) && (
                   <div
                     className="d-flex align-items-center gap-12 p-14 rounded-10 mb-20"
                     style={{
@@ -656,61 +693,58 @@ const Checkout = () => {
                     />
                     <div style={{ fontSize: "13px" }}>
                       <span className="fw-semibold d-block" style={{ color: "#2d4a3e" }}>
-                        Ordering as {userData.customer.name}
+                        Ordering as {formData.name || authUser?.name || "Customer"}
                       </span>
                       <span className="text-gray-500">
-                        {userData.customer.phone}
-                        {userData.customer.email &&
-                          ` | ${userData.customer.email}`}
+                        {formData.phone || "Please provide phone number below"}
+                        {formData.email && ` | ${formData.email}`}
                       </span>
                     </div>
                   </div>
                 )}
 
-                {/* Guest fields */}
-                {!isAuthenticated && (
-                  <div className="row g-3 mb-8">
-                    <div className="col-md-12">
-                      <Field label="Full Name" required>
-                        <input
-                          type="text"
-                          name="name"
-                          className={inputClass}
-                          placeholder="Enter your full name"
-                          value={formData.name}
-                          onChange={handleInputChange}
-                          required
-                        />
-                      </Field>
-                    </div>
-                    <div className="col-md-6">
-                      <Field label="Email Address">
-                        <input
-                          type="email"
-                          name="email"
-                          className={inputClass}
-                          placeholder="your@email.com"
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          required
-                        />
-                      </Field>
-                    </div>
-                    <div className="col-md-6">
-                      <Field label="Phone Number" required hint="Format: 01XXXXXXXXX">
-                        <input
-                          type="tel"
-                          name="phone"
-                          className={inputClass}
-                          placeholder="01XXXXXXXXX"
-                          value={formData.phone}
-                          onChange={handleInputChange}
-                          required
-                        />
-                      </Field>
-                    </div>
+                {/* Customer contact fields (shown for both logged-in and guest users) */}
+                <div className="row g-3 mb-8">
+                  <div className="col-md-12">
+                    <Field label="Full Name" required>
+                      <input
+                        type="text"
+                        name="name"
+                        className={inputClass}
+                        placeholder="Enter your full name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        required
+                      />
+                    </Field>
                   </div>
-                )}
+                  <div className="col-md-6">
+                    <Field label="Email Address" required>
+                      <input
+                        type="email"
+                        name="email"
+                        className={inputClass}
+                        placeholder="your@email.com"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        required
+                      />
+                    </Field>
+                  </div>
+                  <div className="col-md-6">
+                    <Field label="Phone Number" required hint="Format: 01XXXXXXXXX">
+                      <input
+                        type="tel"
+                        name="phone"
+                        className={inputClass}
+                        placeholder="01XXXXXXXXX"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        required
+                      />
+                    </Field>
+                  </div>
+                </div>
 
                 <Field label="Shipping Address" required>
                   <textarea

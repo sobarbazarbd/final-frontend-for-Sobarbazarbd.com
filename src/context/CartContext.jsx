@@ -434,43 +434,85 @@ export const CartProvider = ({ children }) => {
     cartItems.reduce((sum, item) => sum + (item.quantity || 0), 0) +
     dropshippingItems.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
-  // Checkout function with guest support
+  // Checkout function with full customer info sync (authenticated + guest)
   const checkout = async (cartId, paymentMethod, area, shippingAddress, guestData = null, deliveryMethod = null) => {
     setLoading(true);
     setError(null);
 
     try {
-      const token = localStorage.getItem("access_token");
+      const token = localStorage.getItem("access_token") || localStorage.getItem("access");
       const headers = {
         "Content-Type": "application/json",
       };
 
+      // Keep local google_profile synced with checkout customer details
+      if (guestData) {
+        try {
+          const rawGp = localStorage.getItem("google_profile");
+          if (rawGp) {
+            const gp = JSON.parse(rawGp);
+            localStorage.setItem(
+              "google_profile",
+              JSON.stringify({
+                ...gp,
+                name: guestData.name || gp.name || "",
+                email: guestData.email || gp.email || "",
+                phone: guestData.phone || gp.phone || "",
+                shipping_address: shippingAddress || gp.shipping_address || "",
+              })
+            );
+          }
+        } catch {
+          /* ignore */
+        }
+      }
+
       if (token) {
         headers["Authorization"] = `JWT ${token}`;
+
+        // Sync customer name, email, phone & shipping_address to backend profile BEFORE creating order
+        // because backend links order.customer = Customer(user=request.user) for authenticated orders
+        if (guestData) {
+          try {
+            await fetch(`${API_BASE_URL}/auth/users/me/`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `JWT ${token}`,
+              },
+              body: JSON.stringify({
+                customer: {
+                  name: (guestData.name || "").trim().slice(0, 20),
+                  email: (guestData.email || "").trim(),
+                  phone: (guestData.phone || "").trim(),
+                  shipping_address: shippingAddress,
+                },
+              }),
+            });
+          } catch (syncErr) {
+            console.warn("Could not sync customer profile before order:", syncErr);
+          }
+        }
       }
 
       const requestBody = {
         cart_id: cartId,
         payment_method: paymentMethod,
         area: area,
+        shipping_address: shippingAddress,
       };
 
       if (deliveryMethod) {
         requestBody.delivery_method = deliveryMethod;
       }
 
-      // For authenticated users, only send shipping address
-      if (token) {
-        requestBody.shipping_address = shippingAddress;
-      } else if (guestData) {
-        // For guest checkout, send all required fields
-        requestBody.name = guestData.name;
-        requestBody.email = guestData.email;
-        requestBody.phone = guestData.phone;
-        requestBody.shipping_address = shippingAddress;
+      if (guestData) {
+        requestBody.name = (guestData.name || "").trim();
+        requestBody.email = (guestData.email || "").trim();
+        requestBody.phone = (guestData.phone || "").trim();
       }
 
-      const response = await fetch(
+      let response = await fetch(
         `${API_BASE_URL}/api/v1.0/customers/orders/`,
         {
           method: "POST",
@@ -478,6 +520,19 @@ export const CartProvider = ({ children }) => {
           body: JSON.stringify(requestBody),
         }
       );
+
+      // If token was invalid/expired, fallback to guest order creation so name, phone, email & address still go through
+      if ((response.status === 401 || response.status === 403) && token && guestData) {
+        const guestHeaders = { "Content-Type": "application/json" };
+        response = await fetch(
+          `${API_BASE_URL}/api/v1.0/customers/orders/`,
+          {
+            method: "POST",
+            headers: guestHeaders,
+            body: JSON.stringify(requestBody),
+          }
+        );
+      }
 
       const result = await response.json();
 

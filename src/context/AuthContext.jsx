@@ -72,8 +72,8 @@ function mergeUserWithGoogleProfile(userData) {
       name: fullName || customer.name || '',
       email: email || customer.email || '',
       profile_image: picture || customer.profile_image || '',
-      phone: (customer.phone || '').trim(),
-      shipping_address: customer.shipping_address || '',
+      phone: (customer.phone || gp?.phone || '').trim(),
+      shipping_address: customer.shipping_address || gp?.shipping_address || '',
       gender: customer.gender || '',
     },
   };
@@ -386,9 +386,21 @@ export const AuthProvider = ({ children }) => {
           ...gp,
           name: profileData.customer.name || gp.name,
           email: profileData.customer.email || gp.email,
+          phone: profileData.customer.phone || gp.phone || '',
+          shipping_address: profileData.customer.shipping_address || gp.shipping_address || '',
         };
         localStorage.setItem('google_profile', JSON.stringify(updatedGp));
       }
+
+      const sanitizedPayload = profileData?.customer
+        ? {
+            ...profileData,
+            customer: {
+              ...profileData.customer,
+              name: (profileData.customer.name || '').trim().slice(0, 20),
+            },
+          }
+        : profileData;
 
       const response = await fetch(`${API_BASE_URL}/auth/users/me/`, {
         method: 'PATCH',
@@ -396,7 +408,7 @@ export const AuthProvider = ({ children }) => {
           'Authorization': `JWT ${token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(profileData),
+        body: JSON.stringify(sanitizedPayload),
       });
 
       if (!response.ok) {
@@ -424,6 +436,7 @@ export const AuthProvider = ({ children }) => {
       resetPassword,
       resetPasswordConfirm,
       updateProfile,
+      checkAuth,
     }}>
       {children}
     </AuthContext.Provider>

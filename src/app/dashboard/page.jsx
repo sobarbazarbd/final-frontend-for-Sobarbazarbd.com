@@ -855,6 +855,7 @@ const WishlistTab = () => {
    ORDER DETAILS VIEW
    ════════════════════════════════════════════ */
 const OrderDetailsView = ({ order, onBack }) => {
+  const { user } = useAuth();
   const statusColor = (s) => {
     if (s === "Delivered" || s === "Paid") return "success";
     if (["Processing", "Pending", "Placed"].includes(s)) return "warning";
@@ -984,10 +985,30 @@ const OrderDetailsView = ({ order, onBack }) => {
 
         {/* Right: Summary and shipping */}
         <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-          {/* Shipping address */}
+          {/* Shipping & Customer details */}
           <Box sx={{ ...cardSx, p: 3 }}>
             <Box sx={{ fontWeight: 700, fontSize: "1rem", color: C.heading, mb: 2, fontFamily: "'Quicksand', sans-serif" }}>
-              Shipping Address
+              Customer & Shipping Info
+            </Box>
+            <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2, mb: 2, pb: 2, borderBottom: `1px solid ${C.borderClr}` }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
+                <Person sx={{ fontSize: 18, color: C.primary }} />
+                <Box sx={{ fontSize: "0.9rem", fontWeight: 600, color: C.heading }}>
+                  {order.customer?.name || order.guest_name || user?.name || user?.customer?.name || "N/A"}
+                </Box>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
+                <Phone sx={{ fontSize: 18, color: C.primary }} />
+                <Box sx={{ fontSize: "0.85rem", color: C.body }}>
+                  {order.customer?.phone || order.guest_phone || user?.customer?.phone || "N/A"}
+                </Box>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.2 }}>
+                <Email sx={{ fontSize: 18, color: C.primary }} />
+                <Box sx={{ fontSize: "0.85rem", color: C.body }}>
+                  {order.customer?.email || order.guest_email || user?.email || user?.customer?.email || "N/A"}
+                </Box>
+              </Box>
             </Box>
             <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1.5 }}>
               <LocationOn sx={{ fontSize: 20, color: C.primary, mt: 0.3 }} />
