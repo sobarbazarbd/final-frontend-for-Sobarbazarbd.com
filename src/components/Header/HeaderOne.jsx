@@ -365,11 +365,20 @@ const HeaderOne = () => {
                       className='text-white text-sm py-8 flex-align gap-6 dropdown-toggle'
                       data-bs-toggle="dropdown"
                     >
-                      <span className='icon text-md d-flex'>
-                        <i className='ph ph-user-circle' />
+                      <span className='icon text-md d-flex align-items-center'>
+                        {user?.picture || user?.customer?.profile_image ? (
+                          <img
+                            src={user?.picture || user?.customer?.profile_image}
+                            alt={user?.name || user?.customer?.name || user.username}
+                            referrerPolicy="no-referrer"
+                            style={{ width: 22, height: 22, borderRadius: "50%", objectFit: "cover" }}
+                          />
+                        ) : (
+                          <i className='ph ph-user-circle' />
+                        )}
                       </span>
                       <span className='hover-text-decoration-underline'>
-                        {user.username}
+                        {user?.name || user?.customer?.name || user.username}
                       </span>
                     </Link>
                     <ul className="dropdown-menu">

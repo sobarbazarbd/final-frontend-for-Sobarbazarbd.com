@@ -139,19 +139,23 @@ const DashboardPage = () => {
 
       {/* Avatar block */}
       <Box sx={{ textAlign: "center", pt: isMobile ? 1 : 4, pb: 3, px: 3 }}>
-        <Avatar sx={{
-          width: 80, height: 80, mx: "auto", mb: 1.5,
-          bgcolor: C.primaryLt, color: C.primary,
-          border: `3px solid ${C.primary}`,
-          fontSize: "2rem", fontWeight: 700,
-        }}>
-          {user?.username?.charAt(0)?.toUpperCase() || <Person sx={{ fontSize: 36 }} />}
+        <Avatar
+          src={user?.picture || user?.customer?.profile_image || undefined}
+          imgProps={{ referrerPolicy: "no-referrer" }}
+          sx={{
+            width: 80, height: 80, mx: "auto", mb: 1.5,
+            bgcolor: C.primaryLt, color: C.primary,
+            border: `3px solid ${C.primary}`,
+            fontSize: "2rem", fontWeight: 700,
+          }}
+        >
+          {(user?.name || user?.customer?.name || user?.username)?.charAt(0)?.toUpperCase() || <Person sx={{ fontSize: 36 }} />}
         </Avatar>
         <Box sx={{ fontWeight: 700, fontSize: "1.1rem", color: C.heading, fontFamily: "'Quicksand', sans-serif" }}>
-          {user?.username || "Guest User"}
+          {user?.name || user?.customer?.name || user?.username || "Guest User"}
         </Box>
         <Box sx={{ fontSize: "0.8rem", color: C.muted, mt: 0.3 }}>
-          {user?.email || "No email"}
+          {user?.email || user?.customer?.email || "No email"}
         </Box>
       </Box>
 
@@ -229,12 +233,16 @@ const DashboardPage = () => {
           boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
         }}>
           <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-            <Avatar sx={{ width: 36, height: 36, bgcolor: C.primaryLt, color: C.primary, fontSize: "0.9rem", fontWeight: 700 }}>
-              {user?.username?.charAt(0)?.toUpperCase() || "?"}
+            <Avatar
+              src={user?.picture || user?.customer?.profile_image || undefined}
+              imgProps={{ referrerPolicy: "no-referrer" }}
+              sx={{ width: 36, height: 36, bgcolor: C.primaryLt, color: C.primary, fontSize: "0.9rem", fontWeight: 700 }}
+            >
+              {(user?.name || user?.customer?.name || user?.username)?.charAt(0)?.toUpperCase() || "?"}
             </Avatar>
             <Box>
               <Box sx={{ fontWeight: 700, fontSize: "0.95rem", color: C.heading, fontFamily: "'Quicksand', sans-serif" }}>
-                {user?.username || "Guest"}
+                {user?.name || user?.customer?.name || user?.username || "Guest"}
               </Box>
               <Box sx={{ fontSize: "0.7rem", color: C.muted }}>
                 {tabs.find((t) => t.id === activeTab)?.label}
@@ -314,6 +322,13 @@ const DashboardTab = ({ onViewOrder }) => {
       setLoading(true);
       try {
         const token = localStorage.getItem("access_token");
+        if (!token) {
+          setStats({ totalOrders: 0, pendingOrders: 0, wishlistItems: 0, deliveredOrders: 0 });
+          setRecentOrders([]);
+          setWishlist([]);
+          setLoading(false);
+          return;
+        }
         const headers = { Authorization: `JWT ${token}`, "Content-Type": "application/json" };
 
         const ordersRes = await fetch(`${API_BASE_URL}/api/v1.0/customers/orders/`, { headers });
@@ -528,9 +543,9 @@ const ProfileTab = () => {
 
   useEffect(() => {
     if (user) setFormData({
-      email: user?.customer?.email || user?.email || "",
-      name: user?.customer?.name || "",
-      phone: user?.customer?.phone || "",
+      email: user?.email || user?.customer?.email || "",
+      name: user?.name || user?.customer?.name || "",
+      phone: (user?.customer?.phone || "").trim(),
       shipping_address: user?.customer?.shipping_address || "",
       gender: user?.customer?.gender || "",
     });
@@ -556,6 +571,23 @@ const ProfileTab = () => {
     <>
       <PageHeader title="Profile Settings" subtitle="Manage your account information" />
       <Box component="form" onSubmit={handleSubmit} sx={{ ...cardSx, p: { xs: 2.5, md: 4 } }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 2.5, mb: 3.5, pb: 3, borderBottom: `1px solid ${C.borderClr}` }}>
+          <Avatar
+            src={user?.picture || user?.customer?.profile_image || undefined}
+            imgProps={{ referrerPolicy: "no-referrer" }}
+            sx={{ width: 68, height: 68, bgcolor: C.primaryLt, color: C.primary, border: `2px solid ${C.primary}`, fontSize: "1.6rem", fontWeight: 700 }}
+          >
+            {(user?.name || user?.customer?.name || user?.username)?.charAt(0)?.toUpperCase() || <Person sx={{ fontSize: 32 }} />}
+          </Avatar>
+          <Box>
+            <Box sx={{ fontWeight: 700, fontSize: "1.15rem", color: C.heading }}>
+              {user?.name || user?.customer?.name || user?.username || "User"}
+            </Box>
+            <Box sx={{ fontSize: "0.85rem", color: C.muted, mt: 0.3 }}>
+              {user?.email || user?.customer?.email || ""}
+            </Box>
+          </Box>
+        </Box>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 3 }}>
           {fields.map((f) => (
             <Box key={f.label}>
