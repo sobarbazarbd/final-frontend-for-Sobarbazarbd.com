@@ -1,8 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { FaGoogle, FaFacebookF, FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { useAuth } from "@/context/AuthContext";
+import GoogleLoginButton from "@/components/GoogleLoginButton";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -115,30 +116,9 @@ const LoginPage = () => {
                   </p>
                 </div>
 
-                {/* Social Login */}
-                <div className="row g-3 mb-24">
-                  <div className="col-6">
-                    <button
-                      type="button"
-                      disabled
-                      className="w-100 d-flex align-items-center justify-content-center gap-8 bg-white border border-gray-200 rounded-8 py-12 fw-medium hover-border-main-600 transition-2"
-                      style={{ fontSize: "14px", cursor: "not-allowed", opacity: 0.5 }}
-                    >
-                      <FaGoogle className="text-danger" />
-                      <span className="text-gray-700">Google</span>
-                    </button>
-                  </div>
-                  <div className="col-6">
-                    <button
-                      type="button"
-                      disabled
-                      className="w-100 d-flex align-items-center justify-content-center gap-8 bg-white border border-gray-200 rounded-8 py-12 fw-medium hover-border-main-600 transition-2"
-                      style={{ fontSize: "14px", cursor: "not-allowed", opacity: 0.5 }}
-                    >
-                      <FaFacebookF style={{ color: "#1877f2" }} />
-                      <span className="text-gray-700">Facebook</span>
-                    </button>
-                  </div>
+                {/* Google Login */}
+                <div className="mb-24">
+                  <GoogleLoginButton text="signin_with" />
                 </div>
 
                 {/* Divider */}

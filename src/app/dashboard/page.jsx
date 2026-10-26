@@ -84,7 +84,7 @@ const DashboardPage = () => {
   const isMobile = useMediaQuery(theme.breakpoints.down("lg"));
 
   useEffect(() => {
-    if (!authLoading && !user) router.push("/login");
+    if (!authLoading && !user) router.push("/login"); if (typeof window !== "undefined") { const p = new URLSearchParams(window.location.search).get("tab"); if (p) setActiveTab(p); }
   }, [user, authLoading, router]);
 
   /* Loading screen */

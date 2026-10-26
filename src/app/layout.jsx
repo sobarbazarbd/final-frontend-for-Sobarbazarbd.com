@@ -10,6 +10,7 @@ import ShippingOne from "@/components/ShippingOne";
 import NavFooterProvider from "@/context/NavFooterProvider";
 import { CartProvider } from "@/context/CartContext";
 import { AuthProvider } from "@/context/AuthContext";
+import Providers from "./providers";
 import { ShopModeProvider } from "@/context/ShopModeContext";
 import { GeolocationProvider } from "@/context/GeolocationContext";
 import { Toaster } from "react-hot-toast";
@@ -310,6 +311,7 @@ export default async function RootLayout({ children }) {
           <I18nProvider>
           <ShopModeProvider>
             <NavFooterProvider initialData={navData}>
+              <Providers>
               <AuthProvider>
                 <GeolocationProvider>
                 <CartProvider>
@@ -327,6 +329,7 @@ export default async function RootLayout({ children }) {
                 </CartProvider>
                 </GeolocationProvider>
               </AuthProvider>
+              </Providers>
             </NavFooterProvider>
             <TawkToWidget />
           </ShopModeProvider>
