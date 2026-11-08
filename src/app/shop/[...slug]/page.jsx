@@ -1,7 +1,8 @@
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ProductDetailsTwo from "@/components/ProductDetailsTwo";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getProductUrl } from "@/lib/product-url";
 
 const BASE_URL = "https://api.hetdcl.com";
 const SITE_URL = "https://www.sobarbazarbd.com";
@@ -33,9 +34,16 @@ function absoluteAssetUrl(value) {
   return value;
 }
 
+function getProductId(slug) {
+  const value = Array.isArray(slug) ? slug.at(-1) : slug;
+  const match = String(value ?? "").match(/(?:^|-)(\d+)$/);
+  return match?.[1] ?? null;
+}
+
 export async function generateMetadata({ params }) {
-  const { id } = await params;
-  const product = await getProductDetail(id);
+  const { slug } = await params;
+  const id = getProductId(slug);
+  const product = id ? await getProductDetail(id) : null;
 
   if (!product) {
     return {
@@ -52,12 +60,12 @@ export async function generateMetadata({ params }) {
   return {
     title: product.name,
     description,
-    alternates: { canonical: `/shop/${id}` },
+    alternates: { canonical: getProductUrl(product) },
     openGraph: {
       type: "website",
       title: product.name,
       description,
-      url: `/shop/${id}`,
+      url: getProductUrl(product),
       images: image ? [{ url: image, alt: product.name }] : undefined,
     },
     twitter: {
@@ -69,9 +77,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const ProductDetailPage = async ({ params }) => {
-  const { id } = await params;
-  const product = await getProductDetail(id);
+const ProductDetailContent = async ({ productId }) => {
+  const product = await getProductDetail(productId);
 
   if (!product) notFound();
 
@@ -95,7 +102,7 @@ const ProductDetailPage = async ({ params }) => {
     offers: currentPrice
       ? {
           "@type": "Offer",
-          url: `${SITE_URL}/shop/${id}`,
+          url: `${SITE_URL}${getProductUrl(product)}`,
           priceCurrency: "BDT",
           price: String(currentPrice),
           availability:
@@ -137,6 +144,22 @@ const ProductDetailPage = async ({ params }) => {
       <ProductDetailsTwo product={product} discountText={discountText} />
     </>
   );
+};
+
+const ProductDetailPage = async ({ params }) => {
+  const { slug } = await params;
+  const id = getProductId(slug);
+  if (!id) notFound();
+
+  // Preserve old /shop/37 links while consolidating SEO signals on the
+  // readable store-name/product-name URL.
+  if (Array.isArray(slug) && slug.length === 1) {
+    const product = await getProductDetail(id);
+    if (!product) notFound();
+    permanentRedirect(getProductUrl(product));
+  }
+
+  return <ProductDetailContent productId={id} />;
 };
 
 export default ProductDetailPage;

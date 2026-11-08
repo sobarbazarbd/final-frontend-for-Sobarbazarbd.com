@@ -8,6 +8,7 @@ import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
+import { getProductUrl } from "@/lib/product-url";
 
 // Arrow Components
 function SampleNextArrow(props) {
@@ -103,7 +104,7 @@ const NewArrivalOne = ({ data }) => {
               const detailUrl =
                 isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
                   ? `/exclusive/${exclusiveId}`
-                  : `/shop/${product.id}`;
+                  : getProductUrl(product);
 
               // --- Add to Cart handler ---
               const handleAddToCart = async (e) => {

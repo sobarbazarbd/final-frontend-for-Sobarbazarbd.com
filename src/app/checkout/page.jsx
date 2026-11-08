@@ -3,9 +3,8 @@ import Checkout from "@/components/Checkout";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "SobazarBd - Oniline Shopping Complex",
-  description:
-    "SobazarBd - Oniline Shopping Complex",
+  title: "Checkout - SobarbazarBD",
+  description: "Complete your SobarbazarBD order securely.",
   robots: { index: false, follow: false },
 };
 

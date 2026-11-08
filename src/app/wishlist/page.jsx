@@ -4,7 +4,7 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Wishlist - SobazarBd",
+  title: "Wishlist - SobarbazarBD",
   description: "Your favorite products",
   robots: { index: false, follow: false },
 };

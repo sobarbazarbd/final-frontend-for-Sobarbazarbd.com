@@ -4,7 +4,7 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Vendors - SobazarBd",
+  title: "Vendors - SobarbazarBD",
   description: "Browse our vendors",
 };
 

@@ -4,9 +4,8 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "SobazarBd - Oniline Shopping Complex",
-  description:
-    "hello",
+  title: "Shopping Guides & Updates - SobarbazarBD",
+  description: "Shopping guides, product updates, and useful tips from SobarbazarBD.",
 };
 
 const page = () => {

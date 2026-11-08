@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Slider from "react-slick";
+import { getProductUrl } from "@/lib/product-url";
 
 const fallbackProducts = [
   {
@@ -61,7 +62,7 @@ const getDetailUrl = (product) => {
     return `/exclusive/${exclusiveId}`;
   }
 
-  return `/shop/${product?.id || ""}`;
+  return getProductUrl(product);
 };
 
 const getImage = (product) =>

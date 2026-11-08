@@ -9,6 +9,7 @@ import { useGeolocation } from "@/context/GeolocationContext";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
+import { getProductUrl } from "@/lib/product-url";
 
 const ShopSection = ({
   categories,
@@ -568,7 +569,7 @@ const ShopSection = ({
           <div className='product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 hover-shadow-lg overflow-hidden'>
             {/* Product image - ফিক্সড */}
             <Link
-              href={`/shop/${product.id}`}
+              href={getProductUrl(product)}
               className='product-card__thumb product-card__thumb--clean d-block bg-gray-50 position-relative overflow-hidden rounded-8'
               style={{ height: grid ? '280px' : '220px' }}
             >
@@ -611,7 +612,7 @@ const ShopSection = ({
               {/* Product title */}
               <h6 className='title text-lg fw-semibold mb-12'>
                 <Link
-                  href={`/shop/${product.id}`}
+                  href={getProductUrl(product)}
                   className='link text-gray-900 hover-text-main-600 text-line-2'
                   tabIndex={0}
                 >

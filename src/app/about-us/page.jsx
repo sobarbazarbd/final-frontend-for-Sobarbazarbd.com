@@ -3,9 +3,9 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "About Us - SobazarBd",
+  title: "About Us - SobarbazarBD",
   description:
-    "Learn about SobarBazarBd, your trusted online shopping complex in Bangladesh.",
+    "Learn about SobarbazarBD, your trusted online shopping marketplace in Bangladesh.",
 };
 
 const page = () => {
@@ -28,7 +28,7 @@ const page = () => {
                 <span className="text-main-600">Shopping Partner</span>
               </h2>
               <p className="text-gray-700 mb-16 text-lg">
-                SobarBazarBd is a modern online marketplace built for the people
+                SobarbazarBD is a modern online marketplace built for the people
                 of Bangladesh. We connect buyers with verified sellers to
                 deliver quality products at the best prices — from daily
                 essentials to trending items.
@@ -36,7 +36,7 @@ const page = () => {
               <p className="text-gray-700 mb-32">
                 Our mission is simple: make online shopping easy, safe, and
                 affordable for everyone. Whether you are in Dhaka, Chittagong,
-                Rajshahi, or anywhere in the country, SobarBazarBd brings the
+                Rajshahi, or anywhere in the country, SobarbazarBD brings the
                 marketplace to your doorstep.
               </p>
               <div className="d-flex flex-wrap gap-16">
@@ -66,7 +66,7 @@ const page = () => {
                   >
                     <i className="ph-fill ph-storefront" />
                   </span>
-                  <h4 className="mb-0">SobarBazarBd</h4>
+                  <h4 className="mb-0">SobarbazarBD</h4>
                   <p className="text-gray-500 text-sm mb-0">
                     Online Shopping Complex
                   </p>
@@ -102,7 +102,7 @@ const page = () => {
               {
                 icon: "ph-fill ph-seal-check",
                 title: "Genuine Products",
-                desc: "Every product on SobarBazarBd is verified for quality. We partner only with trusted sellers to ensure you get 100% authentic items.",
+                desc: "Every product on SobarbazarBD is verified for quality. We partner only with trusted sellers to ensure you get 100% authentic items.",
               },
               {
                 icon: "ph-fill ph-truck",
@@ -154,7 +154,7 @@ const page = () => {
               </span>
               <h3 className="mb-24">From a Small Idea to a Growing Marketplace</h3>
               <p className="text-gray-700 mb-16">
-                SobarBazarBd started with a simple idea — to make online
+                SobarbazarBD started with a simple idea — to make online
                 shopping in Bangladesh easier and more accessible. What began
                 as a small project has grown into a full-featured marketplace
                 serving customers all across the country.

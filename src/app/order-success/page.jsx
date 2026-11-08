@@ -2,7 +2,7 @@ import Link from "next/link";
 import GTMPurchaseTracker from "@/components/GTMPurchaseTracker";
 
 export const metadata = {
-  title: "Order Success - SobazarBd",
+  title: "Order Success - SobarbazarBD",
   description: "Your order has been placed successfully",
   robots: { index: false, follow: false },
 };

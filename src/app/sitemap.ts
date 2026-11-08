@@ -6,6 +6,8 @@ const API_URL = "https://api.hetdcl.com/api/v1.0";
 type ApiItem = {
   id?: number | string;
   slug?: string;
+  name?: string;
+  store?: { name?: string };
   updated_at?: string;
   created_at?: string;
   subcategories?: ApiItem[];
@@ -19,6 +21,24 @@ type PaginatedResponse = {
   next?: string | null;
   results?: ApiItem[];
 };
+
+function getProductUrl(item: ApiItem): string {
+  const slugify = (value: unknown, fallback: string) => {
+    const slug = String(value ?? "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0980-\u09ff]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 96);
+    return slug || fallback;
+  };
+
+  return `/shop/${slugify(item.store?.name, "store")}/${slugify(
+    item.name,
+    "product"
+  )}-${item.id}`;
+}
 
 async function fetchAll(url: string): Promise<ApiItem[]> {
   const items: ApiItem[] = [];
@@ -95,7 +115,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const productRoutes: MetadataRoute.Sitemap = products
     .filter((item) => item.id != null)
     .map((item) => ({
-      url: `${SITE_URL}/shop/${item.id}`,
+      url: `${SITE_URL}${getProductUrl(item)}`,
       lastModified: validDate(item.updated_at ?? item.created_at),
       changeFrequency: "weekly",
       priority: 0.8,

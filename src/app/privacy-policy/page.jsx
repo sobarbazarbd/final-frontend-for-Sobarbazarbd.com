@@ -3,9 +3,9 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Privacy Policy - SobazarBd",
+  title: "Privacy Policy - SobarbazarBD",
   description:
-    "Read SobarBazarBd privacy policy. Learn how we collect, use, and protect your personal information.",
+    "Read SobarbazarBD privacy policy. Learn how we collect, use, and protect your personal information.",
 };
 
 const page = () => {
@@ -63,7 +63,7 @@ const page = () => {
                     </div>
                   </div>
                   <p className="text-gray-700">
-                    At SobarBazarBd, we value your privacy and are committed to
+                    At SobarbazarBD, we value your privacy and are committed to
                     protecting your personal information. This Privacy Policy
                     explains how we collect, use, disclose, and safeguard your
                     information when you visit our website or use our services.
@@ -192,7 +192,7 @@ const page = () => {
                         "With payment processors to complete transactions securely.",
                         "With vendors on our platform who fulfill your product orders.",
                         "When required by law or to comply with legal processes.",
-                        "To protect the rights, property, or safety of SobarBazarBd and our users.",
+                        "To protect the rights, property, or safety of SobarbazarBD and our users.",
                       ].map((text, i) => (
                         <li key={i} className="flex-align gap-8">
                           <span className="w-24 h-24 flex-center bg-main-50 text-main-600 rounded-circle text-xs flex-shrink-0">

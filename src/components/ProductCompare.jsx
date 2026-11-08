@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { getProductUrl } from "@/lib/product-url";
 
 const ProductCompare = ({ currentProduct, relatedProducts }) => {
   const maxCompare = 3;
@@ -172,7 +173,7 @@ const ProductCompare = ({ currentProduct, relatedProducts }) => {
           </span>
         ) : (
           <Link
-            href={`/shop/${p.id}`}
+            href={getProductUrl(p)}
             className="btn btn-main rounded-pill py-8 px-24 text-sm fw-medium"
           >
             View Product

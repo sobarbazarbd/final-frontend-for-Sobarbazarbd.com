@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import toast from "react-hot-toast";
+import { getProductUrl } from "@/lib/product-url";
 
 export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
   const router = useRouter();
@@ -27,7 +28,7 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
   const detailUrl =
     isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
       ? `/exclusive/${exclusiveId}`
-      : `/shop/${product.id}`;
+      : getProductUrl(product);
   const imageUrl =
     images?.[0]?.image || "https://via.placeholder.com/200x200?text=No+Image";
   const rating = product.rating ?? 4.5;

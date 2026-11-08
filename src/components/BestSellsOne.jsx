@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
+import { getProductUrl } from "@/lib/product-url";
 
 // Helper for countdown
 function getCountdownTo(startDate, endDate) {
@@ -169,7 +170,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                   const detailUrl =
                     isExclusive && Number.isFinite(exclusiveId) && exclusiveId > 0
                       ? `/exclusive/${exclusiveId}`
-                      : `/shop/${product.id}`;
+                      : getProductUrl(product);
 
                   return (
                     <div className='col-md-6' key={product.id}>

@@ -151,7 +151,7 @@ const CategorySidebar = () => {
                           {cat.subcategories.map((subCat) => (
                             <li key={subCat.id} className="global-sidebar__submenu-item">
                               <Link
-                                href={`/subcategory/${subCat.id}`}
+                                href={`/category/${cat.id}?subcategory=${subCat.id}`}
                                 className="global-sidebar__submenu-link"
                               >
                                 {subCat.name}

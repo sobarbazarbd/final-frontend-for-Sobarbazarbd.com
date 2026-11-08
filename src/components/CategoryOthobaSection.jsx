@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { getProductUrl } from "@/lib/product-url";
 
 const getProductImage = (product) =>
   product?.images?.[0]?.image ||
@@ -219,7 +220,7 @@ const CategoryOthobaSection = ({
 
                   return (
                     <article className="othoba-product" key={product.id}>
-                      <Link href={`/shop/${product.id}`} className="othoba-product__media">
+                      <Link href={getProductUrl(product)} className="othoba-product__media">
                         <img
                           src={getProductImage(product)}
                           alt={product.name}
@@ -230,7 +231,7 @@ const CategoryOthobaSection = ({
                         />
                       </Link>
                       <div className="othoba-product__body">
-                        <Link href={`/shop/${product.id}`} className="othoba-product__title">
+                        <Link href={getProductUrl(product)} className="othoba-product__title">
                           {product.name}
                         </Link>
                         <div className="othoba-product__rating">
@@ -251,7 +252,7 @@ const CategoryOthobaSection = ({
                           <button type="button" aria-label="Compare">
                             <i className="ph ph-arrows-left-right" />
                           </button>
-                          <Link href={`/shop/${product.id}`} aria-label="View product">
+                          <Link href={getProductUrl(product)} aria-label="View product">
                             <i className="ph ph-eye" />
                           </Link>
                           <button

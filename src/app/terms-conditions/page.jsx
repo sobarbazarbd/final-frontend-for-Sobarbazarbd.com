@@ -3,9 +3,9 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Terms & Conditions - SobazarBd",
+  title: "Terms & Conditions - SobarbazarBD",
   description:
-    "Read SobarBazarBd terms and conditions. Understand the rules and regulations for using our website and services.",
+    "Read SobarbazarBD terms and conditions. Understand the rules and regulations for using our website and services.",
 };
 
 const page = () => {
@@ -64,7 +64,7 @@ const page = () => {
                     </div>
                   </div>
                   <p className="text-gray-700">
-                    Welcome to SobarBazarBd. By accessing or using our website
+                    Welcome to SobarbazarBD. By accessing or using our website
                     and services, you agree to be bound by these Terms and
                     Conditions. Please read them carefully before using our
                     platform.
@@ -81,7 +81,7 @@ const page = () => {
                   </div>
                   <div className="ps-44">
                     <p className="text-gray-700 mb-16">
-                      By using SobarBazarBd, you confirm that:
+                      By using SobarbazarBD, you confirm that:
                     </p>
                     <ul className="d-flex flex-column gap-12 mb-0">
                       {[
@@ -112,7 +112,7 @@ const page = () => {
                   </div>
                   <div className="ps-44">
                     <p className="text-gray-700 mb-16">
-                      When creating an account on SobarBazarBd, you agree to
+                      When creating an account on SobarbazarBD, you agree to
                       the following:
                     </p>
                     <div className="row g-3">
@@ -164,7 +164,7 @@ const page = () => {
                   </div>
                   <div className="ps-44">
                     <p className="text-gray-700 mb-16">
-                      By placing an order on SobarBazarBd, you agree to the
+                      By placing an order on SobarbazarBD, you agree to the
                       following:
                     </p>
                     <ul className="d-flex flex-column gap-12 mb-0">
@@ -285,9 +285,9 @@ const page = () => {
                   <div className="ps-44">
                     <div className="bg-main-50 rounded-16 p-24">
                       <p className="text-gray-700 mb-0">
-                        All content on SobarBazarBd, including but not limited
+                        All content on SobarbazarBD, including but not limited
                         to text, graphics, logos, images, product descriptions,
-                        and software, is the property of SobarBazarBd or its
+                        and software, is the property of SobarbazarBD or its
                         content suppliers and is protected by intellectual
                         property laws. You may not reproduce, distribute,
                         modify, or create derivative works from any content on
@@ -307,7 +307,7 @@ const page = () => {
                   </div>
                   <div className="ps-44">
                     <p className="text-gray-700 mb-0">
-                      SobarBazarBd shall not be liable for any indirect,
+                      SobarbazarBD shall not be liable for any indirect,
                       incidental, special, or consequential damages arising
                       from your use of our platform. Our total liability to
                       you for any claims arising from your use of the service

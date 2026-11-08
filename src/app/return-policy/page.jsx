@@ -3,9 +3,9 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
-  title: "Return Policy - SobazarBd",
+  title: "Return Policy - SobarbazarBD",
   description:
-    "Read SobarBazarBd return and refund policy. Learn how to return products and get your money back.",
+    "Read SobarbazarBD return and refund policy. Learn how to return products and get your money back.",
 };
 
 const page = () => {
@@ -63,7 +63,7 @@ const page = () => {
                     </div>
                   </div>
                   <p className="text-gray-700">
-                    At SobarBazarBd, we want you to be completely satisfied
+                    At SobarbazarBD, we want you to be completely satisfied
                     with your purchase. If you are not happy with your order,
                     we are here to help. Please read our return and refund
                     policy carefully.
@@ -80,7 +80,7 @@ const page = () => {
                   </div>
                   <div className="ps-44">
                     <p className="text-gray-700 mb-16">
-                      You may return most items purchased from SobarBazarBd
+                      You may return most items purchased from SobarbazarBD
                       within <strong>7 days</strong> of delivery. To be
                       eligible for a return:
                     </p>
