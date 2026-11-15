@@ -20981,3 +20981,4955 @@ src\app\globals.scss 10:9  root stylesheet
 
  ⚠ Found a change in next.config.js. Restarting the server to apply the changes...
  ⚠ Found a change in next.config.js. Restarting the server to apply the changes...
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+Failed to set fetch cache http://localhost:8000/api/v1.0/customers/exclusive/?page_size=100 [Error: Failed to set Next.js data cache for http://localhost:8000/api/v1.0/customers/exclusive/?page_size=100, items over 2MB can not be cached (5119071 bytes)]
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: 71 repetitive deprecation warnings omitted.
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 5, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:5:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+5 | @import "../../public/assets/sass/main.scss";
+
+
+src\app\globals.scss 6:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 6, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:6:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+6 | @import "../components/hero2.scss";
+
+
+src\app\globals.scss 7:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 7, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:7:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+7 | @import "../components/category-othoba.scss";
+
+
+src\app\globals.scss 8:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 8, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:8:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+8 | @import "../components/category-results.scss";
+
+
+src\app\globals.scss 9:9  root stylesheet
+
+
+
+ ⚠ ./src/app/globals.scss
+Issue while running loader
+SassWarning: Deprecation Warning on line 9, column 8 of file:///D:/Sobarbazar%20main%20file/frontend/src/app/globals.scss:9:8:
+Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+9 | @import "../components/category-fullpage.scss";
+
+
+src\app\globals.scss 10:9  root stylesheet
+
+
+
+Failed to set fetch cache http://localhost:8000/api/v1.0/customers/exclusive/?page_size=100 [Error: Failed to set Next.js data cache for http://localhost:8000/api/v1.0/customers/exclusive/?page_size=100, items over 2MB can not be cached (5119071 bytes)]

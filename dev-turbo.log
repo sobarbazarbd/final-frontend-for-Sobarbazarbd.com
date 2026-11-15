@@ -165,3 +165,79 @@
 
  ✓ Starting...
  ✓ Ready in 1676ms
+ ○ Compiling / ...
+ ✓ Compiled / in 4.4s
+ GET / 200 in 6766ms
+ ✓ Compiled /contact in 395ms
+ GET /contact 200 in 748ms
+ ○ Compiling /shop ...
+ ✓ Compiled /shop in 551ms
+ GET /shop 200 in 1152ms
+ ✓ Compiled /category/[slug] in 324ms
+ GET /category/16 200 in 1385ms
+ GET /shop?category=16 200 in 355ms
+ GET /shop?search=earrings 200 in 368ms
+ ✓ Compiled /vendor in 325ms
+ GET /vendor 200 in 611ms
+ ✓ Compiled /shop/[...slug] in 383ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 1343ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 696ms
+ GET /login 200 in 1096ms
+ ✓ Compiled /cart in 479ms
+ GET /cart 200 in 806ms
+ ✓ Compiled /checkout in 418ms
+ GET /checkout 200 in 816ms
+ GET /category/999999 200 in 511ms
+ ✓ Compiled in 18ms
+ ✓ Compiled in 20ms
+ GET / 200 in 1489ms
+ GET /contact 200 in 292ms
+ ✓ Compiled /shop in 50ms
+ GET /shop 200 in 696ms
+ ✓ Compiled /category/[slug] in 85ms
+ GET /category/16 200 in 564ms
+ GET /shop?category=16 200 in 365ms
+ GET /shop?search=earrings 200 in 377ms
+ GET /vendor 200 in 282ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 395ms
+ GET /login 200 in 352ms
+ ✓ Compiled /cart in 51ms
+ GET /cart 200 in 481ms
+ ✓ Compiled /checkout in 49ms
+ GET /checkout 200 in 494ms
+ GET /category/999999 200 in 366ms
+ ✓ Compiled in 5ms
+ GET / 200 in 1687ms
+ GET /contact 200 in 329ms
+ GET /shop 200 in 487ms
+ GET /category/16 200 in 415ms
+ GET /shop?category=16 200 in 407ms
+ GET /shop?search=earrings 200 in 444ms
+ ✓ Compiled /vendor in 46ms
+ GET /vendor 200 in 457ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 405ms
+ GET /login 200 in 436ms
+ GET /cart 200 in 369ms
+ GET /checkout 200 in 344ms
+ GET /category/999999 200 in 365ms
+ ✓ Compiled /sitemap.xml in 277ms
+ GET /sitemap.xml 200 in 1593ms
+ ✓ Compiled in 10ms
+ GET / 200 in 1962ms
+ GET /contact 200 in 331ms
+ ✓ Compiled /shop in 48ms
+ GET /shop 200 in 644ms
+ ✓ Compiled /category/[slug] in 47ms
+ GET /category/16 200 in 649ms
+ GET /shop?category=16 200 in 385ms
+ GET /shop?search=earrings 200 in 383ms
+ GET /vendor 200 in 293ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 392ms
+ GET /login 200 in 360ms
+ ✓ Compiled /cart in 48ms
+ GET /cart 200 in 461ms
+ ✓ Compiled /checkout in 58ms
+ GET /checkout 200 in 451ms
+ GET /category/999999 200 in 390ms
+ GET /sitemap.xml 200 in 604ms
