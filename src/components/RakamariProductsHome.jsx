@@ -1,4 +1,5 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 
 import Link from "next/link";
 import Slider from "react-slick";
@@ -98,7 +99,7 @@ const RakamariProductsHome = ({ products = [] }) => {
                       style={{ height: "170px" }}
                     >
                       <div className="product-card__image-frame w-100 h-100 d-flex align-items-center justify-content-center">
-                        <img
+                        <OptimizedImage
                           src={product.image_url || "/assets/images/thumbs/product-two-img1.png"}
                           alt={product.name}
                           className="product-card__product-img"

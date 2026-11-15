@@ -4,11 +4,12 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveSection from "@/components/ExclusiveSection";
 
 export const metadata = {
+  alternates: { canonical: "/exclusive" },
   title: "Exclusive Products - SobarbazarBD",
   description: "Shop exclusive dropshipping products available only on SobarbazarBD",
 };
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 
 async function getExclusiveProducts({ page = 1, search = "", minPrice, maxPrice, minRating, ordering, category, subcategory } = {}) {
   const params = [`page=${page}`, "page_size=20"];

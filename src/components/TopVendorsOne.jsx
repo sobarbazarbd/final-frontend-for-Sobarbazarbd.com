@@ -1,4 +1,5 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 import React from "react";
 import Link from "next/link";
 import Slider from "react-slick";
@@ -154,14 +155,14 @@ const TopVendorsOne = ({ data }) => {
                     <div className="top-vendors-mobile__media-grid">
                       {getVendorImages(vendor, 3).map((src, i) => (
                         <span key={i} className="top-vendors-mobile__media-item">
-                          <img src={src} alt="" />
+                          <OptimizedImage src={src} alt="" />
                         </span>
                       ))}
                     </div>
                     <span
                       className={`top-vendors-mobile__logo-wrap ${vendor.isExclusive ? "top-vendors-mobile__logo-wrap--exclusive" : ""}`}
                     >
-                      <img
+                      <OptimizedImage
                         src={vendor.logo || "/assets/images/thumbs/vendor-logo2.png"}
                         alt={vendor.name}
                         className="top-vendors-mobile__logo-img"
@@ -379,7 +380,7 @@ const TopVendorsOne = ({ data }) => {
                           boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
                         }}
                       >
-                        <img
+                        <OptimizedImage
                           src={vendor.logo || "/assets/images/thumbs/vendor-logo2.png"}
                           alt={vendor.name}
                           style={{
@@ -411,7 +412,7 @@ const TopVendorsOne = ({ data }) => {
                           key={i}
                           className="vendor-card__item bg-white rounded-circle flex-center"
                         >
-                          <img src={src} alt="" />
+                          <OptimizedImage src={src} alt="" />
                         </div>
                       ))}
                     </div>

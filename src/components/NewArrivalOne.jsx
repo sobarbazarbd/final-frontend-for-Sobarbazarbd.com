@@ -1,4 +1,5 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 
 import React from "react";
 import Link from "next/link";
@@ -203,7 +204,7 @@ const NewArrivalOne = ({ data }) => {
                       href={detailUrl}
                       className="product-card__thumb flex-center position-relative overflow-hidden rounded-8 bg-gray-50"
                     >
-                      <img src={image} alt={product.name} />
+                      <OptimizedImage src={image} alt={product.name} />
                       {discountLabel && (
                         <span className="product-card__badge product-card__discount-badge bg-danger-600 px-8 py-4 text-sm text-white position-absolute inset-inline-start-0 inset-block-start-0">
                           {discountLabel}

@@ -4,7 +4,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
 import { notFound } from "next/navigation";
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 async function getExclusiveProduct(id) {
@@ -95,7 +95,9 @@ const ExclusiveProductPage = async ({ params }) => {
           url: `${SITE_URL}/exclusive/${id}`,
           priceCurrency: "BDT",
           price: String(currentPrice),
-          availability: "https://schema.org/InStock",
+          availability: Number(product.qty) > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock",
           itemCondition: "https://schema.org/NewCondition",
         }
       : undefined,
@@ -107,9 +109,9 @@ const ExclusiveProductPage = async ({ params }) => {
       <ScrollToTopInit color="#299E60" />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Breadcrumb title={product.name} />
+      <Breadcrumb title={product.name} headingTag="p" />
       <ExclusiveProductDetail product={product} />
     </>
   );

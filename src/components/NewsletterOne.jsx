@@ -2,20 +2,22 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import "@/context/i18nConfig"
+import styles from "./newsletter-art.module.css"
 
 const NewsletterOne = () => {
     const { t } = useTranslation();
     return (
         <div className="newsletter">
             <div className="container container-lg">
-                <div className="newsletter-box position-relative rounded-16 flex-align gap-16 flex-wrap z-1">
+                <div className={`newsletter-box position-relative rounded-16 flex-align gap-16 flex-wrap z-1 ${styles.box}`}>
                     <img
-                        src="/assets/images/bg/newsletter-bg.png"
+                        src="/assets/images/banners/newsletter-products.png"
                         alt=""
-                        className="position-absolute inset-block-start-0 inset-inline-start-0 z-n1 w-100 h-100 opacity-6"
+                        className={styles.background}
+                        loading="lazy"
                     />
-                    <div className="row align-items-center">
-                        <div className="col-xl-6">
+                    <div className={`row align-items-center ${styles.row}`}>
+                        <div className={styles.copy}>
                             <div className="">
                                 <h2 className="text-white mb-12">
                                     {t("newsletter.heading")}
@@ -37,9 +39,6 @@ const NewsletterOne = () => {
                                     </button>
                                 </form>
                             </div>
-                        </div>
-                        <div className="col-xl-6 text-center d-xl-block d-none">
-                            <img src="/assets/images/thumbs/newsletter-img.png" alt="" />
                         </div>
                     </div>
                 </div>

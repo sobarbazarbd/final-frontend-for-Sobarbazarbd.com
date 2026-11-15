@@ -1,0 +1,315 @@
+/* [project]/src/components/OrderBumps.module.css [app-client] (css) */
+.OrderBumps-module__Y0MgHG__section {
+  border-bottom: 1px solid #e9eeeb;
+  min-width: 0;
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+}
+
+.OrderBumps-module__Y0MgHG__giftProgress {
+  color: #23613d;
+  background: #f0f8f2;
+  border: 1px solid #cce6d2;
+  border-radius: 12px;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 16px;
+  display: grid;
+}
+
+.OrderBumps-module__Y0MgHG__giftProgress strong {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.OrderBumps-module__Y0MgHG__giftProgress span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.OrderBumps-module__Y0MgHG__giftProgress small {
+  color: #718675;
+  font-size: 10px;
+}
+
+.OrderBumps-module__Y0MgHG__giftProgress progress {
+  accent-color: #2b9855;
+  width: 100%;
+  height: 7px;
+}
+
+.OrderBumps-module__Y0MgHG__header {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 17px;
+  display: flex;
+}
+
+.OrderBumps-module__Y0MgHG__eyebrow {
+  letter-spacing: 1.3px;
+  color: #258251;
+  margin-bottom: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  display: block;
+}
+
+.OrderBumps-module__Y0MgHG__header h3 {
+  color: #19372a;
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.OrderBumps-module__Y0MgHG__header p {
+  color: #738278;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.OrderBumps-module__Y0MgHG__navigation {
+  flex-shrink: 0;
+  gap: 7px;
+  display: flex;
+}
+
+.OrderBumps-module__Y0MgHG__navigation button {
+  color: #287f51;
+  background: #fff;
+  border: 1px solid #dfe9e2;
+  border-radius: 50%;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  font-size: 17px;
+  transition: background-color .14s;
+  display: grid;
+}
+
+.OrderBumps-module__Y0MgHG__navigation button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.OrderBumps-module__Y0MgHG__navigation button:not(:disabled):hover {
+  background: #edf7f0;
+}
+
+.OrderBumps-module__Y0MgHG__rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #c7dccc #f2f7f3;
+  overscroll-behavior-x: contain;
+  gap: 13px;
+  padding: 2px 2px 12px;
+  scroll-padding: 1px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.OrderBumps-module__Y0MgHG__card {
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #e4ece6;
+  border-radius: 12px;
+  flex: 0 0 158px;
+  min-width: 0;
+  transition: border-color .16s, box-shadow .16s;
+  overflow: hidden;
+}
+
+.OrderBumps-module__Y0MgHG__card:hover {
+  border-color: #a2ccaf;
+  box-shadow: 0 3px 10px rgba(27, 101, 53, .04);
+}
+
+.OrderBumps-module__Y0MgHG__selected {
+  background: #f8fdf9;
+  border-color: #289b58;
+}
+
+.OrderBumps-module__Y0MgHG__imageWrap {
+  aspect-ratio: 1;
+  background: #f3f6f3;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+.OrderBumps-module__Y0MgHG__imageWrap img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.OrderBumps-module__Y0MgHG__badge {
+  color: #1c7042;
+  background: #fff;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  box-shadow: 0 2px 8px rgba(19, 58, 34, .07);
+}
+
+.OrderBumps-module__Y0MgHG__add {
+  color: #219351;
+  background: #fff;
+  border: 1px solid #d6e9dc;
+  border-radius: 50%;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  font-size: 21px;
+  transition: transform .14s, background-color .14s;
+  display: grid;
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  box-shadow: 0 3px 9px rgba(22, 61, 36, .125);
+}
+
+.OrderBumps-module__Y0MgHG__add:hover:not(:disabled) {
+  background: #edf8f0;
+  transform: scale(1.07);
+}
+
+.OrderBumps-module__Y0MgHG__add:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.OrderBumps-module__Y0MgHG__selected .OrderBumps-module__Y0MgHG__add {
+  color: #fff;
+  background: #259858;
+  border-color: #259858;
+}
+
+.OrderBumps-module__Y0MgHG__details {
+  padding: 12px 10px;
+}
+
+.OrderBumps-module__Y0MgHG__price {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 7px;
+  display: flex;
+}
+
+.OrderBumps-module__Y0MgHG__price strong {
+  color: #1b3f2a;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.OrderBumps-module__Y0MgHG__price del {
+  color: #93a095;
+  font-size: 11px;
+}
+
+.OrderBumps-module__Y0MgHG__details h4 {
+  color: #425148;
+  overflow-wrap: anywhere;
+  min-height: 38px;
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.OrderBumps-module__Y0MgHG__saving {
+  color: #2b8e53;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  display: block;
+}
+
+.OrderBumps-module__Y0MgHG__note {
+  color: #7f8e83;
+  align-items: start;
+  gap: 6px;
+  margin: 11px 0 0;
+  font-size: 10px;
+  line-height: 1.7;
+  display: flex;
+}
+
+.OrderBumps-module__Y0MgHG__note i {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.OrderBumps-module__Y0MgHG__placeholder {
+  color: #a9c2af;
+  font-size: 35px;
+}
+
+.OrderBumps-module__Y0MgHG__spinner {
+  border: 2px solid;
+  border-right-color: rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: .65s linear infinite OrderBumps-module__Y0MgHG__rotate;
+}
+
+.OrderBumps-module__Y0MgHG__section button:focus-visible {
+  outline-offset: 2px;
+  outline: 3px solid #83bb95;
+}
+
+@keyframes OrderBumps-module__Y0MgHG__rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 400px) {
+  .OrderBumps-module__Y0MgHG__card {
+    flex-basis: 145px;
+  }
+
+  .OrderBumps-module__Y0MgHG__header h3 {
+    font-size: 17px;
+  }
+
+  .OrderBumps-module__Y0MgHG__eyebrow {
+    font-size: 8px;
+  }
+
+  .OrderBumps-module__Y0MgHG__navigation {
+    gap: 5px;
+  }
+
+  .OrderBumps-module__Y0MgHG__navigation button {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .OrderBumps-module__Y0MgHG__card, .OrderBumps-module__Y0MgHG__add, .OrderBumps-module__Y0MgHG__navigation button {
+    transition: none;
+  }
+
+  .OrderBumps-module__Y0MgHG__add:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .OrderBumps-module__Y0MgHG__spinner {
+    animation: none;
+  }
+}
+
+/*# sourceMappingURL=src_components_OrderBumps_module_67895e5f.css.map*/

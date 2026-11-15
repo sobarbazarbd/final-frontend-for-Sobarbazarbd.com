@@ -1,8 +1,8 @@
 /* ===================================== Vendor Css Start ================================== */
 .vendor-card {
   background-color: var(--main-100);
-  -webkit-mask-image: url("~/public/assets/images/shape/box-shape2.png");
-  mask-image: url("~/public/assets/images/shape/box-shape2.png");
+  -webkit-mask-image: url("/assets/images/shape/box-shape2.png");
+  mask-image: url("/assets/images/shape/box-shape2.png");
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   background: #f4f6e6;

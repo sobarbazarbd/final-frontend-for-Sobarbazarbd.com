@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/frontend/src/app/font.css"],"sourcesContent":["/* Fonts loaded via next/font in layout.jsx — no render-blocking @import needed */\r\n"],"names":[],"mappings":""}}]
+}

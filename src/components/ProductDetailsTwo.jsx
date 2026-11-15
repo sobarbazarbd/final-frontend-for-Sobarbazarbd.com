@@ -13,7 +13,7 @@ import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
 import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com/api/v1.0";
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 // WhatsApp / Call number used in the buy-bar
 const WA_NUMBER = "8801348080750";

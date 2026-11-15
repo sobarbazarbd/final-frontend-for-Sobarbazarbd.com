@@ -1,0 +1,16 @@
+
+> market_pro@0.1.0 dev
+> next dev -p 3000
+
+   ▲ Next.js 15.0.7
+   - Local:        http://localhost:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 2.8s
+ ○ Compiling / ...
+ GET / 200 in 9159ms
+ GET /checkout 200 in 1951ms
+ GET / 200 in 343ms
+ GET / 200 in 739ms
+ GET / 200 in 368ms

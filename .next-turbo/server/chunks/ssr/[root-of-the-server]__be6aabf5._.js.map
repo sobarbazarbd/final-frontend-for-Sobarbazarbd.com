@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 27, "column": 0}, "map": {"version":3,"sources":["file:///D:/Sobarbazar%20main%20file/frontend/src/app/contact/page.jsx"],"sourcesContent":["import Contact from \"@/components/Contact\";\r\nimport ColorInit from \"@/helper/ColorInit\";\r\nimport ScrollToTopInit from \"@/helper/ScrollToTopInit\";\r\n\r\nexport const metadata = {\r\n  title: \"Contact Us - SobarbazarBD\",\r\n  description: \"Contact SobarbazarBD for shopping support, orders, and seller assistance.\",\r\n};\r\n\r\nconst page = () => {\r\n  return (\r\n    <>\r\n      {/* ColorInit */}\r\n      <ColorInit color={true} />\r\n\r\n      {/* ScrollToTop */}\r\n      <ScrollToTopInit color='#FA6400' />\r\n\r\n\r\n      \r\n\r\n      {/* Breadcrumb */}\r\n\r\n      {/* Contact */}\r\n      <Contact />\r\n\r\n    \r\n    </>\r\n  );\r\n};\r\n\r\nexport default page;\r\n"],"names":[],"mappings":";;;;;;;;;;;;;;;;;;;;;;;;;;AAIO,MAAM,WAAW;IACtB,OAAO;IACP,aAAa;AACf;AAEA,MAAM,OAAO;IACX,qBACE;;0BAEE,0PAAC;gBAAU,OAAO;;;;;;0BAGlB,0PAAC;gBAAgB,OAAM;;;;;;0BAQvB,0PAAC;;;;;;;AAKP;uCAEe","debugId":null}}]
+}

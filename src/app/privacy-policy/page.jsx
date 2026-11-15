@@ -3,6 +3,7 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy - SobarbazarBD",
   description:
     "Read SobarbazarBD privacy policy. Learn how we collect, use, and protect your personal information.",

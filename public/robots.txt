@@ -1,18 +1,8 @@
 User-agent: *
 Allow: /
 
-# Block admin/private areas from indexing
-Disallow: /dashboard
-Disallow: /account
-Disallow: /cart
-Disallow: /checkout
-Disallow: /login
-Disallow: /signup
-Disallow: /forgot-password
-Disallow: /reset-password
-Disallow: /order-success
-Disallow: /order-failed
-Disallow: /wishlist
+# Private pages send X-Robots-Tag: noindex. Allow crawling so bots see it.
+Disallow: /admin/
 Disallow: /api/
 
 # Slow down aggressive bots

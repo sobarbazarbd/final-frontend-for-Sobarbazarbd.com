@@ -1,9 +1,9 @@
-import Breadcrumb from "@/components/Breadcrumb";
 import Contact from "@/components/Contact";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us - SobarbazarBD",
   description: "Contact SobarbazarBD for shopping support, orders, and seller assistance.",
 };
@@ -21,7 +21,6 @@ const page = () => {
       
 
       {/* Breadcrumb */}
-      <Breadcrumb title={"Contact"} />
 
       {/* Contact */}
       <Contact />

@@ -4,7 +4,7 @@ import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getProductUrl } from "@/lib/product-url";
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 export const revalidate = 30;
@@ -112,11 +112,11 @@ const ProductDetailContent = async ({ productId }) => {
           itemCondition: "https://schema.org/NewCondition",
         }
       : undefined,
-    aggregateRating: product.rating
+    aggregateRating: Number(product.rating) > 0 && Number(product.review_count) > 0
       ? {
           "@type": "AggregateRating",
           ratingValue: product.rating,
-          reviewCount: product.review_count || 1,
+          reviewCount: product.review_count,
         }
       : undefined,
   };
@@ -138,7 +138,7 @@ const ProductDetailContent = async ({ productId }) => {
       <ScrollToTopInit color='#E0392B' />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
       />
       {/* Pass discountText as a prop if needed */}
       <ProductDetailsTwo product={product} discountText={discountText} />

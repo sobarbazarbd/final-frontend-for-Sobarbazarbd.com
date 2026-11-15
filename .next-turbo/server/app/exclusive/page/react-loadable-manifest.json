@@ -1,0 +1,9 @@
+{
+  "[project]/node_modules/react-scroll-to-top/dist/index.js [app-client] (ecmascript, next/dynamic entry)": {
+    "id": "[project]/node_modules/react-scroll-to-top/dist/index.js [app-client] (ecmascript, next/dynamic entry)",
+    "files": [
+      "static/chunks/node_modules_react-scroll-to-top_dist_index_ce13ea48.js",
+      "static/chunks/node_modules_react-scroll-to-top_dist_index_a4c2df6e.js"
+    ]
+  }
+}

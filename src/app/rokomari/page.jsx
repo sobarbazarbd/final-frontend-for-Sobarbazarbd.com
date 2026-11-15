@@ -5,11 +5,12 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
+  alternates: { canonical: "/rokomari" },
   title: "RAKAMARI Store - Exclusive Products | SobarbazarBD",
   description: "Shop exclusive products from RAKAMARI store with fast delivery",
 };
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 
 async function parseJsonSafely(res, fallback = null) {
   try {

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://www.sobarbazarbd.com";
-const API_URL = "https://api.hetdcl.com/api/v1.0";
+const API_URL = (process.env.API_BASE_URL || "http://localhost:8000/api/v1.0").replace(/\/$/, "");
 
 type ApiItem = {
   id?: number | string;
@@ -49,6 +49,7 @@ async function fetchAll(url: string): Promise<ApiItem[]> {
     try {
       const response: Response = await fetch(next, {
         next: { revalidate: 86400 },
+        signal: AbortSignal.timeout(10000),
       });
       if (!response.ok) break;
 

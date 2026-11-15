@@ -1,4 +1,6 @@
+import { unstable_cache } from "next/cache";
 import HeroSection2 from "@/components/HeroSection2";
+import LimitedTimeDeals from "@/components/LimitedTimeDeals";
 import BestSellsOne from "@/components/BestSellsOne";
 import BrandOne from "@/components/BrandOne";
 import DealsOne from "@/components/DealsOne";
@@ -14,7 +16,6 @@ import RecommendedOne from "@/components/RecommendedOne";
 import SobarbazarFlashSale from "@/components/SobarbazarFlashSale";
 import TopVendorsOne from "@/components/TopVendorsOne";
 import Trending from "@/components/Trending";
-import RakamariProductsHome from "@/components/RakamariProductsHome";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
@@ -37,35 +38,25 @@ export const metadata = {
 export const revalidate = 30;
 
 // Fetch data on the server side
-const getHomePageData = async () => {
-  try {
-    // Response is >2MB — may exceed Next.js per-item fetch cache limit (warnings are non-fatal).
-    // Page-level ISR (export const revalidate = 60) still caches the rendered HTML.
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/base/home-page-data/",
-      { next: { revalidate: 30 }, signal: controller.signal }
-    );
-    clearTimeout(timer);
-    if (!res.ok) {
-      throw new Error(`HTTP error! status: ${res.status}`);
-    }
-
-    const json = await res.json();
-    return json;
-  } catch (err) {
-    console.error("Failed to fetch home page data:", err);
-    return null;
-  }
-};
+// Cache only data used here; the upstream response exceeds the 2 MB fetch-cache limit.
+const getHomePageData = unstable_cache(async () => {
+  const res = await fetch("http://localhost:8000/api/v1.0/base/home-page-data/", {
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("Home API returned " + res.status);
+  const json = await res.json();
+  const { droploo_products, droploo_categories, ...data } = json?.data || {};
+  return { data };
+}, ["homepage-essential-data-v4-side-banner"], { revalidate: 30 });
 
 const getRakamariProducts = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/customers/exclusive/?page=1&page_size=20",
+      "http://localhost:8000/api/v1.0/customers/exclusive/?page=1&page_size=20",
       {
         next: { revalidate: 30 },
+        signal: AbortSignal.timeout(8000),
       }
     );
     if (!res.ok) {
@@ -83,8 +74,8 @@ const getRakamariProducts = async () => {
 const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/customers/exclusive/categories/",
-      { next: { revalidate: 3600 } }
+      "http://localhost:8000/api/v1.0/customers/exclusive/categories/",
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
     const json = await res.json();
@@ -97,8 +88,8 @@ const getExclusiveCategories = async () => {
 const getPublicStores = async () => {
   try {
     const res = await fetch(
-      "https://api.hetdcl.com/api/v1.0/stores/public/",
-      { next: { revalidate: 30 } }
+      "http://localhost:8000/api/v1.0/stores/public/",
+      { next: { revalidate: 30 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
 
@@ -120,8 +111,8 @@ const getPublicStores = async () => {
 const getStoreProductShowcaseImages = async (storeId, limit = 5) => {
   try {
     const res = await fetch(
-      `https://api.hetdcl.com/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
-      { next: { revalidate: 30 } }
+      `http://localhost:8000/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
+      { next: { revalidate: 30 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
 
@@ -277,6 +268,25 @@ const pickFromSeeded = (seeded = [], start = 0, limit = 0) => {
   return items;
 };
 
+const getDailyBestSells = async () => {
+  // Keep the merchant's selected products in their requested order.
+  const products = await Promise.all([39, 59, 57, 58].map(async (id) => {
+    try {
+      const response = await fetch(
+        `http://localhost:8000/api/v1.0/customers/products/${id}/`,
+        { next: { revalidate: 30 }, signal: AbortSignal.timeout(8000) }
+      );
+      if (!response.ok) return null;
+      const json = await response.json();
+      const product = json?.data;
+      return product?.id && product.is_active !== false ? product : null;
+    } catch {
+      return null;
+    }
+  }));
+  return products.filter(Boolean);
+};
+
 const Page = async () => {
   const [
     homeData,
@@ -284,12 +294,17 @@ const Page = async () => {
     exclusiveCategories,
     publicStores,
     sobarbazarbdShowcaseImages,
+    bestSellsHomeProducts,
   ] = await Promise.all([
-    getHomePageData(),
+    getHomePageData().catch((error) => {
+      console.error("Failed to fetch home page data:", error);
+      return null;
+    }),
     getRakamariProducts(),
     getExclusiveCategories(),
     getPublicStores(),
     getStoreProductShowcaseImages(23),
+    getDailyBestSells(),
   ]);
 
   let bannerMap = {};
@@ -316,7 +331,6 @@ const Page = async () => {
   ]);
 
   const seededHomePool = buildSeededOrder(productPool, "home-pool");
-  const seededRakamari = buildSeededOrder(rakamariProducts || [], "rakamari-home");
   const marketplaceFlashProducts = dedupeProducts([
     ...newlyArrivedProducts,
     ...recommendedProducts,
@@ -327,13 +341,11 @@ const Page = async () => {
     ...seededHomePool,
   ]);
 
-  const rakamariHomeProducts = pickFromSeeded(seededRakamari, 0, 12);
-  const flashSaleShowcaseProducts = mixedFlashProducts.slice(0, 30);
+  const flashSaleShowcaseProducts = mixedFlashProducts;
   const recommendedHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const hotDealsHomeProducts = pickFromSeeded(seededHomePool, 24, 18);
   const trendingHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const dealsHomeProducts = pickFromSeeded(seededHomePool, 66, 18);
-  const bestSellsHomeProducts = pickFromSeeded(seededHomePool, 84, 8);
   const organicHomeProducts = pickFromSeeded(seededHomePool, 92, 18);
   const newArrivalHomeProducts = pickFromSeeded(seededHomePool, 110, 18);
   const topVendorStores = mergeStoresWithShowcaseImages(
@@ -361,14 +373,14 @@ const Page = async () => {
       <h1 className="visually-hidden">
         SobarbazarBD - Online Shopping Marketplace in Bangladesh
       </h1>
-      <HeroSection2 section={bannerMap?.HeroBanner} />
+      <HeroSection2 section={bannerMap?.HeroBanner} gridSection={bannerMap?.HeroGrid} sideSection={bannerMap?.HeroSideAd} />
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={topVendorStores}/>
-      <RakamariProductsHome products={rakamariHomeProducts} />
       <SobarbazarFlashSale products={flashSaleShowcaseProducts} />
       {/* <MegaDealsBanner section={bannerMap?.Deals} /> */}
       <FlashSalesOne section={bannerMap?.FlashSales} />
+      <LimitedTimeDeals section={bannerMap?.LimitedTimeDeals} />
       <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories} exclusiveCategories={exclusiveCategories} exclusiveProducts={mappedExclusiveForHome} />
       <HotDealsOne section={bannerMap?.Deals}  data={hotDealsHomeProducts} />
       <PopularProductsOne categories={homeData?.data?.categories} section={bannerMap?.PopularProducts} />
@@ -378,8 +390,8 @@ const Page = async () => {
       <OfferOne section={bannerMap?.Offer} />
       
      
-      <BestSellsOne section={bannerMap?.Deals} data={bestSellsHomeProducts} />
-      <OrganicOne section={bannerMap?.Deals}  data={organicHomeProducts} />
+      <BestSellsOne section={bannerMap?.SpecialSnacks} data={bestSellsHomeProducts} />
+      <OrganicOne data={organicHomeProducts} />
       {/* <ShortProductOne /> */}
       <BrandOne data={homeData?.data?.brands || []} />
       <NewArrivalOne data={newArrivalHomeProducts} />

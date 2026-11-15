@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/wholesale" },
   title: "Wholesale - Coming Soon | SobarbazarBD",
   description: "Wholesale shopping is coming soon on SobarbazarBD.",
 };

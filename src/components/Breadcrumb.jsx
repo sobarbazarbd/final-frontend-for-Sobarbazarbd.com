@@ -1,12 +1,12 @@
 import React from "react";
 import Link from "next/link";
 
-const Breadcrumb = ({ title }) => {
+const Breadcrumb = ({ title, headingTag: Heading = "h1" }) => {
   return (
     <div className='breadcrumb mb-0 py-26 bg-main-two-50'>
       <div className='container container-lg'>
         <div className='breadcrumb-wrapper flex-between flex-wrap gap-16'>
-          <h6 className='mb-0'>{title}</h6>
+          <Heading className='h6 mb-0'>{title}</Heading>
           <ul className='flex-align gap-8 flex-wrap'>
             <li className='text-sm'>
               <Link

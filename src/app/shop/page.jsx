@@ -4,7 +4,7 @@ import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 
 const getFirstParam = (value) => (Array.isArray(value) ? value[0] : value);
 
@@ -322,13 +322,15 @@ const Page = async ({ searchParams }) => {
       <ScrollToTopInit color='#FA6400' />
 
       {/* Breadcrumb */}
-      <Breadcrumb title={isCategoryListing ? categoryTitle : "Shop"} />
+      {!isCategoryListing && <Breadcrumb title="Shop" />}
 
       {isCategoryListing ? (
         <CategoryOthobaSection
           productsData={safeProductsData}
           categoryId={activeCategory?.id || selectedCategory || ""}
           categoryName={categoryTitle}
+          parentCategoryName={activeCategory?.name || categoryTitle}
+          brands={brands}
           subcategories={activeCategory?.subcategories || []}
           currentPage={currentPage}
           pageSize={pageSize}

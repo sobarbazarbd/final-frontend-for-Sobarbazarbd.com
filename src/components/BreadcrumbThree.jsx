@@ -6,7 +6,7 @@ const BreadcrumbThree = ({ title }) => {
     <div className='breadcrumb mb-0 py-26 bg-main-50'>
       <div className='container container-lg'>
         <div className='breadcrumb-wrapper flex-between flex-wrap gap-16'>
-          <h6 className='mb-0'>{title}</h6>
+          <h1 className='h6 mb-0'>{title}</h1>
           <ul className='flex-align gap-8 flex-wrap'>
             <li className='text-sm'>
               <Link

@@ -1,4 +1,5 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
@@ -185,7 +186,7 @@ const BestSellsOne = ({ section, data = [] }) => {
                             href={detailUrl}
                             className='product-card__thumb flex-center'
                           >
-                            <img src={imageUrl} alt={product.name} />
+                            <OptimizedImage src={imageUrl} alt={product.name} />
                           </Link>
                           <div className='countdown' id={`countdown${product.id}`}>
                             <ul className='countdown-list style-three flex-align flex-wrap'>
@@ -286,53 +287,21 @@ const BestSellsOne = ({ section, data = [] }) => {
               )}
             </div>
           </div>
-          <div className='col-xxl-4'>
-            <div className='position-relative rounded-16 bg-light-purple overflow-hidden p-28 z-1 text-center'>
-              <div>
-                <img
-                  src='/assets/images/bg/special-snacks.png'
-                  alt='marketpro'
-                  className='position-absolute inset-block-start-0 inset-inline-start-0 z-n1 w-100 h-100 cover-img'
-                />
-                <div className='d-xxl-block d-none'>
-                  <img
-                    src='/assets/images/thumbs/special-snacks-img.png'
-                    alt='marketpro'
-                  />
-                </div>
-              </div>
-              <div className='py-xl-4'>
-                <h4 className='mb-8'>Special Snacks</h4>
-                {/* Static countdown for special snacks */}
-                <div className='countdown my-32' id='countdown5'>
-                  <ul className='countdown-list style-two flex-center flex-wrap'>
-                    <li className='countdown-list__item text-heading flex-align gap-4 text-sm fw-medium colon-white'>
-                      <span className='hours' />
-                      {countdowns[data[0]?.id]?.hours ?? 0} Hours
-                    </li>
-                    <li className='countdown-list__item text-heading flex-align gap-4 text-sm fw-medium colon-white'>
-                      <span className='minutes' />
-                      {countdowns[data[0]?.id]?.minutes ?? 0} Min
-                    </li>
-                    <li className='countdown-list__item text-heading flex-align gap-4 text-sm fw-medium colon-white'>
-                      <span className='seconds' />
-                      {countdowns[data[0]?.id]?.seconds ?? 0} Sec
-                    </li>
-                  </ul>
-                </div>
-                <Link
-                  href='/shop'
-                  className='mt-16 btn btn-main-two fw-medium d-inline-flex align-items-center rounded-pill gap-8'
-                  tabIndex={0}
-                >
-                  Shop Now
-                  <span className='icon text-xl d-flex'>
-                    <i className='ph ph-arrow-right' />
-                  </span>
-                </Link>
+          {section?.banner_items?.[0]?.image && (
+            <div className='col-xxl-4'>
+              <div className='rounded-16 border border-gray-100 overflow-hidden h-100 bg-white'>
+                <a href={section.banner_items[0].link_url || "/shop"}
+                  target={section.banner_items[0].link_target || "_self"}
+                  rel={section.banner_items[0].link_target === "_blank" ? "noopener noreferrer" : undefined}
+                  className='d-block h-100'>
+                  <img src={section.banner_items[0].image}
+                    alt={section.banner_items[0].title || section.title || "Special Snacks"}
+                    loading="lazy"
+                    style={{ display: "block", width: "100%", height: "auto" }} />
+                </a>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

@@ -28,13 +28,13 @@ import { Inter, Quicksand } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-inter",
 });
 
 const quicksand = Quicksand({
   subsets: ["latin"],
-  display: "swap",
+  display: "optional",
   variable: "--font-quicksand",
 });
 
@@ -72,9 +72,9 @@ export const metadata = {
     locale: "en_BD",
     images: [
       {
-        url: "/assets/images/logo/og-image.png",
-        width: 1200,
-        height: 630,
+        url: "/assets/images/logo/sobarbazarbd-brand.png",
+        width: 1024,
+        height: 1024,
         alt: SITE_NAME,
       },
     ],
@@ -83,7 +83,7 @@ export const metadata = {
     card: "summary_large_image",
     title: `${SITE_NAME} - Online Shopping Marketplace in Bangladesh`,
     description: SITE_DESCRIPTION,
-    images: ["/assets/images/logo/og-image.png"],
+    images: ["/assets/images/logo/sobarbazarbd-brand.png"],
   },
   robots: {
     index: true,
@@ -140,7 +140,7 @@ const organizationJsonLd = {
   alternateName: ["Sobarbazar BD", "Sobar Bazar BD", "সবার বাজার বিডি"],
   legalName: "SobarbazarBD",
   url: SITE_URL,
-  logo: `${SITE_URL}/assets/images/logo/logo.png`,
+  logo: `${SITE_URL}/assets/images/logo/sobarbazarbd-brand.png`,
   description: SITE_DESCRIPTION,
   address: {
     "@type": "PostalAddress",
@@ -173,14 +173,11 @@ export const viewport = {
   initialScale: 1,
 };
 
-const API_BASE = "https://api.hetdcl.com/api/v1.0";
+const API_BASE = "http://localhost:8000/api/v1.0";
 
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
-  const timeout = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error("timeout")), timeoutMs)
-  );
   try {
-    const res = await Promise.race([fetch(url, options), timeout]);
+    const res = await fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return null;
     return await res.json();
   } catch {

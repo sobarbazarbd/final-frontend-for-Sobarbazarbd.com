@@ -1,28 +1,10 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 
 import React from "react";
 import Link from "next/link";
 import Slider from "react-slick";
 import { getProductUrl } from "@/lib/product-url";
-
-const fallbackProducts = [
-  {
-    id: "flash-fallback-1",
-    name: "Smart Sports Watch with Ring Touch Display",
-    images: [{ image: "/assets/images/thumbs/product-two-img1.png" }],
-    store: { name: "Sobarbazarbd" },
-    rating: 4.8,
-    default_variant: { price: 300, final_price: 196 },
-  },
-  {
-    id: "flash-fallback-2",
-    name: "Kitchen Appliance Mega Deal",
-    images: [{ image: "/assets/images/thumbs/product-two-img2.png" }],
-    store: { name: "Sobarbazarbd" },
-    rating: 4.7,
-    default_variant: { price: 1250, final_price: 890 },
-  },
-];
 
 function SampleNextArrow(props) {
   const { className, onClick } = props;
@@ -98,7 +80,7 @@ const FlashSaleProductCard = ({ product }) => {
         </span>
 
         <Link href={detailUrl} className="product-card__thumb flex-center">
-          <img src={getImage(product)} alt={product?.name || "Flash sale product"} />
+          <OptimizedImage src={getImage(product)} alt={product?.name || "Flash sale product"} />
         </Link>
 
         <div className="product-card__content mt-12 w-100">
@@ -147,10 +129,14 @@ const FlashSaleProductCard = ({ product }) => {
 };
 
 const SobarbazarFlashSale = ({ products = [] }) => {
-  const flashProducts = (Array.isArray(products) && products.length > 0
-    ? products
-    : fallbackProducts
-  ).filter(Boolean);
+  const flashProducts = (Array.isArray(products) ? products : [])
+    .filter((product) => {
+      if (!product) return false;
+      const { finalPrice, regularPrice } = getPrice(product);
+      return Number.isFinite(finalPrice) && Number.isFinite(regularPrice)
+        && finalPrice > 0 && regularPrice > finalPrice;
+    })
+    .slice(0, 30);
 
   if (flashProducts.length === 0) return null;
 

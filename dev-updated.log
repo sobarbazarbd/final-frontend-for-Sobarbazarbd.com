@@ -1,0 +1,30 @@
+
+> market_pro@0.1.0 dev
+> next dev -p 3000
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.177:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 2.9s
+ ○ Compiling / ...
+ GET / 200 in 16757ms
+ GET /checkout 200 in 2145ms
+ GET /shop 200 in 2818ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 2892ms
+ GET / 200 in 2945ms
+ GET /shop 200 in 741ms
+ GET / 200 in 3120ms
+ GET / 200 in 1854ms
+ GET / 200 in 4049ms
+ GET / 200 in 2261ms
+ GET / 200 in 3982ms
+ GET /shop 200 in 375ms
+ GET / 200 in 3298ms
+ GET / 200 in 2564ms
+ GET / 200 in 4931ms
+ ✓ Compiled /_not-found in 1574ms (992 modules)
+ GET /national/30489 404 in 3201ms
+[?25h

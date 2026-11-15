@@ -22,7 +22,7 @@ export default function NavFooterProvider({ initialData = null, children }) {
 		if (categories.length > 0 && exclusiveCategories.length > 0) return;
 
 		let isMounted = true;
-		const API_BASE = "https://api.hetdcl.com/api/v1.0";
+		const API_BASE = "http://localhost:8000/api/v1.0";
 
 		const loadFallbackData = async () => {
 			try {

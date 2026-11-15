@@ -5,7 +5,7 @@ import { useCart } from "@/context/CartContext";
 import { useTranslation } from "react-i18next";
 import "@/context/i18nConfig";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
   if (!url) return fallback;
   if (url.startsWith("http")) return url;

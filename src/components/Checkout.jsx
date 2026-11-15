@@ -8,9 +8,10 @@ import { useAuth } from "@/context/AuthContext";
 import toast from "react-hot-toast";
 import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
 import { pushBeginCheckout } from "@/lib/dataLayer";
+import OrderBumps from "@/components/OrderBumps";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 
 const DELIVERY_LABELS = {
   steadfast: { name: "Steadfast", eta: "2–3 business days", icon: "ph-truck" },
@@ -152,7 +153,7 @@ const Checkout = () => {
     const regular = cartItems
       .map((item) => {
         const quantity = Number(item.quantity) || 1;
-        const lineTotal = Number(item.discounted_price || item.total_price || 0);
+        const lineTotal = Number(item.discounted_price ?? item.total_price ?? 0);
         return {
           product: item.product,
           variant: item.variant,
@@ -190,7 +191,7 @@ const Checkout = () => {
   const buildDataLayerItems = () => {
     const regular = cartItems.map((item) => {
       const qty = Number(item.quantity) || 1;
-      const lineTotal = Number(item.discounted_price || item.total_price || 0);
+      const lineTotal = Number(item.discounted_price ?? item.total_price ?? 0);
       const name =
         item.product?.name ||
         item.variant?.product_name ||
@@ -544,7 +545,7 @@ const Checkout = () => {
                             className="fw-semibold mb-2 text-truncate"
                             style={{ fontSize: "14px" }}
                           >
-                            {item.product?.name || "Product"}
+                            {item.product?.name || "Product"}{item.is_free_gift && <span className="ms-8 text-success" style={{fontSize:"11px"}}>FREE GIFT</span>}
                           </h6>
                           <span
                             className="d-block text-gray-500"
@@ -797,6 +798,7 @@ const Checkout = () => {
                   boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
                 }}
               >
+                <OrderBumps />
                 <h6 className="fw-semibold mb-20">Order Summary</h6>
 
                 {/* Price Breakdown */}

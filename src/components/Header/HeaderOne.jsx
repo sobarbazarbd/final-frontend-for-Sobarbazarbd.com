@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useContext } from "react";
+import React, { useEffect, useState, useContext, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import query from "jquery";
@@ -14,6 +14,13 @@ import { navigation } from "./data/navigation";
 import { locationOptions } from "./data/selectOptions";
 import TextSlider from "../TextSlider";
 import CartSidebar from "../CartSidebar";
+import "./market-header.scss";
+
+const MarketIcon = ({ kind }) => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {kind === "search" ? <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></> : kind === "cart" ? <><path d="M2 3h3l3 12h11l3-9H6" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></> : kind === "pin" ? <><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></> : <path d="M3 6h18M3 12h18M3 18h18" />}
+  </svg>
+);
 
 const HeaderOne = () => {
   const { cartCount, openSidebar } = useCart();
@@ -22,6 +29,15 @@ const HeaderOne = () => {
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const [scroll, setScroll] = useState(false);
+  const navigationRef = useRef(null);
+  const [navigationHeight, setNavigationHeight] = useState(null);
+  useEffect(() => {
+    const element = navigationRef.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => setNavigationHeight(element.getBoundingClientRect().height));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
@@ -51,7 +67,7 @@ const HeaderOne = () => {
   useEffect(() => {
     const fetchStores = async () => {
       try {
-        const response = await fetch("https://api.hetdcl.com/api/v1.0/stores/public/");
+        const response = await fetch("http://localhost:8000/api/v1.0/stores/public/");
         if (response.ok) {
           const data = await response.json();
           setStores(data?.data || []);
@@ -151,11 +167,12 @@ const HeaderOne = () => {
 
   // Header search state
   const [headerSearch, setHeaderSearch] = useState("");
+  const [searchCategory, setSearchCategory] = useState("");
 
   const handleHeaderSearchSubmit = (e) => {
     e.preventDefault();
     if (headerSearch && headerSearch.trim().length > 0) {
-      router.push(`/shop?search=${encodeURIComponent(headerSearch.trim())}`);
+      router.push(`/shop?search=${encodeURIComponent(headerSearch.trim())}${searchCategory ? `&category=${searchCategory}` : ""}`);
       setActiveSearch(false);
     }
   };
@@ -250,7 +267,7 @@ const HeaderOne = () => {
         </button>
         <div className='mobile-menu__inner'>
           <Link href='/' className='mobile-menu__logo'>
-            <img src={headerConfig.logo.src} alt={headerConfig.logo.alt} />
+            <img src="/assets/images/logo/sobarbazarbd-brand.png" alt="SobarbazarBD" />
           </Link>
           <div className='mobile-menu__menu'>
             {/* Nav Menu Start */}
@@ -435,143 +452,38 @@ const HeaderOne = () => {
       {/* ======================= Middle Top End ========================= */}
       
       {/* ======================= Middle Header Start ========================= */}
-      <header className='header-middle bg-color-one border-bottom border-gray-100'>
-        <div className='container container-lg'>
-          <nav className='header-inner flex-between'>
-            {/* Logo Start */}
-            <div className='logo'>
-              <Link href='/' className='link'>
-                {ownerInfo?.logo ? (
-                  <img src={ownerInfo.logo} alt={ownerInfo.owner_name ?? "Logo"} />
-                ) : !showFallback ? (
-                  // skeleton logo
-                  <div style={{ width: 140, height: 40, background: "#eee", borderRadius: 8 }} />
-                ) : (
-                  <img src={fallbackLogo} alt='Logo' />
-                )}
-              </Link>
-            </div>
-            {/* Logo End  */}
-            
-            {/* form location Start */}
-            <form
-              onSubmit={handleHeaderSearchSubmit}
-              className='flex-align flex-wrap form-location-wrapper'
-              suppressHydrationWarning
-            >
-              <div className='search-category d-flex h-48 select-border-end-0 radius-end-0 search-form d-sm-flex d-none'>
-                <select
-                  defaultValue={1}
-                  className='js-example-basic-single border border-gray-200 border-end-0'
-                  name='state'
-                  suppressHydrationWarning
-                >
-                  <option value={1}>{t("header.allCategories")}</option>
-                  {categoriesFromApi.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-                <div className='search-form__wrapper position-relative'>
-                  <input
-                    type='text'
-                    className='search-form__input common-input py-13 ps-16 pe-18 rounded-end-pill pe-44'
-                    placeholder={t("header.searchPlaceholder")}
-                    value={headerSearch}
-                    onChange={e => setHeaderSearch(e.target.value)}
-                    suppressHydrationWarning
-                  />
-                  <button
-                    type='submit'
-                    className='w-32 h-32 bg-main-600 rounded-circle flex-center text-xl text-white position-absolute top-50 translate-middle-y inset-inline-end-0 me-8'
-                  >
-                    <i className='ph ph-magnifying-glass' />
-                  </button>
-                </div>
-              </div>
-              <div className='location-box bg-white flex-align gap-8 py-6 px-16 rounded-pill border border-gray-100 d-none d-lg-flex'>
-                <span className='text-gray-900 text-xl d-xs-flex d-none'>
-                  <i className='ph ph-map-pin' />
-                </span>
-                <div className='line-height-1'>
-                  <span className='text-gray-600 text-xs'>{t("header.yourLocation")}</span>
-                  <div className='line-height-1'>
-                    <select
-                      defaultValue={1}
-                      className='js-example-basic-single border border-gray-200 border-end-0'
-                      name='state'
-                      suppressHydrationWarning
-                    >
-                      {renderSelectOptions(locationOptions)}
-                    </select>
-                  </div>
-                </div>
-              </div>
-              <div className='location-box bg-white flex-align gap-8 py-6 px-16 rounded-pill border border-gray-100 d-none d-lg-flex'>
-                <span className='text-gray-900 text-xl d-xs-flex d-none'>
-                  <i className='ph ph-map-pin' />
-                </span>
-                <div className='line-height-1'>
-                  <span className='text-gray-600 text-xs'>{t("header.shopLocation")}</span>
-                  <div className='line-height-1'>
-                    <select
-                      defaultValue={1}
-                      className='js-example-basic-single border border-gray-200 border-end-0'
-                      name='state'
-                      suppressHydrationWarning
-                    >
-                      {renderSelectOptions(locationOptions)}
-                    </select>
-                  </div>
-                </div>
-              </div>
-            </form>
-            {/* form location start */}
-            
-            {/* Header Middle Right start */}
-            <div className='header-right flex-align d-lg-block d-none'>
-              <div className='flex-align flex-wrap gap-12'>
-                <button
-                  type='button'
-                  className='search-icon flex-align d-lg-none d-flex gap-4 item-hover'
-                >
-                  <span className='text-2xl text-gray-700 d-flex position-relative item-hover__text'>
-                    <i className='ph ph-magnifying-glass' />
-                  </span>
-                </button>
-                <Link href='/wishlist' className='flex-align gap-4 item-hover'>
-                  <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
-                    <i className='ph ph-heart' />
-                  </span>
-                  <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                    {t("header.wishlist")}
-                  </span>
-                </Link>
-                <button type='button' onClick={openSidebar} className='flex-align gap-4 item-hover' style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}>
-                  <span className='text-2xl text-gray-700 d-flex position-relative me-6 mt-6 item-hover__text'>
-                    <i className='ph ph-shopping-cart-simple' />
-                    {cartCount > 0 && (
-                      <span className='w-16 h-16 flex-center rounded-circle bg-main-600 text-white text-xs position-absolute top-n6 end-n4'>
-                        {cartCount}
-                      </span>
-                    )}
-                  </span>
-                  <span className='text-md text-gray-500 item-hover__text d-none d-lg-flex'>
-                    {t("header.cart")}
-                  </span>
-                </button>
-              </div>
-            </div>
-            {/* Header Middle Right End  */}
-          </nav>
+      <header className="market-header">
+        <div className="market-header__row">
+          <button className="market-header__mobile-menu" onClick={handleMenuToggle} aria-label="Open menu"><MarketIcon kind="menu" /></button>
+          <Link href="/" className="market-header__brand">
+            <img src="/assets/images/logo/sobarbazarbd-brand.png" alt="SobarbazarBD — Trade with trust" width="68" height="68" />
+            <span>Sobarbazar<span>BD</span><small>Trade with trust</small></span>
+          </Link>
+          <div className="market-header__delivery"><MarketIcon kind="pin" /><span><small>Deliver to</small><strong>Bangladesh</strong></span></div>
+          <form className="market-header__search" onSubmit={handleHeaderSearchSubmit} role="search">
+            <select aria-label="Search category" value={searchCategory} onChange={e => setSearchCategory(e.target.value)}>
+              <option value="">All</option>
+              {categoriesFromApi.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+            </select>
+            <input aria-label="Search products" placeholder="Search SobarbazarBD" value={headerSearch} onChange={e => setHeaderSearch(e.target.value)} />
+            <button type="submit" aria-label="Search"><MarketIcon kind="search" /></button>
+          </form>
+          <select className="market-header__language" aria-label="Language" value={i18n.language?.startsWith("bn") ? "bn" : "en"} onChange={e => changeLanguage(e.target.value)}><option value="en">🇧🇩 EN</option><option value="bn">বাংলা</option></select>
+          <div className="market-header__account">
+            <Link href={user ? "/dashboard" : "/login"}><small>{user ? `Hello, ${user?.name || user?.customer?.name || user.username || "there"}` : "Hello, sign in"}</small><strong>Account <i className="ph ph-caret-down" /></strong></Link>
+            {user && <div className="market-header__account-menu"><Link href="/dashboard">My dashboard</Link><Link href="/wishlist">My wishlist</Link><button onClick={logout}>Sign out</button></div>}
+          </div>
+          <Link className="market-header__orders" href={user ? "/dashboard" : "/login"}><small>Your</small><strong>Orders</strong></Link>
+          <button className="market-header__cart" onClick={openSidebar} aria-label={`Open cart, ${cartCount} items`}><span><MarketIcon kind="cart" /><b>{cartCount}</b></span><strong>Cart</strong></button>
         </div>
       </header>
       {/* ======================= Middle Header End ========================= */}
       
       {/* ==================== Header Start Here ==================== */}
+      <div style={{ minHeight: navigationHeight || undefined }}>
       <header
-        className={`header bg-white border-bottom border-gray-100 ${
+        ref={navigationRef}
+        className={`header market-navigation bg-white border-bottom border-gray-100 ${
           scroll && "fixed-header"
         }`}
       >
@@ -784,6 +696,7 @@ const HeaderOne = () => {
           </nav>
         </div>
       </header>
+      </div>
       {/* ==================== Header End Here ==================== */}
       
       {/* ==================== Mobile Bottom Navbar Start ==================== */}

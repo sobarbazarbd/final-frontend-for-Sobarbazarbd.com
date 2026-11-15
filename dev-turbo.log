@@ -1,0 +1,167 @@
+   ▲ Next.js 15.5.29 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.177:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you. Strict-mode is set to false by default.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-turbo/types/**/*.ts'
+
+ ✓ Ready in 1850ms
+ ○ Compiling /contact ...
+ ✓ Compiled /contact in 4.4s
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 2.3s
+ GET /contact 500 in 7128ms
+ GET /contact 500 in 1429ms
+ GET /contact 500 in 257ms
+   ▲ Next.js 15.5.29 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.177:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 1592ms
+ ○ Compiling /contact ...
+ ✓ Compiled /contact in 4s
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 1678ms
+ GET /contact 500 in 6160ms
+ GET /contact 500 in 6181ms
+ GET /contact 500 in 724ms
+ ✓ Compiled in 1601ms
+ ✓ Compiled /contact in 56ms
+ GET /contact 200 in 2348ms
+ GET /contact 200 in 1167ms
+ GET /contact 200 in 411ms
+ ○ Compiling / ...
+ ✓ Compiled / in 926ms
+ GET / 200 in 3174ms
+ ○ Compiling /shop ...
+ ✓ Compiled /shop in 864ms
+ GET /shop?category=16 200 in 1418ms
+ ✓ Compiled /vendor in 487ms
+ GET /vendor 200 in 872ms
+ GET /contact 200 in 431ms
+ GET / 200 in 198ms
+ GET /contact 200 in 144ms
+ GET /contact 200 in 440ms
+ GET / 200 in 167ms
+ ✓ Compiled in 190ms
+ ○ Compiling /exclusive ...
+ ✓ Compiled /exclusive in 557ms
+ GET /exclusive 200 in 1151ms
+ GET / 200 in 183ms
+ GET /contact 200 in 135ms
+ GET /shop 200 in 726ms
+ GET / 200 in 153ms
+ ✓ Compiled in 33ms
+ ✓ Compiled / in 100ms
+ GET / 200 in 447ms
+ ✓ Compiled in 42ms
+ GET / 200 in 2258ms
+ ○ Compiling /shop/[...slug] ...
+ ✓ Compiled /shop/[...slug] in 602ms
+ GET /shop/sobarbazarbd/plastic-wrap-set-disposable-food-grade-pe-plastic-bag-kitchen-refrigerator-leftovers-elastic-mou-38 200 in 1686ms
+ GET /shop/sobarbazarbd/bear-shaped-disposable-bowl-cover-%E0%A6%AB%E0%A6%B2-%E0%A6%93-%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0-%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A7%81%E0%A6%A8-%E0%A6%A6%E0%A7%80%E0%A6%B0%E0%A7%8D%E0%A6%98%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%A3-%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B6-37 200 in 261ms
+ GET / 200 in 150ms
+ GET /shop/eti-s-collection/emerald-bloom-bridal-jewelry-set-58 200 in 245ms
+ GET / 200 in 155ms
+ ✓ Compiled in 137ms
+ ✓ Compiled / in 124ms
+ GET / 200 in 420ms
+ GET / 200 in 2595ms
+ GET /shop?supplier_product__subcategories=104 200 in 196ms
+ GET /shop/eti-s-collection/emerald-bloom-bridal-jewelry-set-58 200 in 201ms
+ GET /shop/eti-s-collection/emerald-bloom-bridal-jewelry-set-58 200 in 152ms
+ ○ Compiling /cart ...
+ ✓ Compiled /cart in 555ms
+ GET /cart 200 in 695ms
+ ○ Compiling /checkout ...
+ ✓ Compiled /checkout in 557ms
+ GET /checkout 200 in 680ms
+ GET /cart 200 in 140ms
+ GET / 200 in 170ms
+ GET /shop/sobarbazarbd/bear-shaped-%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0-%E0%A6%A2%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B0-%E0%A6%87%E0%A6%B2%E0%A6%BE%E0%A6%B8%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%95-%E0%A6%95%E0%A6%AD%E0%A6%BE%E0%A6%B0-%E0%A6%AB%E0%A6%B2-%E0%A6%93-%E0%A6%96%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A6%B0-%E0%A6%B0%E0%A6%BE%E0%A6%96%E0%A7%81%E0%A6%A8-%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%B6-39 200 in 247ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 496ms
+ GET /shop/eti-s-collection/elegant-adjustable-couple-flower-ring-set-57 200 in 186ms
+ GET /shop/eti-s-collection/emerald-bloom-bridal-jewelry-set-58 200 in 155ms
+ ✓ Compiled in 53ms
+ GET /shop/eti-s-collection/emerald-bloom-bridal-jewelry-set-58 200 in 405ms
+ ✓ Compiled / in 188ms
+ GET / 200 in 3157ms
+ GET / 200 in 2071ms
+ GET / 200 in 158ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 168ms
+ GET / 200 in 138ms
+ ✓ Compiled in 22ms
+ ✓ Compiled / in 74ms
+ GET / 200 in 425ms
+ ✓ Compiled in 60ms
+ GET / 500 in 180ms
+ GET / 500 in 84ms
+ ✓ Compiled in 50ms
+ ✓ Compiled / in 52ms
+ GET / 200 in 753ms
+ GET / 200 in 2523ms
+ GET / 200 in 2131ms
+ GET / 200 in 2714ms
+ GET / 200 in 2780ms
+ GET / 200 in 2605ms
+ GET / 200 in 2908ms
+ ✓ Compiled in 241ms
+ ✓ Compiled / in 62ms
+ GET / 200 in 454ms
+ GET / 200 in 2389ms
+ GET / 200 in 2022ms
+ GET / 200 in 1931ms
+ ✓ Compiled in 28ms
+ GET / 200 in 3027ms
+ ✓ Compiled in 293ms
+ ✓ Compiled in 22ms
+ ✓ Compiled / in 71ms
+ GET / 200 in 310ms
+ GET / 200 in 2221ms
+ GET / 200 in 2331ms
+ ○ Compiling /login ...
+ ✓ Compiled /login in 1147ms
+ GET /login 200 in 1289ms
+ GET /login 200 in 117ms
+ GET /login 200 in 109ms
+ GET / 200 in 152ms
+ GET /shop?supplier_product__subcategories=103 200 in 206ms
+ GET /shop/eti-s-collection/elegant-adjustable-couple-flower-ring-set-57 200 in 154ms
+ ✓ Compiled in 796ms
+ GET /checkout 200 in 595ms
+ GET /shop/eti-s-collection/elegant-adjustable-couple-flower-ring-set-57 200 in 1346ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 866ms
+ GET /assets/images/banners/newsletter-products.png 404 in 1245ms
+ GET /checkout 200 in 198ms
+ GET /cart 200 in 268ms
+ GET /shop 200 in 630ms
+ GET / 200 in 355ms
+ GET / 200 in 3451ms
+ GET / 200 in 2348ms
+ ✓ Compiled in 106ms
+ GET / 200 in 2565ms
+ GET /shop?store=15 200 in 259ms
+ GET /shop/eti-s-collection/minimalist-clip-on-hoop-earrings-59 200 in 169ms
+ GET / 200 in 338ms
+   ▲ Next.js 15.5.29 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.177:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 1911ms
+   ▲ Next.js 15.5.29 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.177:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 1676ms

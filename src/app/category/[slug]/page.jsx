@@ -3,8 +3,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ColorInit from "@/helper/ColorInit";
 import CategoryOthobaSection from "@/components/CategoryOthobaSection";
+import { notFound } from "next/navigation";
 
-const BASE_URL = "https://api.hetdcl.com";
+const BASE_URL = "http://localhost:8000";
 
 // Keep category pages fast without making the catalogue stale for long.
 export const revalidate = 60;
@@ -15,7 +16,7 @@ async function getCategories() {
   try {
     const res = await fetch(
       `${BASE_URL}/api/v1.0/stores/categories/?pagination=0`,
-      { next: { revalidate: 3600 } }
+      { cache: "no-store" }
     );
     if (!res.ok) return [];
     const json = await res.json();
@@ -31,6 +32,7 @@ async function getProducts({
   page = 1,
   pageSize = 20,
   ordering,
+  filters = {},
 }) {
   try {
     const params = new URLSearchParams({
@@ -46,6 +48,10 @@ async function getProducts({
     }
 
     if (ordering) params.set("ordering", ordering);
+    for (const key of ['min_price','max_price','min_rating']) {
+      if (filters[key]) params.set(key, filters[key]);
+    }
+    if (filters.brand) params.set('supplier_product__brand_or_company', filters.brand);
 
     const url = `${BASE_URL}/api/v1.0/customers/products/?${params.toString()}`;
     const res = await fetch(url, { next: { revalidate: 60 } });
@@ -63,6 +69,7 @@ export async function generateMetadata({ params, searchParams }) {
   const selectedSubcategory = getFirstParam(query?.subcategory);
   const categories = await getCategories();
   const category = categories.find((c) => String(c.id) === slug);
+  if (!category) notFound();
   const subcategory = category?.subcategories?.find(
     (item) => String(item.id) === String(selectedSubcategory)
   );
@@ -100,10 +107,12 @@ const CategoryPage = async ({ params, searchParams }) => {
       page: currentPage,
       pageSize,
       ordering: selectedOrdering,
+      filters: query,
     }),
   ]);
 
   const category = categories.find((c) => String(c.id) === categoryId);
+  if (!category) notFound();
   const subcategories = category?.subcategories || [];
   const activeSubcategory = subcategories.find(
     (item) => String(item.id) === String(selectedSubcategory)
@@ -114,12 +123,12 @@ const CategoryPage = async ({ params, searchParams }) => {
     <>
       <ScrollToTopInit color="#299E60" />
       <ColorInit color={false} />
-      <Breadcrumb title={category?.name || "Category"} />
 
         <CategoryOthobaSection
           productsData={productsData}
           categoryId={categoryId}
           categoryName={categoryTitle}
+          parentCategoryName={category?.name || categoryTitle}
           subcategories={subcategories}
         currentPage={currentPage}
         pageSize={pageSize}

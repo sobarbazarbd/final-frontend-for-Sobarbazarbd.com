@@ -1,4 +1,5 @@
 "use client";
+import OptimizedImage from "./OptimizedImage";
 import React, { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -178,7 +179,7 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
             {badgeText}
           </span>
         )}
-        <img
+        <OptimizedImage
           src={imageUrl}
           alt={name}
           className="product-card__image"

@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"components\\\\FlashSalesOne.jsx -> react-slick\":{\"id\":\"components\\\\FlashSalesOne.jsx -> react-slick\",\"files\":[]},\"helper\\\\BootstrapInit.js -> react-scroll-to-top\":{\"id\":\"helper\\\\BootstrapInit.js -> react-scroll-to-top\",\"files\":[\"static/chunks/_app-pages-browser_node_modules_react-scroll-to-top_dist_index_js.js\"]}}"

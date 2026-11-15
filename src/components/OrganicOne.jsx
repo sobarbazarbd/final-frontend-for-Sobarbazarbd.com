@@ -4,6 +4,7 @@ import React, { memo, useEffect, useState } from "react";
 import Link from "next/link";
 import Slider from "react-slick";
 import { ProductCard } from "./ProductTabSection";
+import styles from "./lifestyle-banner.module.css";
 
 const SampleNextArrow = memo(function SampleNextArrow(props) {
   const { className, onClick } = props;
@@ -112,34 +113,31 @@ const OrganicOne = ({ section, data = [] }) => {
   };
 
   return (
-    <section className='deals-weeek pt-80'>
+    <section className='deals-weeek lifestyle-showcase pt-80'>
       <div className='container container-lg'>
         <div className='border border-gray-100 p-24 rounded-16'>
           <div className='section-heading mb-24'>
             <div className='flex-between flex-wrap gap-8'>
-              <h5 className='mb-0'>Organic Food</h5>
+              <h5 className='mb-0'>Jewellery &amp; Lifestyle</h5>
               <div className='flex-align mr-point gap-16'>
                 <Link
                   href='/shop'
                   className='text-sm fw-medium text-gray-700 hover-text-main-600 hover-text-decoration-underline'
                 >
-                  View All Food
+                  View All Products
                 </Link>
               </div>
             </div>
           </div>
           {/* Dynamic featured deal box */}
-          <div className='deal-week-box rounded-16 overflow-hidden flex-between position-relative z-1 mb-24'>
-            <img
-              src={featuredDeal?.image || '/assets/images/bg/week-deal-bg.png'}
-              alt={featuredDeal?.title || ''}
-              className='position-absolute inset-block-start-0 inset-block-start-0 w-100 h-100 z-n1 object-fit-cover'
-            />
-            <div className='d-lg-block d-none ps-32 flex-shrink-0'>
-              <img src='/assets/images/thumbs/week-deal-img1.png' alt='' />
+          <div className={`deal-week-box rounded-16 overflow-hidden position-relative mb-24 ${styles.banner}`}>
+            <div className={styles.artwork}>
+              <img src="/assets/images/banners/lifestyle-jewellery.png" alt="Gold jewellery collection on emerald displays" loading="lazy" width="260" height="260" />
             </div>
-            <div className='deal-week-box__content px-sm-4 d-block w-100 text-center'>
-              <h6 className='mb-20'>{featuredDeal?.title || "Apple AirPods Max, Over Ear Headphones"}</h6>
+            <div className={styles.content}>
+              <span className="text-main-600 text-sm fw-semibold d-block mb-8">A little sparkle, every day</span>
+              <h6 className='mb-20'>Find your next favourite</h6>
+              <p className="text-gray-600 mb-12">Discover jewellery, accessories and everyday essentials.</p>
               {featuredDeal?.end_date && (
                 <div className='countdown mt-20' id={`countdown${featuredDeal.id}`}>
                   <ul className='countdown-list style-four flex-center flex-wrap'>
@@ -165,7 +163,7 @@ const OrganicOne = ({ section, data = [] }) => {
               <Link
                 href={featuredDeal?.link_url || "/shop"}
                 target={featuredDeal?.link_target || "_self"}
-                className='mt-16 btn btn-main-two fw-medium d-inline-flex align-items-center rounded-pill gap-8'
+                className='mt-16 btn btn-main fw-medium d-inline-flex align-items-center rounded-pill gap-8'
               >
                 {featuredDeal?.button_text || "Shop Now"}
                 <span className='icon text-xl d-flex'>
@@ -173,10 +171,8 @@ const OrganicOne = ({ section, data = [] }) => {
                 </span>
               </Link>
             </div>
-            <div className='d-lg-block d-none flex-shrink-0 pe-xl-5'>
-              <div className='me-xxl-5'>
-                <img src='/assets/images/thumbs/week-deal-img2.png' alt='' />
-              </div>
+            <div className={`${styles.artwork} ${styles.right}`}>
+              <img src="/assets/images/banners/lifestyle-accessories.png" alt="Everyday fashion accessories collection" loading="lazy" width="260" height="260" />
             </div>
           </div>
           <div className='deals-week-slider arrow-style-two'>

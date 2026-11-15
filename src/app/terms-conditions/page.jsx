@@ -3,6 +3,7 @@ import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
 export const metadata = {
+  alternates: { canonical: "/terms-conditions" },
   title: "Terms & Conditions - SobarbazarBD",
   description:
     "Read SobarbazarBD terms and conditions. Understand the rules and regulations for using our website and services.",

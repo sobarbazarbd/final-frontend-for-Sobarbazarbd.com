@@ -40,6 +40,8 @@ const formatMoney = (value) => {
 const CategoryOthobaSection = ({
   categoryId,
   categoryName,
+  parentCategoryName = categoryName,
+  brands = [],
   subcategories = [],
   productsData,
   currentPage = 1,
@@ -52,8 +54,10 @@ const CategoryOthobaSection = ({
   const searchParams = useSearchParams();
   const { addToCart, refreshCart } = useCart();
   const [addingId, setAddingId] = useState(null);
+  const [minimumPrice, setMinimumPrice] = useState(searchParams.get('min_price') || '');
+  const [maximumPrice, setMaximumPrice] = useState(searchParams.get('max_price') || '');
 
-  const products = productsData?.results || [];
+  const products = Array.from(new Map((productsData?.results || []).map(product => [product.id, product])).values());
   const totalCount = productsData?.count || products.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
   const startItem = totalCount === 0 ? 0 : (currentPage - 1) * pageSize + 1;
@@ -120,27 +124,17 @@ const CategoryOthobaSection = ({
   return (
     <section className="othoba-category">
       <div className="container container-lg">
-        <div className="othoba-category__head">
-          <div>
-            <div className="othoba-category__crumb">
-              <Link href="/">Home</Link>
-              <i className="ph ph-caret-right" />
-              <span>{categoryName}</span>
-            </div>
-            <h1>{categoryName}</h1>
-          </div>
-          <span className="othoba-category__count">{totalCount} Products</span>
+        <div className="category-summary-bar">
+          <span>{startItem}–{endItem} of {totalCount} results for <strong>“{categoryName}”</strong></span>
+          <label>Sort by: <select aria-label="Sort products" value={selectedOrdering || ''} onChange={handleSortChange}><option value="">Featured</option><option value="-created_at">Newest arrivals</option><option value="variants__price">Price: Low to High</option><option value="-variants__price">Price: High to Low</option></select></label>
         </div>
 
         <div className="othoba-category__layout">
           <aside className="othoba-category__sidebar">
-            <div className="othoba-category__sidebar-title">
-              <i className="ph ph-funnel" />
-              Filters
-            </div>
+            <div className="category-filter-heading">Refine your results</div>
 
             <div className="othoba-category__filter-box">
-              <h3>Categories</h3>
+              <h3>{parentCategoryName || "Categories"}</h3>
               <Link
                 href={
                   routeMode === "shop"
@@ -149,7 +143,7 @@ const CategoryOthobaSection = ({
                 }
                 className={!selectedSubcategory ? "is-active" : ""}
               >
-                All {categoryName}
+                All {parentCategoryName}
               </Link>
               {subcategories.map((subcategory) => (
                 <Link
@@ -171,25 +165,27 @@ const CategoryOthobaSection = ({
                 >
                   <span>{subcategory.name}</span>
                   <small>
-                    {subcategory.customer_products_count ||
-                      subcategory.supplier_products_count ||
-                      0}
+                    {subcategory.customer_products_count ?? subcategory.supplier_products_count ?? 0}
                   </small>
                 </Link>
               ))}
             </div>
 
             <div className="othoba-category__filter-box">
-              <h3>Delivery</h3>
-              <label className="othoba-category__check">
-                <input type="checkbox" defaultChecked readOnly />
-                <span>Free delivery</span>
-              </label>
+              <h3>Shopping options</h3>
+              <Link href={buildUrl({ ordering: "-created_at", page: null })}>New arrivals</Link>
+              <Link href={buildUrl({ ordering: "variants__price", page: null })}>Price: Low to High</Link>
+              <Link href={buildUrl({ ordering: "-variants__price", page: null })}>Price: High to Low</Link>
             </div>
+            <div className="othoba-category__filter-box"><h3>Customer Reviews</h3>{[4,3,2,1].map(rating => <Link key={rating} href={buildUrl({min_rating:rating,page:null})} aria-label={`${rating} stars and up`} className={searchParams.get('min_rating') === String(rating) ? 'is-active' : ''}><span className="category-filter-stars">{'★'.repeat(rating)}{'☆'.repeat(5-rating)}</span><span>& Up</span></Link>)}</div>
+            <div className="othoba-category__filter-box"><h3>Price</h3><form className="category-price-form" onSubmit={event => {event.preventDefault();router.push(buildUrl({min_price:minimumPrice,max_price:maximumPrice,page:null}));}}><div><label>Min ৳<input aria-label="Minimum price" type="number" min="0" value={minimumPrice} onChange={event=>setMinimumPrice(event.target.value)} /></label><label>Max ৳<input aria-label="Maximum price" type="number" min={minimumPrice || 0} value={maximumPrice} onChange={event=>setMaximumPrice(event.target.value)} /></label></div><button type="submit">Apply price</button></form></div>
+            {brands.length > 0 && <div className="othoba-category__filter-box"><h3>Brands</h3>{brands.map(brand => <Link key={brand.id} href={buildUrl({brand:brand.id,page:null})} className={searchParams.get('brand') === String(brand.id) ? 'is-active' : ''}>{brand.name}</Link>)}</div>}
+            <div className="othoba-category__filter-box"><Link href={buildUrl({min_price:null,max_price:null,min_rating:null,brand:null,ordering:null,page:null})}>Clear filters</Link><Link href="/shop">All departments</Link></div>
           </aside>
 
           <div className="othoba-category__content">
-            <div className="othoba-category__toolbar">
+            <div className="category-results-heading"><h1 style={{ fontSize: "20px", fontWeight: 700, marginBottom: "4px" }}>{categoryName || parentCategoryName || "Results"}</h1><p>Explore {parentCategoryName}. Check each product page for available options and details.</p></div>
+            <div className="othoba-category__toolbar" style={{display:'none'}}>
               <span>
                 Showing {startItem} - {endItem} of {totalCount} Products
               </span>
@@ -221,9 +217,13 @@ const CategoryOthobaSection = ({
                   return (
                     <article className="othoba-product" key={product.id}>
                       <Link href={getProductUrl(product)} className="othoba-product__media">
+                        {oldPrice && <span className="category-deal-badge">Limited time deal</span>}
                         <img
                           src={getProductImage(product)}
                           alt={product.name}
+                          width={420}
+                          height={480}
+                          loading="lazy"
                           onError={(event) => {
                             event.currentTarget.src =
                               "/assets/images/thumbs/product-two-img1.png";
@@ -234,32 +234,24 @@ const CategoryOthobaSection = ({
                         <Link href={getProductUrl(product)} className="othoba-product__title">
                           {product.name}
                         </Link>
-                        <div className="othoba-product__rating">
+                        {product.short_description && <p className="category-product-description">{product.short_description.replace(/<[^>]*>/g,'')}</p>}
+                        {Number(reviews) > 0 ? <div className="othoba-product__rating">
                           <span>{rating}</span>
                           <i className="ph-fill ph-star" />
                           <span>({reviews})</span>
-                          <b>|</b>
-                          <small>Free delivery</small>
-                        </div>
+                        </div> : <div className="category-review-note">View product details</div>}
                         <div className="othoba-product__price">
-                          {oldPrice && <del>{formatMoney(oldPrice)}</del>}
                           <strong>{formatMoney(price)}</strong>
+                          {oldPrice && <del>{formatMoney(oldPrice)}</del>}
                         </div>
+                        {oldPrice && <p className="category-savings">Save {formatMoney(Number(oldPrice) - Number(price))}</p>}
+                        <p className="category-availability">{Number(product.default_variant?.stock ?? product.default_variant?.available_stock ?? 1) > 0 ? 'Available to order' : 'Currently unavailable'}</p>
                         <div className="othoba-product__actions">
-                          <button type="button" aria-label="Wishlist">
-                            <i className="ph ph-heart" />
-                          </button>
-                          <button type="button" aria-label="Compare">
-                            <i className="ph ph-arrows-left-right" />
-                          </button>
-                          <Link href={getProductUrl(product)} aria-label="View product">
-                            <i className="ph ph-eye" />
-                          </Link>
                           <button
                             type="button"
                             aria-label="Add to cart"
                             onClick={() => handleAddToCart(product)}
-                            disabled={addingId === product.id}
+                            disabled={addingId === product.id || !product.default_variant?.id || Number(product.default_variant?.stock ?? product.default_variant?.available_stock ?? 1) <= 0}
                           >
                             <i
                               className={
@@ -268,6 +260,7 @@ const CategoryOthobaSection = ({
                                   : "ph ph-shopping-cart-simple"
                               }
                             />
+                            {addingId === product.id ? "Adding…" : "Add to cart"}
                           </button>
                         </div>
                       </div>
@@ -277,6 +270,7 @@ const CategoryOthobaSection = ({
               </div>
             )}
 
+            {subcategories.length > 0 && <section className="category-related"><h2>Explore more in {parentCategoryName}</h2><p>Find your next favourite by department.</p><div>{subcategories.map(subcategory => <Link key={subcategory.id} href={routeMode === 'shop' ? buildUrl({supplier_product__subcategories:subcategory.id,category:null,page:null}) : buildUrl({subcategory:subcategory.id,page:null})}>{subcategory.image && <img src={subcategory.image} alt={subcategory.name} width={240} height={180} loading="lazy" />}<strong>{subcategory.name}</strong><span>Shop now →</span></Link>)}</div></section>}
             {totalPages > 1 && (
               <nav className="othoba-category__pagination" aria-label="Pagination">
                 <button

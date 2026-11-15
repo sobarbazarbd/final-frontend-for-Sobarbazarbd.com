@@ -4,6 +4,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import Link from "next/link";
 
 export const metadata = {
+  alternates: { canonical: "/become-seller" },
   title: "Become a Seller - SobarbazarBD",
   description: "Join SobarbazarBD as a supplier and grow your business.",
 };

@@ -28,7 +28,6 @@ const FooterOne = () => {
 
   return (
     <footer className='footer py-120'>
-      <img src={footerConfig.backgroundImage} alt='BG' className='body-bottom-bg' />
       <div className='container container-lg'>
         <div className='footer-item-wrapper footer-responsive-grid'>
           <div className='footer-item footer-item--company'>
