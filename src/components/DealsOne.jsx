@@ -118,13 +118,13 @@ const DealsOne = ({ section, data = [] }) => {
         <div className='border border-gray-100 p-24 rounded-16'>
           <div className='section-heading mb-24'>
             <div className='flex-between flex-wrap gap-8'>
-              <h5 className='mb-0'>Deal of The Week</h5>
+              <h5 className='mb-0'>Daily Deals</h5>
               <div className='flex-align mr-point gap-16'>
                 <Link
-                  href='/shop'
+                  href='/daily-deals'
                   className='text-sm fw-medium text-gray-700 hover-text-main-600 hover-text-decoration-underline'
                 >
-                  View All Deals
+                  View All Daily Deals
                 </Link>
               </div>
             </div>

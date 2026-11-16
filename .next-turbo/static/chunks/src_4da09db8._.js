@@ -1705,6 +1705,18 @@ const navigation = [
     },
     {
         badge: {
+            text: "Hot",
+            color: "danger"
+        },
+        title: "Hot Deals",
+        path: "/hot-deals"
+    },
+    {
+        title: "Daily Deals",
+        path: "/daily-deals"
+    },
+    {
+        badge: {
             text: "New",
             color: "tertiary"
         },

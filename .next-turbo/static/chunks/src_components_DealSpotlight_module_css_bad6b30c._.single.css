@@ -1,0 +1,210 @@
+/* [project]/src/components/DealSpotlight.module.css [app-client] (css) */
+.DealSpotlight-module__1oRhba__section {
+  padding: 32px 0 10px;
+}
+
+.DealSpotlight-module__1oRhba__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  display: grid;
+}
+
+.DealSpotlight-module__1oRhba__card {
+  color: #fff;
+  isolation: isolate;
+  border-radius: 20px;
+  min-height: 250px;
+  transition: transform .22s, box-shadow .22s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(5, 68, 46, .12);
+}
+
+.DealSpotlight-module__1oRhba__card:hover {
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 22px 42px rgba(5, 68, 46, .18);
+}
+
+.DealSpotlight-module__1oRhba__image {
+  object-fit: cover;
+  transition: transform .45s;
+}
+
+.DealSpotlight-module__1oRhba__card:hover .DealSpotlight-module__1oRhba__image {
+  transform: scale(1.045);
+}
+
+.DealSpotlight-module__1oRhba__overlay {
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(0, 46, 31, .88) 0%, rgba(0, 46, 31, .58) 44%, rgba(0, 46, 31, .04) 78%);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.DealSpotlight-module__1oRhba__content {
+  z-index: 2;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 66%;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  position: relative;
+}
+
+.DealSpotlight-module__1oRhba__eyebrow {
+  letter-spacing: .08em;
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .27);
+  border-radius: 99px;
+  width: -moz-fit-content;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+}
+
+.DealSpotlight-module__1oRhba__content h2 {
+  color: #fff;
+  margin: 0 0 8px;
+  font-size: max(1.3rem, min(2vw, 1.9rem));
+  line-height: 1.14;
+}
+
+.DealSpotlight-module__1oRhba__content p {
+  color: rgba(255, 255, 255, .88);
+  margin: 0 0 18px;
+  font-size: .92rem;
+  line-height: 1.45;
+}
+
+.DealSpotlight-module__1oRhba__action {
+  color: #073c2a;
+  background: #f2be4d;
+  border-radius: 99px;
+  align-items: center;
+  gap: 7px;
+  width: -moz-fit-content;
+  width: fit-content;
+  padding: 9px 14px;
+  font-size: .85rem;
+  font-weight: 800;
+  display: inline-flex;
+}
+
+.DealSpotlight-module__1oRhba__trust {
+  background: #fff;
+  border: 1px solid #e5eee8;
+  border-radius: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+  display: grid;
+  overflow: hidden;
+}
+
+.DealSpotlight-module__1oRhba__trust > div {
+  border-right: 1px solid #e5eee8;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 17px 18px;
+  display: flex;
+}
+
+.DealSpotlight-module__1oRhba__trust > div:last-child {
+  border-right: 0;
+}
+
+.DealSpotlight-module__1oRhba__trust i {
+  color: #07834c;
+  background: #e9f6ef;
+  border-radius: 11px;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 19px;
+  display: grid;
+}
+
+.DealSpotlight-module__1oRhba__trust span {
+  color: #718076;
+  font-size: 11px;
+  line-height: 1.35;
+  display: grid;
+}
+
+.DealSpotlight-module__1oRhba__trust strong {
+  color: #123828;
+  font-size: 13px;
+}
+
+@media (max-width: 991px) {
+  .DealSpotlight-module__1oRhba__trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .DealSpotlight-module__1oRhba__trust > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .DealSpotlight-module__1oRhba__trust > div:nth-child(-n+2) {
+    border-bottom: 1px solid #e5eee8;
+  }
+}
+
+@media (max-width: 575px) {
+  .DealSpotlight-module__1oRhba__section {
+    padding-top: 20px;
+  }
+
+  .DealSpotlight-module__1oRhba__grid {
+    gap: 12px;
+  }
+
+  .DealSpotlight-module__1oRhba__card {
+    border-radius: 16px;
+    min-height: 215px;
+  }
+
+  .DealSpotlight-module__1oRhba__content {
+    max-width: 82%;
+    padding: 20px;
+  }
+
+  .DealSpotlight-module__1oRhba__content p {
+    display: none;
+  }
+
+  .DealSpotlight-module__1oRhba__eyebrow {
+    font-size: 8px;
+  }
+
+  .DealSpotlight-module__1oRhba__trust > div {
+    gap: 8px;
+    padding: 13px 11px;
+  }
+
+  .DealSpotlight-module__1oRhba__trust i {
+    flex-basis: 31px;
+    width: 31px;
+    height: 31px;
+    font-size: 16px;
+  }
+
+  .DealSpotlight-module__1oRhba__trust strong {
+    font-size: 11px;
+  }
+
+  .DealSpotlight-module__1oRhba__trust span {
+    font-size: 9px;
+  }
+}
+
+/*# sourceMappingURL=src_components_DealSpotlight_module_css_bad6b30c._.single.css.map*/

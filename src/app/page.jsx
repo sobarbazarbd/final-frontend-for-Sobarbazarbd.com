@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import HeroSection2 from "@/components/HeroSection2";
 import LimitedTimeDeals from "@/components/LimitedTimeDeals";
+import DealSpotlight from "@/components/DealSpotlight";
 import BestSellsOne from "@/components/BestSellsOne";
 import BrandOne from "@/components/BrandOne";
 import DealsOne from "@/components/DealsOne";
@@ -378,6 +379,7 @@ const Page = async () => {
         SobarbazarBD - Online Shopping Marketplace in Bangladesh
       </h1>
       <HeroSection2 section={bannerMap?.HeroBanner} gridSection={bannerMap?.HeroGrid} sideSection={bannerMap?.HeroSideAd} />
+      <DealSpotlight />
 
       <FeatureOne data={homeData?.data?.subcategories || []} exclusiveCategories={exclusiveCategories} />
        <TopVendorsOne data={topVendorStores}/>

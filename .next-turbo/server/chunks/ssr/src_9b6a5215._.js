@@ -1449,6 +1449,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Product
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$metaPixel$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/metaPixel.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$dataLayer$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/dataLayer.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/api-origin.js [app-ssr] (ecmascript)");
 "use client";
 ;
 ;
@@ -1464,7 +1465,8 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$
 ;
 ;
 ;
-const API_BASE_URL = ("TURBOPACK compile-time value", "https://api.hetdcl.com") || "http://localhost:8000";
+;
+const API_BASE_URL = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["API_ORIGIN"];
 // WhatsApp / Call number used in the buy-bar
 const WA_NUMBER = "8801348080750";
 const CALL_NUMBER = "01348080750";

@@ -172,13 +172,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Product
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$api$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/next/dist/api/navigation.react-server.js [app-rsc] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/components/navigation.react-server.js [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/product-url.js [app-rsc] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/api-origin.js [app-rsc] (ecmascript)");
 ;
 ;
 ;
 ;
 ;
 ;
-const BASE_URL = "http://localhost:8000";
+;
+const BASE_URL = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["API_ORIGIN"];
 const SITE_URL = "https://www.sobarbazarbd.com";
 const revalidate = 120;
 async function getProductDetail(id) {
@@ -303,14 +305,14 @@ const ProductDetailContent = async ({ productId })=>{
                 color: false
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 139,
+                lineNumber: 140,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ScrollToTopInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 color: "#E0392B"
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 140,
+                lineNumber: 141,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("script", {
@@ -320,7 +322,7 @@ const ProductDetailContent = async ({ productId })=>{
                 }
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 141,
+                lineNumber: 142,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProductDetailsTwo$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -328,7 +330,7 @@ const ProductDetailContent = async ({ productId })=>{
                 discountText: discountText
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 146,
+                lineNumber: 147,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
@@ -349,7 +351,7 @@ const ProductDetailPage = async ({ params })=>{
         productId: id
     }, void 0, false, {
         fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-        lineNumber: 164,
+        lineNumber: 165,
         columnNumber: 10
     }, ("TURBOPACK compile-time value", void 0));
 };
