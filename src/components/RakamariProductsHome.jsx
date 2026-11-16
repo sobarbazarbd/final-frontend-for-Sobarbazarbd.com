@@ -3,11 +3,9 @@ import OptimizedImage from "./OptimizedImage";
 
 import Link from "next/link";
 import Slider from "react-slick";
+import { formatMoney } from "@/lib/money";
 
-const formatPrice = (value) => {
-  const amount = Number(value || 0);
-  return amount.toLocaleString();
-};
+const formatPrice = formatMoney;
 
 function SampleNextArrow(props) {
   const { className, onClick } = props;

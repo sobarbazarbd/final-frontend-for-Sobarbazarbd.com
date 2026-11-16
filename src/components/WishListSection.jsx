@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
+import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -212,11 +213,11 @@ const WishListSection = () => {
                           </td>
                           <td className="px-40 py-32 border-end border-neutral-100">
                             <span className="text-lg h6 mb-0 fw-semibold">
-                              ৳{product.final_price?.toFixed(2) || "0.00"}
+                              ৳{formatMoney(product.final_price)}
                             </span>
                             {product.price > product.final_price && (
                               <span className="text-gray-400 text-decoration-line-through ms-2">
-                                ৳{product.price?.toFixed(2)}
+                                ৳{formatMoney(product.price)}
                               </span>
                             )}
                           </td>

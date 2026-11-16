@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney as formatTaka } from "@/lib/money";
 
 const getProductImage = (product) =>
   product?.images?.[0]?.image ||
@@ -34,7 +35,7 @@ const formatMoney = (value) => {
   if (value === null || value === undefined || value === "") return "৳--";
   const numericValue = Number(value);
   if (!Number.isFinite(numericValue)) return value;
-  return `৳${numericValue.toLocaleString()}`;
+  return `৳${formatTaka(numericValue)}`;
 };
 
 const CategoryOthobaSection = ({

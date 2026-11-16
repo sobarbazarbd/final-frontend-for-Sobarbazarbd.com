@@ -7,12 +7,14 @@ import { getProductUrl } from "@/lib/product-url";
 const BASE_URL = "http://localhost:8000";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
-export const revalidate = 30;
+// Category landing data is public catalogue content. Detail and checkout flows
+// still fetch live stock and final prices independently.
+export const revalidate = 120;
 
 async function getProductDetail(id) {
   try {
     const res = await fetch(`${BASE_URL}/api/v1.0/customers/products/${id}/`, {
-      next: { revalidate: 30 },
+      next: { revalidate: 120 },
     });
     if (!res.ok) return null;
     const json = await res.json();

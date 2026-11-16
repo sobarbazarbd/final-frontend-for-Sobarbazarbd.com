@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { formatMoney } from "@/lib/money";
 import {
   Person, ShoppingCart, Favorite, LocalShipping,
   Headset, Logout, Edit, Delete,
@@ -441,7 +442,7 @@ const DashboardTab = ({ onViewOrder }) => {
                     <Chip label={`${o.items?.length || 0} items`} size="small" sx={{ fontSize: "0.7rem", bgcolor: "#F1F1F1", fontWeight: 500 }} />
                   </td>
                   <td style={{ padding: "14px 16px", fontWeight: 700, color: C.primary, fontSize: "0.9rem" }}>
-                    {o.total_amount ? `৳${o.total_amount}` : o.total_price ? `৳${o.total_price}` : ""}
+                    {o.total_amount ? `৳${formatMoney(o.total_amount)}` : o.total_price ? `৳${formatMoney(o.total_price)}` : ""}
                   </td>
                   <td style={{ padding: "14px 16px" }}>
                     <Chip icon={statusIcon(o.status)} label={o.status} color={statusColor(o.status)} size="small" sx={{ fontSize: "0.7rem", fontWeight: 600 }} />
@@ -474,7 +475,7 @@ const DashboardTab = ({ onViewOrder }) => {
                 <Box sx={{ fontSize: "0.8rem", color: C.muted }}>{o.items?.length || 0} items</Box>
               </Box>
               <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Box sx={{ fontWeight: 700, color: C.primary }}>{o.total_amount ? `৳${o.total_amount}` : o.total_price ? `৳${o.total_price}` : ""}</Box>
+                <Box sx={{ fontWeight: 700, color: C.primary }}>{o.total_amount ? `৳${formatMoney(o.total_amount)}` : o.total_price ? `৳${formatMoney(o.total_price)}` : ""}</Box>
                 <Button onClick={() => onViewOrder && onViewOrder(o)} size="small" endIcon={<ArrowForward sx={{ fontSize: 14 }} />} sx={{ textTransform: "none", fontSize: "0.75rem", color: C.primary }}>View</Button>
               </Box>
             </Box>
@@ -510,7 +511,7 @@ const DashboardTab = ({ onViewOrder }) => {
                     {prod?.supplier_product?.name || prod?.name || "Product"}
                   </Box>
                   <Box sx={{ fontWeight: 800, color: C.primary, fontSize: "1.1rem", mb: 2 }}>
-                    ৳{prod?.variants?.[0]?.price || "N/A"}
+                    ৳{formatMoney(prod?.variants?.[0]?.price, "N/A")}
                   </Box>
                   <Box sx={{ display: "flex", gap: 1 }}>
                     <Button fullWidth variant="contained" disableElevation sx={{
@@ -727,7 +728,7 @@ const OrdersTab = () => {
                         <Chip label={`${o.items?.length || 0} items`} size="small" sx={{ fontSize: "0.7rem", bgcolor: "#F1F1F1", fontWeight: 500 }} />
                       </td>
                       <td style={{ padding: "14px 16px", fontWeight: 700, color: C.primary, fontSize: "0.9rem" }}>
-                        {o.total_amount ? `৳${o.total_amount}` : o.total_price ? `৳${o.total_price}` : ""}
+                        {o.total_amount ? `৳${formatMoney(o.total_amount)}` : o.total_price ? `৳${formatMoney(o.total_price)}` : ""}
                       </td>
                       <td style={{ padding: "14px 16px" }}>
                         <Chip icon={statusIcon(o.status)} label={o.status} color={statusColor(o.status)} size="small" sx={{ fontSize: "0.7rem", fontWeight: 600 }} />
@@ -758,7 +759,7 @@ const OrdersTab = () => {
                     <Box sx={{ fontSize: "0.8rem", color: C.muted }}>{o.items?.length || 0} items</Box>
                   </Box>
                   <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <Box sx={{ fontWeight: 700, color: C.primary }}>{o.total_amount ? `৳${o.total_amount}` : o.total_price ? `৳${o.total_price}` : ""}</Box>
+                  <Box sx={{ fontWeight: 700, color: C.primary }}>{o.total_amount ? `৳${formatMoney(o.total_amount)}` : o.total_price ? `৳${formatMoney(o.total_price)}` : ""}</Box>
                     <Button onClick={() => handleViewOrder(o)} size="small" endIcon={<ArrowForward sx={{ fontSize: 14 }} />} sx={{ textTransform: "none", fontSize: "0.75rem", color: C.primary }}>View</Button>
                   </Box>
                 </Box>
@@ -828,7 +829,7 @@ const WishlistTab = () => {
                     {prod?.supplier_product?.name || prod?.name || "Product"}
                   </Box>
                   <Box sx={{ fontWeight: 800, color: C.primary, fontSize: "1.15rem", mb: 2 }}>
-                    ৳{prod?.variants?.[0]?.price || "N/A"}
+                    ৳{formatMoney(prod?.variants?.[0]?.price, "N/A")}
                   </Box>
                   <Box sx={{ display: "flex", gap: 1 }}>
                     <Button fullWidth variant="contained" disableElevation sx={{
@@ -916,7 +917,7 @@ const OrderDetailsView = ({ order, onBack }) => {
               <Box>
                 <Box sx={{ fontSize: "0.75rem", color: C.muted, mb: 0.3 }}>Delivery Charge</Box>
                 <Box sx={{ fontWeight: 600, color: C.heading, fontSize: "0.9rem" }}>
-                  ৳{order.deliver_charge || 0}
+                  ৳{formatMoney(order.deliver_charge)}
                 </Box>
               </Box>
             </Box>
@@ -967,10 +968,10 @@ const OrderDetailsView = ({ order, onBack }) => {
                       )}
                       <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                         <Box sx={{ fontSize: "0.85rem", color: C.body }}>
-                          Qty: {item.quantity} × ৳{item.final_unit_price || item.original_unit_price}
+                          Qty: {item.quantity} × ৳{formatMoney(item.final_unit_price || item.original_unit_price)}
                         </Box>
                         <Box sx={{ fontWeight: 700, color: C.primary, fontSize: "1rem" }}>
-                          ৳{item.total_price || (item.quantity * (item.final_unit_price || item.original_unit_price))}
+                          ৳{formatMoney(item.total_price || (item.quantity * (item.final_unit_price || item.original_unit_price)))}
                         </Box>
                       </Box>
                     </Box>
@@ -1027,28 +1028,28 @@ const OrderDetailsView = ({ order, onBack }) => {
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Box sx={{ fontSize: "0.85rem", color: C.body }}>Subtotal</Box>
                 <Box sx={{ fontWeight: 600, fontSize: "0.85rem", color: C.heading }}>
-                  ৳{((order.total_amount || order.total_price || 0) - (order.deliver_charge || 0) + (order.coupon_discount || 0)).toFixed(2)}
+                  ৳{formatMoney((order.total_amount || order.total_price || 0) - (order.deliver_charge || 0) + (order.coupon_discount || 0))}
                 </Box>
               </Box>
               {order.coupon_discount > 0 && (
                 <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                   <Box sx={{ fontSize: "0.85rem", color: C.success }}>Discount</Box>
                   <Box sx={{ fontWeight: 600, fontSize: "0.85rem", color: C.success }}>
-                    -৳{order.coupon_discount}
+                    -৳{formatMoney(order.coupon_discount)}
                   </Box>
                 </Box>
               )}
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Box sx={{ fontSize: "0.85rem", color: C.body }}>Delivery Charge</Box>
                 <Box sx={{ fontWeight: 600, fontSize: "0.85rem", color: C.heading }}>
-                  ৳{order.deliver_charge || 0}
+                  ৳{formatMoney(order.deliver_charge)}
                 </Box>
               </Box>
               <Divider sx={{ my: 1, borderColor: C.borderClr }} />
               <Box sx={{ display: "flex", justifyContent: "space-between" }}>
                 <Box sx={{ fontSize: "0.9rem", fontWeight: 700, color: C.heading }}>Total</Box>
                 <Box sx={{ fontWeight: 800, fontSize: "1.2rem", color: C.primary }}>
-                  ৳{order.total_amount || order.total_price || 0}
+                  ৳{formatMoney(order.total_amount || order.total_price)}
                 </Box>
               </Box>
             </Box>
@@ -1327,7 +1328,7 @@ const TrackOrderTab = () => {
             <Box>
               <Box sx={{ fontSize: "0.8rem", color: C.muted, mb: 0.3 }}>Total Amount</Box>
               <Box sx={{ fontWeight: 800, color: C.primary, fontSize: "1.25rem" }}>
-                ৳{trackingData.order.total_amount || 0}
+                ৳{formatMoney(trackingData.order.total_amount)}
               </Box>
             </Box>
           </Box>

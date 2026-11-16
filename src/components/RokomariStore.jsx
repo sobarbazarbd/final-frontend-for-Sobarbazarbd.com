@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
 import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
+import { formatMoney } from "@/lib/money";
 
 const RokomariStore = ({ productsData, currentPage, search }) => {
   const router = useRouter();
@@ -178,7 +179,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                         <div className="position-absolute top-0 end-0 m-12 z-2">
                           <span className="badge bg-success-600 text-white px-12 py-4 rounded-pill">
                             Save ৳
-                            {(Number(product.regular_price) - Number(product.selling_price)).toLocaleString()}
+                            {formatMoney(Number(product.regular_price) - Number(product.selling_price))}
                           </span>
                         </div>
                       )}
@@ -224,11 +225,11 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                         <div className="mb-16">
                           <div className="d-flex align-items-center gap-8 mb-4">
                             <span className="text-heading fw-semibold text-xl">
-                              ৳{Number(currentPrice).toLocaleString()}
+                              ৳{formatMoney(currentPrice)}
                             </span>
                             {hasDiscount && (
                               <span className="text-gray-400 text-sm text-decoration-line-through">
-                                ৳{Number(product.regular_price).toLocaleString()}
+                                ৳{formatMoney(product.regular_price)}
                               </span>
                             )}
                           </div>
@@ -400,7 +401,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                   </div>
                   <div className="flex-between flex-wrap gap-8">
                     <span className="text-gray-900 text-sm">
-                      Price: ৳{priceRange[0].toLocaleString()} - ৳{priceRange[1].toLocaleString()}
+                      Price: ৳{formatMoney(priceRange[0])} - ৳{formatMoney(priceRange[1])}
                     </span>
                     <button
                       onClick={applyPriceFilter}
@@ -561,7 +562,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                           <div className="position-absolute top-0 end-0 m-12 z-2">
                             <span className="badge bg-success-600 text-white px-12 py-4 rounded-pill">
                               Save ৳
-                              {(Number(product.regular_price) - Number(product.selling_price)).toLocaleString()}
+                              {formatMoney(Number(product.regular_price) - Number(product.selling_price))}
                             </span>
                           </div>
                         )}
@@ -606,11 +607,11 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                           {/* Price */}
                           <div className="d-flex align-items-center gap-8 mb-16">
                             <span className="text-heading fw-semibold text-xl">
-                              ৳{Number(currentPrice).toLocaleString()}
+                              ৳{formatMoney(currentPrice)}
                             </span>
                             {hasDiscount && (
                               <span className="text-gray-400 text-sm text-decoration-line-through">
-                                ৳{Number(product.regular_price).toLocaleString()}
+                                ৳{formatMoney(product.regular_price)}
                               </span>
                             )}
                           </div>

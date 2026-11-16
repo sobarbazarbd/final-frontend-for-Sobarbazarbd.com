@@ -190,7 +190,10 @@ export default async function RootLayout({ children }) {
   try {
     const [navJson, exclusiveJson] = await Promise.all([
       fetchJsonWithTimeout(`${API_BASE}/base/navbar-data/`, {
-        next: { revalidate: 60 },
+        // Navigation taxonomy changes far less often than product stock or pricing.
+        // Keeping this shared layout cache warm prevents every public route from
+        // regenerating the same menu data once per minute.
+        next: { revalidate: 900 },
       }),
       fetchJsonWithTimeout(`${API_BASE}/customers/exclusive/categories/`, {
         next: { revalidate: 3600 },

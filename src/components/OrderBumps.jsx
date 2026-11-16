@@ -6,7 +6,9 @@ import toast from "react-hot-toast";
 import styles from "./OrderBumps.module.css";
 
 const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
-const money = (value) => Number(value).toLocaleString("en-BD", { maximumFractionDigits: 2 });
+import { formatMoney } from "@/lib/money";
+
+const money = (value) => formatMoney(value);
 
 export default function OrderBumps() {
   const { cartId, cartItems, fetchCartItems } = useCart();

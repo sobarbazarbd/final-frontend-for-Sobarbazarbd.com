@@ -3,6 +3,7 @@ import CategoryGrid from "@/components/CategoryGrid";
 import RokomariStoreEnhanced from "@/components/RokomariStoreEnhanced";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
+import { formatMoney } from "@/lib/money";
 
 export const metadata = {
   alternates: { canonical: "/rokomari" },
@@ -137,7 +138,7 @@ const RokomariPage = async ({ searchParams }) => {
               </div>
               <div className="rokomari-stat-card">
                 <span className="rokomari-stat-card__value">
-                  ৳{maxListedPrice.toLocaleString()}
+                  ৳{formatMoney(maxListedPrice)}
                 </span>
                 <span className="rokomari-stat-card__label">Top Product Value</span>
               </div>

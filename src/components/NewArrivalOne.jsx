@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 // Arrow Components
 function SampleNextArrow(props) {
@@ -239,11 +240,11 @@ const NewArrivalOne = ({ data }) => {
                         <div className="product-card__price">
                           {oldPrice && (
                             <span className="text-gray-400 text-md fw-semibold text-decoration-line-through d-block">
-                              ৳{oldPrice}
+                              ৳{formatMoney(oldPrice)}
                             </span>
                           )}
                           <span className="text-heading text-md fw-semibold">
-                            ৳{price}{" "}
+                            ৳{formatMoney(price)}{" "}
                             <span className="text-gray-500 fw-normal">/Qty</span>
                           </span>
                         </div>

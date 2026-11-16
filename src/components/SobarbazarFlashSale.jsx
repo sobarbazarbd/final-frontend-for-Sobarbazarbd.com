@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import Slider from "react-slick";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 function SampleNextArrow(props) {
   const { className, onClick } = props;
@@ -115,11 +116,11 @@ const FlashSaleProductCard = ({ product }) => {
           <div className="product-card__price">
             {regularPrice > finalPrice && (
               <span className="text-gray-400 text-md fw-semibold text-decoration-line-through d-block mb-2">
-                Tk {regularPrice.toLocaleString("en-US")}
+                Tk {formatMoney(regularPrice)}
               </span>
             )}
             <span className="text-heading text-md fw-semibold">
-              Tk {finalPrice.toLocaleString("en-US")}
+              Tk {formatMoney(finalPrice)}
             </span>
           </div>
         </div>

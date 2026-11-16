@@ -9,6 +9,7 @@ import toast from "react-hot-toast";
 import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
 import { pushBeginCheckout } from "@/lib/dataLayer";
 import OrderBumps from "@/components/OrderBumps";
+import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
@@ -562,14 +563,14 @@ const Checkout = () => {
                             className="d-block fw-bold"
                             style={{ fontSize: "15px", color: "#1a1a2e" }}
                           >
-                            ৳{item.discounted_price?.toFixed(2)}
+                            ৳{formatMoney(item.discounted_price)}
                           </span>
                           {hasDiscount && (
                             <span
                               className="text-decoration-line-through text-gray-400"
                               style={{ fontSize: "12px" }}
                             >
-                              ৳{originalPrice.toFixed(2)}
+                              ৳{formatMoney(originalPrice)}
                             </span>
                           )}
                         </div>
@@ -645,7 +646,7 @@ const Checkout = () => {
                           className="d-block fw-bold"
                           style={{ fontSize: "15px", color: "#1a1a2e" }}
                         >
-                          ৳{parseFloat(item.subtotal || 0).toFixed(2)}
+                          ৳{formatMoney(item.subtotal)}
                         </span>
                       </div>
                     </div>
@@ -812,7 +813,7 @@ const Checkout = () => {
                         Products ({cartItems.length} items)
                       </span>
                       <span className="fw-medium" style={{ fontSize: "14px" }}>
-                        ৳{subtotal.toFixed(2)}
+                        ৳{formatMoney(subtotal)}
                       </span>
                     </div>
                   )}
@@ -822,7 +823,7 @@ const Checkout = () => {
                         Exclusive ({dropshippingItems.length} items)
                       </span>
                       <span className="fw-medium" style={{ fontSize: "14px" }}>
-                        ৳{exclusiveSubtotal.toFixed(2)}
+                        ৳{formatMoney(exclusiveSubtotal)}
                       </span>
                     </div>
                   )}
@@ -835,7 +836,7 @@ const Checkout = () => {
                         className="fw-medium"
                         style={{ fontSize: "14px", color: "var(--main-600)" }}
                       >
-                        -৳{totalDiscount.toFixed(2)}
+                        -৳{formatMoney(totalDiscount)}
                       </span>
                     </div>
                   )}
@@ -844,7 +845,7 @@ const Checkout = () => {
                       Shipping
                     </span>
                     <span className="fw-medium" style={{ fontSize: "14px" }}>
-                      ৳{shippingCharge.toFixed(2)}
+                      ৳{formatMoney(shippingCharge)}
                     </span>
                   </div>
                   <div
@@ -862,7 +863,7 @@ const Checkout = () => {
                       className="fw-bold"
                       style={{ fontSize: "17px", color: "var(--main-600)" }}
                     >
-                      ৳{total.toFixed(2)}
+                      ৳{formatMoney(total)}
                     </span>
                   </div>
                 </div>
@@ -1075,7 +1076,7 @@ const Checkout = () => {
                         className="ph ph-lock-simple"
                         style={{ fontSize: "18px" }}
                       />
-                      Place Order — ৳{total.toFixed(2)}
+                      Place Order — ৳{formatMoney(total)}
                     </>
                   )}
                 </button>

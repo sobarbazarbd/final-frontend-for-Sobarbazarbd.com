@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import ProductCompare from "./ProductCompare";
 import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
 import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
+import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -20,6 +21,7 @@ const WA_NUMBER = "8801348080750";
 const CALL_NUMBER = "01348080750";
 
 const ProductDetailsTwo = ({ product, discountText }) => {
+  const [isHydrated, setIsHydrated] = useState(false);
   // ---------- variant + image state ----------
   const productImages = product?.images?.length
     ? product.images.map((img) => img.image)
@@ -42,6 +44,20 @@ const ProductDetailsTwo = ({ product, discountText }) => {
       setMainImage(selectedVariant.image);
     }
   }, [selectedVariantId, selectedVariant]);
+
+  useEffect(() => {
+    // Wait for two paint frames so component-scoped styles are available before
+    // replacing the reload skeleton with the interactive product view.
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => setIsHydrated(true));
+    });
+
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      if (secondFrame) cancelAnimationFrame(secondFrame);
+    };
+  }, []);
 
   // Inject Bengali + display fonts once
   useEffect(() => {
@@ -344,7 +360,20 @@ const ProductDetailsTwo = ({ product, discountText }) => {
   )}`;
 
   return (
-    <section className="pdv2">
+    <section className={`pdv2 ${isHydrated ? "" : "pdv2--loading"}`} aria-busy={!isHydrated}>
+      {!isHydrated && (
+        <div className="pdv2-skeleton" aria-hidden="true">
+          <div className="pdv2-skeleton__image shimmer" />
+          <div className="pdv2-skeleton__info">
+            <span className="pdv2-skeleton__line pdv2-skeleton__line--eyebrow shimmer" />
+            <span className="pdv2-skeleton__line pdv2-skeleton__line--title shimmer" />
+            <span className="pdv2-skeleton__line pdv2-skeleton__line--title-short shimmer" />
+            <span className="pdv2-skeleton__line pdv2-skeleton__line--body shimmer" />
+            <span className="pdv2-skeleton__line pdv2-skeleton__line--price shimmer" />
+            <span className="pdv2-skeleton__button shimmer" />
+          </div>
+        </div>
+      )}
       <div className="pdv2-wrap">
         {/* Inline breadcrumb */}
         <div className="pdv2-crumb">
@@ -416,12 +445,12 @@ const ProductDetailsTwo = ({ product, discountText }) => {
 
             {/* Price */}
             <div className="pdv2-pricebox">
-              <span className="pdv2-price-now">৳{finalPrice}</span>
+              <span className="pdv2-price-now">৳{formatMoney(finalPrice)}</span>
               {hasDiscount && (
                 <>
-                  <span className="pdv2-price-old">৳{regularPrice}</span>
+                  <span className="pdv2-price-old">৳{formatMoney(regularPrice)}</span>
                   <span className="pdv2-price-save">
-                    Save ৳{saveAmount}
+                    Save ৳{formatMoney(saveAmount)}
                   </span>
                 </>
               )}
@@ -451,7 +480,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
                       >
                         <div className="vt">{variant.name}</div>
                         <div className="vp">
-                          ৳{variant.final_price ?? variant.price}
+                          ৳{formatMoney(variant.final_price ?? variant.price)}
                         </div>
                         {Object.keys(vAttrs).length > 0 && (
                           <div className="vsub">
@@ -907,7 +936,7 @@ const ProductDetailsTwo = ({ product, discountText }) => {
 
       {/* ===== Sticky mobile buy bar ===== */}
       <div className="pdv2-mobilebuy">
-        <span className="mp">৳{finalPrice}</span>
+        <span className="mp">৳{formatMoney(finalPrice)}</span>
         <button
           type="button"
           className="mbtn"

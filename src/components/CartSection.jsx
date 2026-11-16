@@ -2,6 +2,7 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
+import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
@@ -11,11 +12,7 @@ const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") =>
 };
 
 const formatPrice = (value) => {
-  const amount = Number(value || 0);
-  return `Tk ${amount.toLocaleString("en-BD", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+  return `Tk ${formatMoney(value)}`;
 };
 
 const CartSection = () => {

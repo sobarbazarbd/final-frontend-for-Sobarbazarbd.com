@@ -34954,6 +34954,165 @@ a, button, input, select, textarea, .btn, .nav-link, .form-control, .product-car
   }
 }
 
+.pdv2-wrap {
+  width: min(1400px, 100% - 32px);
+  margin: 0 auto;
+}
+
+.pdv2-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  display: grid;
+}
+
+.pdv2-gallery {
+  min-width: 0;
+}
+
+.pdv2-mainimg {
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 20px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.pdv2-mainimg > img {
+  object-fit: contain;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+.pdv2-thumbs {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  display: grid;
+}
+
+.pdv2-thumb {
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.pdv2-thumb > img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .pdv2-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 40px;
+  }
+}
+
+.pdv2--loading {
+  min-height: min(760px, 100vh - 140px);
+  position: relative;
+}
+
+.pdv2--loading .pdv2-wrap {
+  visibility: hidden;
+}
+
+.pdv2-skeleton {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  width: min(1400px, 100% - 32px);
+  margin: 0 auto;
+  display: grid;
+  position: absolute;
+  top: 24px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+}
+
+.pdv2-skeleton__image {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  width: 100%;
+}
+
+.pdv2-skeleton__info {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 18px;
+  display: flex;
+}
+
+.pdv2-skeleton__line, .pdv2-skeleton__button {
+  border-radius: 10px;
+  display: block;
+}
+
+.pdv2-skeleton__line--eyebrow {
+  width: 140px;
+  height: 18px;
+}
+
+.pdv2-skeleton__line--title {
+  width: min(100%, 540px);
+  height: 48px;
+}
+
+.pdv2-skeleton__line--title-short {
+  width: min(76%, 420px);
+  height: 48px;
+}
+
+.pdv2-skeleton__line--body {
+  width: min(94%, 580px);
+  height: 20px;
+}
+
+.pdv2-skeleton__line--price {
+  width: 180px;
+  height: 38px;
+  margin-top: 10px;
+}
+
+.pdv2-skeleton__button {
+  width: 240px;
+  height: 50px;
+  margin-top: 10px;
+}
+
+.shimmer {
+  background: linear-gradient(100deg, #edf2ef 30%, #f9fbfa 50%, #edf2ef 70%) 0 0 / 200% 100%;
+  animation: 1.2s ease-in-out infinite pdv2-shimmer;
+}
+
+@keyframes pdv2-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .pdv2-skeleton {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    animation: none;
+  }
+}
+
 @media (max-width: 991px) {
   .header-top {
     margin-bottom: 0 !important;

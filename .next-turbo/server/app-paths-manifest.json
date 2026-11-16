@@ -1,12 +1,5 @@
 {
-  "/cart/page": "app/cart/page.js",
-  "/category/[slug]/page": "app/category/[slug]/page.js",
-  "/checkout/page": "app/checkout/page.js",
-  "/contact/page": "app/contact/page.js",
-  "/login/page": "app/login/page.js",
   "/page": "app/page.js",
   "/shop/[...slug]/page": "app/shop/[...slug]/page.js",
-  "/shop/page": "app/shop/page.js",
-  "/sitemap.xml/route": "app/sitemap.xml/route.js",
   "/vendor/page": "app/vendor/page.js"
 }

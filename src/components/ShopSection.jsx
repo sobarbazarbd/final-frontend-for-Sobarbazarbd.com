@@ -10,6 +10,7 @@ import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 const ShopSection = ({
   categories,
@@ -692,11 +693,11 @@ const ShopSection = ({
               <div className='product-card__price my-20'>
                 {discountValue !== null && (
                   <span className='text-gray-400 text-md fw-semibold text-decoration-line-through me-8'>
-                    ৳{product.default_variant.price}
+                    ৳{formatMoney(product.default_variant.price)}
                   </span>
                 )}
                 <span className='text-heading text-md fw-semibold'>
-                  ৳{product.default_variant?.final_price || product.default_variant?.price || 'N/A'}
+                  ৳{formatMoney(product.default_variant?.final_price || product.default_variant?.price, 'N/A')}
                   <span className='text-gray-500 fw-normal'> /Qty</span>
                 </span>
               </div>
@@ -914,7 +915,7 @@ const ShopSection = ({
                       const { key, ...restProps } = props;
                       return (
                         <div {...restProps} key={state.index}>
-                          <span className="thumb-value">৳{state.valueNow}</span>
+                          <span className="thumb-value">৳{formatMoney(state.valueNow)}</span>
                         </div>
                       );
                     }}
@@ -922,8 +923,8 @@ const ShopSection = ({
                     minDistance={100}
                   />
                   <div className='flex-between gap-8 mt-32 mb-16'>
-                    <span className='text-sm text-gray-600'>৳{priceRange[0]}</span>
-                    <span className='text-sm text-gray-600'>৳{priceRange[1]}</span>
+                    <span className='text-sm text-gray-600'>৳{formatMoney(priceRange[0])}</span>
+                    <span className='text-sm text-gray-600'>৳{formatMoney(priceRange[1])}</span>
                   </div>
                   <button
                     type='button'
@@ -1167,7 +1168,7 @@ const ShopSection = ({
                             </h6>
                             <div className='product-card__price my-20'>
                               <span className='text-heading text-md fw-semibold'>
-                                ৳{Number(currentPrice).toLocaleString()}
+                                ৳{formatMoney(currentPrice)}
                                 <span className='text-gray-500 fw-normal'> /Qty</span>
                               </span>
                             </div>

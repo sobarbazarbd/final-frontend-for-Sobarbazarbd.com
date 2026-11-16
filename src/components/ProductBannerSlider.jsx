@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useCart } from "@/context/CartContext";
+import { formatMoney } from "@/lib/money";
 
 const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
@@ -105,11 +106,11 @@ const ProductBannerSlider = ({ featuredProducts = [] }) => {
                           {product.discountPrice ? (
                             <>
                               <div className="price-original text-white-50 text-decoration-line-through mb-1">
-                                ৳{product.price}
+                                ৳{formatMoney(product.price)}
                               </div>
                               <div className="d-flex align-items-center gap-3">
                                 <span className="price-discounted text-warning fw-bold fs-3">
-                                  ৳{product.discountPrice}
+                                  ৳{formatMoney(product.discountPrice)}
                                 </span>
                                 <span className="discount-badge bg-danger text-white px-3 py-2 rounded-pill fw-semibold">
                                   {product.discountPercent}% OFF
@@ -118,7 +119,7 @@ const ProductBannerSlider = ({ featuredProducts = [] }) => {
                             </>
                           ) : (
                             <span className="price-current text-warning fw-bold fs-3">
-                              ৳{product.price}
+                              ৳{formatMoney(product.price)}
                             </span>
                           )}
                         </div>

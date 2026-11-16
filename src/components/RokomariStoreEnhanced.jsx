@@ -8,6 +8,7 @@ import ReactSlider from "react-slider";
 import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
+import { formatMoney } from "@/lib/money";
 
 const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categories = [], category: categoryProp, subcategory: subcategoryProp }) => {
   const router = useRouter();
@@ -263,11 +264,11 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
             <div className="product-card__price">
               {oldPrice && (
                 <span className="text-gray-400 text-md fw-semibold text-decoration-line-through d-block">
-                  Tk {oldPrice.toLocaleString()}
+                  Tk {formatMoney(oldPrice)}
                 </span>
               )}
               <span className="text-heading text-md fw-semibold">
-                Tk {currentPrice.toLocaleString()}{" "}
+                Tk {formatMoney(currentPrice)}{" "}
                 <span className="text-gray-500 fw-normal">/Qty</span>
               </span>
             </div>
@@ -521,7 +522,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
                         step={100}
                         renderThumb={({ key, ...props }, state) => (
                           <div key={key} {...props} className="price-range__thumb">
-                            <span className="price-tooltip">৳{state.valueNow}</span>
+                            <span className="price-tooltip">৳{formatMoney(state.valueNow)}</span>
                           </div>
                         )}
                       />

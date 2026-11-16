@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 const ProductCompare = ({ currentProduct, relatedProducts }) => {
   const maxCompare = 3;
@@ -112,10 +113,10 @@ const ProductCompare = ({ currentProduct, relatedProducts }) => {
         const original = getOriginalPrice(p);
         return (
           <div>
-            <span className="text-lg fw-bold text-main-600">৳{price}</span>
+            <span className="text-lg fw-bold text-main-600">৳{formatMoney(price, "—")}</span>
             {original && Number(original) > Number(price) && (
               <span className="text-sm text-gray-400 text-decoration-line-through ms-8">
-                ৳{original}
+                ৳{formatMoney(original)}
               </span>
             )}
           </div>

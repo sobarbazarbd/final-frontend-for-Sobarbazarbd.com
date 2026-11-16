@@ -7,6 +7,7 @@ import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import toast from "react-hot-toast";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
   const router = useRouter();
@@ -223,11 +224,11 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
         <div className="product-card__price my-20">
           {hasDiscount && (
             <span className="text-gray-400 text-md fw-semibold text-decoration-line-through me-2">
-              ৳{default_variant.price}
+              ৳{formatMoney(default_variant.price)}
             </span>
           )}
           <span className="text-heading text-md fw-semibold ">
-            ৳{default_variant?.final_price ?? default_variant?.price ?? "-"}
+            ৳{formatMoney(default_variant?.final_price ?? default_variant?.price, "-")}
             <span className="text-gray-500 fw-normal">/Qty</span>{" "}
           </span>
         </div>

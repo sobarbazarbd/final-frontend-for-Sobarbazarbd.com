@@ -343,9 +343,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$metaPixel$2e$j
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$dataLayer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/dataLayer.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-hot-toast/dist/index.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/product-url.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -472,13 +474,13 @@ const ProductCard = (param)=>{
                         children: "View Cart"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 115,
+                        lineNumber: 116,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                lineNumber: 113,
+                lineNumber: 114,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)), {
                 duration: 4000
@@ -495,7 +497,7 @@ const ProductCard = (param)=>{
     const computedDiscountPercent = hasDiscount && variantPrice > 0 ? Math.round((variantPrice - variantFinalPrice) / variantPrice * 100) : 0;
     let badgeText = computedDiscountPercent > 0 ? "-".concat(computedDiscountPercent, "% Off") : badge || product.badgeText;
     let badgeClass = (badgeColors === null || badgeColors === void 0 ? void 0 : badgeColors[badgeText]) || (badgeColors === null || badgeColors === void 0 ? void 0 : badgeColors[badgeText === null || badgeText === void 0 ? void 0 : badgeText.toLowerCase()]) || (badgeColors === null || badgeColors === void 0 ? void 0 : badgeColors.Default) || "bg-main-600";
-    var _default_variant_final_price, _ref1;
+    var _default_variant_final_price;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2",
         children: [
@@ -512,7 +514,7 @@ const ProductCard = (param)=>{
                         children: badgeText
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 174,
+                        lineNumber: 175,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$OptimizedImage$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -530,13 +532,13 @@ const ProductCard = (param)=>{
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 182,
+                        lineNumber: 183,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                lineNumber: 168,
+                lineNumber: 169,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -550,7 +552,7 @@ const ProductCard = (param)=>{
                                 children: rating
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 199,
+                                lineNumber: 200,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -559,12 +561,12 @@ const ProductCard = (param)=>{
                                     className: "ph-fill ph-star"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 201,
+                                    lineNumber: 202,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 200,
+                                lineNumber: 201,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -576,13 +578,13 @@ const ProductCard = (param)=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 203,
+                                lineNumber: 204,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 198,
+                        lineNumber: 199,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
@@ -593,12 +595,12 @@ const ProductCard = (param)=>{
                             children: name
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductTabSection.jsx",
-                            lineNumber: 208,
+                            lineNumber: 209,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 207,
+                        lineNumber: 208,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -610,12 +612,12 @@ const ProductCard = (param)=>{
                                     className: "ph-fill ph-storefront"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 217,
+                                    lineNumber: 218,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 216,
+                                lineNumber: 217,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -626,13 +628,13 @@ const ProductCard = (param)=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 219,
+                                lineNumber: 220,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 215,
+                        lineNumber: 216,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -642,37 +644,37 @@ const ProductCard = (param)=>{
                                 className: "text-gray-400 text-md fw-semibold text-decoration-line-through me-2",
                                 children: [
                                     "৳",
-                                    default_variant.price
+                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(default_variant.price)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 225,
+                                lineNumber: 226,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "text-heading text-md fw-semibold ",
                                 children: [
                                     "৳",
-                                    (_ref1 = (_default_variant_final_price = default_variant === null || default_variant === void 0 ? void 0 : default_variant.final_price) !== null && _default_variant_final_price !== void 0 ? _default_variant_final_price : default_variant === null || default_variant === void 0 ? void 0 : default_variant.price) !== null && _ref1 !== void 0 ? _ref1 : "-",
+                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])((_default_variant_final_price = default_variant === null || default_variant === void 0 ? void 0 : default_variant.final_price) !== null && _default_variant_final_price !== void 0 ? _default_variant_final_price : default_variant === null || default_variant === void 0 ? void 0 : default_variant.price, "-"),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         className: "text-gray-500 fw-normal",
                                         children: "/Qty"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                                        lineNumber: 231,
+                                        lineNumber: 232,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     " "
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 229,
+                                lineNumber: 230,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 223,
+                        lineNumber: 224,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -689,26 +691,26 @@ const ProductCard = (param)=>{
                                     className: "ph ph-shopping-cart"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 246,
+                                    lineNumber: 247,
                                     columnNumber: 27
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true)
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 234,
+                        lineNumber: 235,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                lineNumber: 197,
+                lineNumber: 198,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ProductTabSection.jsx",
-        lineNumber: 167,
+        lineNumber: 168,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -786,7 +788,7 @@ const ProductTabSection = (param)=>{
                                     children: sectionTitle
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 311,
+                                    lineNumber: 312,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -804,12 +806,12 @@ const ProductTabSection = (param)=>{
                                                 children: "All"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                                lineNumber: 314,
+                                                lineNumber: 315,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductTabSection.jsx",
-                                            lineNumber: 313,
+                                            lineNumber: 314,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         categories.map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -822,29 +824,29 @@ const ProductTabSection = (param)=>{
                                                     children: cat.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                                    lineNumber: 324,
+                                                    lineNumber: 325,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, cat.id, false, {
                                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                                lineNumber: 323,
+                                                lineNumber: 324,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 312,
+                                    lineNumber: 313,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductTabSection.jsx",
-                            lineNumber: 310,
+                            lineNumber: 311,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 309,
+                        lineNumber: 310,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -856,14 +858,14 @@ const ProductTabSection = (param)=>{
                                     className: "ph ph-spinner"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 341,
+                                    lineNumber: 342,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 " Loading products..."
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductTabSection.jsx",
-                            lineNumber: 340,
+                            lineNumber: 341,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)) : filteredProducts.length > 0 ? filteredProducts.map((product)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "col-xxl-2 col-lg-3 col-sm-4 col-6",
@@ -873,40 +875,40 @@ const ProductTabSection = (param)=>{
                                     badgeColors: badgeColors
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductTabSection.jsx",
-                                    lineNumber: 346,
+                                    lineNumber: 347,
                                     columnNumber: 19
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, product.id, false, {
                                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                                lineNumber: 345,
+                                lineNumber: 346,
                                 columnNumber: 17
                             }, ("TURBOPACK compile-time value", void 0))) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "text-center w-100 py-5 text-gray-500",
                             children: "No products available in this category."
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductTabSection.jsx",
-                            lineNumber: 350,
+                            lineNumber: 351,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductTabSection.jsx",
-                        lineNumber: 338,
+                        lineNumber: 339,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductTabSection.jsx",
-                lineNumber: 308,
+                lineNumber: 309,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         }, void 0, false, {
             fileName: "[project]/src/components/ProductTabSection.jsx",
-            lineNumber: 307,
+            lineNumber: 308,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/ProductTabSection.jsx",
-        lineNumber: 306,
+        lineNumber: 307,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -935,9 +937,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/product-url.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -1004,12 +1008,12 @@ const ProductCompare = (param)=>{
                             className: "ph-fill ph-star"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 67,
+                            lineNumber: 68,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, i, false, {
                         fileName: "[project]/src/components/ProductCompare.jsx",
-                        lineNumber: 61,
+                        lineNumber: 62,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1021,13 +1025,13 @@ const ProductCompare = (param)=>{
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 70,
+                    lineNumber: 71,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ProductCompare.jsx",
-            lineNumber: 59,
+            lineNumber: 60,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     };
@@ -1054,12 +1058,12 @@ const ProductCompare = (param)=>{
                         }
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductCompare.jsx",
-                        lineNumber: 88,
+                        lineNumber: 89,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 87,
+                    lineNumber: 88,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
         },
@@ -1072,7 +1076,7 @@ const ProductCompare = (param)=>{
                             children: p.name
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 101,
+                            lineNumber: 102,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         p.brand && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1083,13 +1087,13 @@ const ProductCompare = (param)=>{
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 103,
+                            lineNumber: 104,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 100,
+                    lineNumber: 101,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
         },
@@ -1104,28 +1108,28 @@ const ProductCompare = (param)=>{
                             className: "text-lg fw-bold text-main-600",
                             children: [
                                 "৳",
-                                price
+                                (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(price, "—")
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 115,
+                            lineNumber: 116,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         original && Number(original) > Number(price) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                             className: "text-sm text-gray-400 text-decoration-line-through ms-8",
                             children: [
                                 "৳",
-                                original
+                                (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(original)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 117,
+                            lineNumber: 118,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 114,
+                    lineNumber: 115,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0));
             }
@@ -1144,7 +1148,7 @@ const ProductCompare = (param)=>{
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 132,
+                    lineNumber: 133,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
         },
@@ -1160,14 +1164,14 @@ const ProductCompare = (param)=>{
                             className: "ph-fill ".concat(inStock ? "ph-check-circle" : "ph-x-circle", " me-4")
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 148,
+                            lineNumber: 149,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         inStock ? "In Stock (".concat(stock, ")") : "Out of Stock"
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 143,
+                    lineNumber: 144,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0));
             }
@@ -1181,7 +1185,7 @@ const ProductCompare = (param)=>{
                     children: ((_p_store = p.store) === null || _p_store === void 0 ? void 0 : _p_store.name) || "SobarBazarBD"
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 161,
+                    lineNumber: 162,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0));
             }
@@ -1195,14 +1199,14 @@ const ProductCompare = (param)=>{
                             className: "ph-fill ph-eye me-4"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 171,
+                            lineNumber: 172,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         "Currently Viewing"
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 170,
+                    lineNumber: 171,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                     href: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["getProductUrl"])(p),
@@ -1213,13 +1217,13 @@ const ProductCompare = (param)=>{
                             className: "ph ph-arrow-right ms-4"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 180,
+                            lineNumber: 181,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 175,
+                    lineNumber: 176,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
         }
@@ -1241,12 +1245,12 @@ const ProductCompare = (param)=>{
                                         className: "ph-fill ph-scales"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductCompare.jsx",
-                                        lineNumber: 193,
+                                        lineNumber: 194,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                    lineNumber: 192,
+                                    lineNumber: 193,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1256,7 +1260,7 @@ const ProductCompare = (param)=>{
                                             children: "Compare Products"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 196,
+                                            lineNumber: 197,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1268,19 +1272,19 @@ const ProductCompare = (param)=>{
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 197,
+                                            lineNumber: 198,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                    lineNumber: 195,
+                                    lineNumber: 196,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 191,
+                            lineNumber: 192,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         selected.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1291,20 +1295,20 @@ const ProductCompare = (param)=>{
                                     className: "ph ph-x"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                    lineNumber: 207,
+                                    lineNumber: 208,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 "Clear selection"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 203,
+                            lineNumber: 204,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 190,
+                    lineNumber: 191,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1317,7 +1321,7 @@ const ProductCompare = (param)=>{
                                 children: "Compare with:"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                lineNumber: 216,
+                                lineNumber: 217,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             relatedProducts.map((rp)=>{
@@ -1334,13 +1338,13 @@ const ProductCompare = (param)=>{
                                             className: "ph-fill ph-check-circle"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 234,
+                                            lineNumber: 235,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
                                             className: "ph ph-plus-circle"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 236,
+                                            lineNumber: 237,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1351,25 +1355,25 @@ const ProductCompare = (param)=>{
                                             children: rp.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 238,
+                                            lineNumber: 239,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, rp.id, true, {
                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                    lineNumber: 222,
+                                    lineNumber: 223,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0));
                             })
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductCompare.jsx",
-                        lineNumber: 215,
+                        lineNumber: 216,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 214,
+                    lineNumber: 215,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 compareList.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1395,7 +1399,7 @@ const ProductCompare = (param)=>{
                                             children: "Feature"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductCompare.jsx",
-                                            lineNumber: 256,
+                                            lineNumber: 257,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         allProducts.map((p)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
@@ -1408,23 +1412,23 @@ const ProductCompare = (param)=>{
                                                     children: "This Product"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                                    lineNumber: 271,
+                                                    lineNumber: 272,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, p.id, false, {
                                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                                lineNumber: 263,
+                                                lineNumber: 264,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                    lineNumber: 255,
+                                    lineNumber: 256,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                lineNumber: 254,
+                                lineNumber: 255,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
@@ -1436,7 +1440,7 @@ const ProductCompare = (param)=>{
                                                 children: row.label
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                                lineNumber: 285,
+                                                lineNumber: 286,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             allProducts.map((p)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1446,34 +1450,34 @@ const ProductCompare = (param)=>{
                                                         children: row.render(p)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductCompare.jsx",
-                                                        lineNumber: 295,
+                                                        lineNumber: 296,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, p.id, false, {
                                                     fileName: "[project]/src/components/ProductCompare.jsx",
-                                                    lineNumber: 289,
+                                                    lineNumber: 290,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         ]
                                     }, row.label, true, {
                                         fileName: "[project]/src/components/ProductCompare.jsx",
-                                        lineNumber: 281,
+                                        lineNumber: 282,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                lineNumber: 279,
+                                lineNumber: 280,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductCompare.jsx",
-                        lineNumber: 250,
+                        lineNumber: 251,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 249,
+                    lineNumber: 250,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "px-32 py-48 text-center",
@@ -1484,12 +1488,12 @@ const ProductCompare = (param)=>{
                                 className: "ph ph-scales"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductCompare.jsx",
-                                lineNumber: 306,
+                                lineNumber: 307,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 305,
+                            lineNumber: 306,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
@@ -1497,7 +1501,7 @@ const ProductCompare = (param)=>{
                             children: "No products selected"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 308,
+                            lineNumber: 309,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1505,24 +1509,24 @@ const ProductCompare = (param)=>{
                             children: "Select related products above to start comparing"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ProductCompare.jsx",
-                            lineNumber: 309,
+                            lineNumber: 310,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ProductCompare.jsx",
-                    lineNumber: 304,
+                    lineNumber: 305,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ProductCompare.jsx",
-            lineNumber: 188,
+            lineNumber: 189,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/ProductCompare.jsx",
-        lineNumber: 187,
+        lineNumber: 188,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -1556,9 +1560,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProductCompare$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ProductCompare.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$metaPixel$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/metaPixel.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$dataLayer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/dataLayer.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -1580,6 +1586,7 @@ const ProductDetailsTwo = (param)=>{
     var _this = ("TURBOPACK compile-time value", void 0);
     var _product_images, _product_variants_find, _product_variants, _product_variants_, _product_variants1, _product_variants2, _product_category, _product_category1, _product_variants3, _product_store, _product_store1, _product_related_products;
     _s();
+    const [isHydrated, setIsHydrated] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     // ---------- variant + image state ----------
     const productImages = (product === null || product === void 0 ? void 0 : (_product_images = product.images) === null || _product_images === void 0 ? void 0 : _product_images.length) ? product.images.map((img)=>img.image) : [
         "/assets/images/thumbs/product-details-two-thumb1.png"
@@ -1599,6 +1606,26 @@ const ProductDetailsTwo = (param)=>{
         selectedVariantId,
         selectedVariant
     ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "ProductDetailsTwo.useEffect": ()=>{
+            // Wait for two paint frames so component-scoped styles are available before
+            // replacing the reload skeleton with the interactive product view.
+            let secondFrame;
+            const firstFrame = requestAnimationFrame({
+                "ProductDetailsTwo.useEffect.firstFrame": ()=>{
+                    secondFrame = requestAnimationFrame({
+                        "ProductDetailsTwo.useEffect.firstFrame": ()=>setIsHydrated(true)
+                    }["ProductDetailsTwo.useEffect.firstFrame"]);
+                }
+            }["ProductDetailsTwo.useEffect.firstFrame"]);
+            return ({
+                "ProductDetailsTwo.useEffect": ()=>{
+                    cancelAnimationFrame(firstFrame);
+                    if (secondFrame) cancelAnimationFrame(secondFrame);
+                }
+            })["ProductDetailsTwo.useEffect"];
+        }
+    }["ProductDetailsTwo.useEffect"], []);
     // Inject Bengali + display fonts once
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
         "ProductDetailsTwo.useEffect": ()=>{
@@ -1775,12 +1802,12 @@ const ProductDetailsTwo = (param)=>{
                     className: "ph-fill ph-star"
                 }, void 0, false, {
                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                    lineNumber: 202,
+                    lineNumber: 218,
                     columnNumber: 11
                 }, _this)
             }, i, false, {
                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                lineNumber: 194,
+                lineNumber: 210,
                 columnNumber: 9
             }, _this));
     };
@@ -1904,8 +1931,77 @@ const ProductDetailsTwo = (param)=>{
     const categoryName = (product === null || product === void 0 ? void 0 : (_product_category = product.category) === null || _product_category === void 0 ? void 0 : _product_category.name) || (product === null || product === void 0 ? void 0 : product.category_name) || "Product";
     const waUrl = "https://wa.me/".concat(WA_NUMBER, "?text=").concat(encodeURIComponent("Hello, I'd like to know more about \"".concat((product === null || product === void 0 ? void 0 : product.name) || "", '".')));
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "jsx-9e5c530e7b964156" + " " + "pdv2",
+        "aria-busy": !isHydrated,
+        className: "jsx-9e5c530e7b964156" + " " + "pdv2 ".concat(isHydrated ? "" : "pdv2--loading"),
         children: [
+            !isHydrated && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": "true",
+                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__image shimmer"
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                        lineNumber: 366,
+                        columnNumber: 11
+                    }, ("TURBOPACK compile-time value", void 0)),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                        className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__info",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__line pdv2-skeleton__line--eyebrow shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 368,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__line pdv2-skeleton__line--title shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 369,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__line pdv2-skeleton__line--title-short shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 370,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__line pdv2-skeleton__line--body shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 371,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__line pdv2-skeleton__line--price shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 372,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0)),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                className: "jsx-9e5c530e7b964156" + " " + "pdv2-skeleton__button shimmer"
+                            }, void 0, false, {
+                                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                                lineNumber: 373,
+                                columnNumber: 13
+                            }, ("TURBOPACK compile-time value", void 0))
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                        lineNumber: 367,
+                        columnNumber: 11
+                    }, ("TURBOPACK compile-time value", void 0))
+                ]
+            }, void 0, true, {
+                fileName: "[project]/src/components/ProductDetailsTwo.jsx",
+                lineNumber: 365,
+                columnNumber: 9
+            }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "jsx-9e5c530e7b964156" + " " + "pdv2-wrap",
                 children: [
@@ -1917,7 +2013,7 @@ const ProductDetailsTwo = (param)=>{
                                 children: "Home"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 351,
+                                lineNumber: 380,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             " ›",
@@ -1927,14 +2023,14 @@ const ProductDetailsTwo = (param)=>{
                                 children: categoryName
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 353,
+                                lineNumber: 382,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 className: "jsx-9e5c530e7b964156",
                                 children: categoryName
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 357,
+                                lineNumber: 386,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             " ",
@@ -1944,13 +2040,13 @@ const ProductDetailsTwo = (param)=>{
                                 children: product === null || product === void 0 ? void 0 : product.name
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 359,
+                                lineNumber: 388,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 350,
+                        lineNumber: 379,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1971,7 +2067,7 @@ const ProductDetailsTwo = (param)=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 368,
+                                                lineNumber: 397,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1979,7 +2075,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "Cash on Delivery ✓"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 370,
+                                                lineNumber: 399,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -1988,13 +2084,13 @@ const ProductDetailsTwo = (param)=>{
                                                 className: "jsx-9e5c530e7b964156"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 371,
+                                                lineNumber: 400,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 366,
+                                        lineNumber: 395,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     productImages.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2010,23 +2106,23 @@ const ProductDetailsTwo = (param)=>{
                                                     className: "jsx-9e5c530e7b964156"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                    lineNumber: 384,
+                                                    lineNumber: 413,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, index, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 377,
+                                                lineNumber: 406,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 375,
+                                        lineNumber: 404,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 365,
+                                lineNumber: 394,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2039,14 +2135,14 @@ const ProductDetailsTwo = (param)=>{
                                                 className: "jsx-9e5c530e7b964156" + " " + "ph-fill ph-fire"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 394,
+                                                lineNumber: 423,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             "Best Selling Product"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 393,
+                                        lineNumber: 422,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -2054,7 +2150,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: product === null || product === void 0 ? void 0 : product.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 398,
+                                        lineNumber: 427,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2065,7 +2161,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: renderStars((product === null || product === void 0 ? void 0 : product.rating) || 0)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 401,
+                                                lineNumber: 430,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2078,7 +2174,7 @@ const ProductDetailsTwo = (param)=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 404,
+                                                lineNumber: 433,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             soldCount ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2090,13 +2186,13 @@ const ProductDetailsTwo = (param)=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 409,
+                                                lineNumber: 438,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)) : null
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 400,
+                                        lineNumber: 429,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     (product === null || product === void 0 ? void 0 : product.short_description) ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2104,7 +2200,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: product.short_description
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 414,
+                                        lineNumber: 443,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2114,11 +2210,11 @@ const ProductDetailsTwo = (param)=>{
                                                 className: "jsx-9e5c530e7b964156" + " " + "pdv2-price-now",
                                                 children: [
                                                     "৳",
-                                                    finalPrice
+                                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(finalPrice)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 419,
+                                                lineNumber: 448,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             hasDiscount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -2127,22 +2223,22 @@ const ProductDetailsTwo = (param)=>{
                                                         className: "jsx-9e5c530e7b964156" + " " + "pdv2-price-old",
                                                         children: [
                                                             "৳",
-                                                            regularPrice
+                                                            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(regularPrice)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 422,
+                                                        lineNumber: 451,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "jsx-9e5c530e7b964156" + " " + "pdv2-price-save",
                                                         children: [
                                                             "Save ৳",
-                                                            saveAmount
+                                                            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(saveAmount)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 423,
+                                                        lineNumber: 452,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
@@ -2150,7 +2246,7 @@ const ProductDetailsTwo = (param)=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 418,
+                                        lineNumber: 447,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     (product === null || product === void 0 ? void 0 : (_product_variants3 = product.variants) === null || _product_variants3 === void 0 ? void 0 : _product_variants3.length) > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -2160,7 +2256,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "📦 Choose Variant"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 433,
+                                                lineNumber: 462,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2182,18 +2278,18 @@ const ProductDetailsTwo = (param)=>{
                                                                 children: variant.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 452,
+                                                                lineNumber: 481,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "jsx-9e5c530e7b964156" + " " + "vp",
                                                                 children: [
                                                                     "৳",
-                                                                    (_variant_final_price = variant.final_price) !== null && _variant_final_price !== void 0 ? _variant_final_price : variant.price
+                                                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])((_variant_final_price = variant.final_price) !== null && _variant_final_price !== void 0 ? _variant_final_price : variant.price)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 453,
+                                                                lineNumber: 482,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             Object.keys(vAttrs).length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2204,7 +2300,7 @@ const ProductDetailsTwo = (param)=>{
                                                                 }).join(" • ")
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 457,
+                                                                lineNumber: 486,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             variant.available_stock === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2212,19 +2308,19 @@ const ProductDetailsTwo = (param)=>{
                                                                 children: "Out of Stock"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 464,
+                                                                lineNumber: 493,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, variant.id, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 446,
+                                                        lineNumber: 475,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 436,
+                                                lineNumber: 465,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
@@ -2244,7 +2340,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "−"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 476,
+                                                        lineNumber: 505,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2259,7 +2355,7 @@ const ProductDetailsTwo = (param)=>{
                                                         className: "jsx-9e5c530e7b964156"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 484,
+                                                        lineNumber: 513,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2271,13 +2367,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "+"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 494,
+                                                        lineNumber: 523,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 475,
+                                                lineNumber: 504,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             stockLeft > 0 ? lowStock ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2292,14 +2388,14 @@ const ProductDetailsTwo = (param)=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 506,
+                                                        lineNumber: 535,
                                                         columnNumber: 28
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " left — order now!"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 505,
+                                                lineNumber: 534,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "jsx-9e5c530e7b964156" + " " + "pdv2-stockleft",
@@ -2313,26 +2409,26 @@ const ProductDetailsTwo = (param)=>{
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 510,
+                                                        lineNumber: 539,
                                                         columnNumber: 33
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 509,
+                                                lineNumber: 538,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: "jsx-9e5c530e7b964156" + " " + "pdv2-stockleft pdv2-stockleft-out",
                                                 children: "Out of Stock"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 514,
+                                                lineNumber: 543,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 474,
+                                        lineNumber: 503,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2343,7 +2439,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "💵"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 522,
+                                                lineNumber: 551,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2354,7 +2450,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Cash on Delivery — Pay when you receive"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 524,
+                                                        lineNumber: 553,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2362,19 +2458,19 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Delivery Charge: Inside Dhaka ৳60 • Outside Dhaka ৳120 • Arrives in 2–5 days"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 527,
+                                                        lineNumber: 556,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 523,
+                                                lineNumber: 552,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 521,
+                                        lineNumber: 550,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2392,7 +2488,7 @@ const ProductDetailsTwo = (param)=>{
                                                             className: "jsx-9e5c530e7b964156" + " " + "spinner-border spinner-border-sm"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 548,
+                                                            lineNumber: 577,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Processing..."
@@ -2402,7 +2498,7 @@ const ProductDetailsTwo = (param)=>{
                                                 }, void 0, false)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 535,
+                                                lineNumber: 564,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2417,7 +2513,7 @@ const ProductDetailsTwo = (param)=>{
                                                             className: "jsx-9e5c530e7b964156" + " " + "spinner-border spinner-border-sm"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 571,
+                                                            lineNumber: 600,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Adding..."
@@ -2427,13 +2523,13 @@ const ProductDetailsTwo = (param)=>{
                                                 }, void 0, false)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 558,
+                                                lineNumber: 587,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 534,
+                                        lineNumber: 563,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -2447,7 +2543,7 @@ const ProductDetailsTwo = (param)=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 583,
+                                        lineNumber: 612,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2461,7 +2557,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "🚚"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 595,
+                                                        lineNumber: 624,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2469,7 +2565,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Fast Delivery"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 596,
+                                                        lineNumber: 625,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2477,13 +2573,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "2–5 Days"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 597,
+                                                        lineNumber: 626,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 594,
+                                                lineNumber: 623,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2494,7 +2590,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "🔁"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 600,
+                                                        lineNumber: 629,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2502,7 +2598,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "7-Day Returns"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 601,
+                                                        lineNumber: 630,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2510,13 +2606,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Easy Terms"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 602,
+                                                        lineNumber: 631,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 599,
+                                                lineNumber: 628,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2527,7 +2623,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "✅"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 605,
+                                                        lineNumber: 634,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2535,7 +2631,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "100% Original"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 606,
+                                                        lineNumber: 635,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2543,13 +2639,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Guaranteed"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 607,
+                                                        lineNumber: 636,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 604,
+                                                lineNumber: 633,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2560,7 +2656,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "🔒"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 610,
+                                                        lineNumber: 639,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2568,7 +2664,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Secure Payment"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 611,
+                                                        lineNumber: 640,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2576,19 +2672,19 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "bKash/Nagad/COD"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 612,
+                                                        lineNumber: 641,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 609,
+                                                lineNumber: 638,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 593,
+                                        lineNumber: 622,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     (product === null || product === void 0 ? void 0 : (_product_store = product.store) === null || _product_store === void 0 ? void 0 : _product_store.name) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -2603,18 +2699,18 @@ const ProductDetailsTwo = (param)=>{
                                                     className: "jsx-9e5c530e7b964156"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                    lineNumber: 628,
+                                                    lineNumber: 657,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
                                                     className: "jsx-9e5c530e7b964156" + " " + "ph-fill ph-storefront"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                    lineNumber: 633,
+                                                    lineNumber: 662,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 626,
+                                                lineNumber: 655,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2625,7 +2721,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "Sold by"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 637,
+                                                        lineNumber: 666,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2633,13 +2729,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: product.store.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 638,
+                                                        lineNumber: 667,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 636,
+                                                lineNumber: 665,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2650,31 +2746,31 @@ const ProductDetailsTwo = (param)=>{
                                                         className: "jsx-9e5c530e7b964156" + " " + "ph ph-arrow-right"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 641,
+                                                        lineNumber: 670,
                                                         columnNumber: 31
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 640,
+                                                lineNumber: 669,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 618,
+                                        lineNumber: 647,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 392,
+                                lineNumber: 421,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 363,
+                        lineNumber: 392,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2695,7 +2791,7 @@ const ProductDetailsTwo = (param)=>{
                                                 className: "jsx-9e5c530e7b964156" + " " + "ph ph-info"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 658,
+                                                lineNumber: 687,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2703,13 +2799,13 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "DESCRIPTION"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 659,
+                                                lineNumber: 688,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 651,
+                                        lineNumber: 680,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2723,7 +2819,7 @@ const ProductDetailsTwo = (param)=>{
                                                 className: "jsx-9e5c530e7b964156" + " " + "ph-fill ph-star"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 668,
+                                                lineNumber: 697,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2734,19 +2830,19 @@ const ProductDetailsTwo = (param)=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 669,
+                                                lineNumber: 698,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 661,
+                                        lineNumber: 690,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 650,
+                                lineNumber: 679,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             activeTab === "description" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2759,14 +2855,14 @@ const ProductDetailsTwo = (param)=>{
                                         className: "jsx-9e5c530e7b964156" + " " + "pdv2-desc-body"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 676,
+                                        lineNumber: 705,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "jsx-9e5c530e7b964156",
                                         children: product === null || product === void 0 ? void 0 : product.short_description
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 681,
+                                        lineNumber: 710,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     Object.keys(attributes).length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -2776,7 +2872,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "✨ Key Features"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 686,
+                                                lineNumber: 715,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -2794,7 +2890,7 @@ const ProductDetailsTwo = (param)=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 690,
+                                                                lineNumber: 719,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             " ",
@@ -2802,13 +2898,13 @@ const ProductDetailsTwo = (param)=>{
                                                         ]
                                                     }, k, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 689,
+                                                        lineNumber: 718,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 687,
+                                                lineNumber: 716,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
@@ -2816,7 +2912,7 @@ const ProductDetailsTwo = (param)=>{
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 674,
+                                lineNumber: 703,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             activeTab === "reviews" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2833,7 +2929,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: reviewStats.total > 0 ? reviewStats.average : (product === null || product === void 0 ? void 0 : product.rating) ? Number(product.rating).toFixed(1) : "0.0"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 703,
+                                                        lineNumber: 732,
                                                         columnNumber: 15
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2841,7 +2937,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: renderStars(reviewStats.total > 0 ? reviewStats.average : (product === null || product === void 0 ? void 0 : product.rating) || 0, 18)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 710,
+                                                        lineNumber: 739,
                                                         columnNumber: 15
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2849,13 +2945,13 @@ const ProductDetailsTwo = (param)=>{
                                                         children: reviewStats.total > 0 ? "".concat(reviewStats.total, " reviews") : "No reviews yet"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 718,
+                                                        lineNumber: 747,
                                                         columnNumber: 15
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 702,
+                                                lineNumber: 731,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2880,7 +2976,7 @@ const ProductDetailsTwo = (param)=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 734,
+                                                                lineNumber: 763,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2892,12 +2988,12 @@ const ProductDetailsTwo = (param)=>{
                                                                     className: "jsx-9e5c530e7b964156" + " " + "barfill"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                    lineNumber: 736,
+                                                                    lineNumber: 765,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 735,
+                                                                lineNumber: 764,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2908,25 +3004,25 @@ const ProductDetailsTwo = (param)=>{
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 738,
+                                                                lineNumber: 767,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, star, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 733,
+                                                        lineNumber: 762,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 725,
+                                                lineNumber: 754,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 701,
+                                        lineNumber: 730,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     reviewsLoading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2940,12 +3036,12 @@ const ProductDetailsTwo = (param)=>{
                                             className: "jsx-9e5c530e7b964156" + " " + "spinner-border"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                            lineNumber: 747,
+                                            lineNumber: 776,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 746,
+                                        lineNumber: 775,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)) : reviews.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         style: {
@@ -2956,7 +3052,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: "No reviews yet — be the first to review this product!"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 750,
+                                        lineNumber: 779,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)) : reviews.slice(0, 6).map((review)=>{
                                         var _review_customer, _review_customer1;
@@ -2973,12 +3069,12 @@ const ProductDetailsTwo = (param)=>{
                                                         className: "jsx-9e5c530e7b964156"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 761,
+                                                        lineNumber: 790,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0)) : initial
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                    lineNumber: 759,
+                                                    lineNumber: 788,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2994,13 +3090,13 @@ const ProductDetailsTwo = (param)=>{
                                                                     children: "✓ Verified Order"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                    lineNumber: 769,
+                                                                    lineNumber: 798,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 767,
+                                                            lineNumber: 796,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3008,7 +3104,7 @@ const ProductDetailsTwo = (param)=>{
                                                             children: renderStars(review.rating, 13)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 771,
+                                                            lineNumber: 800,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3016,7 +3112,7 @@ const ProductDetailsTwo = (param)=>{
                                                             children: review.comment
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 772,
+                                                            lineNumber: 801,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         review.image && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -3025,7 +3121,7 @@ const ProductDetailsTwo = (param)=>{
                                                             className: "jsx-9e5c530e7b964156" + " " + "rimg"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 774,
+                                                            lineNumber: 803,
                                                             columnNumber: 23
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3033,19 +3129,19 @@ const ProductDetailsTwo = (param)=>{
                                                             children: formatDate(review.created_at)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                            lineNumber: 780,
+                                                            lineNumber: 809,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                    lineNumber: 766,
+                                                    lineNumber: 795,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, review.id, true, {
                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                            lineNumber: 758,
+                                            lineNumber: 787,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0));
                                     }),
@@ -3057,7 +3153,7 @@ const ProductDetailsTwo = (param)=>{
                                                 children: "📝 Write a Review"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 789,
+                                                lineNumber: 818,
                                                 columnNumber: 13
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             !user ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3074,7 +3170,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "login"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 793,
+                                                        lineNumber: 822,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     " ",
@@ -3082,7 +3178,7 @@ const ProductDetailsTwo = (param)=>{
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 791,
+                                                lineNumber: 820,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                                 onSubmit: handleSubmitReview,
@@ -3099,7 +3195,7 @@ const ProductDetailsTwo = (param)=>{
                                                                 children: "Your Rating:"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 801,
+                                                                lineNumber: 830,
                                                                 columnNumber: 19
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3129,23 +3225,23 @@ const ProductDetailsTwo = (param)=>{
                                                                             className: "jsx-9e5c530e7b964156" + " " + "ph-fill ph-star"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                            lineNumber: 820,
+                                                                            lineNumber: 849,
                                                                             columnNumber: 25
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, star, false, {
                                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                        lineNumber: 804,
+                                                                        lineNumber: 833,
                                                                         columnNumber: 23
                                                                     }, ("TURBOPACK compile-time value", void 0)))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                                lineNumber: 802,
+                                                                lineNumber: 831,
                                                                 columnNumber: 19
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 800,
+                                                        lineNumber: 829,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3160,7 +3256,7 @@ const ProductDetailsTwo = (param)=>{
                                                         className: "jsx-9e5c530e7b964156" + " " + "pdv2-textarea"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 825,
+                                                        lineNumber: 854,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3173,7 +3269,7 @@ const ProductDetailsTwo = (param)=>{
                                                         children: "You can only review products you have purchased and received."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 838,
+                                                        lineNumber: 867,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3187,31 +3283,31 @@ const ProductDetailsTwo = (param)=>{
                                                         children: submittingReview ? "Submitting..." : "Submit Review"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                        lineNumber: 841,
+                                                        lineNumber: 870,
                                                         columnNumber: 17
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                                lineNumber: 799,
+                                                lineNumber: 828,
                                                 columnNumber: 15
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 788,
+                                        lineNumber: 817,
                                         columnNumber: 11
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 700,
+                                lineNumber: 729,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 649,
+                        lineNumber: 678,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3222,7 +3318,7 @@ const ProductDetailsTwo = (param)=>{
                                 children: "❓ Frequently Asked Questions"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 858,
+                                lineNumber: 887,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -3234,7 +3330,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: "Is Cash on Delivery (COD) available?"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 860,
+                                        lineNumber: 889,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3242,13 +3338,13 @@ const ProductDetailsTwo = (param)=>{
                                         children: "Yes! Cash on Delivery is available across all of Bangladesh. Inspect the product on arrival, then pay."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 861,
+                                        lineNumber: 890,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 859,
+                                lineNumber: 888,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -3259,7 +3355,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: "What is the delivery charge and how long will it take?"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 866,
+                                        lineNumber: 895,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3267,13 +3363,13 @@ const ProductDetailsTwo = (param)=>{
                                         children: "Inside Dhaka ৳60, outside Dhaka ৳120. Orders usually arrive within 2–5 working days."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 867,
+                                        lineNumber: 896,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 865,
+                                lineNumber: 894,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -3284,7 +3380,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: "Can I return the product if I don't like it?"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 872,
+                                        lineNumber: 901,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3292,13 +3388,13 @@ const ProductDetailsTwo = (param)=>{
                                         children: "Yes, we offer a 7-day return policy. If the product is in original condition, it can be returned or exchanged."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 873,
+                                        lineNumber: 902,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 871,
+                                lineNumber: 900,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("details", {
@@ -3309,7 +3405,7 @@ const ProductDetailsTwo = (param)=>{
                                         children: "How do I place an order?"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 878,
+                                        lineNumber: 907,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3321,19 +3417,19 @@ const ProductDetailsTwo = (param)=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 879,
+                                        lineNumber: 908,
                                         columnNumber: 13
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 877,
+                                lineNumber: 906,
                                 columnNumber: 11
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 857,
+                        lineNumber: 886,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     (product === null || product === void 0 ? void 0 : (_product_related_products = product.related_products) === null || _product_related_products === void 0 ? void 0 : _product_related_products.length) > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3344,7 +3440,7 @@ const ProductDetailsTwo = (param)=>{
                                 children: "🔗 Related Products"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 893,
+                                lineNumber: 922,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3355,29 +3451,29 @@ const ProductDetailsTwo = (param)=>{
                                             product: relatedProduct
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                            lineNumber: 900,
+                                            lineNumber: 929,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, relatedProduct.id, false, {
                                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                        lineNumber: 896,
+                                        lineNumber: 925,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                                lineNumber: 894,
+                                lineNumber: 923,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 892,
+                        lineNumber: 921,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                lineNumber: 348,
+                lineNumber: 377,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3387,11 +3483,11 @@ const ProductDetailsTwo = (param)=>{
                         className: "jsx-9e5c530e7b964156" + " " + "mp",
                         children: [
                             "৳",
-                            finalPrice
+                            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(finalPrice)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 910,
+                        lineNumber: 939,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3402,13 +3498,13 @@ const ProductDetailsTwo = (param)=>{
                         children: "⚡ Order Now"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                        lineNumber: 911,
+                        lineNumber: 940,
                         columnNumber: 9
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-                lineNumber: 909,
+                lineNumber: 938,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3418,11 +3514,11 @@ const ProductDetailsTwo = (param)=>{
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ProductDetailsTwo.jsx",
-        lineNumber: 347,
+        lineNumber: 363,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
-_s(ProductDetailsTwo, "r9EAPIjkWtvVaxAviNn/3pmnXHo=", false, function() {
+_s(ProductDetailsTwo, "VZQS3slasDZ0wgAo/fPOa3bGQeo=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRouter"],
         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$CartContext$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useCart"],

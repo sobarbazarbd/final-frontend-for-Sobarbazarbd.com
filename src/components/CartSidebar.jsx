@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { useTranslation } from "react-i18next";
 import "@/context/i18nConfig";
+import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
 const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
@@ -105,7 +106,7 @@ const CartSidebar = () => {
           {/* {totalDiscount > 0 && (
             <div className="cart-sidebar__notice">
               <i className="ph ph-truck" />
-              <span>You have reduced delivery charge by saving ৳{totalDiscount.toFixed(0)}!</span>
+              <span>You have reduced delivery charge by saving ৳{formatMoney(totalDiscount)}!</span>
             </div>
           )} */}
           {/* {totalDiscount === 0 && cartItems.length > 0 && (
@@ -205,11 +206,11 @@ const CartSidebar = () => {
                     </div>
                     <div className="cart-sidebar__item-price">
                       <span className="cart-sidebar__price-current">
-                        ৳{item.discounted_price?.toFixed(0) || 0}
+                        ৳{formatMoney(item.discounted_price)}
                       </span>
                       {item.total_price !== item.discounted_price && (
                         <span className="cart-sidebar__price-original">
-                          ৳{item.total_price?.toFixed(0) || 0}
+                          ৳{formatMoney(item.total_price)}
                         </span>
                       )}
                     </div>
@@ -277,7 +278,7 @@ const CartSidebar = () => {
                       </div>
                       <div className="cart-sidebar__item-price">
                         <span className="cart-sidebar__price-current">
-                          ৳{parseFloat(item.subtotal || 0).toFixed(0)}
+                          ৳{formatMoney(item.subtotal)}
                         </span>
                       </div>
                     </div>
@@ -333,28 +334,28 @@ const CartSidebar = () => {
               {subtotal > 0 && (
                 <div className="cart-sidebar__summary-row">
                   <span>{t("cart.products")}</span>
-                  <span>৳{subtotal.toFixed(0)}</span>
+                  <span>৳{formatMoney(subtotal)}</span>
                 </div>
               )}
               {exclusiveSubtotal > 0 && (
                 <div className="cart-sidebar__summary-row">
                   <span>{t("cart.exclusive")}</span>
-                  <span>৳{exclusiveSubtotal.toFixed(0)}</span>
+                  <span>৳{formatMoney(exclusiveSubtotal)}</span>
                 </div>
               )}
               {totalDiscount > 0 && (
                 <div className="cart-sidebar__summary-row cart-sidebar__summary-row--discount">
                   <span>{t("cart.discount")}</span>
-                  <span>-৳{totalDiscount.toFixed(0)}</span>
+                  <span>-৳{formatMoney(totalDiscount)}</span>
                 </div>
               )}
               <div className="cart-sidebar__summary-row">
                 <span>{t("cart.delivery")}</span>
-                <span>৳{shipping}</span>
+                <span>৳{formatMoney(shipping)}</span>
               </div>
               <div className="cart-sidebar__summary-row cart-sidebar__summary-row--total">
                 <span>{t("cart.total")}</span>
-                <span>৳{total.toFixed(0)}</span>
+                <span>৳{formatMoney(total)}</span>
               </div>
             </div>
 
@@ -364,7 +365,7 @@ const CartSidebar = () => {
               className="cart-sidebar__checkout"
               onClick={closeSidebar}
             >
-              {t("cart.checkout")} &mdash; ৳{total.toFixed(0)}
+              {t("cart.checkout")} &mdash; ৳{formatMoney(total)}
             </Link>
             <Link
               href="/cart"

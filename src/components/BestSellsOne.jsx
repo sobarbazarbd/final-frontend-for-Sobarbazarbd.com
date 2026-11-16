@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import { getProductUrl } from "@/lib/product-url";
+import { formatMoney } from "@/lib/money";
 
 // Helper for countdown
 function getCountdownTo(startDate, endDate) {
@@ -208,10 +209,10 @@ const BestSellsOne = ({ section, data = [] }) => {
                         <div className='product-card__content'>
                           <div className='product-card__price mb-16'>
                             <span className='text-gray-400 text-md fw-semibold text-decoration-line-through'>
-                              ৳{originalPrice}
+                              ৳{formatMoney(originalPrice)}
                             </span>
                             <span className='text-heading text-md fw-semibold '>
-                              ৳{price}{" "}
+                              ৳{formatMoney(price)}{" "}
                               <span className='text-gray-500 fw-normal'>/Qty</span>{" "}
                             </span>
                           </div>

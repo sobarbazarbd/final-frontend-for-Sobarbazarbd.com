@@ -3,18 +3,19 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
 const BASE_URL = "http://localhost:8000";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
-async function getExclusiveProduct(id) {
+const getExclusiveProduct = cache(async (id) => {
   const res = await fetch(`${BASE_URL}/api/v1.0/customers/exclusive/${id}/`, {
     cache: "no-store",
   });
   if (!res.ok) return null;
   const json = await res.json();
   return json?.data ?? json ?? null;
-}
+});
 
 function plainText(value = "") {
   return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();

@@ -822,7 +822,7 @@ const metadata = {
         url: "/"
     }
 };
-const revalidate = 30;
+const revalidate = 120;
 // Fetch data on the server side
 // Cache only data used here; the upstream response exceeds the 2 MB fetch-cache limit.
 const getHomePageData = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["unstable_cache"])(async ()=>{
@@ -839,13 +839,13 @@ const getHomePageData = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node
 }, [
     "homepage-essential-data-v4-side-banner"
 ], {
-    revalidate: 30
+    revalidate: 120
 });
 const getRakamariProducts = async ()=>{
     try {
         const res = await fetch("http://localhost:8000/api/v1.0/customers/exclusive/?page=1&page_size=20", {
             next: {
-                revalidate: 30
+                revalidate: 120
             },
             signal: AbortSignal.timeout(8000)
         });
@@ -878,7 +878,7 @@ const getPublicStores = async ()=>{
     try {
         const res = await fetch("http://localhost:8000/api/v1.0/stores/public/", {
             next: {
-                revalidate: 30
+                revalidate: 120
             },
             signal: AbortSignal.timeout(8000)
         });
@@ -902,7 +902,7 @@ const getStoreProductShowcaseImages = async (storeId, limit = 5)=>{
     try {
         const res = await fetch(`http://localhost:8000/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`, {
             next: {
-                revalidate: 30
+                revalidate: 120
             },
             signal: AbortSignal.timeout(8000)
         });
@@ -1040,7 +1040,7 @@ const getDailyBestSells = async ()=>{
         try {
             const response = await fetch(`http://localhost:8000/api/v1.0/customers/products/${id}/`, {
                 next: {
-                    revalidate: 30
+                    revalidate: 120
                 },
                 signal: AbortSignal.timeout(8000)
             });
@@ -1121,14 +1121,14 @@ const Page = async ()=>{
                 color: "#299E60"
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 371,
+                lineNumber: 372,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ColorInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 color: false
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 372,
+                lineNumber: 373,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -1136,7 +1136,7 @@ const Page = async ()=>{
                 children: "SobarbazarBD - Online Shopping Marketplace in Bangladesh"
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 373,
+                lineNumber: 374,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$HeroSection2$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1145,7 +1145,7 @@ const Page = async ()=>{
                 sideSection: bannerMap?.HeroSideAd
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 376,
+                lineNumber: 377,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$FeatureOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1153,35 +1153,35 @@ const Page = async ()=>{
                 exclusiveCategories: exclusiveCategories
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 378,
+                lineNumber: 379,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$TopVendorsOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 data: topVendorStores
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 379,
+                lineNumber: 380,
                 columnNumber: 8
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SobarbazarFlashSale$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 products: flashSaleShowcaseProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 380,
+                lineNumber: 381,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$FlashSalesOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 section: bannerMap?.FlashSales
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 382,
+                lineNumber: 383,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$LimitedTimeDeals$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 section: bannerMap?.LimitedTimeDeals
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 383,
+                lineNumber: 384,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$RecommendedOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1191,7 +1191,7 @@ const Page = async ()=>{
                 exclusiveProducts: mappedExclusiveForHome
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 384,
+                lineNumber: 385,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$HotDealsOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1199,7 +1199,7 @@ const Page = async ()=>{
                 data: hotDealsHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 385,
+                lineNumber: 386,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PopularProductsOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1207,14 +1207,14 @@ const Page = async ()=>{
                 section: bannerMap?.PopularProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 386,
+                lineNumber: 387,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Trending$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 data: trendingHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 387,
+                lineNumber: 388,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DealsOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1222,21 +1222,21 @@ const Page = async ()=>{
                 data: dealsHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 388,
+                lineNumber: 389,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PromotionalThree$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 section: bannerMap?.PromotionalTwo
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 389,
+                lineNumber: 390,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$OfferOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 section: bannerMap?.Offer
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 390,
+                lineNumber: 391,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BestSellsOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -1244,28 +1244,28 @@ const Page = async ()=>{
                 data: bestSellsHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 393,
+                lineNumber: 394,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$OrganicOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 data: organicHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 394,
+                lineNumber: 395,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BrandOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 data: homeData?.data?.brands || []
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 396,
+                lineNumber: 397,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$NewArrivalOne$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 data: newArrivalHomeProducts
             }, void 0, false, {
                 fileName: "[project]/src/app/page.jsx",
-                lineNumber: 397,
+                lineNumber: 398,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]

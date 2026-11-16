@@ -5,6 +5,7 @@ import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import { trackAddToCart, trackViewContent } from "@/lib/metaPixel";
 import { pushAddToCart, pushViewItem } from "@/lib/dataLayer";
+import { formatMoney } from "@/lib/money";
 
 /* ── helpers ─────────────────────────────────────────── */
 
@@ -247,12 +248,12 @@ const ExclusiveProductDetail = ({ product }) => {
                   {/* Price */}
                   <div className="mt-32 flex-align flex-wrap gap-16">
                     <div className="flex-align gap-8">
-                      <h4 className="mb-0 text-main-600">৳{Number(currentPrice).toLocaleString()}</h4>
+                      <h4 className="mb-0 text-main-600">৳{formatMoney(currentPrice)}</h4>
                       {product.selling_price && product.regular_price &&
                         Number(product.selling_price) < Number(product.regular_price) &&
                         !selectedVariant && (
                           <span className="text-md text-gray-500 text-decoration-line-through">
-                            ৳{Number(product.regular_price).toLocaleString()}
+                            ৳{formatMoney(product.regular_price)}
                           </span>
                         )}
                     </div>
@@ -288,7 +289,7 @@ const ExclusiveProductDetail = ({ product }) => {
                           )}
                           {(product.inside_dhaka != null || product.outside_dhaka != null) && (
                             <span className="text-sm text-gray-600 ms-8">
-                              (Inside: ৳{Number(product.inside_dhaka || 0)}, Outside: ৳{Number(product.outside_dhaka || 0)})
+                              (Inside: ৳{formatMoney(product.inside_dhaka)}, Outside: ৳{formatMoney(product.outside_dhaka)})
                             </span>
                           )}
                         </div>
@@ -328,7 +329,7 @@ const ExclusiveProductDetail = ({ product }) => {
                               {label}
                               {variant.price && (
                                 <span className="ms-4 text-xs opacity-85">
-                                  ৳{Number(variant.price).toLocaleString()}
+                                  ৳{formatMoney(variant.price)}
                                 </span>
                               )}
                             </button>

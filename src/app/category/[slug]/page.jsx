@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 const BASE_URL = "http://localhost:8000";
 
 // Keep category pages fast without making the catalogue stale for long.
-export const revalidate = 60;
+export const revalidate = 120;
 
 const getFirstParam = (value) => (Array.isArray(value) ? value[0] : value);
 
@@ -16,7 +16,7 @@ async function getCategories() {
   try {
     const res = await fetch(
       `${BASE_URL}/api/v1.0/stores/categories/?pagination=0`,
-      { cache: "no-store" }
+      { next: { revalidate: 3600 } }
     );
     if (!res.ok) return [];
     const json = await res.json();
@@ -54,7 +54,7 @@ async function getProducts({
     if (filters.brand) params.set('supplier_product__brand_or_company', filters.brand);
 
     const url = `${BASE_URL}/api/v1.0/customers/products/?${params.toString()}`;
-    const res = await fetch(url, { next: { revalidate: 60 } });
+    const res = await fetch(url, { next: { revalidate: 120 } });
     if (!res.ok) return null;
     const json = await res.json();
     return json?.data ?? null;
