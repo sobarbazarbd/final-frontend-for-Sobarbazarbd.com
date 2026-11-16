@@ -212,7 +212,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$metaPixel$2e$j
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$dataLayer$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/dataLayer.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/product-url.js [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/api-origin.js [app-ssr] (ecmascript)");
 "use client";
+;
 ;
 ;
 ;
@@ -259,7 +261,8 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
     __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].useEffect(()=>{
         const fetchFilterOptions = async ()=>{
             try {
-                const res = await fetch(`http://localhost:8000/api/v1.0/customers/products/filter_options/`);
+                const apiBaseUrl = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["API_ORIGIN"];
+                const res = await fetch(`${apiBaseUrl}/api/v1.0/customers/products/filter_options/`);
                 if (res.ok) {
                     const data = await res.json();
                     setFilterOptions(data);
@@ -471,13 +474,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                         children: "View Cart"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ShopSection.jsx",
-                        lineNumber: 293,
+                        lineNumber: 295,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ShopSection.jsx",
-                lineNumber: 291,
+                lineNumber: 293,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)), {
                 duration: 4000
@@ -546,7 +549,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                     children: cat.name
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 366,
+                                    lineNumber: 368,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 hasSubcategories && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -563,18 +566,18 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: `ph ${isExpanded ? 'ph-caret-up' : 'ph-caret-down'} text-gray-600`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 384,
+                                        lineNumber: 386,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 376,
+                                    lineNumber: 378,
                                     columnNumber: 19
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 365,
+                            lineNumber: 367,
                             columnNumber: 15
                         }, ("TURBOPACK compile-time value", void 0)),
                         hasSubcategories && isExpanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -590,29 +593,29 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         children: subcat.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 393,
+                                        lineNumber: 395,
                                         columnNumber: 23
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, subcat.id, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 392,
+                                    lineNumber: 394,
                                     columnNumber: 21
                                 }, ("TURBOPACK compile-time value", void 0)))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 390,
+                            lineNumber: 392,
                             columnNumber: 17
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, cat.id, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 364,
+                    lineNumber: 366,
                     columnNumber: 13
                 }, ("TURBOPACK compile-time value", void 0));
             })
         }, void 0, false, {
             fileName: "[project]/src/components/ShopSection.jsx",
-            lineNumber: 358,
+            lineNumber: 360,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     };
@@ -635,7 +638,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                 onChange: ()=>handleBrandChange(brand.id)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 425,
+                                lineNumber: 427,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -653,30 +656,30 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 435,
+                                        lineNumber: 437,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     brand.name
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 433,
+                                lineNumber: 435,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ShopSection.jsx",
-                        lineNumber: 424,
+                        lineNumber: 426,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 }, brand.id, false, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 423,
+                    lineNumber: 425,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0)))
         }, void 0, false, {
             fileName: "[project]/src/components/ShopSection.jsx",
-            lineNumber: 421,
+            lineNumber: 423,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     };
@@ -724,7 +727,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: " "
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 469,
+                            lineNumber: 471,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -738,12 +741,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                 onChange: ()=>handleRatingChange(rating.value)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 476,
+                                lineNumber: 478,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 475,
+                            lineNumber: 477,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -760,12 +763,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 493,
+                                lineNumber: 495,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 485,
+                            lineNumber: 487,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -778,17 +781,17 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: `ph-fill ph-star ${i < rating.value ? 'text-warning-600' : 'text-gray-400'}`
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 501,
+                                        lineNumber: 503,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, i, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 500,
+                                    lineNumber: 502,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 498,
+                            lineNumber: 500,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -796,13 +799,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: rating.count
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 505,
+                            lineNumber: 507,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, rating.value, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 468,
+                    lineNumber: 470,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0)))
         }, void 0, false);
@@ -819,7 +822,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             className: "ph ph-magnifying-glass text-6xl text-gray-300 mb-16"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 519,
+                            lineNumber: 521,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -827,7 +830,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: "No products found"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 520,
+                            lineNumber: 522,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -835,18 +838,18 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: "Try adjusting your search or filter"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 521,
+                            lineNumber: 523,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 518,
+                    lineNumber: 520,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/ShopSection.jsx",
-                lineNumber: 517,
+                lineNumber: 519,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0));
         }
@@ -865,7 +868,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                         children: discountLabel
                     }, void 0, false, {
                         fileName: "[project]/src/components/ShopSection.jsx",
-                        lineNumber: 542,
+                        lineNumber: 544,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0));
                     discountValue = discount.value;
@@ -879,7 +882,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                         children: discountLabel
                     }, void 0, false, {
                         fileName: "[project]/src/components/ShopSection.jsx",
-                        lineNumber: 557,
+                        lineNumber: 559,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0));
                     discountValue = discount;
@@ -917,12 +920,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         }
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 578,
+                                        lineNumber: 580,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 577,
+                                    lineNumber: 579,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 (discountBadge || product.is_new) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -934,19 +937,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "New"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 603,
+                                            lineNumber: 605,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 600,
+                                    lineNumber: 602,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 572,
+                            lineNumber: 574,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -961,12 +964,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         children: product.name
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 615,
+                                        lineNumber: 617,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 614,
+                                    lineNumber: 616,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 product.store && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -983,7 +986,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 628,
+                                            lineNumber: 630,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
                                             className: "ph ph-storefront text-main-600 flex-shrink-0",
@@ -992,7 +995,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             }
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 635,
+                                            lineNumber: 637,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1000,13 +1003,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: product.store.name
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 637,
+                                            lineNumber: 639,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 626,
+                                    lineNumber: 628,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 product.default_variant && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1019,7 +1022,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 children: "Variant:"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 647,
+                                                lineNumber: 649,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             " ",
@@ -1027,12 +1030,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 646,
+                                        lineNumber: 648,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 645,
+                                    lineNumber: 647,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1043,7 +1046,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: product.rating ? product.rating.toFixed(1) : '0.0'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 654,
+                                            lineNumber: 656,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1058,12 +1061,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                     className: `${star <= Math.floor(product.rating || 0) ? 'ph-fill' : 'ph'} ph-star ${star <= Math.floor(product.rating || 0) ? '' : 'text-gray-400'}`
                                                 }, star, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 659,
+                                                    lineNumber: 661,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 657,
+                                            lineNumber: 659,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1075,13 +1078,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 665,
+                                            lineNumber: 667,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 653,
+                                    lineNumber: 655,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1101,12 +1104,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 682,
+                                                lineNumber: 684,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 674,
+                                            lineNumber: 676,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1119,13 +1122,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 687,
+                                            lineNumber: 689,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 673,
+                                    lineNumber: 675,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1139,7 +1142,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 695,
+                                            lineNumber: 697,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1152,19 +1155,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                     children: " /Qty"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 701,
+                                                    lineNumber: 703,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 699,
+                                            lineNumber: 701,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 693,
+                                    lineNumber: 695,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1178,7 +1181,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 className: "spinner-border spinner-border-sm me-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 714,
+                                                lineNumber: 716,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             "Adding..."
@@ -1190,31 +1193,31 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 className: "ph ph-shopping-cart"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 719,
+                                                lineNumber: 721,
                                                 columnNumber: 33
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 706,
+                                    lineNumber: 708,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 612,
+                            lineNumber: 614,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 570,
+                    lineNumber: 572,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             }, product.id, false, {
                 fileName: "[project]/src/components/ShopSection.jsx",
-                lineNumber: 566,
+                lineNumber: 568,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0));
         });
@@ -1240,12 +1243,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                 }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 740,
+                                lineNumber: 742,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 739,
+                            lineNumber: 741,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "mb-16 flex-center",
@@ -1262,17 +1265,17 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                     }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 750,
+                                    lineNumber: 752,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 749,
+                                lineNumber: 751,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 748,
+                            lineNumber: 750,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h5", {
@@ -1280,7 +1283,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: storeData.name
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 754,
+                            lineNumber: 756,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         storeData.city && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1290,20 +1293,20 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                     className: "ph ph-map-pin"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 757,
+                                    lineNumber: 759,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 storeData.city
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 756,
+                            lineNumber: 758,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 737,
+                    lineNumber: 739,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 storeData.description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1319,12 +1322,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                         children: storeData.description
                     }, void 0, false, {
                         fileName: "[project]/src/components/ShopSection.jsx",
-                        lineNumber: 766,
+                        lineNumber: 768,
                         columnNumber: 13
                     }, ("TURBOPACK compile-time value", void 0))
                 }, void 0, false, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 765,
+                    lineNumber: 767,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1339,12 +1342,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph ph-phone"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 782,
+                                        lineNumber: 784,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 781,
+                                    lineNumber: 783,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1354,7 +1357,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Phone"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 785,
+                                            lineNumber: 787,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1363,19 +1366,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: storeData.phone_number
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 786,
+                                            lineNumber: 788,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 784,
+                                    lineNumber: 786,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 780,
+                            lineNumber: 782,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         storeData.contact_email && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1387,12 +1390,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph ph-envelope"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 796,
+                                        lineNumber: 798,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 795,
+                                    lineNumber: 797,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1402,7 +1405,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Email"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 799,
+                                            lineNumber: 801,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1411,19 +1414,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: storeData.contact_email
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 800,
+                                            lineNumber: 802,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 798,
+                                    lineNumber: 800,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 794,
+                            lineNumber: 796,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         storeData.address && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1435,12 +1438,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph ph-map-pin"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 810,
+                                        lineNumber: 812,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 809,
+                                    lineNumber: 811,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1450,7 +1453,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Address"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 813,
+                                            lineNumber: 815,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1458,25 +1461,25 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: storeData.address
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 814,
+                                            lineNumber: 816,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 812,
+                                    lineNumber: 814,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 808,
+                            lineNumber: 810,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 778,
+                    lineNumber: 780,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1487,14 +1490,14 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             className: "ph ph-x me-2"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 825,
+                            lineNumber: 827,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         "Clear Store Filter"
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 821,
+                    lineNumber: 823,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 (storeData.facebook_url || storeData.twitter_url || storeData.website_url) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1505,7 +1508,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                             children: "Follow Store"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 832,
+                            lineNumber: 834,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1520,12 +1523,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph-fill ph-facebook-logo"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 841,
+                                        lineNumber: 843,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 835,
+                                    lineNumber: 837,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 storeData.twitter_url && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1537,12 +1540,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph-fill ph-twitter-logo"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 851,
+                                        lineNumber: 853,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 845,
+                                    lineNumber: 847,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 storeData.website_url && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1554,30 +1557,30 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         className: "ph ph-globe"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 861,
+                                        lineNumber: 863,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 855,
+                                    lineNumber: 857,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 833,
+                            lineNumber: 835,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 831,
+                    lineNumber: 833,
                     columnNumber: 11
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/ShopSection.jsx",
-            lineNumber: 735,
+            lineNumber: 737,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0));
     };
@@ -1589,7 +1592,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                 className: "jsx-2a30c202d76c3348" + " " + `side-overlay ${active && "show"}`
             }, void 0, false, {
                 fileName: "[project]/src/components/ShopSection.jsx",
-                lineNumber: 873,
+                lineNumber: 875,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1610,12 +1613,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             className: "jsx-2a30c202d76c3348" + " " + 'ph ph-x'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 884,
+                                            lineNumber: 886,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 879,
+                                        lineNumber: 881,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     renderStoreInfoCard(),
@@ -1627,14 +1630,14 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 children: "Product Category"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 892,
+                                                lineNumber: 894,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             renderCategories()
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 891,
+                                        lineNumber: 893,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1645,7 +1648,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 children: "Filter by Price"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 900,
+                                                lineNumber: 902,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1672,18 +1675,18 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                 className: "jsx-2a30c202d76c3348" + " " + (restProps && restProps.className != null && restProps.className || ""),
                                                                 __source: {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 917,
+                                                                    lineNumber: 919,
                                                                     columnNumber: 25
                                                                 }
                                                             }, /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: "jsx-2a30c202d76c3348" + " " + "thumb-value",
                                                                 children: [
                                                                     "৳",
-                                                                    state.valueNow
+                                                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(state.valueNow)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 918,
+                                                                lineNumber: 920,
                                                                 columnNumber: 27
                                                             }, void 0));
                                                         },
@@ -1691,7 +1694,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                         minDistance: 100
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 904,
+                                                        lineNumber: 906,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1701,28 +1704,28 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                 className: "jsx-2a30c202d76c3348" + " " + 'text-sm text-gray-600',
                                                                 children: [
                                                                     "৳",
-                                                                    priceRange[0]
+                                                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(priceRange[0])
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 926,
+                                                                lineNumber: 928,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: "jsx-2a30c202d76c3348" + " " + 'text-sm text-gray-600',
                                                                 children: [
                                                                     "৳",
-                                                                    priceRange[1]
+                                                                    (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(priceRange[1])
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 927,
+                                                                lineNumber: 929,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 925,
+                                                        lineNumber: 927,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1732,19 +1735,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                         children: "Apply Price Filter"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 929,
+                                                        lineNumber: 931,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 903,
+                                                lineNumber: 905,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 899,
+                                        lineNumber: 901,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1755,14 +1758,14 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 children: "Filter by Rating"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 941,
+                                                lineNumber: 943,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             renderRatingFilter()
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 940,
+                                        lineNumber: 942,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1773,14 +1776,14 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                 children: "Filter by Brand"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 949,
+                                                lineNumber: 951,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             renderBrands()
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 948,
+                                        lineNumber: 950,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1791,23 +1794,23 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             className: "jsx-2a30c202d76c3348" + " " + 'w-100 rounded-8'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 957,
+                                            lineNumber: 959,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 956,
+                                        lineNumber: 958,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                lineNumber: 878,
+                                lineNumber: 880,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0))
                         }, void 0, false, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 877,
+                            lineNumber: 879,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1829,7 +1832,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             className: "jsx-2a30c202d76c3348" + " " + "ph-fill ph-map-pin"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 980,
+                                            lineNumber: 982,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1840,7 +1843,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Showing nearest stores first"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 981,
+                                            lineNumber: 983,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1855,13 +1858,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Clear location"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 982,
+                                            lineNumber: 984,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 972,
+                                    lineNumber: 974,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     style: {
@@ -1879,7 +1882,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             className: "jsx-2a30c202d76c3348" + " " + "ph ph-map-pin"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1000,
+                                            lineNumber: 1002,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1887,7 +1890,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: "Sort by nearest store"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1001,
+                                            lineNumber: 1003,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1902,13 +1905,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                             children: locationStatus === "requesting" ? "Detecting..." : "Use my location"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1002,
+                                            lineNumber: 1004,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 992,
+                                    lineNumber: 994,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1930,7 +1933,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1017,
+                                                    lineNumber: 1019,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 hasActiveFilters() && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1942,20 +1945,20 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                             className: "jsx-2a30c202d76c3348" + " " + 'ph ph-x-circle'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1027,
+                                                            lineNumber: 1029,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         "Clear Filters"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1022,
+                                                    lineNumber: 1024,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1016,
+                                            lineNumber: 1018,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1979,7 +1982,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                 className: "jsx-2a30c202d76c3348" + " " + "form-control border-end-0 rounded-start-8"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1040,
+                                                                lineNumber: 1042,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1989,23 +1992,23 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     className: "jsx-2a30c202d76c3348" + " " + "ph ph-magnifying-glass"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1051,
+                                                                    lineNumber: 1053,
                                                                     columnNumber: 23
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1047,
+                                                                lineNumber: 1049,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1039,
+                                                        lineNumber: 1041,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1034,
+                                                    lineNumber: 1036,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2019,12 +2022,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                 className: "jsx-2a30c202d76c3348" + " " + 'ph ph-squares-four'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1065,
+                                                                lineNumber: 1067,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1058,
+                                                            lineNumber: 1060,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2035,18 +2038,18 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                 className: "jsx-2a30c202d76c3348" + " " + 'ph-bold ph-list-dashes'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1074,
+                                                                lineNumber: 1076,
                                                                 columnNumber: 21
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1067,
+                                                            lineNumber: 1069,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1057,
+                                                    lineNumber: 1059,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2058,7 +2061,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                             children: "Sort by:"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1080,
+                                                            lineNumber: 1082,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2077,7 +2080,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     children: "Popular"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1095,
+                                                                    lineNumber: 1097,
                                                                     columnNumber: 21
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2086,7 +2089,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     children: "Latest"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1096,
+                                                                    lineNumber: 1098,
                                                                     columnNumber: 21
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2095,7 +2098,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     children: "Price: Low to High"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1097,
+                                                                    lineNumber: 1099,
                                                                     columnNumber: 21
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2104,19 +2107,19 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     children: "Price: High to Low"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1098,
+                                                                    lineNumber: 1100,
                                                                     columnNumber: 21
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1083,
+                                                            lineNumber: 1085,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1079,
+                                                    lineNumber: 1081,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2127,24 +2130,24 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                         className: "jsx-2a30c202d76c3348" + " " + 'ph-bold ph-funnel'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1108,
+                                                        lineNumber: 1110,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1103,
+                                                    lineNumber: 1105,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1032,
+                                            lineNumber: 1034,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 1015,
+                                    lineNumber: 1017,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2154,12 +2157,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                         children: renderProducts()
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 1115,
+                                        lineNumber: 1117,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 1114,
+                                    lineNumber: 1116,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 exclusiveProducts.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2173,7 +2176,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                     children: "RAKAMARI Exclusive Products"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1124,
+                                                    lineNumber: 1126,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2182,13 +2185,13 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                     children: "View All"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1125,
+                                                    lineNumber: 1127,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1123,
+                                            lineNumber: 1125,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2208,12 +2211,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                     children: "Exclusive"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1138,
+                                                                    lineNumber: 1140,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1137,
+                                                                lineNumber: 1139,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2239,17 +2242,17 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                         className: "jsx-2a30c202d76c3348" + " " + "img-fluid max-h-100 object-fit-contain"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                                        lineNumber: 1148,
+                                                                        lineNumber: 1150,
                                                                         columnNumber: 31
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                    lineNumber: 1147,
+                                                                    lineNumber: 1149,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1142,
+                                                                lineNumber: 1144,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2263,12 +2266,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                             children: product.name
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                                            lineNumber: 1162,
+                                                                            lineNumber: 1164,
                                                                             columnNumber: 31
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                                        lineNumber: 1161,
+                                                                        lineNumber: 1163,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2283,18 +2286,18 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                                     children: " /Qty"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                                    lineNumber: 1172,
+                                                                                    lineNumber: 1174,
                                                                                     columnNumber: 33
                                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                                            lineNumber: 1170,
+                                                                            lineNumber: 1172,
                                                                             columnNumber: 31
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                                        lineNumber: 1169,
+                                                                        lineNumber: 1171,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2308,7 +2311,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                                     className: "jsx-2a30c202d76c3348" + " " + "spinner-border spinner-border-sm me-2"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                                    lineNumber: 1183,
+                                                                                    lineNumber: 1185,
                                                                                     columnNumber: 35
                                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                                 "Adding..."
@@ -2321,43 +2324,43 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                                                     className: "jsx-2a30c202d76c3348" + " " + 'ph ph-shopping-cart'
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                                                    lineNumber: 1188,
+                                                                                    lineNumber: 1190,
                                                                                     columnNumber: 92
                                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                                             ]
                                                                         }, void 0, true)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                                        lineNumber: 1175,
+                                                                        lineNumber: 1177,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                                lineNumber: 1160,
+                                                                lineNumber: 1162,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1136,
+                                                        lineNumber: 1138,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, cardId, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1135,
+                                                    lineNumber: 1137,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0));
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                            lineNumber: 1129,
+                                            lineNumber: 1131,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 1122,
+                                    lineNumber: 1124,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 totalPages > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2375,17 +2378,17 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                         className: "jsx-2a30c202d76c3348" + " " + 'ph-bold ph-arrow-left'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1211,
+                                                        lineNumber: 1213,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1206,
+                                                    lineNumber: 1208,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 1205,
+                                                lineNumber: 1207,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             (()=>{
@@ -2398,12 +2401,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                             children: num
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1219,
+                                                            lineNumber: 1221,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, num, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1218,
+                                                        lineNumber: 1220,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 const showEllipsis = (key)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -2413,12 +2416,12 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                             children: "..."
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ShopSection.jsx",
-                                                            lineNumber: 1229,
+                                                            lineNumber: 1231,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, key, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1228,
+                                                        lineNumber: 1230,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 if (totalPages <= 5) {
@@ -2444,45 +2447,45 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
                                                         className: "jsx-2a30c202d76c3348" + " " + 'ph-bold ph-arrow-right'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                                        lineNumber: 1253,
+                                                        lineNumber: 1255,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                                    lineNumber: 1248,
+                                                    lineNumber: 1250,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ShopSection.jsx",
-                                                lineNumber: 1247,
+                                                lineNumber: 1249,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ShopSection.jsx",
-                                        lineNumber: 1204,
+                                        lineNumber: 1206,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ShopSection.jsx",
-                                    lineNumber: 1203,
+                                    lineNumber: 1205,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ShopSection.jsx",
-                            lineNumber: 968,
+                            lineNumber: 970,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/ShopSection.jsx",
-                    lineNumber: 875,
+                    lineNumber: 877,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             }, void 0, false, {
                 fileName: "[project]/src/components/ShopSection.jsx",
-                lineNumber: 874,
+                lineNumber: 876,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$styled$2d$jsx$2f$style$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2492,7 +2495,7 @@ const ShopSection = ({ categories, brands, productsData, exclusiveProducts = [],
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ShopSection.jsx",
-        lineNumber: 872,
+        lineNumber: 874,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -2512,7 +2515,9 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navi
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$context$2f$CartContext$2e$jsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/context/CartContext.jsx [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-hot-toast/dist/index.mjs [app-ssr] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/product-url.js [app-ssr] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-ssr] (ecmascript)");
 "use client";
+;
 ;
 ;
 ;
@@ -2534,7 +2539,7 @@ const formatMoney = (value)=>{
     if (value === null || value === undefined || value === "") return "৳--";
     const numericValue = Number(value);
     if (!Number.isFinite(numericValue)) return value;
-    return `৳${numericValue.toLocaleString()}`;
+    return `৳${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatMoney"])(numericValue)}`;
 };
 const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = categoryName, brands = [], subcategories = [], productsData, currentPage = 1, pageSize = 20, selectedSubcategory, selectedOrdering, routeMode = "category" })=>{
     const router = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$navigation$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useRouter"])();
@@ -2629,13 +2634,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 128,
+                                    lineNumber: 129,
                                     columnNumber: 67
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                            lineNumber: 128,
+                            lineNumber: 129,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2651,7 +2656,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Featured"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 129,
+                                            lineNumber: 130,
                                             columnNumber: 121
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2659,7 +2664,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Newest arrivals"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 129,
+                                            lineNumber: 130,
                                             columnNumber: 155
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2667,7 +2672,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Price: Low to High"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 129,
+                                            lineNumber: 130,
                                             columnNumber: 207
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -2675,25 +2680,25 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Price: High to Low"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 129,
+                                            lineNumber: 130,
                                             columnNumber: 266
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 129,
+                                    lineNumber: 130,
                                     columnNumber: 27
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                            lineNumber: 129,
+                            lineNumber: 130,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                    lineNumber: 127,
+                    lineNumber: 128,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0)),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2707,7 +2712,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                     children: "Refine your results"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 134,
+                                    lineNumber: 135,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2717,7 +2722,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: parentCategoryName || "Categories"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 137,
+                                            lineNumber: 138,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2733,7 +2738,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 138,
+                                            lineNumber: 139,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         subcategories.map((subcategory)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2751,26 +2756,26 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                         children: subcategory.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 166,
+                                                        lineNumber: 167,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("small", {
                                                         children: subcategory.customer_products_count ?? subcategory.supplier_products_count ?? 0
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 167,
+                                                        lineNumber: 168,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, subcategory.id, true, {
                                                 fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                lineNumber: 149,
+                                                lineNumber: 150,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 136,
+                                    lineNumber: 137,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2780,7 +2785,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Shopping options"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 175,
+                                            lineNumber: 176,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2791,7 +2796,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "New arrivals"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 176,
+                                            lineNumber: 177,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2802,7 +2807,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Price: Low to High"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 177,
+                                            lineNumber: 178,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2813,13 +2818,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Price: High to Low"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 178,
+                                            lineNumber: 179,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 174,
+                                    lineNumber: 175,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2829,7 +2834,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Customer Reviews"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 180,
+                                            lineNumber: 181,
                                             columnNumber: 58
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         [
@@ -2853,26 +2858,26 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 181,
                                                         columnNumber: 293
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: "& Up"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 180,
+                                                        lineNumber: 181,
                                                         columnNumber: 382
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, rating, true, {
                                                 fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                lineNumber: 180,
+                                                lineNumber: 181,
                                                 columnNumber: 108
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 180,
+                                    lineNumber: 181,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2882,7 +2887,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Price"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 181,
+                                            lineNumber: 182,
                                             columnNumber: 58
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -2909,13 +2914,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                     onChange: (event)=>setMinimumPrice(event.target.value)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 181,
+                                                                    lineNumber: 182,
                                                                     columnNumber: 254
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 181,
+                                                            lineNumber: 182,
                                                             columnNumber: 242
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -2929,19 +2934,19 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                     onChange: (event)=>setMaximumPrice(event.target.value)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 181,
+                                                                    lineNumber: 182,
                                                                     columnNumber: 407
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 181,
+                                                            lineNumber: 182,
                                                             columnNumber: 395
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 181,
+                                                    lineNumber: 182,
                                                     columnNumber: 237
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2949,19 +2954,19 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                     children: "Apply price"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 181,
+                                                    lineNumber: 182,
                                                     columnNumber: 570
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 181,
+                                            lineNumber: 182,
                                             columnNumber: 72
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 181,
+                                    lineNumber: 182,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 brands.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2971,7 +2976,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Brands"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 182,
+                                            lineNumber: 183,
                                             columnNumber: 80
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         brands.map((brand)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -2983,13 +2988,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                 children: brand.name
                                             }, brand.id, false, {
                                                 fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                lineNumber: 182,
+                                                lineNumber: 183,
                                                 columnNumber: 116
                                             }, ("TURBOPACK compile-time value", void 0)))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 182,
+                                    lineNumber: 183,
                                     columnNumber: 35
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3007,7 +3012,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Clear filters"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 183,
+                                            lineNumber: 184,
                                             columnNumber: 58
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"], {
@@ -3015,19 +3020,19 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "All departments"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 183,
+                                            lineNumber: 184,
                                             columnNumber: 184
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 183,
+                                    lineNumber: 184,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                            lineNumber: 133,
+                            lineNumber: 134,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0)),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3045,7 +3050,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: categoryName || parentCategoryName || "Results"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 187,
+                                            lineNumber: 188,
                                             columnNumber: 55
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3056,13 +3061,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 187,
+                                            lineNumber: 188,
                                             columnNumber: 180
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 187,
+                                    lineNumber: 188,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3083,7 +3088,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 189,
+                                            lineNumber: 190,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -3098,7 +3103,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: "Select"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 195,
+                                                            lineNumber: 196,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3106,7 +3111,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: "Newest"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 196,
+                                                            lineNumber: 197,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3114,7 +3119,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: "Price: Low to High"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 197,
+                                                            lineNumber: 198,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -3122,25 +3127,25 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: "Price: High to Low"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 198,
+                                                            lineNumber: 199,
                                                             columnNumber: 19
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 194,
+                                                    lineNumber: 195,
                                                     columnNumber: 17
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 192,
+                                            lineNumber: 193,
                                             columnNumber: 15
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 188,
+                                    lineNumber: 189,
                                     columnNumber: 13
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 products.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3150,27 +3155,27 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             className: "ph ph-package"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 205,
+                                            lineNumber: 206,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                             children: "No products found"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 206,
+                                            lineNumber: 207,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             children: "Try another subcategory or clear filters."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 207,
+                                            lineNumber: 208,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 204,
+                                    lineNumber: 205,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "othoba-category__grid",
@@ -3191,7 +3196,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: "Limited time deal"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 220,
+                                                            lineNumber: 221,
                                                             columnNumber: 38
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -3205,13 +3210,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 221,
+                                                            lineNumber: 222,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 219,
+                                                    lineNumber: 220,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3223,7 +3228,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: product.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 234,
+                                                            lineNumber: 235,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         product.short_description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3231,7 +3236,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: product.short_description.replace(/<[^>]*>/g, '')
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 237,
+                                                            lineNumber: 238,
                                                             columnNumber: 55
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         Number(reviews) > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3241,14 +3246,14 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                     children: rating
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 239,
+                                                                    lineNumber: 240,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
                                                                     className: "ph-fill ph-star"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 240,
+                                                                    lineNumber: 241,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3259,20 +3264,20 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 241,
+                                                                    lineNumber: 242,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 238,
+                                                            lineNumber: 239,
                                                             columnNumber: 48
                                                         }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                             className: "category-review-note",
                                                             children: "View product details"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 242,
+                                                            lineNumber: 243,
                                                             columnNumber: 34
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3282,20 +3287,20 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                     children: formatMoney(price)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 244,
+                                                                    lineNumber: 245,
                                                                     columnNumber: 27
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 oldPrice && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("del", {
                                                                     children: formatMoney(oldPrice)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                    lineNumber: 245,
+                                                                    lineNumber: 246,
                                                                     columnNumber: 40
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 243,
+                                                            lineNumber: 244,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         oldPrice && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3306,7 +3311,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 247,
+                                                            lineNumber: 248,
                                                             columnNumber: 38
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3314,7 +3319,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             children: Number(product.default_variant?.stock ?? product.default_variant?.available_stock ?? 1) > 0 ? 'Available to order' : 'Currently unavailable'
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 248,
+                                                            lineNumber: 249,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3329,37 +3334,37 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                                         className: addingId === product.id ? "ph ph-spinner" : "ph ph-shopping-cart-simple"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                        lineNumber: 256,
+                                                                        lineNumber: 257,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     addingId === product.id ? "Adding…" : "Add to cart"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                                lineNumber: 250,
+                                                                lineNumber: 251,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 249,
+                                                            lineNumber: 250,
                                                             columnNumber: 25
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 233,
+                                                    lineNumber: 234,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, product.id, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 218,
+                                            lineNumber: 219,
                                             columnNumber: 21
                                         }, ("TURBOPACK compile-time value", void 0));
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 210,
+                                    lineNumber: 211,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 subcategories.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -3372,14 +3377,14 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 273,
+                                            lineNumber: 274,
                                             columnNumber: 80
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                             children: "Find your next favourite by department."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 273,
+                                            lineNumber: 274,
                                             columnNumber: 125
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3401,38 +3406,38 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                             loading: "lazy"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 273,
+                                                            lineNumber: 274,
                                                             columnNumber: 423
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
                                                             children: subcategory.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 273,
+                                                            lineNumber: 274,
                                                             columnNumber: 518
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             children: "Shop now →"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                            lineNumber: 273,
+                                                            lineNumber: 274,
                                                             columnNumber: 553
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, subcategory.id, true, {
                                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                    lineNumber: 273,
+                                                    lineNumber: 274,
                                                     columnNumber: 210
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 273,
+                                            lineNumber: 274,
                                             columnNumber: 171
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 273,
+                                    lineNumber: 274,
                                     columnNumber: 42
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 totalPages > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -3446,7 +3451,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Prev"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 276,
+                                            lineNumber: 277,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         pageNumbers.map((page, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"].Fragment, {
@@ -3455,7 +3460,7 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                         children: "..."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 285,
+                                                        lineNumber: 286,
                                                         columnNumber: 72
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3465,13 +3470,13 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                                         children: page
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                        lineNumber: 286,
+                                                        lineNumber: 287,
                                                         columnNumber: 21
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, page, true, {
                                                 fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                                lineNumber: 284,
+                                                lineNumber: 285,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3481,36 +3486,36 @@ const CategoryOthobaSection = ({ categoryId, categoryName, parentCategoryName = 
                                             children: "Next"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                            lineNumber: 295,
+                                            lineNumber: 296,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                                    lineNumber: 275,
+                                    lineNumber: 276,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                            lineNumber: 186,
+                            lineNumber: 187,
                             columnNumber: 11
                         }, ("TURBOPACK compile-time value", void 0))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-                    lineNumber: 132,
+                    lineNumber: 133,
                     columnNumber: 9
                 }, ("TURBOPACK compile-time value", void 0))
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-            lineNumber: 126,
+            lineNumber: 127,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/CategoryOthobaSection.jsx",
-        lineNumber: 125,
+        lineNumber: 126,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };

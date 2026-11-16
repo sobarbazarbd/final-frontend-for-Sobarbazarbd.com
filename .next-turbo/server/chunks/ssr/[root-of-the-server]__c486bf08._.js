@@ -289,13 +289,15 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ShopSec
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$CategoryOthobaSection$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/CategoryOthobaSection.jsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ColorInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/helper/ColorInit.jsx [app-rsc] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ScrollToTopInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/helper/ScrollToTopInit.jsx [app-rsc] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/api-origin.js [app-rsc] (ecmascript)");
 ;
 ;
 ;
 ;
 ;
 ;
-const BASE_URL = "http://localhost:8000";
+;
+const BASE_URL = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$origin$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["API_ORIGIN"];
 const getFirstParam = (value)=>Array.isArray(value) ? value[0] : value;
 async function parseJsonSafely(res, fallback = null) {
     try {
@@ -552,7 +554,7 @@ const Page = async ({ searchParams })=>{
             children: "Loading or error..."
         }, void 0, false, {
             fileName: "[project]/src/app/shop/page.jsx",
-            lineNumber: 314,
+            lineNumber: 315,
             columnNumber: 12
         }, ("TURBOPACK compile-time value", void 0));
     }
@@ -562,21 +564,21 @@ const Page = async ({ searchParams })=>{
                 color: true
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/page.jsx",
-                lineNumber: 319,
+                lineNumber: 320,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ScrollToTopInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 color: "#FA6400"
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/page.jsx",
-                lineNumber: 322,
+                lineNumber: 323,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             !isCategoryListing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Breadcrumb$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 title: "Shop"
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/page.jsx",
-                lineNumber: 325,
+                lineNumber: 326,
                 columnNumber: 30
             }, ("TURBOPACK compile-time value", void 0)),
             isCategoryListing ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$CategoryOthobaSection$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -593,7 +595,7 @@ const Page = async ({ searchParams })=>{
                 routeMode: "shop"
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/page.jsx",
-                lineNumber: 328,
+                lineNumber: 329,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ShopSection$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 categories: categories,
@@ -609,7 +611,7 @@ const Page = async ({ searchParams })=>{
                 hasLocation: !!(lat && lng)
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/page.jsx",
-                lineNumber: 342,
+                lineNumber: 343,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         ]
