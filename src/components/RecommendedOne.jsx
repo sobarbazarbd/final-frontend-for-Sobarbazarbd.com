@@ -2,8 +2,9 @@
 
 import React, { useMemo, useState, useCallback } from "react";
 import ProductTabSection from "./ProductTabSection";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 
 const toNumber = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
 

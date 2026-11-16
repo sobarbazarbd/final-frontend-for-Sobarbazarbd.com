@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import styles from "./OrderBumps.module.css";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const API = API_ORIGIN;
 import { formatMoney } from "@/lib/money";
 
 const money = (value) => formatMoney(value);

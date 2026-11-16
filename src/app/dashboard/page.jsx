@@ -31,8 +31,9 @@ import {
   CircularProgress
 } from "@mui/material";
 import toast from "react-hot-toast";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+const API_BASE_URL = API_ORIGIN;
 
 /* ─── Brand tokens (matching the website) ─── */
 const C = {

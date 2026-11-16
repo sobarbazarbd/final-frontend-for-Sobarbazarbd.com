@@ -2,10 +2,11 @@ import React from "react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ColorInit from "@/helper/ColorInit";
+import { API_ORIGIN } from "@/lib/api-origin";
 import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import { notFound } from "next/navigation";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 
 // Keep category pages fast without making the catalogue stale for long.
 export const revalidate = 120;

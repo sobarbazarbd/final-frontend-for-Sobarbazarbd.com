@@ -21,6 +21,7 @@ import Animation from "@/helper/Animation";
 import FloatingCart from "@/components/FloatingCart";
 import CategorySidebar from "@/components/CategorySidebar";
 import WhatsappFloat from "@/components/WhatsappFloat";
+import { API_V1_ORIGIN } from "@/lib/api-origin";
 
 // import CookieConsent from "@/components/CookieConsent";
 import I18nProvider from "@/components/I18nProvider";
@@ -173,8 +174,7 @@ export const viewport = {
   initialScale: 1,
 };
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
-const API_BASE = `${API_BASE_URL}/api/v1.0`;
+const API_BASE = API_V1_ORIGIN;
 
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
   try {

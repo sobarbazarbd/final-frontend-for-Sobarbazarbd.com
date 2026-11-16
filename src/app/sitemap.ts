@@ -1,7 +1,10 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://www.sobarbazarbd.com";
-const API_URL = (process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com/api/v1.0").replace(/\/$/, "");
+const API_URL = (process.env.NODE_ENV === "production"
+  ? "https://api.hetdcl.com/api/v1.0"
+  : (process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1.0")
+).replace(/\/$/, "");
 
 type ApiItem = {
   id?: number | string;

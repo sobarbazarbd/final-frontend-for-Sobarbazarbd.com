@@ -1,5 +1,6 @@
 "use client";
 import React, { createContext, useEffect, useMemo, useState } from "react";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 export const NavFooterContext = createContext(null);
 
@@ -22,7 +23,7 @@ export default function NavFooterProvider({ initialData = null, children }) {
 		if (categories.length > 0 && exclusiveCategories.length > 0) return;
 
 		let isMounted = true;
-		const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+		const API_BASE_URL = API_ORIGIN;
 		const API_BASE = `${API_BASE_URL}/api/v1.0`;
 
 		const loadFallbackData = async () => {

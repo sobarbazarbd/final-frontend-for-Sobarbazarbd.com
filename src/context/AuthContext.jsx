@@ -2,14 +2,11 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
+import { API_ORIGIN } from '@/lib/api-origin';
 
 const AuthContext = createContext();
 
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_AUTH_API_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  'https://api.hetdcl.com'
-).replace(/\/api\/v1\.0\/?$/, '');
+const API_BASE_URL = API_ORIGIN;
 
 function decodeGoogleJwt(token) {
   try {

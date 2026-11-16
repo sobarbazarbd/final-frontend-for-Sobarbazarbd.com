@@ -3,8 +3,9 @@ import ShopSection from "@/components/ShopSection";
 import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 
 const getFirstParam = (value) => (Array.isArray(value) ? value[0] : value);
 

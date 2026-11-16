@@ -11,6 +11,7 @@ import { trackAddToCart } from "@/lib/metaPixel";
 import { pushAddToCart } from "@/lib/dataLayer";
 import { getProductUrl } from "@/lib/product-url";
 import { formatMoney } from "@/lib/money";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 const ShopSection = ({
   categories,
@@ -54,7 +55,7 @@ const ShopSection = ({
   React.useEffect(() => {
     const fetchFilterOptions = async () => {
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+        const apiBaseUrl = API_ORIGIN;
         const res = await fetch(`${apiBaseUrl}/api/v1.0/customers/products/filter_options/`);
         if (res.ok) {
           const data = await res.json();

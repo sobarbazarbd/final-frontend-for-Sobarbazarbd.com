@@ -18,8 +18,9 @@ import TopVendorsOne from "@/components/TopVendorsOne";
 import Trending from "@/components/Trending";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const API_BASE_URL = API_ORIGIN;
 
 export const metadata = {
   title: "SobarbazarBD - Online Shopping in Bangladesh",

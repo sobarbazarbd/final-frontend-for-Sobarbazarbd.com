@@ -1,11 +1,12 @@
 import ColorInit from "@/helper/ColorInit";
+import { API_ORIGIN } from "@/lib/api-origin";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 const getExclusiveProduct = cache(async (id) => {

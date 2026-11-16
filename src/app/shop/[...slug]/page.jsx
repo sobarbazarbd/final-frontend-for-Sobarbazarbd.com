@@ -3,8 +3,9 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getProductUrl } from "@/lib/product-url";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 // Category landing data is public catalogue content. Detail and checkout flows

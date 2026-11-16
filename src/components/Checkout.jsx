@@ -10,9 +10,9 @@ import { trackPurchase, trackInitiateCheckout } from "@/lib/metaPixel";
 import { pushBeginCheckout } from "@/lib/dataLayer";
 import OrderBumps from "@/components/OrderBumps";
 import { formatMoney } from "@/lib/money";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const API_BASE_URL = API_ORIGIN;
 
 const DELIVERY_LABELS = {
   steadfast: { name: "Steadfast", eta: "2–3 business days", icon: "ph-truck" },

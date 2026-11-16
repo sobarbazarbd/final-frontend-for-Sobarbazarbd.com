@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { FaGoogle, FaFacebookF, FaEye, FaEyeSlash } from "react-icons/fa";
 import toast from "react-hot-toast";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 // Keep wrapper components outside the main component so inputs don't remount on each keystroke.
 const Field = ({ label, required, error, children, className = "" }) => (
@@ -146,7 +147,7 @@ const Account = () => {
         if (payload[key] === "") delete payload[key];
       });
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com"}/api/v1.0/stores/register/`,
+        `${API_ORIGIN}/api/v1.0/stores/register/`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

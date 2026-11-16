@@ -12,9 +12,9 @@ import ProductCompare from "./ProductCompare";
 import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
 import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
 import { formatMoney } from "@/lib/money";
+import { API_ORIGIN } from "@/lib/api-origin";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
+const API_BASE_URL = API_ORIGIN;
 
 // WhatsApp / Call number used in the buy-bar
 const WA_NUMBER = "8801348080750";

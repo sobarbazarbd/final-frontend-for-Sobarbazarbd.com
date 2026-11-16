@@ -1,7 +1,10 @@
 /** @type {import('next').NextConfig} */
 const path = require('path');
 const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
-const apiOrigin = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://api.hetdcl.com';
+// A Vercel deployment must never proxy media to its own localhost instance.
+const apiOrigin = process.env.NODE_ENV === 'production'
+  ? 'https://api.hetdcl.com'
+  : (process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000');
 
 const nextConfig = {
   reactStrictMode: false,

@@ -4,6 +4,7 @@ import RokomariStoreEnhanced from "@/components/RokomariStoreEnhanced";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import { formatMoney } from "@/lib/money";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 export const metadata = {
   alternates: { canonical: "/rokomari" },
@@ -11,7 +12,7 @@ export const metadata = {
   description: "Shop exclusive products from RAKAMARI store with fast delivery",
 };
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const BASE_URL = API_ORIGIN;
 
 async function parseJsonSafely(res, fallback = null) {
   try {

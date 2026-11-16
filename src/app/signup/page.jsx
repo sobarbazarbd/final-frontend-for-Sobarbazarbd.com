@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import toast from "react-hot-toast";
 import GoogleLoginButton from "@/components/GoogleLoginButton";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 const SignupPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -29,7 +30,7 @@ const SignupPage = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com"}/api/v1.0/customers/register/`,
+        `${API_ORIGIN}/api/v1.0/customers/register/`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

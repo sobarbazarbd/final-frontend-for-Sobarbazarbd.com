@@ -1,9 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { API_ORIGIN } from "@/lib/api-origin";
 
 const CartContext = createContext();
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const API_BASE_URL = API_ORIGIN;
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import query from "jquery";
 import { NavFooterContext } from "@/context/NavFooterProvider";
 import { useCart } from "@/context/CartContext";
+import { API_ORIGIN } from "@/lib/api-origin";
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
 import "@/context/i18nConfig";
@@ -67,8 +68,7 @@ const HeaderOne = () => {
   useEffect(() => {
     const fetchStores = async () => {
       try {
-        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
-        const response = await fetch(`${apiBaseUrl}/api/v1.0/stores/public/`);
+        const response = await fetch(`${API_ORIGIN}/api/v1.0/stores/public/`);
         if (response.ok) {
           const data = await response.json();
           setStores(data?.data || []);
