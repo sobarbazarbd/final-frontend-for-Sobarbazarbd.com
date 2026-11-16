@@ -1,5 +1,5 @@
 
-# 🛍️ SobarbazarBD — Trade With Trust..
+# 🛍️ SobarbazarBD — Trade With Trust.
 
 <p align="center">
   <strong>সবারবাজার — বাংলাদেশের বিশ্বস্ত মাল্টি-ভেন্ডর মার্কেটপ্লেস</strong>
