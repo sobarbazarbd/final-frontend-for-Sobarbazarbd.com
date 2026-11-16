@@ -5,7 +5,7 @@ import { useCart } from "@/context/CartContext";
 import toast from "react-hot-toast";
 import styles from "./OrderBumps.module.css";
 
-const API = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 import { formatMoney } from "@/lib/money";
 
 const money = (value) => formatMoney(value);

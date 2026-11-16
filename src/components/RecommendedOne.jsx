@@ -3,7 +3,7 @@
 import React, { useMemo, useState, useCallback } from "react";
 import ProductTabSection from "./ProductTabSection";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 const toNumber = (v, fb = 0) => { const n = Number(v); return Number.isFinite(n) ? n : fb; };
 

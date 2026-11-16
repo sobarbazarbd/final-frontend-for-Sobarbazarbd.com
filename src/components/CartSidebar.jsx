@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import "@/context/i18nConfig";
 import { formatMoney } from "@/lib/money";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 const resolveImg = (url, fallback = "/assets/images/thumbs/product-img1.png") => {
   if (!url) return fallback;
   if (url.startsWith("http")) return url;

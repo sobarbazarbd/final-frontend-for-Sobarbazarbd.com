@@ -5,7 +5,7 @@ import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 const getExclusiveProduct = cache(async (id) => {

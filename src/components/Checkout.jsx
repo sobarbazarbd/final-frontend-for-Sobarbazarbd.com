@@ -12,7 +12,7 @@ import OrderBumps from "@/components/OrderBumps";
 import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 const DELIVERY_LABELS = {
   steadfast: { name: "Steadfast", eta: "2–3 business days", icon: "ph-truck" },

@@ -173,7 +173,8 @@ export const viewport = {
   initialScale: 1,
 };
 
-const API_BASE = "http://localhost:8000/api/v1.0";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+const API_BASE = `${API_BASE_URL}/api/v1.0`;
 
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 4500) {
   try {

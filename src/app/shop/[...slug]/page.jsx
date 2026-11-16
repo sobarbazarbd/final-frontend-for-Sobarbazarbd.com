@@ -4,7 +4,7 @@ import ProductDetailsTwo from "@/components/ProductDetailsTwo";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getProductUrl } from "@/lib/product-url";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 const SITE_URL = "https://www.sobarbazarbd.com";
 
 // Category landing data is public catalogue content. Detail and checkout flows

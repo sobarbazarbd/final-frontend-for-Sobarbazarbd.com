@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 
 const WishListSection = () => {
   const { user } = useAuth();

@@ -19,6 +19,8 @@ import Trending from "@/components/Trending";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+
 export const metadata = {
   title: "SobarbazarBD - Online Shopping in Bangladesh",
   description:
@@ -41,7 +43,7 @@ export const revalidate = 120;
 // Fetch data on the server side
 // Cache only data used here; the upstream response exceeds the 2 MB fetch-cache limit.
 const getHomePageData = unstable_cache(async () => {
-  const res = await fetch("http://localhost:8000/api/v1.0/base/home-page-data/", {
+  const res = await fetch(`${API_BASE_URL}/api/v1.0/base/home-page-data/`, {
     cache: "no-store",
     signal: AbortSignal.timeout(8000),
   });
@@ -54,7 +56,7 @@ const getHomePageData = unstable_cache(async () => {
 const getRakamariProducts = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/customers/exclusive/?page=1&page_size=20",
+      `${API_BASE_URL}/api/v1.0/customers/exclusive/?page=1&page_size=20`,
       {
         next: { revalidate: 120 },
         signal: AbortSignal.timeout(8000),
@@ -75,7 +77,7 @@ const getRakamariProducts = async () => {
 const getExclusiveCategories = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/customers/exclusive/categories/",
+      `${API_BASE_URL}/api/v1.0/customers/exclusive/categories/`,
       { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
@@ -89,7 +91,7 @@ const getExclusiveCategories = async () => {
 const getPublicStores = async () => {
   try {
     const res = await fetch(
-      "http://localhost:8000/api/v1.0/stores/public/",
+      `${API_BASE_URL}/api/v1.0/stores/public/`,
       { next: { revalidate: 120 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
@@ -112,7 +114,7 @@ const getPublicStores = async () => {
 const getStoreProductShowcaseImages = async (storeId, limit = 5) => {
   try {
     const res = await fetch(
-      `http://localhost:8000/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
+      `${API_BASE_URL}/api/v1.0/customers/products/?supplier_product__store=${storeId}&page=1&page_size=${limit}`,
       { next: { revalidate: 120 }, signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
@@ -274,7 +276,7 @@ const getDailyBestSells = async () => {
   const products = await Promise.all([39, 59, 57, 58].map(async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:8000/api/v1.0/customers/products/${id}/`,
+        `${API_BASE_URL}/api/v1.0/customers/products/${id}/`,
         { next: { revalidate: 120 }, signal: AbortSignal.timeout(8000) }
       );
       if (!response.ok) return null;

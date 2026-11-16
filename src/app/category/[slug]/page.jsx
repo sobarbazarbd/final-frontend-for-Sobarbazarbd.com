@@ -5,7 +5,7 @@ import ColorInit from "@/helper/ColorInit";
 import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import { notFound } from "next/navigation";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 // Keep category pages fast without making the catalogue stale for long.
 export const revalidate = 120;

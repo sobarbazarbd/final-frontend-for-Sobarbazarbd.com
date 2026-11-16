@@ -14,7 +14,7 @@ import { pushViewItem, pushAddToCart } from "@/lib/dataLayer";
 import { formatMoney } from "@/lib/money";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 
 // WhatsApp / Call number used in the buy-bar
 const WA_NUMBER = "8801348080750";

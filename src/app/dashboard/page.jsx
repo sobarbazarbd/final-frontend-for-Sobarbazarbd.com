@@ -32,7 +32,7 @@ import {
 } from "@mui/material";
 import toast from "react-hot-toast";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.hetdcl.com";
 
 /* ─── Brand tokens (matching the website) ─── */
 const C = {

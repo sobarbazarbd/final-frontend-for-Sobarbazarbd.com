@@ -54,7 +54,8 @@ const ShopSection = ({
   React.useEffect(() => {
     const fetchFilterOptions = async () => {
       try {
-        const res = await fetch(`http://localhost:8000/api/v1.0/customers/products/filter_options/`);
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+        const res = await fetch(`${apiBaseUrl}/api/v1.0/customers/products/filter_options/`);
         if (res.ok) {
           const data = await res.json();
           setFilterOptions(data);

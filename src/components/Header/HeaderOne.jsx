@@ -67,7 +67,8 @@ const HeaderOne = () => {
   useEffect(() => {
     const fetchStores = async () => {
       try {
-        const response = await fetch("http://localhost:8000/api/v1.0/stores/public/");
+        const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
+        const response = await fetch(`${apiBaseUrl}/api/v1.0/stores/public/`);
         if (response.ok) {
           const data = await response.json();
           setStores(data?.data || []);

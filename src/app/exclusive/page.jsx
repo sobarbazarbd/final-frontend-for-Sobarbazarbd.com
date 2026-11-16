@@ -9,7 +9,7 @@ export const metadata = {
   description: "Shop exclusive dropshipping products available only on SobarbazarBD",
 };
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 async function getExclusiveProducts({ page = 1, search = "", minPrice, maxPrice, minRating, ordering, category, subcategory } = {}) {
   const params = [`page=${page}`, "page_size=20"];

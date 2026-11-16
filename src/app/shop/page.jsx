@@ -4,7 +4,7 @@ import CategoryOthobaSection from "@/components/CategoryOthobaSection";
 import ColorInit from "@/helper/ColorInit";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 const getFirstParam = (value) => (Array.isArray(value) ? value[0] : value);
 

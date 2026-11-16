@@ -8,7 +8,7 @@ const AuthContext = createContext();
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_AUTH_API_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  'http://localhost:8000'
+  'https://api.hetdcl.com'
 ).replace(/\/api\/v1\.0\/?$/, '');
 
 function decodeGoogleJwt(token) {

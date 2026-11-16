@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const path = require('path');
 const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
+const apiOrigin = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || 'https://api.hetdcl.com';
 
 const nextConfig = {
   reactStrictMode: false,
@@ -21,7 +22,7 @@ const nextConfig = {
   images: {
     remotePatterns: [
       // Live backend (temporarily disabled for local testing):
-      // { protocol: "https", hostname: "api.hetdcl.com", pathname: "/media/**" },
+      { protocol: "https", hostname: "api.hetdcl.com", pathname: "/media/**" },
       {
         protocol: "http",
         hostname: "localhost",
@@ -92,8 +93,7 @@ const nextConfig = {
     return [
       {
         source: "/media/:path*",
-        // destination: "https://api.hetdcl.com/media/:path*", // Live backend
-        destination: "http://localhost:8000/media/:path*",
+        destination: `${apiOrigin}/media/:path*`,
       },
     ];
   },

@@ -11,7 +11,7 @@ export const metadata = {
   description: "Shop exclusive products from RAKAMARI store with fast delivery",
 };
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.hetdcl.com";
 
 async function parseJsonSafely(res, fallback = null) {
   try {
