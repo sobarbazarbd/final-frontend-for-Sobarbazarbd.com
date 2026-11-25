@@ -1,11 +1,1 @@
-{
-  "version": 4,
-  "routes": {},
-  "dynamicRoutes": {},
-  "notFoundRoutes": [],
-  "preview": {
-    "previewModeId": "a90ba329c88d7bddbf48094c8111699b",
-    "previewModeSigningKey": "7137010101de841936a974f2ef76d17a85035a99f0efc0bc347e218d5739073c",
-    "previewModeEncryptionKey": "ffbc21968c4468b55b45a3566a3f8c5e6270074da3948deb1adfe55cf5a154a2"
-  }
-}
+{"version":4,"routes":{"/blog/buying-jewellery-online-bangladesh":{},"/blog/buying-kitchen-items-online-bangladesh":{},"/blog/online-grocery-shopping-bangladesh":{},"/blog/buying-electronics-online-bangladesh":{}},"dynamicRoutes":{"/blog/[slug]":{"dataRoute":null,"dataRouteRegex":null,"fallback":null,"fallbackRevalidate":false,"fallbackSourceRoute":"/blog/[slug]","routeRegex":"^\\/blog\\/([^/]+?)(?:\\/)?$","allowHeader":[]}},"notFoundRoutes":[],"preview":{"previewModeId":"fc7c451c044a8533578eaff43bc53dec","previewModeSigningKey":"f247a8642a1f6137767ce15530f29f97d82056a54698aedd97f087ee608c9087","previewModeEncryptionKey":"dc73ba5148ed485e919c7d3775e9a7182ee1bf1009d05b1c6b0431f3a69b5cda"}}

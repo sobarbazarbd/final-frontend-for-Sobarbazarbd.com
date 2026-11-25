@@ -198,7 +198,7 @@ async function getProductDetail(id) {
     }
 }
 function plainText(value = "") {
-    return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    return typeof value === "string" ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() : "";
 }
 function absoluteAssetUrl(value) {
     if (!value) return undefined;
@@ -225,7 +225,7 @@ async function generateMetadata({ params }) {
             }
         };
     }
-    const description = plainText(product.short_description || product.description).slice(0, 160) || `Buy ${product.name} online from SobarbazarBD with delivery across Bangladesh.`;
+    const description = (plainText(product.short_description) || plainText(product.description)).slice(0, 160) || `Buy ${product.name} online from SobarbazarBD with delivery across Bangladesh.`;
     const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
     return {
         title: product.name,
@@ -260,8 +260,10 @@ const ProductDetailContent = async ({ productId })=>{
     if (!product) (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$components$2f$navigation$2e$react$2d$server$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["notFound"])();
     const defaultVariant = product.variants?.find((v)=>v.is_default) || product.variants?.[0];
     const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
-    const description = plainText(product.short_description || product.description);
+    const description = plainText(product.short_description) || plainText(product.description);
     const currentPrice = defaultVariant?.final_price ?? defaultVariant?.price;
+    const stock = defaultVariant?.available_stock ?? defaultVariant?.stock;
+    const hasValidPrice = currentPrice != null && currentPrice !== "" && Number.isFinite(Number(currentPrice)) && Number(currentPrice) >= 0;
     const productJsonLd = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -269,18 +271,18 @@ const ProductDetailContent = async ({ productId })=>{
         image: image ? [
             image
         ] : undefined,
-        description,
+        description: description || undefined,
         sku: defaultVariant?.sku || String(product.id),
         brand: product.brand?.name ? {
             "@type": "Brand",
             name: product.brand.name
         } : undefined,
-        offers: currentPrice ? {
+        offers: hasValidPrice ? {
             "@type": "Offer",
             url: `${SITE_URL}${(0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$product$2d$url$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["getProductUrl"])(product)}`,
             priceCurrency: "BDT",
             price: String(currentPrice),
-            availability: (defaultVariant?.available_stock ?? defaultVariant?.stock ?? 0) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            availability: stock == null ? undefined : Number(stock) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             itemCondition: "https://schema.org/NewCondition"
         } : undefined,
         aggregateRating: Number(product.rating) > 0 && Number(product.review_count) > 0 ? {
@@ -305,14 +307,14 @@ const ProductDetailContent = async ({ productId })=>{
                 color: false
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 140,
+                lineNumber: 146,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$helper$2f$ScrollToTopInit$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
                 color: "#E0392B"
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 141,
+                lineNumber: 147,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("script", {
@@ -322,7 +324,7 @@ const ProductDetailContent = async ({ productId })=>{
                 }
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 142,
+                lineNumber: 148,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ProductDetailsTwo$2e$jsx__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["default"], {
@@ -330,7 +332,7 @@ const ProductDetailContent = async ({ productId })=>{
                 discountText: discountText
             }, void 0, false, {
                 fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-                lineNumber: 147,
+                lineNumber: 153,
                 columnNumber: 7
             }, ("TURBOPACK compile-time value", void 0))
         ]
@@ -351,7 +353,7 @@ const ProductDetailPage = async ({ params })=>{
         productId: id
     }, void 0, false, {
         fileName: "[project]/src/app/shop/[...slug]/page.jsx",
-        lineNumber: 165,
+        lineNumber: 171,
         columnNumber: 10
     }, ("TURBOPACK compile-time value", void 0));
 };

@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
+import { API_V1_ORIGIN as API_URL } from "@/lib/api-origin";
+import { getProductUrl } from "@/lib/product-url";
+import { shoppingGuides } from "@/lib/shopping-guides";
 
 const SITE_URL = "https://www.sobarbazarbd.com";
-const API_URL = (process.env.NODE_ENV === "production"
-  ? "https://api.hetdcl.com/api/v1.0"
-  : (process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1.0")
-).replace(/\/$/, "");
+export const revalidate = 3600;
 
 type ApiItem = {
   id?: number | string;
@@ -25,49 +25,33 @@ type PaginatedResponse = {
   results?: ApiItem[];
 };
 
-function getProductUrl(item: ApiItem): string {
-  const slugify = (value: unknown, fallback: string) => {
-    const slug = String(value ?? "")
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9\u0980-\u09ff]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 96);
-    return slug || fallback;
-  };
-
-  return `/shop/${slugify(item.store?.name, "store")}/${slugify(
-    item.name,
-    "product"
-  )}-${item.id}`;
-}
-
 async function fetchAll(url: string): Promise<ApiItem[]> {
   const items: ApiItem[] = [];
   let next: string | null = url;
-  let pageCount = 0;
+  const visited = new Set<string>();
+  const origin = new URL(url).origin;
 
-  while (next && pageCount < 100) {
-    try {
-      const response: Response = await fetch(next, {
-        next: { revalidate: 86400 },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!response.ok) break;
+  while (next) {
+    if (visited.has(next)) throw new Error(`Repeated sitemap page: ${next}`);
+    visited.add(next);
+    const response = await fetch(next, {
+      next: { revalidate },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`Sitemap API returned ${response.status}: ${next}`);
 
-      const payload = (await response.json()) as PaginatedResponse;
-      const container = Array.isArray(payload.data) ? null : payload.data;
-      const results = Array.isArray(payload.data)
-        ? payload.data
-        : container?.results ?? payload.results ?? [];
+    const payload = (await response.json()) as PaginatedResponse;
+    const container = Array.isArray(payload.data) ? null : payload.data;
+    const results = Array.isArray(payload.data)
+      ? payload.data
+      : container?.results ?? payload.results;
+    if (!Array.isArray(results)) throw new Error(`Invalid sitemap response: ${next}`);
 
-      items.push(...results);
-      next = container?.next ?? payload.next ?? null;
-      pageCount += 1;
-    } catch {
-      break;
-    }
+    items.push(...results);
+    const nextPage = container?.next ?? payload.next;
+    const nextUrl = nextPage ? new URL(nextPage, next) : null;
+    // Pagination may advertise a different scheme behind a reverse proxy.
+    next = nextUrl ? origin + nextUrl.pathname + nextUrl.search : null;
   }
 
   return items;
@@ -99,7 +83,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about-us", priority: 0.5, changeFrequency: "monthly" },
     { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
     { path: "/become-seller", priority: 0.5, changeFrequency: "monthly" },
-    { path: "/wholesale", priority: 0.5, changeFrequency: "monthly" },
     { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
     { path: "/return-policy", priority: 0.3, changeFrequency: "yearly" },
     { path: "/terms-conditions", priority: 0.3, changeFrequency: "yearly" },
@@ -111,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const [products, categories, exclusiveProducts, stores] = await Promise.all([
     fetchAll(`${API_URL}/customers/products/?pagination=1&page_size=100`),
-    fetchAll(`${API_URL}/stores/categories/?pagination=1&page_size=100`),
+    fetchAll(`${API_URL}/stores/categories/?pagination=0`),
     fetchAll(`${API_URL}/customers/exclusive/?page_size=100`),
     fetchAll(`${API_URL}/stores/public/`),
   ]);
@@ -170,6 +153,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return uniqueRoutes([
     ...staticRoutes,
+    ...shoppingGuides.map(({ slug }) => ({ url: `${SITE_URL}/blog/${slug}` })),
     ...productRoutes,
     ...categoryRoutes,
     ...subcategoryRoutes,

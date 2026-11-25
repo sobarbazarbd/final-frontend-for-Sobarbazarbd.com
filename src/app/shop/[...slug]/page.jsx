@@ -26,7 +26,9 @@ async function getProductDetail(id) {
 }
 
 function plainText(value = "") {
-  return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  return typeof value === "string"
+    ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
+    : "";
 }
 
 function absoluteAssetUrl(value) {
@@ -56,7 +58,7 @@ export async function generateMetadata({ params }) {
   }
 
   const description =
-    plainText(product.short_description || product.description).slice(0, 160) ||
+    (plainText(product.short_description) || plainText(product.description)).slice(0, 160) ||
     `Buy ${product.name} online from SobarbazarBD with delivery across Bangladesh.`;
   const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
 
@@ -87,14 +89,17 @@ const ProductDetailContent = async ({ productId }) => {
 
   const defaultVariant = product.variants?.find(v => v.is_default) || product.variants?.[0];
   const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
-  const description = plainText(product.short_description || product.description);
+  const description = plainText(product.short_description) || plainText(product.description);
   const currentPrice = defaultVariant?.final_price ?? defaultVariant?.price;
+  const stock = defaultVariant?.available_stock ?? defaultVariant?.stock;
+  const hasValidPrice = currentPrice != null && currentPrice !== "" &&
+    Number.isFinite(Number(currentPrice)) && Number(currentPrice) >= 0;
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     image: image ? [image] : undefined,
-    description,
+    description: description || undefined,
     sku: defaultVariant?.sku || String(product.id),
     brand: product.brand?.name
       ? {
@@ -102,14 +107,15 @@ const ProductDetailContent = async ({ productId }) => {
           name: product.brand.name,
         }
       : undefined,
-    offers: currentPrice
+    offers: hasValidPrice
       ? {
           "@type": "Offer",
           url: `${SITE_URL}${getProductUrl(product)}`,
           priceCurrency: "BDT",
           price: String(currentPrice),
-          availability:
-            (defaultVariant?.available_stock ?? defaultVariant?.stock ?? 0) > 0
+          availability: stock == null
+            ? undefined
+            : Number(stock) > 0
               ? "https://schema.org/InStock"
               : "https://schema.org/OutOfStock",
           itemCondition: "https://schema.org/NewCondition",

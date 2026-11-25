@@ -1,5 +1,6 @@
 import React from "react";
-import Breadcrumb from "@/components/Breadcrumb";
+import Link from "next/link";
+import { shoppingGuides } from "@/lib/shopping-guides";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ColorInit from "@/helper/ColorInit";
 import { API_ORIGIN } from "@/lib/api-origin";
@@ -75,19 +76,25 @@ export async function generateMetadata({ params, searchParams }) {
     (item) => String(item.id) === String(selectedSubcategory)
   );
   const title = subcategory?.name || category?.name || "Category";
-  const canonical = subcategory
-    ? `/category/${slug}?subcategory=${subcategory.id}`
-    : `/category/${slug}`;
+  const guide = shoppingGuides.find((item) => item.categoryId === slug);
+  const canonicalParams = new URLSearchParams();
+  if (subcategory) canonicalParams.set("subcategory", subcategory.id);
+  const page = Number(getFirstParam(query?.page));
+  if (Number.isSafeInteger(page) && page > 1) canonicalParams.set("page", String(page));
+  const canonical = `/category/${slug}${canonicalParams.size ? `?${canonicalParams}` : ""}`;
+  const hasFilters = ["ordering", "min_price", "max_price", "min_rating", "brand"].some(
+    (key) => Boolean(getFirstParam(query?.[key]))
+  );
 
   return {
-    title: `${title} - SobarbazarBD`,
+    title: `Shop ${title} Online in Bangladesh`,
     description:
-      subcategory || category
-        ? `Browse ${title} products online at SobarbazarBD.`
-        : "Browse category products",
+      (!subcategory && guide?.categoryDescription) ||
+      `Browse ${title} at SobarbazarBD and compare prices and available product options.`,
     alternates: {
       canonical,
     },
+    robots: hasFilters ? { index: false, follow: true } : undefined,
   };
 }
 
@@ -119,6 +126,7 @@ const CategoryPage = async ({ params, searchParams }) => {
     (item) => String(item.id) === String(selectedSubcategory)
   );
   const categoryTitle = activeSubcategory?.name || category?.name || "Category";
+  const guide = shoppingGuides.find((item) => item.categoryId === categoryId);
 
   return (
     <>
@@ -136,6 +144,11 @@ const CategoryPage = async ({ params, searchParams }) => {
         selectedSubcategory={selectedSubcategory}
         selectedOrdering={selectedOrdering}
       />
+      {guide && (
+        <p className="container pb-24" lang="bn">
+          <Link href={`/blog/${guide.slug}`}>{guide.title}</Link>
+        </p>
+      )}
     </>
   );
 };
