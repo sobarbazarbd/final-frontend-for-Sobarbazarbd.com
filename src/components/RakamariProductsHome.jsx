@@ -1,5 +1,6 @@
 "use client";
 import OptimizedImage from "./OptimizedImage";
+import { getExclusiveUrl } from "@/lib/exclusive-url";
 
 import Link from "next/link";
 import Slider from "react-slick";
@@ -92,7 +93,7 @@ const RakamariProductsHome = ({ products = [] }) => {
                 <div key={product.id} className="px-8">
                   <div className="product-card h-100 p-16 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 bg-white">
                     <Link
-                      href={`/exclusive/${product.id}`}
+                      href={getExclusiveUrl(product)}
                       className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
                       style={{ height: "170px" }}
                     >
@@ -121,7 +122,7 @@ const RakamariProductsHome = ({ products = [] }) => {
                     <div className="product-card__content mt-16">
                       <h6 className="title text-base fw-semibold mb-8">
                         <Link
-                          href={`/exclusive/${product.id}`}
+                          href={getExclusiveUrl(product)}
                           className="link text-gray-900 hover-text-main-600 text-line-2"
                         >
                           {product.name}
@@ -140,7 +141,7 @@ const RakamariProductsHome = ({ products = [] }) => {
                       </div>
 
                       <Link
-                        href={`/exclusive/${product.id}`}
+                        href={getExclusiveUrl(product)}
                         className="product-card__cart btn bg-main-50 text-main-600 hover-bg-main-600 hover-text-white py-10 px-16 rounded-pill w-100 text-sm fw-medium"
                       >
                         View Product

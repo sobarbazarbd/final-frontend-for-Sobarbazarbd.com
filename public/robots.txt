@@ -4,6 +4,13 @@ Allow: /
 # Private pages send X-Robots-Tag: noindex. Allow crawling so bots see it.
 Disallow: /admin/
 Disallow: /api/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /dashboard
+Disallow: /wishlist
+Disallow: /login
+Disallow: /signup
 
 # Slow down aggressive bots
 User-agent: AhrefsBot

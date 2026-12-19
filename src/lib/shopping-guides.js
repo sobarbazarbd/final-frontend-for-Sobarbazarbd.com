@@ -1,12 +1,12 @@
 export const shoppingGuides = [
   {
     slug: "buying-jewellery-online-bangladesh",
-    categoryId: "16",
+    categoryId: "16", categoryUrl: "/category/jewellery-16",
     productLinks: [
-      { href: "/category/16?subcategory=102", label: "কানের দুল" },
-      { href: "/category/16?subcategory=104", label: "নেকলেস" },
-      { href: "/category/16?subcategory=103", label: "রিং সেট" },
-      { href: "/category/16?subcategory=106", label: "পায়েল" },
+      { href: "/category/jewellery-16?subcategory=102", label: "কানের দুল" },
+      { href: "/category/jewellery-16?subcategory=104", label: "নেকলেস" },
+      { href: "/category/jewellery-16?subcategory=103", label: "রিং সেট" },
+      { href: "/category/jewellery-16?subcategory=106", label: "পায়েল" },
     ],
     categoryDescription: "Shop earrings, necklaces, ring sets and anklets online in Bangladesh. কানের দুল, নেকলেস, রিং সেট ও পায়েলের দাম দেখুন।",
     title: "বাংলাদেশে অনলাইনে জুয়েলারি কেনার গাইড",
@@ -31,7 +31,7 @@ export const shoppingGuides = [
   },
   {
     slug: "online-grocery-shopping-bangladesh",
-    categoryId: "10",
+    categoryId: "10", categoryUrl: "/category/grocery-10",
     categoryDescription: "Shop groceries online in Bangladesh. Compare pack sizes and prices, and see delivery charges at checkout. অনলাইনে গ্রোসারি পণ্যের দাম দেখুন।",
     title: "বাংলাদেশে অনলাইনে গ্রোসারি কেনার গাইড",
     description: "প্যাকের ওজন, একক দাম ও ডেলিভারি খরচ মিলিয়ে গ্রোসারি কিনুন।",
@@ -43,7 +43,7 @@ export const shoppingGuides = [
   },
   {
     slug: "buying-electronics-online-bangladesh",
-    categoryId: "12",
+    categoryId: "12", categoryUrl: "/category/electronics-12",
     categoryDescription: "Shop electronics online in Bangladesh. Compare models, specifications and prices before ordering. অনলাইনে ইলেকট্রনিকস পণ্যের দাম দেখুন।",
     title: "বাংলাদেশে অনলাইনে ইলেকট্রনিকস কেনার গাইড",
     description: "চার্জার বা কেবল কেনার আগে মডেল, সামঞ্জস্য ও ওয়ারেন্টি যাচাই করুন।",

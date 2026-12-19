@@ -63,7 +63,7 @@ export async function generateMetadata({ params }) {
   const image = absoluteAssetUrl(product.images?.[0]?.image || product.image);
 
   return {
-    title: product.name,
+    title: `${product.name} Price in Bangladesh`,
     description,
     alternates: { canonical: getProductUrl(product) },
     openGraph: {
@@ -149,6 +149,8 @@ const ProductDetailContent = async ({ productId }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE_URL}/shop` }, { "@type": "ListItem", position: 3, name: product.name, item: `${SITE_URL}${getProductUrl(product)}` }] }).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `What is the price of ${product.name} in Bangladesh?`, acceptedAnswer: { "@type": "Answer", text: hasValidPrice ? `The price of ${product.name} at SobarbazarBD is ৳${currentPrice}. Delivery charge is shown at checkout.` : `See the current price of ${product.name} on this page. Delivery charge is shown at checkout.` } }, { "@type": "Question", name: "Is cash on delivery available?", acceptedAnswer: { "@type": "Answer", text: "Cash on delivery availability is shown at checkout for your delivery address in Bangladesh." } }] }).replace(/</g, "\\u003c") }} />
       {/* Pass discountText as a prop if needed */}
       <ProductDetailsTwo product={product} discountText={discountText} />
     </>

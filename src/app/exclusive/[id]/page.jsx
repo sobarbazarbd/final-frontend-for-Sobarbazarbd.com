@@ -3,7 +3,8 @@ import { API_ORIGIN } from "@/lib/api-origin";
 import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import Breadcrumb from "@/components/Breadcrumb";
 import ExclusiveProductDetail from "@/components/ExclusiveProductDetail";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getExclusiveUrl, parseExclusiveId } from "@/lib/exclusive-url";
 import { cache } from "react";
 
 const BASE_URL = API_ORIGIN;
@@ -40,7 +41,8 @@ function absoluteAssetUrl(value) {
 }
 
 export async function generateMetadata({ params }) {
-  const { id } = await params;
+  const { id: slug } = await params;
+  const id = parseExclusiveId(slug);
   const product = await getExclusiveProduct(id);
 
   if (!product) {
@@ -56,14 +58,14 @@ export async function generateMetadata({ params }) {
   const image = absoluteAssetUrl(getProductImage(product));
 
   return {
-    title: product.name,
+    title: `${product.name} Price in Bangladesh`,
     description,
-    alternates: { canonical: `/exclusive/${id}` },
+    alternates: { canonical: getExclusiveUrl(product) },
     openGraph: {
       type: "website",
       title: product.name,
       description,
-      url: `/exclusive/${id}`,
+      url: getExclusiveUrl(product),
       images: image ? [{ url: image, alt: product.name }] : undefined,
     },
     twitter: {
@@ -76,10 +78,13 @@ export async function generateMetadata({ params }) {
 }
 
 const ExclusiveProductPage = async ({ params }) => {
-  const { id } = await params;
+  const { id: slug } = await params;
+  const id = parseExclusiveId(slug);
   const product = await getExclusiveProduct(id);
 
   if (!product) notFound();
+  // Consolidate old numeric /exclusive/303 links onto the keyword slug URL.
+  if (/^\d+$/.test(slug)) permanentRedirect(getExclusiveUrl(product));
   const image = absoluteAssetUrl(getProductImage(product));
   const description = plainText(product.short_description || product.description);
   const currentPrice =
@@ -94,7 +99,7 @@ const ExclusiveProductPage = async ({ params }) => {
     offers: currentPrice
       ? {
           "@type": "Offer",
-          url: `${SITE_URL}/exclusive/${id}`,
+          url: `${SITE_URL}${getExclusiveUrl(product)}`,
           priceCurrency: "BDT",
           price: String(currentPrice),
           availability: Number(product.qty) > 0
@@ -113,6 +118,8 @@ const ExclusiveProductPage = async ({ params }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c") }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Exclusive Products", item: `${SITE_URL}/exclusive` }, { "@type": "ListItem", position: 3, name: product.name, item: `${SITE_URL}${getExclusiveUrl(product)}` }] }).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `What is the price of ${product.name} in Bangladesh?`, acceptedAnswer: { "@type": "Answer", text: currentPrice ? `The price of ${product.name} at SobarbazarBD is ৳${currentPrice}. Delivery charge is shown at checkout.` : `See the current price of ${product.name} on this page. Delivery charge is shown at checkout.` } }, { "@type": "Question", name: "Is cash on delivery available?", acceptedAnswer: { "@type": "Answer", text: "Cash on delivery availability is shown at checkout for your delivery address in Bangladesh." } }] }).replace(/</g, "\\u003c") }} />
       <Breadcrumb title={product.name} headingTag="p" />
       <ExclusiveProductDetail product={product} />
     </>

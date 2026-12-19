@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { getExclusiveUrl } from "@/lib/exclusive-url";
 import Link from "next/link";
 import ReactSlider from "react-slider";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -309,7 +310,7 @@ const ShopSection = ({
   const handleAddExclusiveToCart = async (product, e) => {
     e.preventDefault();
     if (product.is_variable && product.product_images?.length > 0) {
-      router.push(`/exclusive/${product.id}`);
+      router.push(getExclusiveUrl(product));
       return;
     }
 
@@ -1142,7 +1143,7 @@ const ShopSection = ({
                             </span>
                           </div>
                           <Link
-                            href={`/exclusive/${product.id}`}
+                            href={getExclusiveUrl(product)}
                             className='product-card__thumb product-card__thumb--clean d-block bg-gray-50 position-relative overflow-hidden rounded-8'
                             style={{ height: '220px' }}
                           >
@@ -1162,7 +1163,7 @@ const ShopSection = ({
                           <div className='product-card__content mt-16'>
                             <h6 className='title text-lg fw-semibold mb-12'>
                               <Link
-                                href={`/exclusive/${product.id}`}
+                                href={getExclusiveUrl(product)}
                                 className='link text-gray-900 hover-text-main-600 text-line-2'
                               >
                                 {product.name}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
+import { getExclusiveUrl } from "@/lib/exclusive-url";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -98,7 +99,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
     if (e) e.preventDefault();
     // For variable products, redirect to detail page to pick a variant
     if (product.is_variable && product.product_images?.length > 0) {
-      router.push(`/exclusive/${product.id}`);
+      router.push(getExclusiveUrl(product));
       return;
     }
 
@@ -186,7 +187,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
 
                       {/* Image */}
                       <Link
-                        href={`/exclusive/${product.id}`}
+                        href={getExclusiveUrl(product)}
                         className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
                         style={{ height: "220px" }}
                       >
@@ -208,7 +209,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                       <div className="product-card__content mt-16">
                         <h6 className="title text-lg fw-semibold mb-8">
                           <Link
-                            href={`/exclusive/${product.id}`}
+                            href={getExclusiveUrl(product)}
                             className="link text-gray-900 hover-text-main-600 text-line-2"
                           >
                             {product.name}
@@ -569,7 +570,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
 
                         {/* Image */}
                         <Link
-                          href={`/exclusive/${product.id}`}
+                          href={getExclusiveUrl(product)}
                           className="product-card__thumb d-block bg-gray-50 position-relative overflow-hidden rounded-8"
                           style={{ height: grid ? "150px" : "220px" }}
                         >
@@ -591,7 +592,7 @@ const RokomariStore = ({ productsData, currentPage, search }) => {
                         <div className="product-card__content mt-16">
                           <h6 className="title text-lg fw-semibold mb-8">
                             <Link
-                              href={`/exclusive/${product.id}`}
+                              href={getExclusiveUrl(product)}
                               className="link text-gray-900 hover-text-main-600 text-line-2"
                             >
                               {product.name}

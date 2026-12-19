@@ -403,6 +403,20 @@ const Page = async () => {
       {/* <ShortProductOne /> */}
       <BrandOne data={homeData?.data?.brands || []} />
       <NewArrivalOne data={newArrivalHomeProducts} />
+      <section className="container py-40" aria-label="Online shopping in Bangladesh">
+        <h2>Online Shopping in Bangladesh — Sobar Bazar BD</h2>
+        <p>SobarbazarBD (Sobar Bazar BD) থেকে সারাদেশে ডেলিভারিতে অনলাইনে কেনাকাটা করুন — jewellery, electronics, grocery, apparel, accessories, furniture ও home appliances. Compare prices in Bangladeshi taka, check delivery charge at checkout, and pay cash on delivery where available.</p>
+        <ul>
+          <li><a href="/category/jewellery-16">Jewellery price in Bangladesh — অনলাইনে জুয়েলারি কিনুন</a></li>
+          <li><a href="/category/electronics-12">Electronics price in Bangladesh</a></li>
+          <li><a href="/category/grocery-10">Online grocery shopping in Bangladesh</a></li>
+          <li><a href="/category/apparel-11">Apparel online in Bangladesh</a></li>
+          <li><a href="/category/accessories-15">Accessories online in Bangladesh</a></li>
+          <li><a href="/category/home-appliances-13">Home appliances price in Bangladesh</a></li>
+          <li><a href="/blog">কেনাকাটার গাইড — shopping guides</a></li>
+          <li><a href="/become-seller">Become a seller on SobarbazarBD</a></li>
+        </ul>
+      </section>
     </>
   );
 };

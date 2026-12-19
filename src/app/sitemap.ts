@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { API_V1_ORIGIN as API_URL } from "@/lib/api-origin";
 import { getProductUrl } from "@/lib/product-url";
 import { getCategoryUrl } from "@/lib/category-url";
+import { getExclusiveUrl } from "@/lib/exclusive-url";
 import { shoppingGuides } from "@/lib/shopping-guides";
 
 const SITE_URL = "https://www.sobarbazarbd.com";
@@ -136,7 +137,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const exclusiveRoutes: MetadataRoute.Sitemap = exclusiveProducts
     .filter((item) => item.id != null)
     .map((item) => ({
-      url: `${SITE_URL}/exclusive/${item.id}`,
+      url: `${SITE_URL}${getExclusiveUrl(item)}`,
       lastModified: validDate(item.updated_at ?? item.created_at),
       changeFrequency: "weekly",
       priority: 0.8,
@@ -144,7 +145,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return uniqueRoutes([
     ...staticRoutes,
-    ...shoppingGuides.map(({ slug }) => ({ url: `${SITE_URL}/blog/${slug}` })),
+    ...shoppingGuides.map(({ slug }) => ({ url: `${SITE_URL}/blog/${slug}`, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...productRoutes,
     ...categoryRoutes,
     ...subcategoryRoutes,

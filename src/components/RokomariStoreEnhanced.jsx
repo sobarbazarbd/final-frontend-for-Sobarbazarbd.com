@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import React, { useState, useEffect } from "react";
+import { getExclusiveUrl } from "@/lib/exclusive-url";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
@@ -121,7 +122,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
 
   const handleAddToCart = async (product) => {
     if (product?.is_variable) {
-      router.push(`/exclusive/${product.id}`);
+      router.push(getExclusiveUrl(product));
       return;
     }
 
@@ -210,7 +211,7 @@ const RokomariStoreEnhanced = ({ productsData, currentPage = 1, search, categori
       product.image ||
       "/assets/images/thumbs/product-img1.png";
 
-    const detailUrl = `/exclusive/${product.id}`;
+    const detailUrl = getExclusiveUrl(product);
     const oldPrice = hasDiscount ? regularPrice : null;
     const storeName = "RAKAMARI";
     const isVariable = Boolean(product?.is_variable);
