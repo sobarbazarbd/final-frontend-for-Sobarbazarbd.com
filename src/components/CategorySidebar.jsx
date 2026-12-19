@@ -1,6 +1,7 @@
 "use client";
 import React, { useContext, useState } from "react";
 import Link from "next/link";
+import { getCategoryUrl } from "@/lib/category-url";
 import { usePathname } from "next/navigation";
 import { NavFooterContext } from "@/context/NavFooterProvider";
 
@@ -128,7 +129,7 @@ const CategorySidebar = () => {
                         style={{ cursor: hasSubcategories ? 'pointer' : 'default' }}
                       >
                         <Link
-                          href={`/category/${cat.id}`}
+                          href={getCategoryUrl(cat)}
                           className="global-sidebar__link-inner"
                           onClick={(e) => e.stopPropagation()}
                         >
@@ -151,7 +152,7 @@ const CategorySidebar = () => {
                           {cat.subcategories.map((subCat) => (
                             <li key={subCat.id} className="global-sidebar__submenu-item">
                               <Link
-                                href={`/category/${cat.id}?subcategory=${subCat.id}`}
+                                href={`${getCategoryUrl(cat)}?subcategory=${subCat.id}`}
                                 className="global-sidebar__submenu-link"
                               >
                                 {subCat.name}

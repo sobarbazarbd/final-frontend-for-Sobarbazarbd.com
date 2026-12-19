@@ -145,8 +145,12 @@ const organizationJsonLd = {
   description: SITE_DESCRIPTION,
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Muktijoddha K S Tower, Sector-12, Uttara",
+    addressLocality: "Dhaka",
+    postalCode: "1230",
     addressCountry: "BD",
   },
+  telephone: "+8801348080750",
   sameAs: [
     "https://www.facebook.com/sobarbazarbd",
     "https://www.instagram.com/sobarbazarbd",

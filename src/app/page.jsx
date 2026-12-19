@@ -35,7 +35,9 @@ export const metadata = {
     description:
       "Shop fashion, electronics, home and kitchen products from trusted sellers on SobarbazarBD, with delivery across Bangladesh.",
     url: "/",
+    images: [{ url: "/assets/images/logo/sobarbazarbd-brand.png", width: 1024, height: 1024, alt: "SobarbazarBD" }],
   },
+  twitter: { card: "summary_large_image", images: ["/assets/images/logo/sobarbazarbd-brand.png"] },
 };
 
 // Product data remains short-lived, while slower-changing homepage modules share

@@ -5,7 +5,8 @@ import ScrollToTopInit from "@/helper/ScrollToTopInit";
 import ColorInit from "@/helper/ColorInit";
 import { API_ORIGIN } from "@/lib/api-origin";
 import CategoryOthobaSection from "@/components/CategoryOthobaSection";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getCategoryUrl, parseCategoryId } from "@/lib/category-url";
 
 const BASE_URL = API_ORIGIN;
 
@@ -67,21 +68,22 @@ async function getProducts({
 
 export async function generateMetadata({ params, searchParams }) {
   const { slug } = await params;
+  const categoryId = parseCategoryId(slug);
   const query = await searchParams;
   const selectedSubcategory = getFirstParam(query?.subcategory);
   const categories = await getCategories();
-  const category = categories.find((c) => String(c.id) === slug);
+  const category = categories.find((c) => String(c.id) === categoryId);
   if (!category) notFound();
   const subcategory = category?.subcategories?.find(
     (item) => String(item.id) === String(selectedSubcategory)
   );
   const title = subcategory?.name || category?.name || "Category";
-  const guide = shoppingGuides.find((item) => item.categoryId === slug);
+  const guide = shoppingGuides.find((item) => item.categoryId === categoryId);
   const canonicalParams = new URLSearchParams();
   if (subcategory) canonicalParams.set("subcategory", subcategory.id);
   const page = Number(getFirstParam(query?.page));
   if (Number.isSafeInteger(page) && page > 1) canonicalParams.set("page", String(page));
-  const canonical = `/category/${slug}${canonicalParams.size ? `?${canonicalParams}` : ""}`;
+  const canonical = `${getCategoryUrl(category)}${canonicalParams.size ? `?${canonicalParams}` : ""}`;
   const hasFilters = ["ordering", "min_price", "max_price", "min_rating", "brand"].some(
     (key) => Boolean(getFirstParam(query?.[key]))
   );
@@ -91,9 +93,8 @@ export async function generateMetadata({ params, searchParams }) {
     description:
       (!subcategory && guide?.categoryDescription) ||
       `Browse ${title} at SobarbazarBD and compare prices and available product options.`,
-    alternates: {
-      canonical,
-    },
+    alternates: { canonical },
+    openGraph: { title: `Shop ${title} Online in Bangladesh`, description: `Browse ${title} at SobarbazarBD with delivery across Bangladesh.`, url: canonical, images: [{ url: "/assets/images/logo/sobarbazarbd-brand.png", alt: title }] },
     robots: hasFilters ? { index: false, follow: true } : undefined,
   };
 }
@@ -101,7 +102,7 @@ export async function generateMetadata({ params, searchParams }) {
 const CategoryPage = async ({ params, searchParams }) => {
   const { slug } = await params;
   const query = await searchParams;
-  const categoryId = slug;
+  const categoryId = parseCategoryId(slug);
   const currentPage = query?.page ? parseInt(query.page, 10) : 1;
   const pageSize = 40;
   const selectedSubcategory = query?.subcategory || null;
@@ -121,6 +122,10 @@ const CategoryPage = async ({ params, searchParams }) => {
 
   const category = categories.find((c) => String(c.id) === categoryId);
   if (!category) notFound();
+  if (slug !== getCategoryUrl(category).replace("/category/", "")) {
+    const qs = new URLSearchParams(Object.entries(query || {}).filter(([,v]) => v != null).map(([k,v]) => [k, Array.isArray(v) ? v[0] : v]));
+    permanentRedirect(`${getCategoryUrl(category)}${qs.size ? `?${qs}` : ""}`);
+  }
   const subcategories = category?.subcategories || [];
   const activeSubcategory = subcategories.find(
     (item) => String(item.id) === String(selectedSubcategory)
@@ -144,11 +149,14 @@ const CategoryPage = async ({ params, searchParams }) => {
         selectedSubcategory={selectedSubcategory}
         selectedOrdering={selectedOrdering}
       />
-      {guide && (
-        <p className="container pb-24" lang="bn">
-          <Link href={`/blog/${guide.slug}`}>{guide.title}</Link>
-        </p>
-      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.sobarbazarbd.com/" }, { "@type": "ListItem", position: 2, name: category.name, item: `https://www.sobarbazarbd.com${getCategoryUrl(category)}` }] }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: `Where can I buy ${categoryTitle} online in Bangladesh?`, acceptedAnswer: { "@type": "Answer", text: `You can buy ${categoryTitle} online at SobarbazarBD with delivery across Bangladesh. Compare prices and check delivery charge at checkout.` } }, { "@type": "Question", name: `Is cash on delivery available for ${categoryTitle}?`, acceptedAnswer: { "@type": "Answer", text: "Cash on delivery availability is shown at checkout for your delivery address in Bangladesh." } }] }) }} />
+      <section className="container pb-24">
+        <h2>{categoryTitle} price in Bangladesh</h2>
+        <p>Shop {categoryTitle} online in Bangladesh at SobarbazarBD. Compare prices, product options and seller offers, then order with delivery across Bangladesh including Dhaka and Uttara. অর্ডারের আগে দাম, পণ্যের বিবরণ ও ডেলিভারি চার্জ দেখে নিন।</p>
+        {guide && <p lang="bn"><Link href={`/blog/${guide.slug}`}>{guide.title}</Link></p>}
+        <nav aria-label="More categories"><ul>{categories.filter((c) => String(c.id) !== categoryId).slice(0, 8).map((c) => <li key={c.id}><Link href={getCategoryUrl(c)}>{c.name} online in Bangladesh</Link></li>)}</ul></nav>
+      </section>
     </>
   );
 };
