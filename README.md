@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sobarbazarbd.com">Website</a> •
+  <a href="https://sobarbazarbd.com">Website</a> •s
   <a href="https://seller.sobarbazarbd.com">Seller Portal</a>
 </p>
 
