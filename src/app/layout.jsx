@@ -249,7 +249,7 @@ export default async function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteNavigationJsonLd) }}
         />
         {/* Google Search Console verification — replace VERIFICATION_CODE with your actual code */}
-        {/* <meta name="google-site-verification" content="VERIFICATION_CODE" /> */}
+        <meta name="google-site-verification" content="EBfa65MXtbUSMQl1DBnF1NwTN8BGB6B0Ht6ACYqU-1g" />
         {/* Google Tag Manager (Stape) */}
         <script
           dangerouslySetInnerHTML={{
