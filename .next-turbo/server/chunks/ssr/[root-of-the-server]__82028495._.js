@@ -137,7 +137,7 @@ __turbopack_context__.s([
     "API_V1_ORIGIN",
     ()=>API_V1_ORIGIN
 ]);
-const localOrigin = ("TURBOPACK compile-time value", "http://localhost:8000") || ("TURBOPACK compile-time value", "https://api.hetdcl.com") || "http://localhost:8000";
+const localOrigin = ("TURBOPACK compile-time value", "http://127.0.0.1:8000") || ("TURBOPACK compile-time value", "http://127.0.0.1:8000") || "http://localhost:8000";
 const API_ORIGIN = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : localOrigin;
 const API_V1_ORIGIN = `${API_ORIGIN}/api/v1.0`;
 }),

@@ -1,7 +1,6 @@
 {
-  "/blog/[slug]/page": "app/blog/[slug]/page.js",
-  "/category/[slug]/page": "app/category/[slug]/page.js",
+  "/exclusive/[id]/page": "app/exclusive/[id]/page.js",
+  "/exclusive/page": "app/exclusive/page.js",
   "/page": "app/page.js",
-  "/shop/[...slug]/page": "app/shop/[...slug]/page.js",
-  "/shop/page": "app/shop/page.js"
+  "/rokomari/page": "app/rokomari/page.js"
 }

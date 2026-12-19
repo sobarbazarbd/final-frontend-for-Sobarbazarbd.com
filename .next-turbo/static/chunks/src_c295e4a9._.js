@@ -267,9 +267,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$sli
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$react$2d$hot$2d$toast$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/react-hot-toast/dist/index.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$metaPixel$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/metaPixel.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$dataLayer$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/dataLayer.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/money.js [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -389,7 +391,7 @@ const ExclusiveSection = (param)=>{
                 ...props
             }, void 0, false, {
                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                lineNumber: 120,
+                lineNumber: 121,
                 columnNumber: 46
             }, ("TURBOPACK compile-time value", void 0))
     }["ExclusiveSection.useCallback[renderThumb]"], []);
@@ -464,12 +466,12 @@ const ExclusiveSection = (param)=>{
                                         className: "ph ph-x"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 186,
+                                        lineNumber: 187,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 181,
+                                    lineNumber: 182,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 hasActiveFilters() && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -482,19 +484,19 @@ const ExclusiveSection = (param)=>{
                                                 className: "ph ph-x-circle me-8"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 196,
+                                                lineNumber: 197,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             "Clear All Filters"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 192,
+                                        lineNumber: 193,
                                         columnNumber: 19
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 191,
+                                    lineNumber: 192,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 categories.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -505,7 +507,7 @@ const ExclusiveSection = (param)=>{
                                             children: "Categories"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 205,
+                                            lineNumber: 206,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -527,19 +529,19 @@ const ExclusiveSection = (param)=>{
                                                                 className: "ph ph-squares-four"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 220,
+                                                                lineNumber: 221,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             " All Categories"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 210,
+                                                        lineNumber: 211,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 209,
+                                                    lineNumber: 210,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 categories.map((cat)=>{
@@ -572,13 +574,13 @@ const ExclusiveSection = (param)=>{
                                                                                 }
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                                lineNumber: 234,
+                                                                                lineNumber: 235,
                                                                                 columnNumber: 33
                                                                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("i", {
                                                                                 className: "ph ph-tag"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                                lineNumber: 250,
+                                                                                lineNumber: 251,
                                                                                 columnNumber: 33
                                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                                             " ",
@@ -586,7 +588,7 @@ const ExclusiveSection = (param)=>{
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 229,
+                                                                        lineNumber: 230,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     ((_cat_subcategories = cat.subcategories) === null || _cat_subcategories === void 0 ? void 0 : _cat_subcategories.length) > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -596,18 +598,18 @@ const ExclusiveSection = (param)=>{
                                                                             className: "ph ph-caret-".concat(isExpanded ? "up" : "down", " text-xs")
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                            lineNumber: 259,
+                                                                            lineNumber: 260,
                                                                             columnNumber: 33
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 255,
+                                                                        lineNumber: 256,
                                                                         columnNumber: 31
                                                                     }, ("TURBOPACK compile-time value", void 0))
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 228,
+                                                                lineNumber: 229,
                                                                 columnNumber: 27
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             isExpanded && ((_cat_subcategories1 = cat.subcategories) === null || _cat_subcategories1 === void 0 ? void 0 : _cat_subcategories1.length) > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -624,7 +626,7 @@ const ExclusiveSection = (param)=>{
                                                                                     className: "ph ph-dot-outline text-xs"
                                                                                 }, void 0, false, {
                                                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                                    lineNumber: 273,
+                                                                                    lineNumber: 274,
                                                                                     columnNumber: 39
                                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                                 " ",
@@ -632,37 +634,37 @@ const ExclusiveSection = (param)=>{
                                                                             ]
                                                                         }, void 0, true, {
                                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                            lineNumber: 269,
+                                                                            lineNumber: 270,
                                                                             columnNumber: 37
                                                                         }, ("TURBOPACK compile-time value", void 0))
                                                                     }, sub.droploo_id, false, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 268,
+                                                                        lineNumber: 269,
                                                                         columnNumber: 35
                                                                     }, ("TURBOPACK compile-time value", void 0));
                                                                 })
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 264,
+                                                                lineNumber: 265,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, cat.droploo_id, true, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 227,
+                                                        lineNumber: 228,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0));
                                                 })
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 208,
+                                            lineNumber: 209,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 204,
+                                    lineNumber: 205,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -673,7 +675,7 @@ const ExclusiveSection = (param)=>{
                                             children: "Filter by Price"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 289,
+                                            lineNumber: 290,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -697,12 +699,12 @@ const ExclusiveSection = (param)=>{
                                                 minDistance: 1000
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 293,
+                                                lineNumber: 294,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 292,
+                                            lineNumber: 293,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -712,13 +714,13 @@ const ExclusiveSection = (param)=>{
                                                     className: "text-gray-900 text-sm",
                                                     children: [
                                                         "Price: ৳",
-                                                        priceRange[0].toLocaleString(),
+                                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(priceRange[0]),
                                                         " - ৳",
-                                                        priceRange[1].toLocaleString()
+                                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(priceRange[1])
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 310,
+                                                    lineNumber: 311,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -727,19 +729,19 @@ const ExclusiveSection = (param)=>{
                                                     children: "Apply"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 313,
+                                                    lineNumber: 314,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 309,
+                                            lineNumber: 310,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 288,
+                                    lineNumber: 289,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -750,7 +752,7 @@ const ExclusiveSection = (param)=>{
                                             children: "Filter by Rating"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 324,
+                                            lineNumber: 325,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -774,7 +776,7 @@ const ExclusiveSection = (param)=>{
                                                                 onChange: ()=>handleRatingChange(rating)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 331,
+                                                                lineNumber: 332,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -789,12 +791,12 @@ const ExclusiveSection = (param)=>{
                                                                         className: "ph-fill ph-star text-15 ".concat(star <= rating ? "text-warning-600" : "text-gray-400")
                                                                     }, star, false, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 340,
+                                                                        lineNumber: 341,
                                                                         columnNumber: 29
                                                                     }, ("TURBOPACK compile-time value", void 0)))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 338,
+                                                                lineNumber: 339,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -802,29 +804,29 @@ const ExclusiveSection = (param)=>{
                                                                 children: "& Up"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 348,
+                                                                lineNumber: 349,
                                                                 columnNumber: 25
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 330,
+                                                        lineNumber: 331,
                                                         columnNumber: 23
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, rating, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 329,
+                                                    lineNumber: 330,
                                                     columnNumber: 21
                                                 }, ("TURBOPACK compile-time value", void 0)))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 327,
+                                            lineNumber: 328,
                                             columnNumber: 17
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 323,
+                                    lineNumber: 324,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0)),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -836,7 +838,7 @@ const ExclusiveSection = (param)=>{
                                                 className: "ph ph-lightning text-main-600 text-4xl mb-12"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 358,
+                                                lineNumber: 359,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h6", {
@@ -844,7 +846,7 @@ const ExclusiveSection = (param)=>{
                                                 children: "Exclusive Products"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 359,
+                                                lineNumber: 360,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -852,29 +854,29 @@ const ExclusiveSection = (param)=>{
                                                 children: "Premium dropshipping products with fast delivery and quality guarantee."
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 360,
+                                                lineNumber: 361,
                                                 columnNumber: 19
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 357,
+                                        lineNumber: 358,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 356,
+                                    lineNumber: 357,
                                     columnNumber: 15
                                 }, ("TURBOPACK compile-time value", void 0))
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                            lineNumber: 180,
+                            lineNumber: 181,
                             columnNumber: 13
                         }, ("TURBOPACK compile-time value", void 0))
                     }, void 0, false, {
                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                        lineNumber: 179,
+                        lineNumber: 180,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0)),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -896,7 +898,7 @@ const ExclusiveSection = (param)=>{
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 372,
+                                        lineNumber: 373,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -910,12 +912,12 @@ const ExclusiveSection = (param)=>{
                                                     className: "ph-bold ph-funnel"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 383,
+                                                    lineNumber: 384,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 378,
+                                                lineNumber: 379,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -929,12 +931,12 @@ const ExclusiveSection = (param)=>{
                                                             className: "ph-bold ph-squares-four"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 397,
+                                                            lineNumber: 398,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 388,
+                                                        lineNumber: 389,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -945,18 +947,18 @@ const ExclusiveSection = (param)=>{
                                                             className: "ph-bold ph-list-dashes"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 408,
+                                                            lineNumber: 409,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 399,
+                                                        lineNumber: 400,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 387,
+                                                lineNumber: 388,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -974,7 +976,7 @@ const ExclusiveSection = (param)=>{
                                                         }
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 414,
+                                                        lineNumber: 415,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -984,18 +986,18 @@ const ExclusiveSection = (param)=>{
                                                             className: "ph ph-magnifying-glass"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 423,
+                                                            lineNumber: 424,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 422,
+                                                        lineNumber: 423,
                                                         columnNumber: 19
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 413,
+                                                lineNumber: 414,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0)),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1013,7 +1015,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Default sorting"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 435,
+                                                            lineNumber: 436,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1021,7 +1023,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Name: A-Z"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 436,
+                                                            lineNumber: 437,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1029,7 +1031,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Name: Z-A"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 437,
+                                                            lineNumber: 438,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1037,7 +1039,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Price: Low to High"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 438,
+                                                            lineNumber: 439,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1045,7 +1047,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Price: High to Low"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 439,
+                                                            lineNumber: 440,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1053,7 +1055,7 @@ const ExclusiveSection = (param)=>{
                                                             children: "Newest First"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 440,
+                                                            lineNumber: 441,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -1061,30 +1063,30 @@ const ExclusiveSection = (param)=>{
                                                             children: "Oldest First"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 441,
+                                                            lineNumber: 442,
                                                             columnNumber: 21
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 429,
+                                                    lineNumber: 430,
                                                     columnNumber: 19
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 428,
+                                                lineNumber: 429,
                                                 columnNumber: 17
                                             }, ("TURBOPACK compile-time value", void 0))
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 376,
+                                        lineNumber: 377,
                                         columnNumber: 15
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                lineNumber: 371,
+                                lineNumber: 372,
                                 columnNumber: 13
                             }, ("TURBOPACK compile-time value", void 0)),
                             products.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1094,7 +1096,7 @@ const ExclusiveSection = (param)=>{
                                         className: "ph ph-package text-6xl text-gray-300 mb-16"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 450,
+                                        lineNumber: 451,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h4", {
@@ -1102,7 +1104,7 @@ const ExclusiveSection = (param)=>{
                                         children: "No exclusive products found"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 451,
+                                        lineNumber: 452,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0)),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1110,13 +1112,13 @@ const ExclusiveSection = (param)=>{
                                         children: "Try adjusting your search or filters"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 452,
+                                        lineNumber: 453,
                                         columnNumber: 17
                                     }, ("TURBOPACK compile-time value", void 0))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                lineNumber: 449,
+                                lineNumber: 450,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "row g-20",
@@ -1137,19 +1139,19 @@ const ExclusiveSection = (param)=>{
                                                                 className: "ph ph-lightning-fill me-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 472,
+                                                                lineNumber: 473,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0)),
                                                             "Exclusive"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 471,
+                                                        lineNumber: 472,
                                                         columnNumber: 27
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 470,
+                                                    lineNumber: 471,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 hasDiscount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1158,16 +1160,16 @@ const ExclusiveSection = (param)=>{
                                                         className: "badge bg-success-600 text-white px-12 py-4 rounded-pill",
                                                         children: [
                                                             "Save ৳",
-                                                            (Number(product.regular_price) - Number(product.selling_price)).toLocaleString()
+                                                            (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(Number(product.regular_price) - Number(product.selling_price))
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 480,
+                                                        lineNumber: 481,
                                                         columnNumber: 29
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 479,
+                                                    lineNumber: 480,
                                                     columnNumber: 27
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -1193,17 +1195,17 @@ const ExclusiveSection = (param)=>{
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 494,
+                                                            lineNumber: 495,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 493,
+                                                        lineNumber: 494,
                                                         columnNumber: 27
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 488,
+                                                    lineNumber: 489,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1217,12 +1219,12 @@ const ExclusiveSection = (param)=>{
                                                                 children: product.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                lineNumber: 510,
+                                                                lineNumber: 511,
                                                                 columnNumber: 29
                                                             }, ("TURBOPACK compile-time value", void 0))
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 509,
+                                                            lineNumber: 510,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         product.short_description && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1230,7 +1232,7 @@ const ExclusiveSection = (param)=>{
                                                             children: product.short_description
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 519,
+                                                            lineNumber: 520,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1240,28 +1242,28 @@ const ExclusiveSection = (param)=>{
                                                                     className: "text-heading fw-semibold text-xl",
                                                                     children: [
                                                                         "৳",
-                                                                        Number(currentPrice).toLocaleString()
+                                                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(currentPrice)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                    lineNumber: 526,
+                                                                    lineNumber: 527,
                                                                     columnNumber: 29
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 hasDiscount && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                     className: "text-gray-400 text-sm text-decoration-line-through",
                                                                     children: [
                                                                         "৳",
-                                                                        Number(product.regular_price).toLocaleString()
+                                                                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$money$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatMoney"])(product.regular_price)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                    lineNumber: 530,
+                                                                    lineNumber: 531,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0))
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 525,
+                                                            lineNumber: 526,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         product.is_variable && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1271,14 +1273,14 @@ const ExclusiveSection = (param)=>{
                                                                     className: "ph ph-palette me-4"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                    lineNumber: 539,
+                                                                    lineNumber: 540,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 "Multiple variants available"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 538,
+                                                            lineNumber: 539,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         product.stock_quantity !== undefined && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1288,14 +1290,14 @@ const ExclusiveSection = (param)=>{
                                                                     className: "ph ".concat(product.stock_quantity > 0 ? "ph-check-circle" : "ph-x-circle", " me-4")
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                    lineNumber: 547,
+                                                                    lineNumber: 548,
                                                                     columnNumber: 31
                                                                 }, ("TURBOPACK compile-time value", void 0)),
                                                                 product.stock_quantity > 0 ? "".concat(product.stock_quantity, " in stock") : "Out of stock"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 546,
+                                                            lineNumber: 547,
                                                             columnNumber: 29
                                                         }, ("TURBOPACK compile-time value", void 0)),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1308,7 +1310,7 @@ const ExclusiveSection = (param)=>{
                                                                         className: "spinner-border spinner-border-sm me-8"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 560,
+                                                                        lineNumber: 561,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     "Adding..."
@@ -1319,7 +1321,7 @@ const ExclusiveSection = (param)=>{
                                                                         className: "ph ph-shopping-cart me-8"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                                        lineNumber: 565,
+                                                                        lineNumber: 566,
                                                                         columnNumber: 33
                                                                     }, ("TURBOPACK compile-time value", void 0)),
                                                                     product.is_variable ? "Select Options" : product.stock_quantity === 0 ? "Out of Stock" : "Add to Cart"
@@ -1327,30 +1329,30 @@ const ExclusiveSection = (param)=>{
                                                             }, void 0, true)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                            lineNumber: 553,
+                                                            lineNumber: 554,
                                                             columnNumber: 27
                                                         }, ("TURBOPACK compile-time value", void 0))
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 508,
+                                                    lineNumber: 509,
                                                     columnNumber: 25
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 468,
+                                            lineNumber: 469,
                                             columnNumber: 23
                                         }, ("TURBOPACK compile-time value", void 0))
                                     }, product.id, false, {
                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                        lineNumber: 464,
+                                        lineNumber: 465,
                                         columnNumber: 21
                                     }, ("TURBOPACK compile-time value", void 0));
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                lineNumber: 455,
+                                lineNumber: 456,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0)),
                             totalPages > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1368,17 +1370,17 @@ const ExclusiveSection = (param)=>{
                                                     className: "ph-bold ph-arrow-left"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 588,
+                                                    lineNumber: 589,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 583,
+                                                lineNumber: 584,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 582,
+                                            lineNumber: 583,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0)),
                                         (()=>{
@@ -1391,12 +1393,12 @@ const ExclusiveSection = (param)=>{
                                                         children: num
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 596,
+                                                        lineNumber: 597,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, num, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 595,
+                                                    lineNumber: 596,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0));
                                             const showEllipsis = (key)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -1406,12 +1408,12 @@ const ExclusiveSection = (param)=>{
                                                         children: "..."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                        lineNumber: 606,
+                                                        lineNumber: 607,
                                                         columnNumber: 25
                                                     }, ("TURBOPACK compile-time value", void 0))
                                                 }, key, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 605,
+                                                    lineNumber: 606,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0));
                                             if (totalPages <= 5) {
@@ -1437,50 +1439,50 @@ const ExclusiveSection = (param)=>{
                                                     className: "ph-bold ph-arrow-right"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                    lineNumber: 630,
+                                                    lineNumber: 631,
                                                     columnNumber: 23
                                                 }, ("TURBOPACK compile-time value", void 0))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                                lineNumber: 625,
+                                                lineNumber: 626,
                                                 columnNumber: 21
                                             }, ("TURBOPACK compile-time value", void 0))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                            lineNumber: 624,
+                                            lineNumber: 625,
                                             columnNumber: 19
                                         }, ("TURBOPACK compile-time value", void 0))
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                    lineNumber: 581,
+                                    lineNumber: 582,
                                     columnNumber: 17
                                 }, ("TURBOPACK compile-time value", void 0))
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                                lineNumber: 580,
+                                lineNumber: 581,
                                 columnNumber: 15
                             }, ("TURBOPACK compile-time value", void 0))
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ExclusiveSection.jsx",
-                        lineNumber: 369,
+                        lineNumber: 370,
                         columnNumber: 11
                     }, ("TURBOPACK compile-time value", void 0))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ExclusiveSection.jsx",
-                lineNumber: 177,
+                lineNumber: 178,
                 columnNumber: 9
             }, ("TURBOPACK compile-time value", void 0))
         }, void 0, false, {
             fileName: "[project]/src/components/ExclusiveSection.jsx",
-            lineNumber: 176,
+            lineNumber: 177,
             columnNumber: 7
         }, ("TURBOPACK compile-time value", void 0))
     }, void 0, false, {
         fileName: "[project]/src/components/ExclusiveSection.jsx",
-        lineNumber: 175,
+        lineNumber: 176,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
