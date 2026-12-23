@@ -13,7 +13,7 @@ const ShippingOne = () => {
                             <div className="">
                                 <h6 className="mb-0">Free Shipping</h6>
                                 <span className="text-sm text-heading">
-                                    Free shipping all over the Bangladesh
+                                    Free shipping all over Bangladesh
                                 </span>
                             </div>
                         </div>
@@ -26,7 +26,7 @@ const ShippingOne = () => {
                             <div className="">
                                 <h6 className="mb-0"> 100% Satisfaction</h6>
                                 <span className="text-sm text-heading">
-                                    Free shipping all over the Bangladesh
+                                    Customer satisfaction is our priority
                                 </span>
                             </div>
                         </div>
@@ -39,7 +39,7 @@ const ShippingOne = () => {
                             <div className="">
                                 <h6 className="mb-0"> Secure Payments</h6>
                                 <span className="text-sm text-heading">
-                                    Secure Payments all over the Bangladeshi Payment Gateway
+                                    Secure payment through Bangladeshi payment gateways
                                 </span>
                             </div>
                         </div>
@@ -52,7 +52,7 @@ const ShippingOne = () => {
                             <div className="">
                                 <h6 className="mb-0"> 24/7 Support</h6>
                                 <span className="text-sm text-heading">
-                                    24/7 Support all over the Bangladesh
+                                    24/7 support all over Bangladesh
                                 </span>
                             </div>
                         </div>
