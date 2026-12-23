@@ -26,6 +26,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env*
+!.env.example
 
 # vercel
 .vercel
@@ -33,4 +35,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.env
+
+# browser automation profiles (may contain logged-in sessions)
+.chrome-*-profile/
+.edge-*-profile/
+.chromium-*-profile/
+
+# local build backups and dev logs
+.next-backup*/
+.next-dev*/
+/*.log
+/temp_*.txt

@@ -207,9 +207,9 @@ const mapExclusiveToHomeProduct = (product) => {
       logo: "/assets/images/thumbs/rokomari-logo.png",
     },
     subcategories: [],
-    rating: toNumber(product?.rating, 0),
-    reviews: 0,
-    review_count: 0,
+    rating: product?.rating ?? null,
+    reviews: product?.reviews ?? product?.review_count ?? null,
+    review_count: product?.review_count ?? product?.reviews ?? null,
     default_variant: {
       id: null,
       name: product?.is_variable ? "Select Variant" : "Default",
@@ -351,7 +351,15 @@ const Page = async () => {
   const flashSaleShowcaseProducts = mixedFlashProducts;
   const recommendedHomeProducts = recentThenRakamariProducts.slice(0, 24);
   const hotDealsHomeProducts = pickFromSeeded(seededHomePool, 24, 18);
-  const trendingHomeProducts = recentThenRakamariProducts.slice(0, 24);
+  // Trending must not repeat the Recommended list: take the next distinct
+  // products, topping up from the seeded pool without duplicating either list.
+  const recommendedKeys = new Set(recommendedHomeProducts.map(getProductKey));
+  const trendingHomeProducts = dedupeProducts([
+    ...recentThenRakamariProducts.slice(24),
+    ...seededHomePool,
+  ])
+    .filter((product) => !recommendedKeys.has(getProductKey(product)))
+    .slice(0, 24);
   const dealsHomeProducts = pickFromSeeded(seededHomePool, 66, 18);
   const organicHomeProducts = pickFromSeeded(seededHomePool, 92, 18);
   const newArrivalHomeProducts = pickFromSeeded(seededHomePool, 110, 18);
@@ -392,7 +400,9 @@ const Page = async () => {
       <RecommendedOne data={recommendedHomeProducts} categories={homeData?.data?.categories} exclusiveCategories={exclusiveCategories} exclusiveProducts={mappedExclusiveForHome} />
       <HotDealsOne section={bannerMap?.Deals}  data={hotDealsHomeProducts} />
       <PopularProductsOne categories={homeData?.data?.categories} section={bannerMap?.PopularProducts} />
-      <Trending data={trendingHomeProducts} />
+      {trendingHomeProducts.length > 0 && (
+        <Trending data={trendingHomeProducts} />
+      )}
       <DealsOne section={bannerMap?.Deals}  data={dealsHomeProducts} />
       <PromotionalThree section={bannerMap?.PromotionalTwo} />
       <OfferOne section={bannerMap?.Offer} />

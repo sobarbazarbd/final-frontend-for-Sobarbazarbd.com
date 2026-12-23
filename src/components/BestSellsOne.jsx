@@ -17,9 +17,12 @@ function getCountdownTo(startDate, endDate) {
   } else if (startDate) {
     end = new Date(new Date(startDate).getTime() + 24 * 60 * 60 * 1000);
   } else {
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
   }
   const now = new Date();
+  if (!Number.isFinite(end.getTime()) || end <= now) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true };
+  }
   let diff = Math.max(0, end - now);
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   diff -= days * (1000 * 60 * 60 * 24);
@@ -28,7 +31,41 @@ function getCountdownTo(startDate, endDate) {
   const minutes = Math.floor(diff / (1000 * 60));
   diff -= minutes * (1000 * 60);
   const seconds = Math.floor(diff / 1000);
-  return { days, hours, minutes, seconds };
+  return { days, hours, minutes, seconds, expired: false };
+}
+
+// Banner links come from admin/API data. Never send customers to a
+// localhost or private-network address that was saved by mistake.
+function safeBannerHref(url) {
+  if (!url) return "/shop";
+  try {
+    const parsed = new URL(url, "https://www.sobarbazarbd.com");
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return "/shop";
+    }
+    const host = parsed.hostname.toLowerCase();
+    const isPrivateIp =
+      host === "127.0.0.1" ||
+      host === "0.0.0.0" ||
+      host === "::1" ||
+      host.startsWith("10.") ||
+      host.startsWith("192.168.") ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    if (host === "localhost" || host.endsWith(".localhost") || isPrivateIp) {
+      return "/shop";
+    }
+    return url;
+  } catch {
+    return "/shop";
+  }
+}
+
+function firstPositivePrice(values) {
+  for (const value of values) {
+    const amount = Number(value);
+    if (Number.isFinite(amount) && amount > 0) return amount;
+  }
+  return 0;
 }
 
 const BestSellsOne = ({ section, data = [] }) => {
@@ -58,12 +95,18 @@ const BestSellsOne = ({ section, data = [] }) => {
     setAddingId(product.id);
 
     try {
-      console.log("BestSells - Product data:", {
-        id: product.id,
-        is_exclusive: product?.is_exclusive,
-        exclusive_id: product?.exclusive_id,
-        default_variant: product?.default_variant,
-      });
+      const productPrice = firstPositivePrice([
+        product?.default_variant?.final_price,
+        product?.default_variant?.price,
+        product?.display_price,
+        product?.selling_price,
+        product?.price,
+        product?.regular_price,
+      ]);
+      if (productPrice <= 0) {
+        toast.error("Price is not available for this product yet.");
+        return;
+      }
 
       const isExclusive = Boolean(product?.is_exclusive);
       
@@ -74,8 +117,6 @@ const BestSellsOne = ({ section, data = [] }) => {
             product?.exclusive_product_id ??
             String(product?.id || "").replace("exclusive-", "")
         );
-        
-        console.log("BestSells - Exclusive ID extracted:", exclusiveId);
         
         if (!Number.isFinite(exclusiveId) || exclusiveId <= 0) {
           toast.error("Invalid exclusive product ID");
@@ -88,9 +129,7 @@ const BestSellsOne = ({ section, data = [] }) => {
       } else {
         // Handle regular product
         const variantId = product?.default_variant?.id;
-        
-        console.log("BestSells - Variant ID:", variantId);
-        
+
         if (!variantId) {
           toast.error("No variant available for this product");
           console.error("No variant ID found:", product);
@@ -139,30 +178,51 @@ const BestSellsOne = ({ section, data = [] }) => {
                     hours: 0,
                     minutes: 0,
                     seconds: 0,
+                    expired: true,
                   };
                   const imageUrl =
                     product.images?.[0]?.image ||
                     "/assets/images/thumbs/best-sell" + (idx + 1) + ".png";
-                  const price =
-                    product.default_variant?.final_price ??
-                    product.default_variant?.price ??
-                    product.price ??
-                    0;
-                  const originalPrice =
-                    product.default_variant?.price ??
-                    product.price ??
-                    price + 10;
-                  const rating = product.rating ?? 4.8;
-                  const reviews = product.reviews ?? "17k";
-                  const storeName = product.store?.name || "Lucky Supermarket";
-                  const discountPercent =
-                    originalPrice > price && originalPrice > 0
-                      ? Math.round(((originalPrice - price) / originalPrice) * 100)
-                      : 50;
-                  const badgeText = product.badge || `-${discountPercent}% Off`;
+                  const price = firstPositivePrice([
+                    product.default_variant?.final_price,
+                    product.default_variant?.price,
+                    product.display_price,
+                    product.selling_price,
+                    product.price,
+                    product.regular_price,
+                  ]);
+                  const originalPrice = firstPositivePrice([
+                    product.default_variant?.price,
+                    product.regular_price,
+                  ]);
+                  const hasValidPrice = price > 0;
+                  const hasDiscount = hasValidPrice && originalPrice > price;
+                  const ratingValue = Number(product.rating);
+                  const hasRating =
+                    Number.isFinite(ratingValue) && ratingValue > 0;
+                  const reviews = product.reviews ?? product.review_count;
+                  const hasReviews =
+                    reviews !== null &&
+                    reviews !== undefined &&
+                    reviews !== "" &&
+                    Number(reviews) !== 0;
+                  const storeName = product.store?.name || null;
+                  const discountPercent = hasDiscount
+                    ? Math.round(((originalPrice - price) / originalPrice) * 100)
+                    : 0;
+                  const badgeText =
+                    product.badge ||
+                    (discountPercent > 0 ? `-${discountPercent}% Off` : null);
                   const badgeClass = "bg-danger-600";
-                  const sold = product.sold ?? "18/35";
-                  const progress = product.progress ?? 35;
+                  const sold = product.sold ?? null;
+                  const hasSold =
+                    sold !== null && sold !== "" && Number(sold) !== 0;
+                  const progressValue = Number(product.progress);
+                  const hasProgress =
+                    Number.isFinite(progressValue) && progressValue > 0;
+                  const progress = hasProgress
+                    ? Math.min(100, progressValue)
+                    : 0;
                   const isExclusive = Boolean(product?.is_exclusive);
                   const exclusiveId = Number(
                     product?.exclusive_id ??
@@ -178,17 +238,20 @@ const BestSellsOne = ({ section, data = [] }) => {
                     <div className='col-md-6' key={product.id}>
                       <div className='product-card style-two h-100 p-8 border border-gray-100 hover-border-main-600 rounded-16 position-relative transition-2 flex-align gap-16'>
                         <div>
-                          <span
-                            className={`product-card__badge product-card__discount-badge ${badgeClass} px-8 py-4 text-sm text-white`}
-                          >
-                            {badgeText}
-                          </span>
+                          {badgeText && (
+                            <span
+                              className={`product-card__badge product-card__discount-badge ${badgeClass} px-8 py-4 text-sm text-white`}
+                            >
+                              {badgeText}
+                            </span>
+                          )}
                           <Link
                             href={detailUrl}
                             className='product-card__thumb flex-center'
                           >
                             <OptimizedImage src={imageUrl} alt={product.name} />
                           </Link>
+                          {!countdown.expired && (
                           <div className='countdown' id={`countdown${product.id}`}>
                             <ul className='countdown-list style-three flex-align flex-wrap'>
                               <li className='countdown-list__item text-heading flex-align gap-4 text-sm fw-medium'>
@@ -205,28 +268,45 @@ const BestSellsOne = ({ section, data = [] }) => {
                               </li>
                             </ul>
                           </div>
+                          )}
                         </div>
                         <div className='product-card__content'>
                           <div className='product-card__price mb-16'>
-                            <span className='text-gray-400 text-md fw-semibold text-decoration-line-through'>
-                              ৳{formatMoney(originalPrice)}
-                            </span>
-                            <span className='text-heading text-md fw-semibold '>
-                              ৳{formatMoney(price)}{" "}
-                              <span className='text-gray-500 fw-normal'>/Qty</span>{" "}
-                            </span>
+                            {hasDiscount && (
+                              <span className='text-gray-400 text-md fw-semibold text-decoration-line-through'>
+                                ৳{formatMoney(originalPrice)}{" "}
+                              </span>
+                            )}
+                            {hasValidPrice ? (
+                              <span className='text-heading text-md fw-semibold '>
+                                ৳{formatMoney(price)}{" "}
+                                <span className='text-gray-500 fw-normal'>/Qty</span>{" "}
+                              </span>
+                            ) : (
+                              <span className='text-gray-500 text-md fw-semibold'>
+                                Price unavailable
+                              </span>
+                            )}
                           </div>
-                          <div className='flex-align gap-6'>
-                            <span className='text-xs fw-bold text-gray-600'>
-                              {rating}
-                            </span>
-                            <span className='text-15 fw-bold text-warning-600 d-flex'>
-                              <i className='ph-fill ph-star' />
-                            </span>
-                            <span className='text-xs fw-bold text-gray-600'>
-                              ({reviews})
-                            </span>
-                          </div>
+                          {(hasRating || hasReviews) && (
+                            <div className='flex-align gap-6'>
+                              {hasRating && (
+                                <>
+                                  <span className='text-xs fw-bold text-gray-600'>
+                                    {ratingValue}
+                                  </span>
+                                  <span className='text-15 fw-bold text-warning-600 d-flex'>
+                                    <i className='ph-fill ph-star' />
+                                  </span>
+                                </>
+                              )}
+                              {hasReviews && (
+                                <span className='text-xs fw-bold text-gray-600'>
+                                  ({reviews})
+                                </span>
+                              )}
+                            </div>
+                          )}
                           <h6 className='title text-lg fw-semibold mt-12 mb-8'>
                             <Link
                               href={detailUrl}
@@ -235,15 +315,19 @@ const BestSellsOne = ({ section, data = [] }) => {
                               {product.name}
                             </Link>
                           </h6>
-                          <div className='flex-align gap-4'>
-                            <span className='text-main-600 text-md d-flex'>
-                              <i className='ph-fill ph-storefront' />
-                            </span>
-                            <span className='text-gray-500 text-xs'>
-                              By {storeName}
-                            </span>
-                          </div>
+                          {storeName && (
+                            <div className='flex-align gap-4'>
+                              <span className='text-main-600 text-md d-flex'>
+                                <i className='ph-fill ph-storefront' />
+                              </span>
+                              <span className='text-gray-500 text-xs'>
+                                By {storeName}
+                              </span>
+                            </div>
+                          )}
+                          {(hasSold || hasProgress) && (
                           <div className='mt-12'>
+                            {hasProgress && (
                             <div
                               className='progress w-100  bg-color-three rounded-pill h-4'
                               role='progressbar'
@@ -257,21 +341,27 @@ const BestSellsOne = ({ section, data = [] }) => {
                                 style={{ width: `${progress}%` }}
                               />
                             </div>
-                            <span className='text-gray-900 text-xs fw-medium mt-8'>
-                              Sold: {sold}
-                            </span>
+                            )}
+                            {hasSold && (
+                              <span className='text-gray-900 text-xs fw-medium mt-8'>
+                                Sold: {sold}
+                              </span>
+                            )}
                           </div>
+                          )}
                           <button
                             onClick={() => handleAddToCart(product)}
-                            disabled={addingId === product.id}
+                            disabled={addingId === product.id || !hasValidPrice}
                             className='product-card__cart btn bg-main-50 text-main-600 hover-bg-main-600 hover-text-white py-11 px-24 rounded-pill flex-align gap-8 mt-24 w-100 justify-content-center'
                             style={{
-                              opacity: addingId === product.id ? 0.7 : 1,
-                              cursor: addingId === product.id ? 'not-allowed' : 'pointer'
+                              opacity: addingId === product.id ? 0.7 : hasValidPrice ? 1 : 0.5,
+                              cursor: addingId === product.id || !hasValidPrice ? 'not-allowed' : 'pointer'
                             }}
                           >
                             {addingId === product.id ? (
                               <>Adding... <i className='ph ph-spinner' /></>
+                            ) : !hasValidPrice ? (
+                              <>Unavailable</>
                             ) : (
                               <>Add To Cart <i className='ph ph-shopping-cart' /></>
                             )}
@@ -291,7 +381,7 @@ const BestSellsOne = ({ section, data = [] }) => {
           {section?.banner_items?.[0]?.image && (
             <div className='col-xxl-4'>
               <div className='rounded-16 border border-gray-100 overflow-hidden h-100 bg-white'>
-                <a href={section.banner_items[0].link_url || "/shop"}
+                <a href={safeBannerHref(section.banner_items[0].link_url)}
                   target={section.banner_items[0].link_target || "_self"}
                   rel={section.banner_items[0].link_target === "_blank" ? "noopener noreferrer" : undefined}
                   className='d-block h-100'>

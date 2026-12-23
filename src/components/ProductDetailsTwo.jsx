@@ -351,6 +351,11 @@ const ProductDetailsTwo = ({ product, discountText }) => {
     product?.total_orders ??
     product?.orders_count ??
     null;
+  const showBestSellingBadge = Boolean(
+    product?.is_best_selling ||
+      product?.best_selling ||
+      Number(soldCount) > 0
+  );
 
   const categoryName =
     product?.category?.name || product?.category_name || "Product";
@@ -419,10 +424,12 @@ const ProductDetailsTwo = ({ product, discountText }) => {
 
           {/* ---------- INFO ---------- */}
           <div className="pdv2-info">
-            <span className="pdv2-pill">
-              <i className="ph-fill ph-fire" />
-              Best Selling Product
-            </span>
+            {showBestSellingBadge && (
+              <span className="pdv2-pill">
+                <i className="ph-fill ph-fire" />
+                Best Selling Product
+              </span>
+            )}
 
             <h1 className="pdv2-title">{product?.name}</h1>
 

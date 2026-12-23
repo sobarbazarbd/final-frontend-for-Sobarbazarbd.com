@@ -33,8 +33,39 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
       : getProductUrl(product);
   const imageUrl =
     images?.[0]?.image || "https://via.placeholder.com/200x200?text=No+Image";
-  const rating = product.rating ?? 4.5;
-  const reviews = product.reviews ?? 32;
+  const ratingValue = Number(product.rating);
+  const reviewsValue = product.reviews ?? product.review_count;
+  const hasRating = Number.isFinite(ratingValue) && ratingValue > 0;
+  const hasReviews =
+    reviewsValue !== null &&
+    reviewsValue !== undefined &&
+    reviewsValue !== "" &&
+    Number(reviewsValue) !== 0;
+
+  // Price: prefer the variant, then fall back to product-level prices so a
+  // missing variant price does not render as "৳-/Qty" when the product
+  // itself has a valid price.
+  const firstPositivePrice = (values) => {
+    for (const value of values) {
+      const amount = Number(value);
+      if (Number.isFinite(amount) && amount > 0) return amount;
+    }
+    return 0;
+  };
+  const displayPrice = firstPositivePrice([
+    default_variant?.final_price,
+    default_variant?.price,
+    product?.display_price,
+    product?.selling_price,
+    product?.price,
+    product?.regular_price,
+  ]);
+  const originalPrice = firstPositivePrice([
+    default_variant?.price,
+    product?.regular_price,
+  ]);
+  const hasValidPrice = displayPrice > 0;
+  const hasDiscount = hasValidPrice && originalPrice > displayPrice;
  
   const handleProductClick = () => {
     router.push(detailUrl);
@@ -42,6 +73,10 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
 
   const handleAddToCart = async (e) => {
     e.stopPropagation();
+    if (!hasValidPrice) {
+      toast.error("Price is not available for this product yet.");
+      return;
+    }
     if (isExclusive) {
       if (product?.is_variable && (product?.product_images?.length || 0) > 0) {
         router.push(detailUrl);
@@ -135,25 +170,11 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
     }
   };
 
-  const variantPrice = Number(default_variant?.price);
-  const variantFinalPrice = Number(default_variant?.final_price);
-
-  // Price display logic
-  const hasDiscount =
-    default_variant &&
-    Number.isFinite(variantPrice) &&
-    Number.isFinite(variantFinalPrice) &&
-    variantFinalPrice < variantPrice;
-
-  // Badge color logic
-  const computedDiscountPercent =
-    hasDiscount && variantPrice > 0
-      ? Math.round(
-          ((variantPrice - variantFinalPrice) /
-            variantPrice) *
-            100
-        )
-      : 0;
+  // Badge color logic. A discount badge only shows for a real discount:
+  // a valid final price that is lower than the original price.
+  const computedDiscountPercent = hasDiscount
+    ? Math.round(((originalPrice - displayPrice) / originalPrice) * 100)
+    : 0;
   let badgeText =
     computedDiscountPercent > 0
       ? `-${computedDiscountPercent}% Off`
@@ -196,15 +217,25 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
         />
       </div>
       <div className="product-card__content mt-16">
-        <div className="flex-align gap-6">
-          <span className="text-xs fw-medium text-gray-500">{rating}</span>
-          <span className="text-15 fw-medium text-warning-600 d-flex">
-            <i className="ph-fill ph-star" />
-          </span>
-          <span className="text-xs fw-medium text-gray-500">
-            ({reviews})
-          </span>
-        </div>
+        {(hasRating || hasReviews) && (
+          <div className="flex-align gap-6">
+            {hasRating && (
+              <>
+                <span className="text-xs fw-medium text-gray-500">
+                  {ratingValue}
+                </span>
+                <span className="text-15 fw-medium text-warning-600 d-flex">
+                  <i className="ph-fill ph-star" />
+                </span>
+              </>
+            )}
+            {hasReviews && (
+              <span className="text-xs fw-medium text-gray-500">
+                ({reviewsValue})
+              </span>
+            )}
+          </div>
+        )}
         <h6 className="title text-lg fw-semibold mt-12 mb-8">
           <div
             className="link text-line-2 cursor-pointer"
@@ -224,24 +255,34 @@ export const ProductCard = ({ product, color = "main-600", badgeColors }) => {
         <div className="product-card__price my-20">
           {hasDiscount && (
             <span className="text-gray-400 text-md fw-semibold text-decoration-line-through me-2">
-              ৳{formatMoney(default_variant.price)}
+              ৳{formatMoney(originalPrice)}
             </span>
           )}
-          <span className="text-heading text-md fw-semibold ">
-            ৳{formatMoney(default_variant?.final_price ?? default_variant?.price, "-")}
-            <span className="text-gray-500 fw-normal">/Qty</span>{" "}
-          </span>
+          {hasValidPrice ? (
+            <span className="text-heading text-md fw-semibold ">
+              ৳{formatMoney(displayPrice)}
+              <span className="text-gray-500 fw-normal">/Qty</span>{" "}
+            </span>
+          ) : (
+            <span className="text-gray-500 text-md fw-semibold">
+              Price unavailable
+            </span>
+          )}
         </div>
         <div
           className={`product-card__cart btn bg-main-50 text-${color} hover-bg-${color} hover-text-white py-11 px-24 rounded-pill flex-align gap-8 mt-24 w-100 justify-content-center cursor-pointer`}
           onClick={handleAddToCart}
+          aria-disabled={!hasValidPrice}
           style={{
-            pointerEvents: addingId === product.id ? "none" : "auto",
-            opacity: addingId === product.id ? 0.7 : 1,
+            pointerEvents:
+              addingId === product.id || !hasValidPrice ? "none" : "auto",
+            opacity: addingId === product.id ? 0.7 : hasValidPrice ? 1 : 0.5,
           }}
         >
           {addingId === product.id ? (
             "Adding..."
+          ) : !hasValidPrice ? (
+            "Unavailable"
           ) : (
             <>
               Add To Cart <i className="ph ph-shopping-cart" />
